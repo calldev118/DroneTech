@@ -1,0 +1,35 @@
+$ labs/ch26/build/build_px4.sh        # after editing Rd2Watch.cpp
+[1/11] Building CXX object external_modules/rd2_watch/CMakeFiles/rd2__rd2_watch.dir/Rd2Watch.cpp.o
+[2/11] Linking CXX static library external_modules/rd2_watch/librd2__rd2_watch.a
+[3/11] Generating px4 event json file from source
+[4/11] Generating combined event json file
+[5/11] Generating component_general.json and checksums.h
+[6/11] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[7/11] ROMFS: copying extras
+[8/11] Linking CXX static library src/modules/logger/libmodules__logger.a
+[9/11] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[10/11] Linking CXX static library src/modules/mavlink/libmodules__mavlink.a
+[11/11] Linking CXX executable bin/px4
+$ (PX4 SITL starts; the lab types into its shell)
+pxh> rd2_tfmini start -d /dev/pts/0
+pxh> rd2_watch start
+INFO  [commander] Ready for takeoff!
+pxh> rd2_tfmini status
+INFO  [rd2_tfmini] port /dev/pts/0, distance_sensor instance 1
+INFO  [rd2_tfmini] frames good 1100, checksum failures 0, bytes skipped 0
+INFO  [rd2_tfmini] bytes 9900, weak or out of range 0, published 1100
+INFO  [rd2_tfmini] CPU per run: 15.88 us average, 130.56 us max, 2137 runs
+rd2_tfmini: cycle: 2137 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms
+pxh> listener rd2_watch
+TOPIC: rd2_watch
+ rd2_watch
+    timestamp: 15792000 (0.028000 seconds ago)
+    dist_home: 0.02726
+    v_out: 0.00000
+    stop_dist: 0.02726
+    margin: 499.97275
+    rng: 0.11000
+    height: -0.01653
+    rng_err: 0.12653
+    rng_rejects: 176
+    flags: 0

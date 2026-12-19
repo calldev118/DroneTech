@@ -1,0 +1,72 @@
+#separator:Comma
+#html:false
+#tags column:3
+Flight controller vs companion: how to split the work?,"By deadline: everything with a hard deadline (sensors, estimator, control loops, mixer, failsafes) on the flight controller; heavy, late-tolerant work (vision, planning, comms, logging) on the companion, which sends setpoints.",DroneTech::ch30
+Hard vs soft deadline?,Hard: a late answer is a failure (rate loop). Soft: a late answer is only worse (a processed photo).,DroneTech::ch30
+The real-life picture for FC and companion?,Spinal cord (reflex: hand off the hot tawa) and brain (thinking). Breaks: the drone's FC decides whether to accept the companion and must survive its loss.,DroneTech::ch30
+Ingenuity's three computing levels?,"Snapdragon 801 with Linux (F Prime): navigation camera, visual velocity, filter, comms. Two TI Hercules TMS570 MCUs (lockstep Cortex-R5F, 300 MHz, hot spare): flight control. ProASIC3L FPGA: 500 Hz attitude loop, IMU I/O, swaps MCU on a fault.",DroneTech::ch30
+What happened on Ingenuity's Flight 6 (22 May 2021)?,"About 54 s in, one navcam image was lost and every later image had a wrong timestamp; 'phantom errors', oscillations over 20 deg, power spikes. Landed within about 5 m thanks to timing margin and ignoring the camera in the final descent.",DroneTech::ch30
+How many flights did Ingenuity make?,"72, against up to 5 planned; last flight 18 January 2024 (featureless terrain, rough landing, blade damage).",DroneTech::ch30
+How far does RD-2 move during a vision result?,At 5 m/s: frame up to 33 ms old + 100 ms processing = 133 ms = 0.67 m; the 400 Hz rate loop acts every 1.25 cm.,DroneTech::ch30
+Raspberry Pi 5 key numbers?,"BCM2712, 4 x Cortex-A76 at 2.4 GHz, 1-16 GB LPDDR4X, 5 V 5 A USB-C, 0.8 A typical bare board, peak about 12 W; USB limited to 600 mA on a 3 A supply (1.6 A on 5 A).",DroneTech::ch30
+Jetson Orin Nano Super key numbers?,"6 x Cortex-A78AE 1.7 GHz, 1,024 CUDA + 32 Tensor cores, 67 INT8 TOPS sparse (33 dense), 8 GB LPDDR5 102 GB/s, 7/15/25 W, US$249 (Dec 2024).",DroneTech::ch30
+RK3588 and Intel N100?,"RK3588: 8 nm, 4 x A76 + 4 x A55, 6 TOPS NPU, Mali-G610. N100: x86, 4 cores/4 threads, up to 3.4 GHz, 6 W TDP (2023).",DroneTech::ch30
+Sparse vs dense TOPS?,Sparse figures assume half the weights are zero and are twice the dense figure; compare like with like.,DroneTech::ch30
+What does a Pi 5 cost RD-2?,"85 g installed (ASSUMED), 4.4 W: 1,982.6 g (17.4 g under R1), 25.6 min new / 20.3 at end of life (from 27.8 / 22.0); most of the loss is mass.",DroneTech::ch30
+Why no Jetson on RD-2 now?,"145 g installed: 2,042.6 g, 42.6 g over R1; at 25 W also under R3 at end of life (17.7 min). Only if Ch 33 needs it and 43 g are found.",DroneTech::ch30
+How is RD-2's companion powered and wired?,"Own 5 V 5 A converter from the battery (never the FC rail); TELEM2 at 921,600 baud, 3.3 V, TX-RX crossed, ground joined, the port's 5 V pin unconnected.",DroneTech::ch30
+ArduPilot settings for a MAVLink companion on TELEM2?,"SERIAL2_PROTOCOL = 2 (MAVLink 2), SERIAL2_BAUD = 921 (921,600 baud). DDS would be protocol 45.",DroneTech::ch30
+What is timer slack?,A tolerance by which Linux may delay a task's timer to group wake-ups and save power; 50 us by default; set with prctl(PR_SET_TIMERSLACK).,DroneTech::ch30
+Lab 30.1's key result?,"1 kHz for 30 s: median 103 us late (default slack), 55 us (slack 1 ns); worst 2.1-5.6 ms; 9-21 whole periods missed; SCHED_FIFO refused.",DroneTech::ch30
+Why sleep to an absolute deadline?,So lateness does not accumulate: the next deadline is the last deadline plus one period (clock_nanosleep with TIMER_ABSTIME).,DroneTech::ch30
+Ways to make Linux more punctual?,"Timer slack 1 ns, SCHED_FIFO for one or two threads, mlockall, isolated CPU cores, PREEMPT_RT kernel (in mainline since 6.12), no deep CPU sleep. Still no guarantee.",DroneTech::ch30
+Is Linux on time for a 400 Hz loop?,"No: the worst wake-up (2.1 ms) is 86 % of a 2.5 ms period, and a 1 kHz loop would miss about 450 periods per 25-min flight. For a 10 Hz stream it is 2 %: fine.",DroneTech::ch30
+Jitter-limited SNR?,"SNR = -20 log10(2 pi f sigma_t). 10 Hz with 100 us jitter: 44 dB, about 7 bits.",DroneTech::ch30
+Linux tools for a headless companion?,"systemd (start, restart, limits, journal), udev rules (fixed device names, /dev/serial/by-id), chrony (time), SSH with keys, read-only root.",DroneTech::ch30
+Image vs container?,"Image: the layered, stored package from a Dockerfile; container: a running copy. Containers share the host's kernel.",DroneTech::ch30
+Docker details for a ROS 2 drone?,"--network host (DDS multicast discovery), --device /dev/ttyAMA0 for the serial port, images built for arm64.",DroneTech::ch30
+What is ROS 2?,"Not an OS: libraries and tools to build robot software as many small nodes that exchange standard messages, on top of DDS.",DroneTech::ch30
+ROS 2 LTS distributions?,"Humble (May 2022 - May 2027, Ubuntu 22.04), Jazzy (May 2024 - May 2029, Ubuntu 24.04; PX4's recommendation), Lyrical Luth (May 2026 - May 2031). Kilted ended 30 Nov 2026.",DroneTech::ch30
+"Topic, service, action: analogies?","Topic: notice board. Service: bank counter (one request, one quick answer). Action: food-delivery order (goal, feedback, result, cancel).",DroneTech::ch30
+What is an action made of?,"Two services (send goal, get result) and a feedback topic; the client can cancel.",DroneTech::ch30
+What does a Header hold?,"builtin_interfaces/Time stamp (sec, nanosec) and frame_id: when the data were taken and in which frame.",DroneTech::ch30
+ROS 2 tools to inspect a running system?,"ros2 node list, ros2 topic list/echo/hz, rqt_graph, ros2 bag record, RViz2.",DroneTech::ch30
+Default bag format in Jazzy?,MCAP (sqlite3 also available).,DroneTech::ch30
+How does ROS 2 name things in DDS?,Topic /x is DDS topic rt/x; type pkg/msg/T is pkg::msg::dds_::T_. Any DDS program using them is a ROS 2 node to others.,DroneTech::ch30
+ROS_DOMAIN_ID and ROS_AUTOMATIC_DISCOVERY_RANGE?,"Domain separates groups; discovery range (since Iron): SUBNET default, LOCALHOST, OFF, SYSTEM_DEFAULT; ROS_STATIC_PEERS for unicast peers.",DroneTech::ch30
+"Reliable vs best effort, analogy?","Reliable: Speed Post with proof of delivery (resent, may be late). Best effort: cricket commentary (a missed ball is not repeated).",DroneTech::ch30
+ROS 2 Jazzy QoS presets?,"Default: KEEP_LAST 10, RELIABLE, VOLATILE (also services). Sensor data: KEEP_LAST 5, BEST_EFFORT, VOLATILE.",DroneTech::ch30
+QoS compatibility rule?,"Offered must meet requested: best-effort writer + reliable reader never match (policy 11, RELIABILITY); volatile writer + transient-local reader never match.",DroneTech::ch30
+Lab 30.2: pose at 30 % loss?,"Best effort 70.2 % delivered, max 6 ms; reliable 97.6 % but p99 181 ms, max 201 ms: old data late in bursts.",DroneTech::ch30
+Why do best-effort images vanish?,"All fragments must arrive: (1-p)^N. 307 kB in 1,344 B fragments = 229; 23 datagrams of 14,720 B: 0.99^23 = 79 % (measured 75 %); 229 small ones: 10 % (11 %). Over Wi-Fi, IP splits big datagrams anyway.",DroneTech::ch30
+Durability: volatile vs transient local?,Volatile: late joiners get only new messages (Lab: 0). Transient local: the writer keeps its last messages for late joiners (Lab: 1).,DroneTech::ch30
+QoS for RD-2's topics?,"State, sensors, camera: best effort keep last 1-5; setpoints to PX4: best effort keep last 1; detections/goals: reliable keep last 10; map/plan/home: reliable transient local.",DroneTech::ch30
+How does PX4 join DDS?,"uxrce_dds_client in PX4 speaks XRCE-DDS over UART/UDP to the Micro XRCE-DDS Agent on the companion, which acts as a full DDS participant.",DroneTech::ch30
+PX4 DDS topic naming?,"rt/ + topic + _v<version> when MESSAGE_VERSION is not 0 (since v1.16). v1.18: /fmu/out/vehicle_status_v4, vehicle_local_position_v1; /fmu/in/trajectory_setpoint has none.",DroneTech::ch30
+PX4's DDS QoS?,Writers BEST_EFFORT + TRANSIENT_LOCAL; readers BEST_EFFORT + VOLATILE. Subscribe best effort or receive nothing.,DroneTech::ch30
+PX4 uXRCE-DDS parameters?,"UXRCE_DDS_CFG (port), UXRCE_DDS_DOM_ID (domain), UXRCE_DDS_PRT (UDP port, 8888), UXRCE_DDS_SYNCT (time sync, default 1).",DroneTech::ch30
+Agent versions for ROS 2?,"PX4 docs: v2.4.3 for Jazzy, v2.4.2 for Humble, v3.0.2 for Lyrical/Rolling.",DroneTech::ch30
+PX4 DDS output vs serial link?,"Rate-limited topics: 49,323 B/s; 921,600 baud = 92,160 B/s (54 %); 460,800 too slow; 115,200 carries odometry alone.",DroneTech::ch30
+MAVROS?,"ROS package that turns MAVLink into ROS topics and services for ArduPilot and PX4, converting ENU/NED for you.",DroneTech::ch30
+ArduPilot's DDS?,"libraries/AP_DDS: DDS_ENABLE, SERIALn_PROTOCOL 45, micro-ROS agent; topics /ap/navsat, /ap/pose/filtered, /ap/battery; /ap/cmd_vel in.",DroneTech::ch30
+PX4 Offboard signal rule?,OffboardControlMode with a control flag set and newer than COM_OF_LOSS_T (1.0 s); position control also needs a valid local position. Docs: at least 2 Hz; stream before switching.,DroneTech::ch30
+COM_OBL_RC_ACT?,"Offboard-loss action: 0 Position (default), 1 Altitude, 2 Stabilized, 3 Return, 4 Land, 5 Hold, 6 Terminate, 7 Disarm.",DroneTech::ch30
+ArduPilot GUID_TIMEOUT?,"Default 3.0 s (0.1-5): after it, velocity/acceleration/angle/rate targets go to zero and RD-2 brakes. Position targets never time out.",DroneTech::ch30
+Lab 30.3 degraded streams?,"1.25 Hz (0.8 s gaps): stays Offboard. 0.8 Hz: Position 1.13 s after each message, back 0.2 s later (flicker). 10 Hz with stamps 1.5 s old: Position after 0.04 s.",DroneTech::ch30
+Lab 30.3: companion stops at 3 m/s?,"PX4: failsafe at 1.06 s, Position, stopped in 7.14 m. ArduPilot GUIDED: 11.3 m with GUID_TIMEOUT 3 s, 4.0 m with 0.5 s; a 40 m position target flown in full.",DroneTech::ch30
+Stopping distance after silence?,"v (T + t_d) + v^2 / (2a); lab: t_d about 0.5 s, a about 4.5 m/s^2. 3 m/s, 0.5 s: 4 m; 3 s: 11.5 m.",DroneTech::ch30
+Is an ACCEPTED ack enough?,"No: it means the command was taken, not that the vehicle is doing it. Check nav_state / HEARTBEAT mode.",DroneTech::ch30
+How does uXRCE-DDS sync time?,"Like NTP: measures the agent-PX4 offset; outgoing stamps + offset; incoming min(stamp - offset, now); re-sync every second; UXRCE_DDS_SYNCT.",DroneTech::ch30
+PX4's time-sync filter limits?,"Samples with RTT under 10 ms; once converged, a sample over 100 ms from the estimate is refused; more than 10 refusals in a row reset the filter.",DroneTech::ch30
+Why did odometry look 216 ms old?,"SIH's clock ran at 97 % of real time: offset drift 30 ms/s; the filter refused offsets 100 ms out and reset after 11 s more, every 15.5 s (model 14.3 s). Real delay about 1.4 ms.",DroneTech::ch30
+Real crystal drift vs the 100 ms gate?,"About 20 ppm (ASSUMED typical): 0.02 ms/s, 100 ms in 5,000 s (83 min); the filter follows it easily.",DroneTech::ch30
+Time-stamp rules for a companion?,"Stamp at capture, synchronised clock (chrony), monitor the offset (timesync_status / TIMESYNC), reject stale data; Ingenuity Flight 6 and Lab 30.3.",DroneTech::ch30
+Rules for safe offboard control?,"Stream at >= 10 Hz from a dedicated thread, before switching; true stamps; velocity or near targets; time-outs set for speed and surroundings; hold if own inputs are stale; check the mode; keep the pilot; test failures in SITL.",DroneTech::ch30
+REP 103 and REP 105?,"103: right-handed, body FLU (x forward, y left, z up), world ENU, camera optical z forward, x right, y down. 105: map, odom, base_link.",DroneTech::ch30
+NED to ENU?,"v_ENU = A v_NED, A = [[0,1,0],[1,0,0],[0,0,-1]]: swap north and east, negate down.",DroneTech::ch30
+Attitude PX4 to ROS?,"R_ENU,FLU = A R_NED,FRD B with B = diag(1,-1,-1); yaw = 90 deg - heading.",DroneTech::ch30
+"Heading 060 deg, nose 10 deg down, in ENU?","Forward NED (0.4924, 0.8529, 0.1736) becomes ENU (0.8529, 0.4924, -0.1736); yaw 30 deg.",DroneTech::ch30
+What does tf2 do?,"Keeps a tree of static and dynamic transforms and answers lookup_transform(target, source, time), interpolating at the data's time.",DroneTech::ch30
+Camera target to PX4 setpoint (Worked example 30.11)?,"(0.5, 0.3, 4.0) optical, camera 30 deg down at (0.10, 0, -0.05): base_link (3.414, -0.5, -2.31); map (13.414, 4.5, 2.69) ENU; PX4 (4.5, 13.414, -2.69) NED.",DroneTech::ch30
+Raw camera data rates?,"VGA mono8 30 Hz: 9.2 MB/s = 74 Mbit/s, 13.8 GB per 25 min; full-HD rgb8 30 Hz: 187 MB/s = 1.49 Gbit/s, 280 GB.",DroneTech::ch30
+RD-2 companion decisions (R181-R188)?,"Pi 5 on own supply; MAVLink 2 on TELEM2 921,600 with mavlink-router and MAVROS; velocity setpoints, GUID_TIMEOUT 0.5 s; chrony and capture stamps; MCAP bags; QoS and domains per drone; RC override and FC failsafes; ROS 2 Jazzy container via systemd.",DroneTech::ch30

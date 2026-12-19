@@ -1,0 +1,25 @@
+Ultrasonic (HC-SR04: 2 cm - 4 m, 40 kHz, 15 deg):
+  speed of sound at 10 C: 337.3 m/s
+  speed of sound at 25 C: 346.1 m/s
+  speed of sound at 40 C: 354.7 m/s
+  a 2.00 m echo at 40 C takes 11.28 ms; read with 340 m/s: 1.917 m
+  timing for 1 mm of range: 5.78 us (sound), 6.67 ps (light)
+  HC-SR04  15 deg: spot 0.26 m at 1 m, 1.05 m at 4 m, 2.63 m at 10 m
+  VL53L1X  27 deg: spot 0.48 m at 1 m, 1.92 m at 4 m, 4.80 m at 10 m
+  TFmini-S  2 deg: spot 0.03 m at 1 m, 0.14 m at 4 m, 0.35 m at 10 m
+Optical flow (flow = v/h - rotation rate):
+  height  0.5 m, speed 1.0 m/s: 2.000 rad/s = 114.6 deg/s
+  height  2.0 m, speed 1.0 m/s: 0.500 rad/s = 28.6 deg/s
+  height 10.0 m, speed 1.0 m/s: 0.100 rad/s = 5.7 deg/s
+  pitching at 20 deg/s with no gyro correction at 2 m looks like 0.70 m/s
+  a 10 % height error makes a 10 % velocity error: 1 m/s reads 1.10 or 0.91 m/s
+Stereo depth: dZ = Z^2 dd / (f B), f = 700 px, B = 0.10 m, dd = 0.25 px:
+  Z =  2 m: depth error 0.01 m
+  Z =  5 m: depth error 0.09 m
+  Z = 10 m: depth error 0.36 m
+  Z = 20 m: depth error 1.43 m
+FMCW radar: range resolution c / (2 B):
+  bandwidth 0.25 GHz: 60.0 cm
+  bandwidth 1.00 GHz: 15.0 cm
+  bandwidth 4.00 GHz: 3.7 cm
+  60 GHz wavelength 5.00 mm, 77 GHz 3.89 mm

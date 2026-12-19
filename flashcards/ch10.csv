@@ -1,0 +1,53 @@
+#separator:Comma
+#html:false
+#tags column:3
+Why is the quad X the default multirotor layout?,"All four motors act in both roll and pitch, it is symmetric, and it needs the fewest motors and ESCs; its drawback is that it cannot survive a motor failure.",DroneTech::ch10
+What does a quad + frame give up compared with an X?,"Only two motors act in roll or pitch, and the front arm sits in a forward camera's view.",DroneTech::ch10
+"What is an H frame good for, and what is its weakness?","A long, roomy body for a big battery and a front camera, easy to build; it is softer in twist than a compact centre.",DroneTech::ch10
+What is a dead-cat frame?,A quad whose front arms are swung out sideways so a forward camera sees no propeller; the mixer must be told the real motor positions.,DroneTech::ch10
+What do a hexacopter and an octocopter buy you?,"More payload and, with enough reserve thrust, the ability to lose a motor and still land; at the cost of mass, drag and price.",DroneTech::ch10
+What is an X8 (coaxial) frame's trade-off?,"Eight motors in a quad's footprint (compact, stiff, more thrust) but less efficient: the lower propeller works in the upper one's wake.",DroneTech::ch10
+Why must a folding arm's hinge be free of play?,"Play lets the motor wobble, and a wobbling motor shakes the whole frame and the sensors.",DroneTech::ch10
+Name four ways to build a multirotor frame.,"Plates and tubes (RD-2), unibody carbon plates (racers), moulded plastic shells (consumer drones), welded or bolted space frames (heavy lift).",DroneTech::ch10
+Smallest quad X wheelbase for a tip gap g (fraction of D)?,"wheelbase ≥ √2 · D · (1 + g). RD-2: 10-inch props, 450 mm, tip gap 64 mm = 25 % of D.",DroneTech::ch10
+Why were RD-2's plate corners cut?,"A 140 mm square plate's corner reaches r 99 mm, inside the propeller disk (inner edge r 98); cut at 80 mm it is 18 mm clear.",DroneTech::ch10
+Where must the battery go to centre the CG?,"x_b = −m_f x_f / m_b, with everything that moves with the battery in m_b. RD-2: −59.3 mm, balancing the camera at +108 mm.",DroneTech::ch10
+What does a CG x forward of the centre do to a quad's motors?,"The front pair carries W/2 · (1 + x/d): RD-2 with the CG 17.8 mm forward, 4.80 N front vs 3.84 N rear.",DroneTech::ch10
+Static tip-over angle?,"tan θ = d/h: d = CG to the line joining two feet, h = CG height. RD-2: 31°.",DroneTech::ch10
+At what sideways speed does a landing drone tip over?,When m v h = I_p ω can lift the CG over the feet: v = √(2 g Δh I_p / m) / h. RD-2: about 1.0 m/s.,DroneTech::ch10
+Why can propellers enter a gimbal camera's shot in fast flight?,The drone pitches nose down (tan θ = D/W) and the gimbal tilts the camera up to stay level; RD-2's props appear above 15.6 m/s.,DroneTech::ch10
+"Field of a straight wire, and of a twisted pair?","Wire: B = μ0 I / (2π r). Pair s apart: B ≈ μ0 I s / (2π r²), falling with r².",DroneTech::ch10
+Why twist a drone's battery leads?,"Equal and opposite currents cancel their fields: RD-2 at 34 A, 139 mm: 49 µT (51° heading error) for one wire, 2.1 µT (3°) twisted.",DroneTech::ch10
+What is toilet-bowling?,"A drone circling instead of holding position because its compass heading is wrong, often from current-dependent interference.",DroneTech::ch10
+What did RD-3's pod layout find?,"Chapter 8's battery position clashed with the autopilot and camera; two decks fit, battery at +73 mm (camera) or +65 mm (none).",DroneTech::ch10
+Why did RD-2's arm frequency rise from 203 to 294 Hz?,"The real clamp holds the tube to 80 mm out, so only 145 mm is free (not 185); stiffness ∝ 1/L³, frequency × 1.44.",DroneTech::ch10
+What tries to turn an arm tube in its clamp?,"The propeller's gyroscopic moment I_p ω Ω when the drone rolls or pitches (≈0.15 N·m), not the motor torque, which only bends the arm sideways.",DroneTech::ch10
+What is a lightening pass?,"Going through each part to remove material where it does little, checked against stiffness and crashes, not only stress. RD-2: 1,858 → 1,777 g.",DroneTech::ch10
+Transmissibility of a spring-mass mount?,"T = √(1 + (2ζr)²) / √((1 − r²)² + (2ζr)²), r = f/f_n. It isolates only for r > √2.",DroneTech::ch10
+What natural frequency for a flight-controller soft mount?,"A third or less of the lowest frequency to block; RD-2 25 Hz (12 % of the 83 Hz 1× passes), with rocking at 35 Hz to watch.",DroneTech::ch10
+Why can a too-soft FC mount hurt?,"It amplifies near f_n, rocks inside the control loop's band, sags in turns, and the gyro measures the board's motion, not the frame's.",DroneTech::ch10
+Stiffness and sag of a mount for f_n?,"k = m (2π f_n)², sag = g / (2π f_n)². RD-2 FC 30 g at 25 Hz: 185 N/m per grommet, 0.4 mm.",DroneTech::ch10
+Why are a car's engine mounts soft?,A 4-cylinder idling at 800 rpm shakes at 26.7 Hz; on ~9 Hz mounts (r ≈ 3) only about a sixth reaches the body.,DroneTech::ch10
+"What is parametric, history-based CAD?","You record the steps (sketches and features) that make a part, each driven by numbers; change a number and the steps replay.",DroneTech::ch10
+"Pad, pocket, revolution, mirror?",Pad pushes a sketch out into solid; pocket cuts it in; revolution spins it round an axis; mirror copies a feature across a plane.,DroneTech::ch10
+What is a fully constrained sketch?,One whose every degree of freedom is fixed by constraints (FreeCAD turns it green); it cannot change shape on its own.,DroneTech::ch10
+"Degrees of freedom of a point, line segment and circle in a sketch?","2, 4 and 3.",DroneTech::ch10
+What is design intent?,"Dimensioning a part by the features that define its function, so it changes the right way: motor holes from the shaft, socket from the tube.",DroneTech::ch10
+What is the topological naming problem?,"Faces renumber when earlier features change, so sketches attached to faces jump or fail; attach to origin planes instead.",DroneTech::ch10
+"STEP, STL, DXF: which for what?",STEP: exact solid for other CAD and machine shops. STL (or 3MF): triangles for a 3D-printer slicer. DXF: 2D outlines for a CNC router.,DroneTech::ch10
+Why does a drawing carry a revision letter?,So that parts made to different versions are never mixed silently; certification is of drawings at given revisions.,DroneTech::ch10
+Why does a printed part need an effective density?,Walls plus partial infill make it lighter than solid: PA-CF 1.17 g/cm³ × about 0.5.,DroneTech::ch10
+Parallel-axis theorem in tensor form?,"I = Σ [I_i + m_i ((d·d) E − d dᵀ)], d from the CG to each part's centre.",DroneTech::ch10
+CAD axes to body axes: what changes?,"R = diag(1, −1, −1); Ixx, Iyy, Izz stay; the products Ixy and Ixz change sign.",DroneTech::ch10
+Why is RD-2's pitch inertia 30 % above the hand estimate?,Camera at +108 mm and battery at −59 mm form a dumbbell along x; Chapter 5 had the battery at the centre.,DroneTech::ch10
+What do INS_POS1_X/Y/Z tell ArduPilot?,"The IMU's position from the CG in body axes (m), so it can remove ω²r and αr; RD-2: INS_POS1_Z = −0.019.",DroneTech::ch10
+The finite-element equation?,"K u = f, with K assembled from element matrices K_e = ∫ Bᵀ D B dV.",DroneTech::ch10
+Verification vs validation in FEA?,Verification: check the method against known answers and refine the mesh. Validation: check the model against a test of the real part.,DroneTech::ch10
+Why does a coarse mesh underestimate a stress peak?,Its elements are too stiff to bend sharply round the hole or corner; refine until the answer stops changing.,DroneTech::ch10
+Heywood's formula for a hole in a strip?,"K_tn = 2 + (1 − d/W)³ on the net section; for d/W = 0.25, 3.23 × the applied stress. Our FEA: 3.25.",DroneTech::ch10
+Why is a peak stress at a sharp inside corner not a real number?,Elasticity gives infinite stress there (a singularity); the peak grows with refinement (RD-2 mount 2.69 → 4.25 MPa) while displacement converges.,DroneTech::ch10
+Two springs in series?,"1/k = 1/k1 + 1/k2: softer than either. RD-2: tube 266 kN/m + mount rev B 528 → 177 kN/m, arm 240 Hz.",DroneTech::ch10
+What did rev B of the motor mount change?,"A 4 mm rib flush with the socket instead of 3 mm with a 1 mm slot: peak −27 %, 2.7 × stiffer, +0.2 g; arm 192 → 240 Hz.",DroneTech::ch10
+SIMP in one line?,"Element stiffness E(x) = x^p E0, p = 3, so half-density material is a bad deal; plus a filter against chequerboards.",DroneTech::ch10
+DFA index?,"3 s × N_min / assembly time. RD-2 v2 4.6 % (25 min), v3 7.0 % (16.3 min).",DroneTech::ch10
+What is a mechanical fuse in a drone frame?,"A cheap part made to fail first: RD-2's printed motor mount (128–256 N) protects the carbon tube (1,490 N) and the motor.",DroneTech::ch10

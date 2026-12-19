@@ -1,0 +1,58 @@
+#separator:Comma
+#html:false
+#tags column:3
+What does Kirchhoff's voltage law say about RD-2's power path?,"The battery's open-circuit voltage equals the sum of every drop around the loop: at 34 A, 0.885 V is lost before an ESC (680 mV in the cells, 205 mV outside).",DroneTech::ch11
+Where does most of RD-2's voltage drop happen?,Inside the battery: 20 mΩ of cells take about three quarters of the drop; wiring and contacts lose about 1.4 % of the power at full throttle.,DroneTech::ch11
+Resistance of a copper wire?,"R = ρL/A (1 + α(T − 20 °C)), ρ = 1.724e-8 Ω·m, α = 0.00393 /°C: +4 % per 10 °C.",DroneTech::ch11
+How much current does each RD-2 ESC take in hover?,"3.0 A: (12.4 − 0.38) / 4, with 0.38 A going to the avionics supply (KCL at the PDB).",DroneTech::ch11
+"Why divide watts, not copy amps, across a regulator?","A regulator conserves power less its losses: 0.95 A at 5.2 V is 5.6 W in at 88 %, only 0.38 A from a 14.8 V pack.",DroneTech::ch11
+What is a brown-out?,"A supply dipping below what a box needs, so it resets. It happens at the lowest voltage: a throttle punch near the end of a flight, worse in the cold.",DroneTech::ch11
+Thevenin model of a drone's power path?,"V_ESC = V_oc − I R_total: an open-circuit voltage and one series resistance (about 26 mΩ for RD-2, warm).",DroneTech::ch11
+Why does a tiny 1S drone brown out late in a pack?,"1S, 60 mΩ: a 10 A punch drops 0.6 V; from 3.7 V the 3.3 V LDO gets 3.1 V, below the 3.5 V it needs.",DroneTech::ch11
+Why must a power MOSFET be fully on or fully off?,"Half on it has large voltage and large current at once, so V·I is large; fully on, the voltage is tiny; fully off, no current.",DroneTech::ch11
+What does R_DS(on) depend on?,The gate voltage (only guaranteed at the stated V_GS) and temperature (about 1.5–1.8 times higher hot).,DroneTech::ch11
+What is a logic-level MOSFET?,"One whose R_DS(on) is specified at 4.5 V or less, so a 3.3–5 V pin can turn it fully on.",DroneTech::ch11
+What does a flyback diode do?,"Gives an inductive load's current a path when the switch opens, clamping the drain at supply + 0.7 V. Without it: L di/dt kilovolts attempted, avalanche.",DroneTech::ch11
+"Inductive kick of a 1 mH, 2 A pump switched off in 50 ns?",v = L di/dt = 40 kV attempted; the MOSFET avalanches and absorbs ½LI² = 2 mJ every switch-off.,DroneTech::ch11
+What is dead time in an ESC?,"A short pause (100–500 ns) between turning one MOSFET of a half bridge off and the other on, to prevent shoot-through; the body diode carries the current meanwhile.",DroneTech::ch11
+What is a bootstrap supply?,A capacitor charged while the low side is on that acts as a floating supply ~10 V above the phase node to drive the high-side gate.,DroneTech::ch11
+What is the Miller plateau?,The flat part of V_GS while the drain voltage moves: the driver's current all goes into the gate–drain capacitance.,DroneTech::ch11
+Four MOSFET losses in an ESC?,Conduction I²R_DS(on)D; switching f(E_on + E_off); dead time 2V_f I t_dead f; gate Q_g V_drv f. Only conduction is independent of f.,DroneTech::ch11
+"RD-2 ESC leg loss at full throttle, 24 kHz?","0.433 W: conduction 0.304, switching 0.053, dead time 0.077 W; motor ripple 2.8 A p-p with 30 µH.",DroneTech::ch11
+Why not run an ESC at 96 kHz?,"Switching and dead-time losses grow with f: 0.82 W per leg, double the 24 kHz loss, for less motor ripple (0.7 A).",DroneTech::ch11
+Voltage divider multiplier for 10 k / 1 k?,(R1 + R2)/R2 = 11: 16.8 V → 1.527 V; 8.9 mV of battery per ADC count; 1.53 mA drain.,DroneTech::ch11
+BATT_AMP_PERVLT for a 0.5 mΩ shunt and gain 100?,1/(G R) = 20 A per volt; full scale 66 A on a 3.3 V ADC.,DroneTech::ch11
+Why is the current shunt in the positive lead?,In the negative lead the drone's ground would move with the current; a high-side current-sense amplifier measures mV with its inputs at battery voltage.,DroneTech::ch11
+Effect of a 0.15 mV amplifier offset on a 0.5 mΩ shunt?,0.30 A of false current: 100 mAh (2 %) in 20 min. Set BATT_AMP_OFFSET at zero current.,DroneTech::ch11
+Op-amp bandwidth at gain 100 with 1 MHz GBW?,GBW / noise gain = 10 kHz.,DroneTech::ch11
+Where does a 24.01 kHz ripple appear when sampled at 1 kHz?,|f − k f_s| = 10 Hz: a false wobble. Filter in analogue before sampling.,DroneTech::ch11
+What does an RC filter at 100 Hz do to 24 kHz?,"|H| = 1/√(1 + 240²) ≈ 0.0042, −48 dB. 1.6 kΩ with 1 µF.",DroneTech::ch11
+What is the danger of a ripple at an exact multiple of the sample rate?,It aliases to 0 Hz: a steady error that looks like an offset and cannot be averaged away.,DroneTech::ch11
+Loss of a linear regulator?,"(V_in − V_out) I: 5 V at 1 A from 16.8 V wastes 11.9 W, 30 % efficient.",DroneTech::ch11
+Buck converter output voltage?,"V_out = D V_in, from volt-second balance: (V_in − V_out) D T = V_out (1 − D) T.",DroneTech::ch11
+Buck inductor ripple current?,"ΔI_L = V_out (1 − D)/(L f); design at the highest input voltage, where it is largest.",DroneTech::ch11
+Buck output ripple voltage?,"ΔV ≈ ΔI/(8 f C) + ΔI·ESR: ESR dominates with electrolytics, the C term with ceramics.",DroneTech::ch11
+Buck input capacitor ripple current?,I_out √(D(1 − D)) rms: 0.99 A for BEC 2 at 12 V; 3.15 A for an RD-2 ESC in hover.,DroneTech::ch11
+BEC 2 design?,"12–16.8 V to 5 V 2 A, synchronous, 500 kHz: 15 µH (2.23 A peak), 2 × 22 µF out, 2 × 10 µF in, 0.57 W, 94.6 %.",DroneTech::ch11
+Junction temperature formula and R18?,T_J = T_A + P θ_JA; R18: every regulator ≤ 110 °C at 45 °C air. BEC 2: 68–79 °C.,DroneTech::ch11
+What is a BEC?,"Battery eliminator circuit: any 5 V supply on a drone, from the old ESC regulator that eliminated the receiver battery.",DroneTech::ch11
+Why does RD-2 feed its FC from two regulators?,"Redundancy: POWER1 from the power module, POWER2 from BEC 2; the FC takes the higher, so either can fail.",DroneTech::ch11
+When is a linear regulator still right?,"Small current, small drop, or a quiet rail after a buck (e.g. buck to 3.6 V, LDO to 3.3 V for a GNSS front end).",DroneTech::ch11
+Why is ground not 0 V everywhere?,Ground copper has resistance and inductance and carries return currents: RD-2's PM cable lifts the FC ground 9.5 mV (0.10 V of battery reading).,DroneTech::ch11
+What is a ground loop?,Two ground paths between the same boxes; current divides between them: 7.2 % of an ESC's current returns through its signal ground.,DroneTech::ch11
+Three rules against ground loops?,"A star point for high-current returns; short, thick power returns; small loop areas (signal twisted with its ground).",DroneTech::ch11
+Why several decoupling capacitors in parallel?,"Each is low-impedance only over a band, up to its self-resonance f = 1/(2π√(LC)); the smallest goes closest to the pins.",DroneTech::ch11
+What happens to an ESC without its input capacitor?,The battery leads' inductance makes spikes over 100 V at every PWM edge (simulated 105 V for RD-2): the 40 V MOSFETs avalanche and fail.,DroneTech::ch11
+What must an ESC input capacitor be chosen for?,"Low ESR and ESL, ripple-current rating (≥ 3.6 A rms for RD-2), voltage rating, and closeness to the ESC.",DroneTech::ch11
+AWG rule of thumb?,"Every 3 gauges: half the area, double the resistance. 12 AWG 5.21 mΩ/m; 18 AWG 20.9 mΩ/m.",DroneTech::ch11
+Why does a thin wire get so much hotter?,"Heat per metre ∝ 1/d², surface to lose it ∝ d: temperature rise ∝ about 1/d³.",DroneTech::ch11
+RD-2 battery lead choice?,"12 AWG: 84 °C at 34 A in still air (14 AWG 125 °C, 16 AWG 198 °C); 2.8 s of hover buys 40 °C of margin.",DroneTech::ch11
+XT60 rating and RD-2's use?,"30 A continuous / 60 A for 1 min with 12 AWG (rise < 60 °C). RD-2: ~10 °C rise in hover, bursts to 34 A only.",DroneTech::ch11
+How did the Sky Mantis fall (AAIB 1/2023)?,"Its multi-pin battery connector lost contact pin by pin; the remaining pins overheated and distorted the plastic: an electrical thermal run-away, with 75 % charge left.",DroneTech::ch11
+How big is RD-2's plug-in spark?,"393 A peak after 24 µs into 1,880 µF; 0.265 J stored and as much lost. A 5.6 Ω anti-spark contact cuts it to 3 A.",DroneTech::ch11
+What makes a cold solder joint?,"Too little heat, dirty metal or no flux, or movement while freezing: a dull, grainy ball that did not wet the pad or lead.",DroneTech::ch11
+Why can't a 25 W pencil iron solder an XT60?,"It pushes ~8 W into a joint that needs 124 J and leaks 2.3 W: over 20 s, the flux burns off. An 80 W chisel tip does it in ~4 s.",DroneTech::ch11
+Sn63Pb37 vs SAC305?,"Sn63Pb37 is eutectic, melts at 183 °C; lead-free SAC305 melts at 217–220 °C and needs a hotter iron.",DroneTech::ch11
+Why tie a soldered lead down near the connector?,Solder wicks into the strands and makes a stiff section; vibration bends the wire at its end and the strands break there.,DroneTech::ch11
+What does SPICE's .tran analysis do?,"Steps the circuit through time, solving KCL at every node (modified nodal analysis) with Newton iterations for non-linear parts.",DroneTech::ch11
+Four checks before trusting a simulation?,"Models (an ideal switch has no switching loss), time step (halve it), power balance, and a hand calculation.",DroneTech::ch11

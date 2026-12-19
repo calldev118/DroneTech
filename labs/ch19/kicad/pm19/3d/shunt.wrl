@@ -1,0 +1,17 @@
+#VRML V2.0 utf8
+# simple stand-in body, DroneTech Ch 19
+Transform { translation -1.4764 0.2756 0.2362 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.80 0.45 0.25 specularColor 0.2 0.2 0.2 shininess 0.3 } }
+  geometry Box { size 1.0630 2.1260 0.4724 } } ] }
+Transform { translation 1.4764 0.2756 0.2362 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.80 0.45 0.25 specularColor 0.2 0.2 0.2 shininess 0.3 } }
+  geometry Box { size 1.0630 2.1260 0.4724 } } ] }
+Transform { translation 0.0000 0.3543 0.2854 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.70 0.70 0.72 specularColor 0.2 0.2 0.2 shininess 0.3 } }
+  geometry Box { size 1.8898 1.9685 0.3740 } } ] }
+Transform { translation -1.5748 -1.2598 0.1181 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.80 0.45 0.25 specularColor 0.2 0.2 0.2 shininess 0.3 } }
+  geometry Box { size 0.8661 0.3150 0.2362 } } ] }
+Transform { translation 1.5748 -1.2598 0.1181 children [ Shape {
+  appearance Appearance { material Material { diffuseColor 0.80 0.45 0.25 specularColor 0.2 0.2 0.2 shininess 0.3 } }
+  geometry Box { size 0.8661 0.3150 0.2362 } } ] }

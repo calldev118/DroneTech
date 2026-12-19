@@ -1,0 +1,16 @@
+[20:11:01.9137] [INFO] Loaded monitor commands from: <DroneTech>/tools/renode/renode_1.17.1-portable/scripts/monitor.py
+Renode, version 1.17.1 (1.17.1+20261123gite91f8232b)
+
+
+(monitor) i @<DroneTech>/tools/renode/home/tmp/bench/benc 
+h.resc
+
+[20:11:02.1710] [INFO] Including script(s): <DroneTech>/tools/renode/home/tmp/bench/bench.resc
+[20:11:02.1986] [INFO] System bus created.
+[20:11:06.1093] [INFO] SynopsysEthernetMAC: Bus width not specified, defaulting to Bits32
+[20:11:06.3136] [INFO] Reading cache
+[20:11:06.8277] [INFO] sysbus: Loaded SVD: <DroneTech>/tools/renode/home/tmp/renode-1044152/d07f118f-d841-4965-aac2-fe869d3b4e6c.tmp. Name: STM32F40x. Description: STM32F40x.
+[20:11:06.8896] [INFO] sysbus: Loading block of 5180 bytes length at 0x8000000.
+[20:11:06.9028] [INFO] sysbus: Loading block of 2396 bytes length at 0x800143C.
+Renode is quitting
+

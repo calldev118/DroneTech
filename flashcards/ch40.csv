@@ -1,0 +1,87 @@
+#separator:Comma
+#html:false
+#tags column:3
+What was Ingenuity's Flight 6 meant to do?,"Expand the flight envelope and demonstrate aerial imaging (22 May 2021): climb to 10 m, fly 150 m south-west at 4 m/s, 15 m south while imaging, 50 m north-east, land.",DroneTech::ch40
+What went wrong on Ingenuity's Flight 6?,"About 54 s in, one navigation image was lost; all later images carried wrong timestamps. The filter chased phantom errors: roll and pitch swings over 20 deg, large control inputs, power spikes.",DroneTech::ch40
+Why did Ingenuity survive Flight 6?,"Its controller had margin for timing errors, and it ignored the navigation camera in the final descent, so the oscillation stopped; it landed within about 5 m of the target.",DroneTech::ch40
+What is a test card?,"One page per test flight: why, before (preconditions), set-up, steps, prediction with a band, stop-at-once rules, go-on rules, what to record.",DroneTech::ch40
+Which field makes a test card an experiment?,"The written prediction with its band: without it, no result can be a surprise.",DroneTech::ch40
+What is a build-up?,"Flying each test one small step beyond what is known, one change at a time (higher, faster, heavier, windier), with a known-safe escape from each step.",DroneTech::ch40
+How are speed steps sized?,By what changes: RD-2's T3 uses steps of at most about 2.5 deg of lean; steps shrink as drag (v^2) steepens.,DroneTech::ch40
+RD-2's seven test cards?,"T1 first hover, T2 modes, T3 speed envelope, T4 navigation, T5 wind, T6 payload, T7 endurance, flown in that order.",DroneTech::ch40
+Lean in steady level flight?,"tan(theta) = D / (m g), with D = mu m v + 0.5 rho CdA v^2. RD-2 at 8 m/s: 2.061 N, 6.32 deg.",DroneTech::ch40
+Learning-to-drive analogy for a build-up?,"Empty ground, quiet road, traffic, highway, night in rain: each step adds one difficulty to proved skills, and the instructor can stop.",DroneTech::ch40
+Go / no-go / hold?,"A check of drone, pack, weather, site and crew against the card before each flight. NO-GO is the check working; HOLD means wait.",DroneTech::ch40
+What does 'knock it off' mean?,Anyone may call stop; the pilot lands without argument; the discussion happens on the ground.,DroneTech::ch40
+Read-do vs do-confirm checklist?,"Read-do: read each item aloud and do it (set-up). Do-confirm: do from memory, then confirm against the list (the walk-round).",DroneTech::ch40
+Why do experts use checklists?,"Experience brings speed and confidence, which is when steps get skipped; the list protects against the one bad day (surgical safety checklist, airline checklists).",DroneTech::ch40
+RD-2's post-flight motor rule (R69)?,"No motor bell above 80 C, none more than 10 C hotter than the others; a hot motor grounds the drone until the log explains it.",DroneTech::ch40
+What does CTUN.ThH show?,"The hover throttle ArduPilot learned in flight (MOT_THST_HOVER, MOT_HOVER_LEARN 2). RD-2 in SITL: 0.425 vs the design 0.42.",DroneTech::ch40
+"Why predict power, not current, for a hover?","Hover power stays the same as the pack voltage falls; current = P/V rises: 13.3 A at 16.4 V, 15.0 A at 14.56 V.",DroneTech::ch40
+What is envelope expansion?,"Careful flying that turns the design's guessed limits (speed, weight, wind, height) into measured ones, approaching edges from the safe side.",DroneTech::ch40
+Drag from speed steps?,"Each steady step gives D = W tan(theta); least squares of D = a v + b v^2 gives mu = a/m and CdA = 2b/rho. RD-2 SITL: mu 0.082, CdA 0.0187.",DroneTech::ch40
+Why is the drag split poorly determined?,"Between 4 and 12 m/s v and v^2 are 0.989 correlated: noise moves drag between the terms. The total is good (within 5 %), the split off by about 20 %.",DroneTech::ch40
+"Why did Brake take 8.25 m, not 2.21 m?","The prediction assumed full 30 deg lean at once. The position controller limits jerk (PSC_NE_JERK 5 m/s^3): 0.5 s reaction, peak pitch 18.6 deg, then a gentle creep.",DroneTech::ch40
+RD-2's measured stopping model (R271)?,"d = 0.5 v + v^2 / 4.35 m: 8.3 m from 5 m/s, 28 m from 10 m/s; confirm with card T2b at 6.5 and 8 m/s.",DroneTech::ch40
+Three explanations for a missed prediction?,"The drone is wrong (a fault), the model is wrong (a missing effect), or the measurement is wrong. The log decides.",DroneTech::ch40
+Why can't a log measure navigation accuracy?,"Its position is the EKF estimate, which shares the GNSS error. Use an independent reference: RTK truth, a surveyed marker, a total station.",DroneTech::ch40
+T5 wind result in SITL?,"8 m/s gusty wind: 95 % of the time within 9.1 cm; mean lean 6.38 deg, max 9.4 (R35 <= 10); busiest motor 46.5 % of full thrust (reserve 53.5 %).",DroneTech::ch40
+Why is hovering in 8 m/s wind like flying at 8 m/s?,"The air flows past at 8 m/s either way, so the drag and hence the lean are about the same.",DroneTech::ch40
+Payload power by momentum theory?,P2 = P1 (m2/m1)^1.5: +200 g on RD-2 gives 253.5 W. SITL's power is linear in thrust (241 W) and cannot decide.,DroneTech::ch40
+Why is a mAh extrapolation optimistic?,"At constant power current rises as voltage falls, so later minutes use more charge. RD-2: line 29.1 min vs 27.4 real (+6.4 %); energy 26.6 (-2.9 %).",DroneTech::ch40
+Card T7's build-up?,"Fly 10 minutes, extrapolate in watt-hours, then fly to the failsafe with the prediction written down.",DroneTech::ch40
+What is a DataFlash log?,"ArduPilot's binary on-board log: FMT messages describe every message type; each message has a TimeUS stamp and named fields. Read by Mission Planner, MAVExplorer, UAV Log Viewer, pymavlink.",DroneTech::ch40
+What does LOG_BITMASK bit 0 do?,"ATTITUDE_FAST: ATT and RATE (and PIDs if enabled) at the loop rate, 400 Hz, instead of 10 Hz. About 17 MB per 2 min.",DroneTech::ch40
+Why log fast to find an oscillation?,At 10 Hz a 26.5 Hz oscillation aliases to |26.5 - 30| = 3.5 Hz and points to the wrong loop.,DroneTech::ch40
+ECG analogy for reading a log?,"Fixed order against normal ranges: overview (modes, errors, messages), then vital signs (vibration, tracking, motors, compass, GNSS, battery, board volts), then detail.",DroneTech::ch40
+ArduPilot's VIBE ranges?,Below 30 m/s^2 normally acceptable; above 30 may have problems; above 60 nearly always problems with position or altitude hold. Any clipping is bad.,DroneTech::ch40
+ArduPilot's compass interference ranges?,Below 30 % acceptable; 30-60 % grey zone; over 60 % really bad. Measured as the field's change with throttle relative to the Earth's field.,DroneTech::ch40
+ArduPilot's GNSS ranges?,"HDop below 1.5 very good, over 2.0 suspect; fewer than 12 satellites is bad.",DroneTech::ch40
+How does a brown-out show in a log?,"The log suddenly ends while the vehicle is still in the air, with no error. Check POWR.Vcc (variations of 0.10-0.15 V are normal), the BEC and its plug.",DroneTech::ch40
+Signature of vibration?,"VIBE high (Lab 40.3: 75 m/s^2, 505 clips) with rate tracking only slightly worse; the EKF may switch cores.",DroneTech::ch40
+Signature of an oscillating controller?,Rate error ringing at a definite frequency (Lab 40.3: 35 deg/s rms at 26.5 Hz) with normal VIBE.,DroneTech::ch40
+Signature of a weak motor?,"One RCOU output high (Lab 40.3: motor 1 at 69 % vs 52 %, +23 % of the average); the others normal. The controller works it harder.",DroneTech::ch40
+Signature of a CG offset?,"Two neighbouring motors high, steadily (10 mm forward on RD-2: front pair +6.3 % thrust).",DroneTech::ch40
+Signature of a GPS glitch?,"A position jump the reported speed cannot explain (44.5 m), ERR GPS glitch then cleared, EKF test ratio high (11.9), core switch.",DroneTech::ch40
+Signature of a worn pack?,Voltage falls steeply with current (114 mOhm vs 28); low hover voltage (15.1 vs 16.4 V); every motor output higher.,DroneTech::ch40
+Signature of baro drift?,Baro height steady while GNSS height walks away: the EKF believes the baro and climbs (true height 9.5 to 16.5 m in 50 s).,DroneTech::ch40
+Pack resistance from a flight log?,"Least squares of V = E0 - R I - k t over every armed BAT sample. RD-2: 28.1 mOhm healthy, 114.1 worn; ArduPilot's BAT.Res converges slowly.",DroneTech::ch40
+R64's resistance line for RD-2?,Retire at 1.5 x new: about 42.2 mOhm.,DroneTech::ch40
+Compass interference per ampere?,"|Delta B| / Delta I: Lab 40.3 192 mGauss over 13.3 A = 14.4 mGauss/A (39.5 %); in a 30 A climb 89 % of the Earth's field. Fix: move the compass, twist leads, compassmot.",DroneTech::ch40
+How many of Lab 40.3's faults raised an ERR?,"Two of eight (vibration, GPS glitch). Oscillation, weak motor, compass, worn pack, baro drift and brown-out raised none.",DroneTech::ch40
+Doctor's six steps for troubleshooting?,"History, examination, tests, diagnosis, treatment, follow-up (re-fly and compare).",DroneTech::ch40
+Fever analogy for troubleshooting?,A fever has many causes needing different medicines; tests separate them before treatment. A shaking drone is a fever; the log is the blood test.,DroneTech::ch40
+Weak motor or prop: the swap test?,"Swap the prop with its diagonal partner: if the high output moves with it, the prop; if not, swap ESC leads, then the motor.",DroneTech::ch40
+Fix the lowest layer first?,"Mechanics, then sensors, then estimator, then controller: vibration corrupts gyros and makes AutoTune choose wrong gains.",DroneTech::ch40
+Why not AutoTune a vibrating drone?,It tunes around the fault; the gains may oscillate once the fault is fixed. Fix mechanics and check VIBE first.,DroneTech::ch40
+Circling (toilet-bowling) in Loiter usually means?,The compass disagrees with the GNSS track: interference or bad calibration.,DroneTech::ch40
+Purpose of an accident investigation (ICAO Annex 13)?,"Prevention of future accidents, not blame or liability.",DroneTech::ch40
+Six steps of a crash investigation?,"Make safe, preserve evidence (photos first), build the timeline from the log, find causes, recommend safety actions, report and follow up.",DroneTech::ch40
+Why written accounts before discussion?,Memories merge and change after people talk; separate accounts are independent evidence.,DroneTech::ch40
+Lithium pack after a crash?,Remove with gloves; put it in sand or a metal box outdoors; keep people away: damaged packs can ignite minutes later.,DroneTech::ch40
+RD-2 loses motor 1 at 20 m: timeline?,"0.17 s output 1 full, output 2 idle; 0.37 s attitude error over 30 deg; 2.47 s impact at 16.5 m/s (258 J); motors ran until the pilot's stop at 8.0 s.",DroneTech::ch40
+Why can't a quad survive a motor loss?,"Holding attitude forces cutting the diagonal partner, leaving two same-direction motors: half the lift and unbalanced yaw.",DroneTech::ch40
+Why didn't ArduPilot's crash check fire?,"It needs 2 s of filtered acceleration below 3 m/s^2, lean over 15 deg and attitude error over 30 deg together; the bouncing drone never gave it 2 s.",DroneTech::ch40
+RD-2's emergency-stop rule (R273)?,"RC10_OPTION 31 (motor emergency stop) on a guarded switch, tested props off each day; after any crash: emergency stop first, then disarm.",DroneTech::ch40
+Velos accident lesson (AAIB 4/2020)?,"The log showed the left ESC failing 3 min before the crash, but the telemetry screen was behind the pilot. Warnings must be seen.",DroneTech::ch40
+"Malloy T150 accident (AAIB, 2024)?","Geofence breach, RTL; pilot cut throttle to 2.6 %, cycled the mode switch into manual stab mode; control lost; fell from 37 m 12 s after the breach.",DroneTech::ch40
+T150 contributing factors?,Cancelling RTL was normalised to save time; geofence height not evaluated; no structured training; missing procedures in the safety case (Recommendation 2024-106).,DroneTech::ch40
+RD-2's mode-change rule from the T150 (R274)?,Leave automatic modes only to Loiter or AltHold with mid-stick throttle; no manual-throttle mode on the handset.,DroneTech::ch40
+Ingenuity Flight 72 cause?,Navigation lost texture over featureless sand ripples about 20 s after takeoff; high horizontal speed at touchdown; pitch and roll on the slope; all four blades snapped about a third from the tip.,DroneTech::ch40
+Investigating without a black box?,"Ingenuity's team used the flight data sent before loss of contact and photographs (a blade shadow, a blade piece 15 m away).",DroneTech::ch40
+What is a phantom error?,"A wrong timestamp makes the filter remove the tilt of the wrong moment from the camera view: error about h x tilt rate x delay, which the filter 'corrects' and the controller chases.",DroneTech::ch40
+"Phantom error at 10 m, 20 deg/s, one frame late?","10 x 0.35 x 0.033 = 0.12 m per image, six times the 2 cm image noise.",DroneTech::ch40
+Timing model results (Lab 40.4)?,"10 m: 0.87 deg rms correct, 3.62 one frame late (0.3 Hz), 20 deg limit two frames; camera off at 30 s stops it with 0.88 m drift; softer gains 0.23 deg.",DroneTech::ch40
+Delay in a feedback loop?,"Adds phase lag omega T without changing gain, eating phase margin; a gain that grows with height pushes the loop to instability.",DroneTech::ch40
+The cause of a crash is the last thing that went wrong?,"No: the last event ends a chain; each link (habits, procedures, design, environment) is a place to break it.",DroneTech::ch40
+Three kinds of maintenance?,"Scheduled (by hours/cycles: props), on condition (inspect/measure: packs by R64), predictive (by trend: bearings via VIBE).",DroneTech::ch40
+Scooter service book analogy?,"Services by date or km with set tasks, owner checks between, records for the next mechanic or buyer: a drone's logbook does the same with hours and cycles.",DroneTech::ch40
+RD-2's maintenance intervals (ASSUMED)?,Props replace at 50 h; motors every 25 h; pack capacity test every 50 cycles; compass every 50 h; overhaul 12 months or 300 h.,DroneTech::ch40
+"A year of RD-2 (4 flights/day, 250 days)?","1,000 flights, 416.7 h, 9 prop sets, 16 motor checks, 333 cycles and 6 capacity tests per pack; packs replaced about 3 times.",DroneTech::ch40
+Shewhart chart?,Mean and sigma from a baseline (first 30 flights); alarm when one sample exceeds mu + 3 sigma.,DroneTech::ch40
+CUSUM?,"S_i = max(0, S_{i-1} + z_i - k), alarm when S_i > h (k 0.5, h 5): adds up small persistent excesses; catches slow drifts.",DroneTech::ch40
+CUSUM vs Shewhart in Lab 40.5?,"Bearing wear from flight 60: CUSUM median alarm flight 73 (p90 78), false 6.4 %; Shewhart 78 (87), 7.2 %.",DroneTech::ch40
+Rule for alarms with many charts?,One alarm means inspect (ten minutes); two alarms or a confirmed one means ground.,DroneTech::ch40
+"Average run length of a CUSUM (k 0.5, h 5)?",About 465 samples between false alarms in control; about 10 after a one-sigma shift.,DroneTech::ch40
+What records does a drone need?,"A logbook per drone (flights, pack, log number, faults, fixes, parts with serials and hours), and per pack (cycles, resistance, capacity tests).",DroneTech::ch40
+Does a drone that flies well need maintenance?,Yes: wear starts while it still flies well and shows first in the logs' trends.,DroneTech::ch40

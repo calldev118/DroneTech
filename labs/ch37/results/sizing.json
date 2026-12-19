@@ -1,0 +1,565 @@
+{
+ "mass": 4.146,
+ "mass_v2": 3.188,
+ "lift_g": 958,
+ "lift_parts": [
+  [
+   "lift motor front left",
+   100
+  ],
+  [
+   "lift prop front left",
+   25
+  ],
+  [
+   "lift ESC front left",
+   20
+  ],
+  [
+   "landing leg front left",
+   15
+  ],
+  [
+   "lift motor front right",
+   100
+  ],
+  [
+   "lift prop front right",
+   25
+  ],
+  [
+   "lift ESC front right",
+   20
+  ],
+  [
+   "landing leg front right",
+   15
+  ],
+  [
+   "lift motor rear left",
+   100
+  ],
+  [
+   "lift prop rear left",
+   25
+  ],
+  [
+   "lift ESC rear left",
+   20
+  ],
+  [
+   "landing leg rear left",
+   15
+  ],
+  [
+   "lift motor rear right",
+   100
+  ],
+  [
+   "lift prop rear right",
+   25
+  ],
+  [
+   "lift ESC rear right",
+   20
+  ],
+  [
+   "landing leg rear right",
+   15
+  ],
+  [
+   "boom left",
+   74
+  ],
+  [
+   "boom mount left",
+   30
+  ],
+  [
+   "lift wiring left",
+   55
+  ],
+  [
+   "boom right",
+   74
+  ],
+  [
+   "boom mount right",
+   30
+  ],
+  [
+   "lift wiring right",
+   55
+  ]
+ ],
+ "arms": {
+  "d_min": 0.359,
+  "d": 0.37,
+  "x_front": -0.294,
+  "x_rear": 0.446,
+  "y": 0.4
+ },
+ "battery_x": 0.086,
+ "inertia": [
+  0.332,
+  0.3664,
+  0.6877
+ ],
+ "inertia_v2": [
+  0.1908,
+  0.2731,
+  0.4553
+ ],
+ "drag_items": [
+  [
+   "4 motor bells",
+   0.00252
+  ],
+  [
+   "4 stopped propellers",
+   0.002
+  ],
+  [
+   "2 booms",
+   0.00066
+  ],
+  [
+   "mounts, legs, gaps",
+   0.0006
+  ]
+ ],
+ "dcd0": 0.0116,
+ "cd0_q": 0.0386,
+ "fit": [
+  {
+   "d_in": 11,
+   "d_arm_min": 0.334,
+   "inner_gap": 0.108,
+   "tail_gap": 0.278,
+   "tip_gap": 0.521
+  },
+  {
+   "d_in": 12,
+   "d_arm_min": 0.346,
+   "inner_gap": 0.095,
+   "tail_gap": 0.253,
+   "tip_gap": 0.495
+  },
+  {
+   "d_in": 13,
+   "d_arm_min": 0.359,
+   "inner_gap": 0.083,
+   "tail_gap": 0.227,
+   "tip_gap": 0.47
+  },
+  {
+   "d_in": 14,
+   "d_arm_min": 0.372,
+   "inner_gap": 0.07,
+   "tail_gap": 0.202,
+   "tip_gap": 0.444
+  },
+  {
+   "d_in": 15,
+   "d_arm_min": 0.385,
+   "inner_gap": 0.057,
+   "tail_gap": 0.176,
+   "tip_gap": 0.419
+  },
+  {
+   "d_in": 16,
+   "d_arm_min": 0.397,
+   "inner_gap": 0.044,
+   "tail_gap": 0.151,
+   "tip_gap": 0.394
+  }
+ ],
+ "props": {
+  "apce_12x6": {
+   "rpm": 5820,
+   "p_shaft": 95.8,
+   "fm": 0.8,
+   "disc_loading": 139.3,
+   "rpm_limit": 12500
+  },
+  "apce_12x8": {
+   "rpm": 5422,
+   "p_shaft": 102.2,
+   "fm": 0.75,
+   "disc_loading": 139.3,
+   "rpm_limit": 12500
+  },
+  "apce_13x65": {
+   "rpm": 5056,
+   "p_shaft": 89.4,
+   "fm": 0.791,
+   "disc_loading": 118.7,
+   "rpm_limit": 11538
+  },
+  "apce_13x8": {
+   "rpm": 4845,
+   "p_shaft": 92.5,
+   "fm": 0.765,
+   "disc_loading": 118.7,
+   "rpm_limit": 11538
+  },
+  "apce_13x10": {
+   "rpm": 4586,
+   "p_shaft": 100.6,
+   "fm": 0.703,
+   "disc_loading": 118.7,
+   "rpm_limit": 11538
+  }
+ },
+ "lift": {
+  "hover": {
+   "rpm": 5056,
+   "thrust": 10.16,
+   "p_shaft": 89.4,
+   "i_motor": 15.09,
+   "i_pack": 30.2,
+   "i_cell": 10.1,
+   "v_bus": 14.32,
+   "duty": 0.554,
+   "p_elec": 423.7,
+   "eff_motor": 0.857,
+   "eff_chain": 0.791
+  },
+  "climb": {
+   "rpm": 5412,
+   "thrust": 11.69,
+   "p_shaft": 110.5,
+   "i_motor": 17.28,
+   "i_pack": 37.5,
+   "i_cell": 12.5,
+   "v_bus": 14.16,
+   "duty": 0.614,
+   "p_elec": 522.7,
+   "eff_motor": 0.859,
+   "eff_chain": 0.786
+  },
+  "full": {
+   "soc100": {
+    "rpm": 7567,
+    "thrust": 23.93,
+    "p_shaft": 315.4,
+    "i_motor": 34.29,
+    "i_pack": 105.2,
+    "i_cell": 35.1,
+    "v_bus": 14.47,
+    "duty": 0.986,
+    "p_elec": 1513.0,
+    "eff_motor": 0.851,
+    "eff_chain": 0.715,
+    "tw": 2.35
+   },
+   "soc50": {
+    "rpm": 7045,
+    "thrust": 20.51,
+    "p_shaft": 252.1,
+    "i_motor": 29.57,
+    "i_pack": 93.7,
+    "i_cell": 31.2,
+    "v_bus": 12.92,
+    "duty": 0.986,
+    "p_elec": 1202.4,
+    "eff_motor": 0.855,
+    "eff_chain": 0.719,
+    "tw": 2.02
+   },
+   "soc20": {
+    "rpm": 6720,
+    "thrust": 18.53,
+    "p_shaft": 217.4,
+    "i_motor": 26.82,
+    "i_pack": 86.6,
+    "i_cell": 28.9,
+    "v_bus": 12.02,
+    "duty": 0.986,
+    "p_elec": 1033.4,
+    "eff_motor": 0.857,
+    "eff_chain": 0.721,
+    "tw": 1.82
+   }
+  }
+ },
+ "kv_scan": [
+  {
+   "kv": 580,
+   "rm": 0.075,
+   "p_hover": 417.4,
+   "i_hover": 10.86,
+   "tw100": 1.67,
+   "tw50": 1.42,
+   "tw20": 1.27,
+   "i_pack_full20": 47.2
+  },
+  {
+   "kv": 650,
+   "rm": 0.0597,
+   "p_hover": 419.4,
+   "i_hover": 12.2,
+   "tw100": 1.91,
+   "tw50": 1.62,
+   "tw20": 1.46,
+   "i_pack_full20": 59.1
+  },
+  {
+   "kv": 720,
+   "rm": 0.0487,
+   "p_hover": 421.4,
+   "i_hover": 13.55,
+   "tw100": 2.13,
+   "tw50": 1.82,
+   "tw20": 1.64,
+   "i_pack_full20": 71.6
+  },
+  {
+   "kv": 800,
+   "rm": 0.0394,
+   "p_hover": 423.7,
+   "i_hover": 15.09,
+   "tw100": 2.35,
+   "tw50": 2.02,
+   "tw20": 1.82,
+   "i_pack_full20": 86.6
+  },
+  {
+   "kv": 880,
+   "rm": 0.0326,
+   "p_hover": 426.2,
+   "i_hover": 16.64,
+   "tw100": 2.55,
+   "tw50": 2.2,
+   "tw20": 1.99,
+   "i_pack_full20": 102.1
+  }
+ ],
+ "vtol_energy": {
+  "phases": [
+   {
+    "phase": "spool up and lift off",
+    "s": 5,
+    "w": 424,
+    "wh": 0.59
+   },
+   {
+    "phase": "climb to 30 m at 2.5 m/s",
+    "s": 12,
+    "w": 523,
+    "wh": 1.74
+   },
+   {
+    "phase": "transition: accelerate to 13.6 m/s",
+    "s": 8,
+    "w": 724,
+    "wh": 1.61
+   },
+   {
+    "phase": "lift motors ramp down (Q_TRANSITION_MS 5 s)",
+    "s": 5,
+    "w": 512,
+    "wh": 0.71
+   },
+   {
+    "phase": "back-transition: 16 to 0 m/s at 2 m/s^2",
+    "s": 8,
+    "w": 254,
+    "wh": 0.56
+   },
+   {
+    "phase": "reposition over the landing point",
+    "s": 10,
+    "w": 424,
+    "wh": 1.18
+   },
+   {
+    "phase": "descend 30 to 6 m at 1.5 m/s",
+    "s": 16,
+    "w": 381,
+    "wh": 1.69
+   },
+   {
+    "phase": "final 6 m at 0.5 m/s",
+    "s": 12,
+    "w": 403,
+    "wh": 1.34
+   }
+  ],
+  "wh": 9.4,
+  "reserve_wh": 7.1,
+  "total_wh": 16.5,
+  "seconds": 76
+ },
+ "cruise": {
+  "RD-3 v2": {
+   "mass": 3.188,
+   "cd0": 0.027,
+   "v_stall": 9.2,
+   "v_min": 11.96,
+   "p16": 69.6,
+   "endurance16": 134.0,
+   "v_best_end": 12.0,
+   "p_best_end": 43.1,
+   "v_best_range": 12.0,
+   "ld16": 11.58,
+   "hectares": null
+  },
+  "v2 at RD-3Q mass": {
+   "mass": 4.146,
+   "cd0": 0.027,
+   "v_stall": 10.49,
+   "v_min": 13.64,
+   "p16": 80.0,
+   "endurance16": 116.6,
+   "v_best_end": 13.7,
+   "p_best_end": 63.7,
+   "v_best_range": 13.7,
+   "ld16": 13.1
+  },
+  "RD-3Q": {
+   "mass": 4.146,
+   "cd0": 0.0386,
+   "v_stall": 10.49,
+   "v_min": 13.64,
+   "p16": 103.4,
+   "endurance16": 80.7,
+   "v_best_end": 13.7,
+   "p_best_end": 78.2,
+   "v_best_range": 13.7,
+   "ld16": 10.14,
+   "hectares": 236
+  },
+  "RD-3Q, two packs": {
+   "mass": 3.838,
+   "cd0": 0.0386,
+   "v_stall": 10.09,
+   "v_min": 13.12,
+   "p16": 99.8,
+   "endurance16": 52.4,
+   "v_best_end": 13.2,
+   "p_best_end": 69.8,
+   "v_best_range": 13.2,
+   "ld16": 9.73,
+   "hectares": 147
+  }
+ },
+ "wing": {
+  "ch9_design_1g": 7.93,
+  "ch9_limit_4g": 31.7,
+  "rd3q_flight_1g_no_relief": 9.4,
+  "lift_side_kg": 0.479,
+  "y_lift": 0.377,
+  "rd3q_flight_1g": 7.63,
+  "rd3q_flight_4g": 30.5,
+  "rd3q_hover_1g": 4.98,
+  "rd3q_hover_tw2": 10.0,
+  "pitch_torque_5n": 3.7
+ },
+ "booms": {
+  "rows": [
+   {
+    "tube": "20 x 18",
+    "g_per_boom": 74,
+    "front": 69.3,
+    "rear": 128.2
+   },
+   {
+    "tube": "22 x 20",
+    "g_per_boom": 82,
+    "front": 80.3,
+    "rear": 148.7
+   },
+   {
+    "tube": "25 x 23",
+    "g_per_boom": 93,
+    "front": 97.7,
+    "rear": 181.2
+   },
+   {
+    "tube": "25 x 22",
+    "g_per_boom": 137,
+    "front": 114.7,
+    "rear": 213.4
+   }
+  ],
+  "hover_1x": 84.3,
+  "band_1x": [
+   67.4,
+   126.1
+  ],
+  "blade_pass_hover": 168.5,
+  "lengths": [
+   0.294,
+   0.196
+  ]
+ },
+ "wind": {
+  "wind": 8.0,
+  "q": 39.2,
+  "cases": {
+   "quadplane, nose into wind": {
+    "drag": 1.2,
+    "lean_deg": 1.7,
+    "thrust_ratio": 1.0
+   },
+   "quadplane, wind from the side": {
+    "drag": 5.6,
+    "lean_deg": 7.8,
+    "thrust_ratio": 1.009
+   },
+   "tailsitter, wing facing the wind": {
+    "drag": 23.5,
+    "lean_deg": 30.0,
+    "thrust_ratio": 1.155
+   }
+  }
+ },
+ "configs": {
+  "quadplane": {
+   "mass": 4.146,
+   "cd0": 0.03856700873687633,
+   "motors": 5,
+   "servos": 4,
+   "note": "separate lift and cruise motors; lift stops in cruise",
+   "p16": 103.4,
+   "endurance16": 80.7,
+   "hectares": 236
+  },
+  "tailsitter": {
+   "mass": 3.338,
+   "cd0": 0.031,
+   "motors": 4,
+   "servos": 2,
+   "note": "props big for hover, lightly loaded in cruise: eta ~0.55",
+   "p16": 105.1,
+   "endurance16": 79.4,
+   "hectares": 232
+  },
+  "tilt-rotor (tri)": {
+   "mass": 3.751,
+   "cd0": 0.033,
+   "motors": 3,
+   "servos": 6,
+   "note": "front motors tilt and also cruise; tilt servos are flight-critical",
+   "p16": 94.0,
+   "endurance16": 88.7,
+   "hectares": 262
+  },
+  "multirotor": {
+   "mass": 2.894,
+   "cd0": null,
+   "motors": 4,
+   "servos": 0,
+   "note": "no wing: hover power all flight",
+   "p16": 259.4,
+   "endurance16": 36.0,
+   "hectares": 95
+  }
+ },
+ "cg_split": {
+  "64": 0.484,
+  "76": 0.5,
+  "89": 0.518
+ }
+}

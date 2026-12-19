@@ -1,0 +1,32 @@
+{
+ "items": 11,
+ "waypoints_bytes": 902,
+ "plan_bytes": 6552,
+ "pymavlink_loaded": 11,
+ "plan_roundtrip": true,
+ "fence_radius": 470.0,
+ "rally_points": 1,
+ "mavproxy_said": [
+  "STABILIZE> Loaded 11 waypoints from rd2_survey.waypoints",
+  "Loaded 11 waypoints in 0.05s",
+  "Sent all 11 waypoints"
+ ],
+ "drone_items": 11,
+ "drone_same": true,
+ "drone_real_diffs": [],
+ "drone_raw_diffs": [
+  [
+   0,
+   "z",
+   216.0,
+   216.09999084472656
+  ],
+  [
+   10,
+   "frame",
+   2,
+   0
+  ]
+ ],
+ "truncation_1e7deg": 1
+}

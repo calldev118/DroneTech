@@ -1,0 +1,11 @@
+{
+ "checks": {
+  "driver reads frames": true,
+  "no checksum failures": true,
+  "rd2_watch publishes": true
+ },
+ "ok": true,
+ "seconds": 18.619905471801758,
+ "driver": "\u001b[2K\rpxh> r\u001b[2K\rpxh> rd\u001b[2K\rpxh> rd2\u001b[2K\rpxh> rd2_\u001b[2K\rpxh> rd2_t\u001b[2K\rpxh> rd2_tf\u001b[2K\rpxh> rd2_tfm\u001b[2K\rpxh> rd2_tfmi\u001b[2K\rpxh> rd2_tfmin\u001b[2K\rpxh> rd2_tfmini\u001b[2K\rpxh> rd2_tfmini \u001b[2K\rpxh> rd2_tfmini s\u001b[2K\rpxh> rd2_tfmini st\u001b[2K\rpxh> rd2_tfmini sta\u001b[2K\rpxh> rd2_tfmini stat\u001b[2K\rpxh> rd2_tfmini statu\u001b[2K\rpxh> rd2_tfmini status\nINFO  [rd2_tfmini] port /dev/pts/0, distance_sensor instance 1\nINFO  [rd2_tfmini] frames good 1100, checksum failures 0, bytes skipped 0\nINFO  [rd2_tfmini] bytes 9900, weak or out of range 0, published 1100\nINFO  [rd2_tfmini] CPU per run: 15.97 us average, 162.58 us max, 2138 runs\nrd2_tfmini: cycle: 2138 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms\npxh> ",
+ "watch": "\u001b[2K\rpxh> l\u001b[2K\rpxh> li\u001b[2K\rpxh> lis\u001b[2K\rpxh> list\u001b[2K\rpxh> liste\u001b[2K\rpxh> listen\u001b[2K\rpxh> listene\u001b[2K\rpxh> listener\u001b[2K\rpxh> listener \u001b[2K\rpxh> listener r\u001b[2K\rpxh> listener rd\u001b[2K\rpxh> listener rd2\u001b[2K\rpxh> listener rd2_\u001b[2K\rpxh> listener rd2_w\u001b[2K\rpxh> listener rd2_wa\u001b[2K\rpxh> listener rd2_wat\u001b[2K\rpxh> listener rd2_watc\u001b[2K\rpxh> listener rd2_watch\n\nTOPIC: rd2_watch\n rd2_watch\n    timestamp: 15796000 (0.032000 seconds ago)\n    dist_home: 0.04182\n    v_out: 0.00000\n    stop_dist: 0.04182\n    margin: 499.95819\n    rng: nan\n    height: -0.00784\n    rng_err: nan\n    rng_rejects: 169\n    flags: 4 (0b100)\n\npxh> "
+}

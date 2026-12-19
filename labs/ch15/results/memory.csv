@@ -1,0 +1,5 @@
+section,bytes,address
+.isr_vector,392,0x08000000
+.text,4788,0x08000188
+.data,20,0x20000000
+.bss,2376,0x20000014

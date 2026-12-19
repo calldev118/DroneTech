@@ -1,0 +1,73 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to United Airlines 232 (19 July 1989)?,"A DC-10 lost all three hydraulic systems after its tail engine's fan disk failed; the crew steered with the two wing-engine throttles alone and reached Sioux City, where 112 people died and 184 survived.",DroneTech::ch24
+What is propulsion controlled aircraft (PCA)?,NASA Dryden's programme that steered aircraft with engine thrust alone under computer control; on 29 August 1995 an MD-11 landed at Edwards using only its throttles.,DroneTech::ch24
+Which blocks of the cascade do Chapter 24's methods change?,"LQR and MPC the outer loops; flatness the references; NDI, INDI and sliding mode the inner loop; fault-tolerant control the mixer; observers, adaptive mass and learning add estimates.",DroneTech::ch24
+What does an LQR minimise?,J = integral of (x^T Q x + u^T R u) dt: the weighted sum of state errors (Q) and control effort (R) for all future time.,DroneTech::ch24
+How is the LQR gain found?,"K = R^-1 B^T P, where P solves the algebraic Riccati equation A^T P + P A - P B R^-1 B^T P + Q = 0.",DroneTech::ch24
+What does the cab app teach about LQR?,"Q is how much you hate being late, R how much you hate paying; the Riccati equation is the route search that finds the cheapest overall trip for your prices.",DroneTech::ch24
+LQR for a double integrator?,"K_p = sqrt(q/r), K_v = sqrt(2 sqrt(q/r)); damping 0.707 and natural frequency (q/r)^(1/4) whatever the weights.",DroneTech::ch24
+What is Bryson's rule?,"Set each weight to 1 / (largest acceptable value)^2: 0.5 m and 2 m/s^2 give q = 4, r = 0.25, q/r = 16.",DroneTech::ch24
+What margins does LQR guarantee?,"For exact full-state feedback on one input: |1 + L(jw)| >= 1, so the gain may change from 1/2 to infinity and the phase by at least 60 deg.",DroneTech::ch24
+What did Doyle show in 1978?,LQG (LQR with a Kalman filter) has no guaranteed margins; the abstract of his paper is 'There are none.',DroneTech::ch24
+What model did RD-2's outer-loop LQR use?,"Identified from steps: command to acceleration through two lags of 0.118 s, air damping 0.10 /s; five states with an integral, K = (2.0, 6.08, 5.05, 0.54, 0.46).",DroneTech::ch24
+RD-2 LQR's margins?,"Crossover 3.98 rad/s, phase margin 72.2 deg, delay margin 0.316 s.",DroneTech::ch24
+What happens as the LQR position weight rises from 1 to 256?,"Error in wind falls 46.6 -> 14.1 cm, but body rates rise 11.0 -> 29.1 deg/s; beyond q = 16 the drone gets nervous for little gain.",DroneTech::ch24
+The four steps of MPC?,"Predict over a horizon, score the predicted errors and effort, optimise within the limits, apply only the first command and repeat (receding horizon).",DroneTech::ch24
+What does the Valparai driver teach about MPC?,"She looks up the hill (horizon), plans within the car's grip (constraints), drives a few metres and looks again (receding horizon).",DroneTech::ch24
+Why does linear MPC become a QP?,"Predictions are linear in the commands (X = Phi x0 + Gamma U), so a quadratic cost stays quadratic and limits stay linear inequalities.",DroneTech::ch24
+RD-2's MPC size and speed?,"N = 20 steps of 0.05 s, 60 unknowns, 160 constraints (octagon for 30 deg tilt), qpOASES 0.80 ms on a laptop, re-planned every 50 ms.",DroneTech::ch24
+How long should an MPC horizon be?,"At least the braking time v/a plus the inner-loop lag: at 7.4 m/s with 5.66 m/s^2, about 1.3 + 0.24 s.",DroneTech::ch24
+PID / LQR / MPC errors on RD-2's figure-eight?,Calm 14 s lap 15.4 / 11.5 / 8.5 cm; 8 m/s wind 26.0 / 20.7 / 20.1; fast 12 s lap 52.1 / 21.7 / 17.6.,DroneTech::ch24
+What did the horizon sweep show?,"0.25 / 0.5 / 1 / 2 s horizon: 107 / 41 / 17.6 / 16.2 cm, QP 0.49 / 0.56 / 1.17 / 13.8 ms; beyond the braking time it buys little.",DroneTech::ch24
+Why does MPC help little in gusty wind?,"Its advantage is seeing the path ahead; gusts are not known in advance, so it reacts like any other feedback controller.",DroneTech::ch24
+Why did the PID cascade do so badly on the fast lap at first?,Its velocity integrator wound up while the lean was limited; ArduPilot's limit vector stops the integrator growing in the limited direction (399.6 -> 52.1 cm).,DroneTech::ch24
+Write Lee's geometric attitude error.,"e_R = 1/2 (R_d^T R - R^T R_d)^vee, e_w = w - R^T R_d w_d; valid almost globally, no Euler angles.",DroneTech::ch24
+What are a quadrotor's flat outputs?,"x, y, z and yaw: every state and input follows from them and their derivatives.",DroneTech::ch24
+Which derivative fixes what in flatness?,Acceleration: tilt and thrust; jerk: body rates; snap: angular accelerations and moments.,DroneTech::ch24
+Body rate from jerk?,|w_perp| = m |j_perp| / T; at the figure-eight crossing RD-2 needs 45 deg/s.,DroneTech::ch24
+What does the railway timetable teach?,"Once the train's position is timetabled, its speed and braking follow; once a quadrotor's position is planned, its tilt, rates and moments follow.",DroneTech::ch24
+Why include drag in flatness feed-forward?,"At 8 m/s RD-2 has 1.99 N of drag needing 6.1 deg of lean; drag-blind feed-forward asks for the wrong lean and made tracking worse (17.4 vs 12.2 cm without, 8.2 with drag).",DroneTech::ch24
+Write the NDI moment law.,M = J alpha_d + w x (J w + h_rot): computes the whole moment for the wanted angular acceleration from the model.,DroneTech::ch24
+Why does NDI need an attitude error under a steady disturbance?,"The disturbance is not in its model; it needs a rate error, and so an attitude error, to ask for the extra acceleration: 12 deg for 0.28 N m on RD-2.",DroneTech::ch24
+Write the INDI law.,M = M_0 + J (alpha_d - wdot_0): measured rotor moment (from rpm) plus the change needed; the measured angular acceleration contains every disturbance.,DroneTech::ch24
+Why must INDI filter the gyro derivative and the rotor moment the same way?,"Otherwise they describe different moments in time and every increment is wrong, which makes the loop oscillate; RD-2 uses the same 30 Hz filter (7.5 ms).",DroneTech::ch24
+'Salt to taste' and INDI?,NDI follows the recipe exactly; INDI tastes the dal (measures) and adds only the pinch still needed.,DroneTech::ch24
+What does a wrong inertia do to INDI?,"Only slows it: with J 1.5 times too small it makes 1/1.5 of each correction per step, but every step moves towards the target.",DroneTech::ch24
+Inner-loop results for RD-2's CG shift?,"Attitude error rms: PID 2.95, NDI 11.46, INDI 1.68, SMC 0.95, sign 0.70 deg; motor activity 0.38 / 0.23 / 1.24 / 0.97 / 164 per s.",DroneTech::ch24
+What is the sliding variable?,"s = edot + lambda e; on s = 0 the error decays as edot = -lambda e, whatever the disturbance.",DroneTech::ch24
+What is chattering?,Fast switching of a sliding-mode control around s = 0 because real actuators and sampling cannot hold s at zero; it heats motors and excites the frame.,DroneTech::ch24
+How does a boundary layer cure chattering?,Replace sign(s) with sat(s/phi) or tanh: linear inside |s| < phi; the error left is |s| = phi artanh(d/K).,DroneTech::ch24
+What is backstepping?,A Lyapunov design one integrator at a time from the outside in: each state is treated as a virtual control for the next.,DroneTech::ch24
+Robust vs adaptive control?,Robust: one fixed controller that works over a stated range of plants; adaptive: estimates the unknown parameters in flight and adjusts.,DroneTech::ch24
+Write the adaptive mass law.,mhat_dot = gamma (e_v + c e_p): mass estimate rises while the drone sinks; needs limits and a modest gain.,DroneTech::ch24
+Payload results (+0.6 kg)?,"Sink: integral 103 cm, adaptive 28, observer 16.1, ArduPilot 16.5; adaptive mass learned 2.50 kg.",DroneTech::ch24
+Write the disturbance observer.,"d_hat = lowpass[m (a_meas - g e3) - R (0,0,-sum k w^2)]: the force the motion shows minus the force the rotors make.",DroneTech::ch24
+What does the Hooghly ferry teach?,The boatman notices the drift from the current and leans into it at once; an integrator waits until the boat has drifted off course.,DroneTech::ch24
+Observer results in 8 m/s wind?,"Hover 16.8 -> 3.0 cm, figure-eight 54.7 -> 10.7 cm; estimate within 0.15 N of 2.73 N rms.",DroneTech::ch24
+What limits how fast an observer can be?,"Accelerometer noise and vibration passed into the thrust, and the filter delay; RD-2 uses 0.1 s (1.6 Hz).",DroneTech::ch24
+Why is ArduPilot's cascade good with payloads?,"Its vertical acceleration loop integrates the acceleration error, so it acts like an observer: 16.5 cm vs 103 for a position integrator.",DroneTech::ch24
+What is ADRC?,Active disturbance rejection control (Han Jingqing): an extended state observer estimates the total disturbance and the controller cancels it.,DroneTech::ch24
+Three steps of fault-tolerant control?,"Detect, isolate, reconfigure.",DroneTech::ch24
+Three ways to detect a motor failure?,"ESC rpm against the expected speed, ESC current against throttle, and the drone's motion (descending at full throttle while level).",DroneTech::ch24
+RD-2's motor monitor?,Expected rpm from the command through the motor lag; failed if below half for 40 ms.,DroneTech::ch24
+What do PX4 and ArduPilot do after a motor failure?,"PX4: FD_ACT_EN detects from current, CA_FAILURE_MODE 1 removes the motor from allocation; ArduPilot: thrust_loss_check warns, thrust boost on six or more motors.",DroneTech::ch24
+How fast does RD-2 tip when a motor stops in a hover?,"4.65 N x 0.159 m = 0.74 N m on two axes: 50 and 36 rad/s^2, 62 rad/s^2 towards the dead corner.",DroneTech::ch24
+What is the available control authority index (ACAI)?,"The distance from the hover demand to the edge of the attainable set of thrust and moments; positive = controllable with margin, zero = no margin, negative = cannot hover with full control.",DroneTech::ch24
+ACAI of RD-2's frames?,"Quad 0.301, one failed -0.301; hex PNPNPN 0.345, one failed 0; PPNNPN 0.302, failures 0.258 / 0.114 / 0.114 / 0.258 / -0.041 / -0.041.",DroneTech::ch24
+Why does a PNPNPN hexacopter have zero authority after a failure?,"The rotor opposite the failed one must stop to balance roll and pitch, so it sits at its lower limit: hover is possible, but with no margin in one direction.",DroneTech::ch24
+How can a quad fly on three rotors?,"Give up yaw and spin about a primary axis close to vertical, steering that axis (Mueller and D'Andrea 2014).",DroneTech::ch24
+RD-2's spinning hover with three rotors?,"rho 0.6: 45.8 rad/s = 2,623 deg/s, axis 6.2 deg, thrusts 0 / 4.13 / 7.24 / 7.32 N; beyond a +-2000 deg/s gyro.",DroneTech::ch24
+What happened when RD-2 lost a motor in a hover?,It flipped (60 deg tilt in 0.3 to 0.6 s) even when told at once; from an established spin it held and landed at 0.96 m/s.,DroneTech::ch24
+Hexacopter failure results?,"PID not told 34.8 deg, 3.07 m; INDI not told 44.9 deg, 48.6 m; INDI told after 73 ms 12.8 deg, 0.13 m.",DroneTech::ch24
+Why did the blind INDI do worse than the blind PID?,INDI measured the moment shortfall and kept asking for more while the mixer kept sending part of it to the dead motor; the others saturated.,DroneTech::ch24
+Three ways to use learning in flight control?,Learn a residual on top of physics; learn a representation offline and adapt it in flight; learn the whole policy.,DroneTech::ch24
+What is Neural-Fly?,"Caltech: wind-invariant features learned from 12 minutes of data, linear coefficients adapted in flight; tracking 66 / 42 / 35 % lower than nonlinear, L1 adaptive and INDI controllers.",DroneTech::ch24
+What was Swift?,University of Zurich's RL-trained racing drone that beat champion pilots in 15 of 25 races (Nature 2023).,DroneTech::ch24
+What is PX4's mc_nn_control?,"An experimental module (NTNU) running a neural-network policy with TensorFlow Lite Micro in place of the position, attitude and rate controllers.",DroneTech::ch24
+How did RD-2 learn its drag?,"Residual force d = R(m f_acc - thrust) from a slow lap, fitted as c1 v + c2 |v| v: mu 0.079, CdA 0.0220.",DroneTech::ch24
+Physics fit vs neural network at 10 m/s?,"Trained to 5.5 m/s: fit 2.85 N, true model 2.73 N, network 1.29 N; the right form extrapolates, saturating neurons do not.",DroneTech::ch24
+Why are learned-model errors dangerous in closed loop?,Feedback hides them as slightly larger errors until conditions are far enough from the data that the feedback cannot cover it.,DroneTech::ch24
+What is a simplex architecture?,"An advanced controller runs while a monitor checks a safe envelope; outside it, control switches to a verified classical controller.",DroneTech::ch24
+RD-2's advanced-control decisions?,Keep ArduPilot's cascade; MPC only on a companion computer; drag fitted from logs for fast paths; INDI only with synced ESC rpm; quad not failure-tolerant (parachute); hex PPNNPN for heavy roles.,DroneTech::ch24

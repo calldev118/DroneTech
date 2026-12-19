@@ -1,0 +1,1 @@
+[{"stage": "host", "result": "pass", "seconds": 3.841},{"stage": "build", "result": "pass", "seconds": 14.100},{"stage": "meta", "result": "pass", "seconds": 0.037},{"stage": "sitl", "result": "pass", "seconds": 19.088}]

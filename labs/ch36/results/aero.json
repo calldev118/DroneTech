@@ -1,0 +1,153 @@
+{
+ "mass": 3.188,
+ "inertia": [
+  0.1908,
+  0.2731,
+  0.4553
+ ],
+ "part1": {
+  "cla": 4.628,
+  "cl0": 0.2589,
+  "e": 0.987,
+  "ch6_cla": 4.74,
+  "ch6_e": 0.935,
+  "asb_cla": 4.63,
+  "asb_version": "4.2.10"
+ },
+ "part2": {
+  "rectangular": {
+   "alpha_deg": 9.2,
+   "cl_max_section": 1.133,
+   "clmax_wing": 1.183,
+   "y_peak": 0.002,
+   "cl_tip": 0.178,
+   "cl_root": 1.133,
+   "e": 0.993
+  },
+  "tapered": {
+   "alpha_deg": 8.88,
+   "cl_max_section": 1.054,
+   "clmax_wing": 1.271,
+   "y_peak": 0.533,
+   "cl_tip": 0.234,
+   "cl_root": 0.95,
+   "e": 1.011
+  },
+  "washout": {
+   "alpha_deg": 10.55,
+   "cl_max_section": 1.192,
+   "clmax_wing": 1.124,
+   "y_peak": 0.002,
+   "cl_tip": 0.162,
+   "cl_root": 1.192,
+   "e": 1.013
+  }
+ },
+ "part3": {
+  "cla": 5.046,
+  "cma_vlm": -0.8047,
+  "sm_vlm": 0.1595,
+  "sm": 0.1295,
+  "x_np_mm": 108.4,
+  "ch8_np_mm": 101.0,
+  "cm0": 0.0159,
+  "cl0": 0.2339,
+  "cm_de": -1.1227,
+  "cm_q": -11.116,
+  "cl_de": 0.3663,
+  "cl_trim": 0.3988,
+  "alpha_trim_deg": 1.89,
+  "elev_trim_deg": -0.29,
+  "elev_vs_speed": {
+   "12.5": -2.05,
+   "16.0": -0.29,
+   "20.0": 0.7,
+   "25.0": 1.33
+  }
+ },
+ "lateral": {
+  "0.0": {
+   "CY_b": -0.1462,
+   "CY_p": 0.0253,
+   "CY_r": 0.1285,
+   "Cl_b": -0.0046,
+   "Cl_p": -0.5399,
+   "Cl_r": 0.0935,
+   "Cn_b": 0.0567,
+   "Cn_p": -0.0566,
+   "Cn_r": -0.051,
+   "roll_tau_s": 0.036,
+   "spiral_root": 0.0988,
+   "spiral_time": 7.0,
+   "spiral_stable": false,
+   "dutch_period_s": 1.42,
+   "dutch_zeta": 0.181,
+   "criterion": -0.00507
+  },
+  "3.0": {
+   "CY_b": -0.1488,
+   "CY_p": -0.0675,
+   "CY_r": 0.144,
+   "Cl_b": -0.0502,
+   "Cl_p": -0.5427,
+   "Cl_r": 0.0991,
+   "Cn_b": 0.05,
+   "Cn_p": -0.0576,
+   "Cn_r": -0.0508,
+   "roll_tau_s": 0.036,
+   "spiral_root": 0.0466,
+   "spiral_time": 14.9,
+   "spiral_stable": false,
+   "dutch_period_s": 1.42,
+   "dutch_zeta": 0.166,
+   "criterion": -0.00241
+  },
+  "6.0": {
+   "CY_b": -0.1702,
+   "CY_p": -0.1619,
+   "CY_r": 0.1617,
+   "Cl_b": -0.0966,
+   "Cl_p": -0.5507,
+   "Cl_r": 0.1054,
+   "Cn_b": 0.043,
+   "Cn_p": -0.0589,
+   "Cn_r": -0.0506,
+   "roll_tau_s": 0.035,
+   "spiral_root": -0.0067,
+   "spiral_time": 148.5,
+   "spiral_stable": true,
+   "dutch_period_s": 1.42,
+   "dutch_zeta": 0.151,
+   "criterion": 0.00035
+  }
+ },
+ "controls": {
+  "ail": {
+   "CL": -0.0,
+   "CY": -0.0452,
+   "Cl": -0.3619,
+   "Cm": -0.0,
+   "Cn": 0.005
+  },
+  "elev": {
+   "CL": 0.367,
+   "CY": -0.0,
+   "Cl": -0.0,
+   "Cm": -1.1249,
+   "Cn": -0.0
+  },
+  "rud": {
+   "CL": -0.0,
+   "CY": -0.1146,
+   "Cl": -0.0043,
+   "Cm": -0.0,
+   "Cn": 0.0482
+  }
+ },
+ "sitl_scale": {
+  "k": 0.6274,
+  "kl": 10.545,
+  "km": 7.37,
+  "kn": 4.42
+ }
+}

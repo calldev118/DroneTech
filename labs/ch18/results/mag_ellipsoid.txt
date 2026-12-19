@@ -1,0 +1,27 @@
+Delhi field (ArduPilot IGRF tables): 487 mG, declination 1.27 deg, inclination 45.22 deg, NED [343.1   7.6 345.9] mG
+Truth: hard iron [-110.   65.  180.] mG; soft iron S =
+[[ 1.06  0.04 -0.02]
+ [ 0.04  0.94  0.03]
+ [-0.02  0.03  1.01]]
+W_true = S^-1 =
+[[ 0.9453 -0.0409  0.0199]
+ [-0.0409  1.0666 -0.0325]
+ [ 0.0199 -0.0325  0.9915]]
+
+All attitudes (dance): 400 readings
+  none      offset [0. 0. 0.]  fitness  132.9 mG  heading error  28.4 deg  |W - W_true| 0.067
+  sphere    offset [-109.3   65.6  181.7]  fitness   20.4 mG  heading error   6.1 deg  |W - W_true| 0.073
+  algebraic offset [-110.   65.  180.]  fitness    2.9 mG  heading error   0.1 deg  |W - W_true| 0.001
+  geometric offset [-110.    65.   180.1]  fitness    2.9 mG  heading error   0.1 deg  |W - W_true| 0.001
+  geometric W =
+[[ 0.9452 -0.0402  0.0205]
+ [-0.0402  1.0672 -0.0315]
+ [ 0.0205 -0.0315  0.9908]]
+
+Level yaw turns only: sphere offset [-117.2   74.2  554.6] (true [-110.   65.  180.]), radius 344 mG (true 487); quadric fit condition number 5.2e+04
+
+Motor current: [ 0.9 -0.4  1.5] mG per amp at the compass (ASSUMED), drone level, north:
+  10 A: heading error +0.68 deg uncompensated, +0.07 deg with 90 % compensated
+  20 A: heading error +1.33 deg uncompensated, +0.14 deg with 90 % compensated
+  34 A: heading error +2.19 deg uncompensated, +0.24 deg with 90 % compensated
+  40 A: heading error +2.54 deg uncompensated, +0.28 deg with 90 % compensated

@@ -1,0 +1,7 @@
+ArduCopter SITL compass calibration (model 'calibration', Delhi home), 1362 RAW_IMU readings in 51 s
+cal_status 4 (4 = success), fitness 1.85 mG
+ofs -109.91 65.22 179.85
+diag 0.9573 1.0811 1.0044
+offdiag -0.0416 0.0201 -0.0328
+scale_factor 0.9873
+truth: SIM_MAG1_OFS_X=-110.0, SIM_MAG1_OFS_Y=65.0, SIM_MAG1_OFS_Z=180.0, SIM_MAG1_DIA_X=0.9453, SIM_MAG1_DIA_Y=1.0666, SIM_MAG1_DIA_Z=0.9915, SIM_MAG1_ODI_X=-0.0409, SIM_MAG1_ODI_Y=0.0199, SIM_MAG1_ODI_Z=-0.0325, SIM_MAG_RND=3.0

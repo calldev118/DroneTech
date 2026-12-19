@@ -1,0 +1,461 @@
+{
+ "audit": [
+  {
+   "param": "RC_FS_TIMEOUT",
+   "file": 0.3,
+   "log": 0.3,
+   "req": "R95",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FS_THR_ENABLE",
+   "file": 1,
+   "log": 1,
+   "req": "R145",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FS_GCS_ENABLE",
+   "file": 1,
+   "log": 1,
+   "req": "R144",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FS_GCS_TIMEOUT",
+   "file": 5,
+   "log": 5,
+   "req": "R144",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FS_OPTIONS",
+   "file": 18,
+   "log": 26,
+   "req": "R278",
+   "in_row": true,
+   "ok": false
+  },
+  {
+   "param": "BATT_FS_LOW_ACT",
+   "file": 2,
+   "log": 3,
+   "req": "R211",
+   "in_row": true,
+   "ok": false
+  },
+  {
+   "param": "BATT_FS_CRT_ACT",
+   "file": 1,
+   "log": 1,
+   "req": "R145",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "BATT_LOW_MAH",
+   "file": 1680,
+   "log": 1680,
+   "req": "R73",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "BATT_CRT_MAH",
+   "file": 840,
+   "log": 840,
+   "req": "R73",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FENCE_RADIUS",
+   "file": 470,
+   "log": 470,
+   "req": "R146",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FENCE_ALT_MAX",
+   "file": 115,
+   "log": 115,
+   "req": "R146",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FS_EKF_ACTION",
+   "file": 1,
+   "log": 1,
+   "req": "R128",
+   "in_row": true,
+   "ok": true
+  },
+  {
+   "param": "FS_EKF_THRESH",
+   "file": 0.8,
+   "log": 0.8,
+   "req": "R128",
+   "in_row": true,
+   "ok": true
+  }
+ ],
+ "eco": {
+  "FS_OPTIONS": 26,
+  "BATT_FS_LOW_ACT": 3
+ },
+ "plan": {
+  "plan": "plan_6wp_470.plan",
+  "verdict": "PASS",
+  "rules": [
+   {
+    "rule": "1 fence circle",
+    "result": "PASS",
+    "detail": "farthest point 146 m from the centre of a 470 m fence; needs 22 m inside (braking 20 m + GNSS)"
+   },
+   {
+    "rule": "2 ceiling",
+    "result": "PASS",
+    "detail": "highest 30 m, ceiling 115 m less 5 m"
+   },
+   {
+    "rule": "3 legs",
+    "result": "PASS",
+    "detail": "7 legs, all at least 10 m clear"
+   },
+   {
+    "rule": "4 return home",
+    "result": "PASS",
+    "detail": "a straight return home from anywhere on the route is clear"
+   },
+   {
+    "rule": "5 energy",
+    "result": "PASS",
+    "detail": "route 606 m, about 2.2 min, 544 mAh; 6176 mAh spare above BATT_LOW_MAH"
+   },
+   {
+    "rule": "6 ending",
+    "result": "PASS",
+    "detail": "ends with RTL"
+   },
+   {
+    "rule": "7 splines",
+    "result": "PASS",
+    "detail": "no spline legs"
+   }
+  ]
+ },
+ "plan_fence": {
+  "plan": "plan_3wp_150.plan",
+  "verdict": "FAIL",
+  "rules": [
+   {
+    "rule": "1 fence circle",
+    "result": "FAIL",
+    "detail": "farthest point 200 m from the centre of a 150 m fence; needs 22 m inside (braking 20 m + GNSS)"
+   },
+   {
+    "rule": "2 ceiling",
+    "result": "PASS",
+    "detail": "highest 30 m, ceiling 115 m less 5 m"
+   },
+   {
+    "rule": "3 legs",
+    "result": "PASS",
+    "detail": "4 legs, all at least 10 m clear"
+   },
+   {
+    "rule": "4 return home",
+    "result": "PASS",
+    "detail": "a straight return home from anywhere on the route is clear"
+   },
+   {
+    "rule": "5 energy",
+    "result": "PASS",
+    "detail": "route 400 m, about 1.6 min, 408 mAh; 6312 mAh spare above BATT_LOW_MAH"
+   },
+   {
+    "rule": "6 ending",
+    "result": "PASS",
+    "detail": "ends with RTL"
+   },
+   {
+    "rule": "7 splines",
+    "result": "PASS",
+    "detail": "no spline legs"
+   }
+  ]
+ },
+ "flights": {
+  "nominal": {
+   "name": "p4_nominal",
+   "armed": "ARMED",
+   "inject_at": [
+    137.2,
+    -39.7,
+    30.0
+   ],
+   "mah_at_inject": 142,
+   "upload": true,
+   "finished": true,
+   "modes": [
+    "GUIDED",
+    "AUTO"
+   ],
+   "wp_miss": [
+    1.79,
+    1.68,
+    1.74,
+    1.66,
+    1.65,
+    0.02
+   ],
+   "land_from_home": 0.04,
+   "max_from_home": 144.5,
+   "flight_s": 149.2,
+   "mah": 545.0,
+   "texts": [
+    "4.3 s EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "4.3 s EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "44.7 s GCS Failsafe - Continuing Auto Mode",
+    "50.1 s GCS Failsafe Cleared",
+    "83.3 s Mission: 8 RTL"
+   ],
+   "mode_change_s": null,
+   "mode_after": "AUTO",
+   "max_alt_after": 30.1,
+   "return_s": 109.3,
+   "return_mah": 405.0,
+   "return_path_m": 437.9,
+   "drift_m": 142.7,
+   "t_inject": 39.9
+  },
+  "rc": {
+   "name": "p4_rc_lost",
+   "armed": "ARMED",
+   "inject_at": [
+    137.1,
+    -39.7,
+    30.0
+   ],
+   "mah_at_inject": 140,
+   "upload": true,
+   "finished": true,
+   "modes": [
+    "GUIDED",
+    "AUTO",
+    "RTL"
+   ],
+   "wp_miss": [
+    1.81,
+    1.69,
+    26.67,
+    4.47,
+    24.49,
+    55.57
+   ],
+   "land_from_home": 0.05,
+   "max_from_home": 144.7,
+   "flight_s": 105.3,
+   "mah": 375.0,
+   "texts": [
+    "4.3 s EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "4.3 s EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "40.0 s Radio Failsafe",
+    "105.7 s PreArm: Radio failsafe on"
+   ],
+   "mode_change_s": 0.35,
+   "mode_after": "RTL",
+   "max_alt_after": 30.2,
+   "return_s": 65.6,
+   "return_mah": 235.0,
+   "return_path_m": 150.0,
+   "drift_m": 142.5,
+   "t_inject": 39.7
+  },
+  "batt_srtl": {
+   "name": "p4_batt_srtl",
+   "armed": "ARMED",
+   "inject_at": [
+    22.4,
+    -9.5,
+    30.0
+   ],
+   "mah_at_inject": 219,
+   "upload": true,
+   "finished": true,
+   "modes": [
+    "GUIDED",
+    "AUTO",
+    "SMART_RTL"
+   ],
+   "wp_miss": [
+    1.79,
+    1.72,
+    1.78,
+    1.68,
+    27.44,
+    30.5
+   ],
+   "land_from_home": 0.04,
+   "max_from_home": 144.5,
+   "flight_s": 155.2,
+   "mah": 568.0,
+   "texts": [
+    "4.3 s EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "4.4 s EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "60.3 s Battery 1 is low 16.25V used 220 mAh",
+    "60.3 s Battery Failsafe"
+   ],
+   "mode_change_s": 0.05,
+   "mode_after": "SMART_RTL",
+   "max_alt_after": 30.1,
+   "return_s": 94.9,
+   "return_mah": 351.0,
+   "return_path_m": 312.5,
+   "drift_m": 24.6,
+   "t_inject": 60.4
+  },
+  "batt_rtl": {
+   "name": "p4_batt_rtl",
+   "armed": "ARMED",
+   "inject_at": [
+    22.5,
+    -9.6,
+    30.0
+   ],
+   "mah_at_inject": 218,
+   "upload": true,
+   "finished": true,
+   "modes": [
+    "GUIDED",
+    "AUTO",
+    "RTL"
+   ],
+   "wp_miss": [
+    1.81,
+    1.71,
+    1.76,
+    1.66,
+    26.07,
+    30.53
+   ],
+   "land_from_home": 0.05,
+   "max_from_home": 144.5,
+   "flight_s": 114.2,
+   "mah": 412.0,
+   "texts": [
+    "4.2 s EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "4.2 s EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "60.2 s Battery 1 is low 16.26V used 220 mAh",
+    "60.2 s Battery Failsafe"
+   ],
+   "mode_change_s": 0.05,
+   "mode_after": "RTL",
+   "max_alt_after": 30.1,
+   "return_s": 54.0,
+   "return_mah": 194.0,
+   "return_path_m": 26.0,
+   "drift_m": 24.7,
+   "t_inject": 60.2
+  },
+  "fence": {
+   "name": "p4_fence",
+   "armed": "ARMED",
+   "upload": true,
+   "finished": true,
+   "modes": [
+    "GUIDED",
+    "AUTO",
+    "RTL"
+   ],
+   "wp_miss": [
+    0.16,
+    29.55,
+    0.16
+   ],
+   "land_from_home": 0.05,
+   "max_from_home": 170.5,
+   "flight_s": 106.2,
+   "mah": 379.0,
+   "texts": [
+    "4.3 s EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "4.3 s EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "35.8 s Circle fence breached",
+    "44.3 s Fence breach cleared"
+   ]
+  },
+  "gnss": {
+   "name": "p4_gnss_lost",
+   "armed": "ARMED",
+   "inject_at": [
+    137.1,
+    -39.6,
+    30.0
+   ],
+   "mah_at_inject": 142,
+   "upload": true,
+   "finished": true,
+   "modes": [
+    "GUIDED",
+    "AUTO",
+    "LAND"
+   ],
+   "wp_miss": [
+    1.81,
+    1.73,
+    1.73,
+    13.39,
+    28.24,
+    30.65
+   ],
+   "land_from_home": 81.08,
+   "max_from_home": 144.5,
+   "flight_s": 89.2,
+   "mah": 318.0,
+   "texts": [
+    "4.3 s EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+    "4.3 s EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+    "47.9 s EKF variance",
+    "47.9 s EKF Failsafe: changed to Land Mode",
+    "54.9 s EKF3 IMU0 stopped aiding",
+    "54.9 s EKF3 IMU1 stopped aiding",
+    "62.0 s SmartRTL deactivated: bad position"
+   ],
+   "mode_change_s": 8.1,
+   "mode_after": "LAND",
+   "max_alt_after": 30.1,
+   "return_s": 49.3,
+   "return_mah": 178.0,
+   "return_path_m": 117.6,
+   "drift_m": 79.4,
+   "t_inject": 39.9
+  }
+ },
+ "derived": {
+  "gcs_fs_after_s": 4.8,
+  "gcs_mode_kept": true,
+  "worst_wp_miss_m": 1.79,
+  "fence_overshoot_m": 20.5,
+  "batt": {
+   "path_ratio": 12.0,
+   "time_ratio": 1.76,
+   "mah_ratio": 1.81,
+   "extra_mah": 157.0,
+   "extra_m": 286.5,
+   "mah_per_extra_m": 0.55
+  },
+  "gnss": {
+   "to_land_s": 8.1,
+   "dead_reckoned_m": 29.7,
+   "land_drift_m": 59.2,
+   "from_loss_m": 79.4,
+   "max_true_alt_after": 30.1
+  }
+ }
+}

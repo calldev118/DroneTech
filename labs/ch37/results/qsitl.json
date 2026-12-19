@@ -1,0 +1,449 @@
+{
+ "mission_good": {
+  "phases": {
+   "take-off and climb to 30 m": {
+    "s": 12.4,
+    "wh": 1.79,
+    "w_mean": 518.0,
+    "w_max": 692.0,
+    "h_min": 0.1,
+    "h_max": 30.0,
+    "aspd_max": 1.1,
+    "pitch_min": 0.0,
+    "pitch_max": 2.0,
+    "roll_absmax": 2.1
+   },
+   "transition: wait for airspeed": {
+    "s": 5.7,
+    "wh": 0.7,
+    "w_mean": 448.0,
+    "w_max": 582.0,
+    "h_min": 30.1,
+    "h_max": 32.5,
+    "aspd_max": 13.9,
+    "pitch_min": -2.4,
+    "pitch_max": 2.5,
+    "roll_absmax": 13.1
+   },
+   "transition: lift motors ramp down": {
+    "s": 5.0,
+    "wh": 0.29,
+    "w_mean": 209.0,
+    "w_max": 309.0,
+    "h_min": 32.5,
+    "h_max": 36.3,
+    "aspd_max": 16.9,
+    "pitch_min": 2.2,
+    "pitch_max": 2.8,
+    "roll_absmax": 6.0
+   },
+   "fixed-wing flight": {
+    "s": 427.2,
+    "wh": 5.71,
+    "w_mean": 48.0,
+    "w_max": 123.0,
+    "h_min": 36.3,
+    "h_max": 121.2,
+    "aspd_max": 17.2,
+    "pitch_min": -5.3,
+    "pitch_max": 12.6,
+    "roll_absmax": 48.9
+   },
+   "airbrake (back-transition)": {
+    "s": 2.9,
+    "wh": 0.04,
+    "w_mean": 46.0,
+    "w_max": 50.0,
+    "h_min": 40.0,
+    "h_max": 40.0,
+    "aspd_max": 14.0,
+    "pitch_min": 3.1,
+    "pitch_max": 3.2,
+    "roll_absmax": 0.2
+   },
+   "position 1 and 2": {
+    "s": 9.3,
+    "wh": 0.85,
+    "w_mean": 331.0,
+    "w_max": 504.0,
+    "h_min": 39.7,
+    "h_max": 40.9,
+    "aspd_max": 14.0,
+    "pitch_min": -16.1,
+    "pitch_max": 27.6,
+    "roll_absmax": 0.4
+   },
+   "descend to 6 m": {
+    "s": 25.5,
+    "wh": 2.87,
+    "w_mean": 406.0,
+    "w_max": 459.0,
+    "h_min": 6.0,
+    "h_max": 40.0,
+    "aspd_max": 7.0,
+    "pitch_min": -5.4,
+    "pitch_max": 6.6,
+    "roll_absmax": 0.4
+   },
+   "final 6 m": {
+    "s": 17.4,
+    "wh": 1.42,
+    "w_mean": 294.0,
+    "w_max": 426.0,
+    "h_min": 0.2,
+    "h_max": 6.0,
+    "aspd_max": 1.9,
+    "pitch_min": -0.3,
+    "pitch_max": 0.0,
+    "roll_absmax": 0.1
+   }
+  },
+  "vtol_wh": 8.0,
+  "transition_m": 90.0,
+  "transition_roll_max": 13.1,
+  "transition_aspd_at_roll": 10.1,
+  "airbrake_h": 40.0,
+  "transition_s": 10.7,
+  "approach_s": 102.5,
+  "touchdown": {
+   "n": 0.06,
+   "e": 0.05,
+   "miss_m": 0.07,
+   "sink_ms": 0.5
+  },
+  "flight_s": 505.5,
+  "mah": 838.0,
+  "marks": [
+   [
+    25.14,
+    "Mission: 1 VTOLTakeoff"
+   ],
+   [
+    38.45,
+    "Transition started airspeed 0.4"
+   ],
+   [
+    44.15,
+    "Transition airspeed reached 14.0"
+   ],
+   [
+    49.15,
+    "Transition done"
+   ],
+   [
+    373.9,
+    "VTOL approach d=1099.6"
+   ],
+   [
+    476.4,
+    "VTOL airbrake v=9.5 d=41 sd=42 h=40.0"
+   ],
+   [
+    479.3,
+    "VTOL position1 v=9.5 d=14.8 h=40.0 dc=7.5"
+   ],
+   [
+    479.95,
+    "VTOL position2 started v=9.0 d=8.2 h=40.1"
+   ],
+   [
+    488.6,
+    "Land descend started"
+   ],
+   [
+    514.1,
+    "Land final started"
+   ],
+   [
+    525.6,
+    "SIM Hit ground at 0.504676 m/s"
+   ],
+   [
+    531.5,
+    "Land complete"
+   ]
+  ]
+ },
+ "mission_poor": {
+  "phases": {
+   "take-off and climb to 30 m": {
+    "s": 12.3,
+    "wh": 1.77,
+    "w_mean": 518.0,
+    "w_max": 729.0,
+    "h_min": 0.1,
+    "h_max": 29.7,
+    "aspd_max": 1.1,
+    "pitch_min": 0.0,
+    "pitch_max": 2.0,
+    "roll_absmax": 2.1
+   },
+   "transition: wait for airspeed": {
+    "s": 6.4,
+    "wh": 0.75,
+    "w_mean": 422.0,
+    "w_max": 582.0,
+    "h_min": 29.8,
+    "h_max": 32.2,
+    "aspd_max": 13.9,
+    "pitch_min": -2.0,
+    "pitch_max": 1.3,
+    "roll_absmax": 42.2
+   },
+   "transition: lift motors ramp down": {
+    "s": 5.0,
+    "wh": 0.3,
+    "w_mean": 219.0,
+    "w_max": 328.0,
+    "h_min": 31.4,
+    "h_max": 33.5,
+    "aspd_max": 17.8,
+    "pitch_min": 0.3,
+    "pitch_max": 5.3,
+    "roll_absmax": 45.0
+   },
+   "fixed-wing flight": {
+    "s": 266.8,
+    "wh": 5.39,
+    "w_mean": 73.0,
+    "w_max": 894.0,
+    "h_min": 33.5,
+    "h_max": 121.1,
+    "aspd_max": 22.7,
+    "pitch_min": -32.3,
+    "pitch_max": 16.4,
+    "roll_absmax": 50.4
+   },
+   "airbrake (back-transition)": {
+    "s": 3.0,
+    "wh": 0.04,
+    "w_mean": 49.0,
+    "w_max": 52.0,
+    "h_min": 120.0,
+    "h_max": 120.1,
+    "aspd_max": 14.2,
+    "pitch_min": 3.0,
+    "pitch_max": 3.0,
+    "roll_absmax": 0.1
+   },
+   "position 1 and 2": {
+    "s": 9.3,
+    "wh": 0.79,
+    "w_mean": 307.0,
+    "w_max": 568.0,
+    "h_min": 119.8,
+    "h_max": 122.5,
+    "aspd_max": 14.0,
+    "pitch_min": -17.3,
+    "pitch_max": 27.5,
+    "roll_absmax": 5.6
+   },
+   "descend to 6 m": {
+    "s": 78.9,
+    "wh": 8.83,
+    "w_mean": 403.0,
+    "w_max": 465.0,
+    "h_min": 6.0,
+    "h_max": 120.0,
+    "aspd_max": 8.0,
+    "pitch_min": -5.5,
+    "pitch_max": 6.3,
+    "roll_absmax": 2.3
+   },
+   "final 6 m": {
+    "s": 17.4,
+    "wh": 1.42,
+    "w_mean": 294.0,
+    "w_max": 426.0,
+    "h_min": 0.2,
+    "h_max": 6.0,
+    "aspd_max": 1.9,
+    "pitch_min": -0.2,
+    "pitch_max": 0.0,
+    "roll_absmax": 0.1
+   }
+  },
+  "vtol_wh": 13.9,
+  "transition_m": 155.0,
+  "transition_roll_max": 45.0,
+  "transition_aspd_at_roll": 15.6,
+  "airbrake_h": 120.1,
+  "transition_s": 11.4,
+  "approach_s": 44.3,
+  "touchdown": {
+   "n": 0.07,
+   "e": 0.03,
+   "miss_m": 0.07,
+   "sink_ms": 0.5
+  },
+  "flight_s": 399.1,
+  "mah": 1194.0,
+  "marks": [
+   [
+    25.19,
+    "Mission: 1 VTOLTakeoff"
+   ],
+   [
+    38.44,
+    "Transition started airspeed 0.4"
+   ],
+   [
+    44.84,
+    "Transition airspeed reached 14.1"
+   ],
+   [
+    49.84,
+    "Transition done"
+   ],
+   [
+    77.89,
+    "Transition started airspeed 20.6"
+   ],
+   [
+    79.34,
+    "Transition airspeed reached 20.2"
+   ],
+   [
+    84.34,
+    "Transition done"
+   ],
+   [
+    272.29,
+    "VTOL approach d=421.4"
+   ],
+   [
+    316.59,
+    "VTOL airbrake v=8.9 d=37 sd=38 h=120.1"
+   ],
+   [
+    319.54,
+    "VTOL position1 v=8.8 d=11.5 h=120.0 dc=6.7"
+   ],
+   [
+    319.69,
+    "VTOL position2 started v=8.7 d=9.7 h=120.1"
+   ],
+   [
+    328.89,
+    "Land descend started"
+   ],
+   [
+    407.79,
+    "Land final started"
+   ],
+   [
+    419.29,
+    "SIM Hit ground at 0.502409 m/s"
+   ],
+   [
+    425.19,
+    "Land complete"
+   ]
+  ]
+ },
+ "vane": {
+  "first": {
+   "roll": 2.8,
+   "roll_swing": 17.9,
+   "yaw": 69.3,
+   "yaw_swing": 52.6,
+   "w": 374.0,
+   "at_limit": 0.194
+  },
+  "second": {
+   "roll": 0.9,
+   "roll_swing": 0.1,
+   "yaw": 76.8,
+   "yaw_swing": 0.3,
+   "w": 370.0,
+   "at_limit": 0.0
+  }
+ },
+ "vane_cant3": {
+  "first": {
+   "roll": 4.5,
+   "roll_swing": 10.2,
+   "yaw": 33.0,
+   "yaw_swing": 27.3,
+   "w": 440.0,
+   "at_limit": 0.111
+  },
+  "second": {
+   "roll": 4.5,
+   "roll_swing": 0.1,
+   "yaw": 28.2,
+   "yaw_swing": 0.1,
+   "w": 468.0,
+   "at_limit": 0.064
+  }
+ },
+ "motor": {
+  "dist_home_m": 974.0,
+  "glide": {
+   "h_lost": 23.6,
+   "aspd_min": 15.0,
+   "wh": 0.0
+  },
+  "return_": {
+   "s": 149.4,
+   "wh": 13.2,
+   "w_mean": 317.0
+  },
+  "land": {
+   "s": 56.2,
+   "wh": 5.8
+  },
+  "mah_at_fail": 305,
+  "mah_end": 1488,
+  "texts": [
+   [
+    184.86,
+    "Weathervane Active: nose in"
+   ],
+   [
+    192.56,
+    "Transition started airspeed 5.3"
+   ],
+   [
+    192.61,
+    "VTOL Position1 d=0.0"
+   ],
+   [
+    313.51,
+    "VTOL approach d=97.2"
+   ],
+   [
+    320.31,
+    "VTOL position1 v=8.8 d=37 sd=37 h=64.8"
+   ],
+   [
+    322.31,
+    "Weathervane Active: nose in"
+   ],
+   [
+    324.01,
+    "VTOL position2 started v=4.5 d=10.0 h=61.8"
+   ],
+   [
+    377.11,
+    "SIM Hit ground at 0.501342 m/s"
+   ],
+   [
+    383.01,
+    "Land complete"
+   ],
+   [
+    383.01,
+    "Throttle disarmed"
+   ]
+  ]
+ },
+ "model": {
+  "c_hover": 0.583,
+  "fl": 0.286,
+  "fm": 0.37,
+  "fn": 0.329,
+  "cant_deg": 0.0
+ },
+ "wall_s": 90
+}

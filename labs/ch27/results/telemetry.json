@@ -1,0 +1,133 @@
+{
+ "need": {
+  "HEARTBEAT only": 61,
+  "R95 target (1/3 of 57,600 baud)": 1920.0,
+  "all streams at 4 Hz": 3404
+ },
+ "options": [
+  {
+   "name": "SiK 64 kbit/s, no duty-cycle limit",
+   "bytes_s": 3000.0,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": true,
+    "all streams at 4 Hz": false
+   }
+  },
+  {
+   "name": "SiK 64 kbit/s, ECC on",
+   "bytes_s": 1500.0,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": false,
+    "all streams at 4 Hz": false
+   }
+  },
+  {
+   "name": "64 kbit/s at 865-868 MHz, Table I (1.0%)",
+   "bytes_s": 80.0,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": false,
+    "all streams at 4 Hz": false
+   }
+  },
+  {
+   "name": "64 kbit/s at 865-868 MHz, Table II (2.5%)",
+   "bytes_s": 200.0,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": false,
+    "all streams at 4 Hz": false
+   }
+  },
+  {
+   "name": "SiK's fastest 250 kbit/s at 865-868 MHz, Table III (2.8%)",
+   "bytes_s": 875.0,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": false,
+    "all streams at 4 Hz": false
+   }
+  },
+  {
+   "name": "LoRa SF7/125 kHz (5.5 kbit/s) at 865-868 MHz, Table II (2.5%)",
+   "bytes_s": 17.08984375,
+   "meets": {
+    "HEARTBEAT only": false,
+    "R95 target (1/3 of 57,600 baud)": false,
+    "all streams at 4 Hz": false
+   }
+  },
+  {
+   "name": "mLRS 2.4 GHz 50 Hz downlink (README)",
+   "bytes_s": 4100,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": true,
+    "all streams at 4 Hz": true
+   }
+  },
+  {
+   "name": "5.8 GHz IP link, 10 MHz (ASSUMED 9 Mbit/s, 1 % for MAVLink)",
+   "bytes_s": 11250.0,
+   "meets": {
+    "HEARTBEAT only": true,
+    "R95 target (1/3 of 57,600 baud)": true,
+    "all streams at 4 Hz": true
+   }
+  }
+ ],
+ "vtx": {
+  "total": 40,
+  "centre_inside": 27,
+  "with_10mhz": 23,
+  "inside": {
+   "A": [
+    5865,
+    5845,
+    5825,
+    5805,
+    5785,
+    5765,
+    5745,
+    5725
+   ],
+   "B": [
+    5733,
+    5752,
+    5771,
+    5790,
+    5809,
+    5828,
+    5847,
+    5866
+   ],
+   "E": [],
+   "F": [
+    5740,
+    5760,
+    5780,
+    5800,
+    5820,
+    5840,
+    5860
+   ],
+   "R": [
+    5732,
+    5769,
+    5806,
+    5843
+   ]
+  },
+  "raceband_out": [
+   5658,
+   5695,
+   5880,
+   5917
+  ]
+ },
+ "air_rate_for_r95_table3": 548571.4285714285,
+ "elrs_tlm_pps": 3.90625,
+ "elrs_airtime": 0.825
+}

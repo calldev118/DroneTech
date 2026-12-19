@@ -1,0 +1,83 @@
+#separator:Comma
+#html:false
+#tags column:3
+What did the NTSB find at Orlando (21 Dec 2024)?,"Of a 500-drone show, drones collided and fell on spectators; a 7-year-old was seriously injured. The show's centre and heading were set wrongly (about 5 m and 7 degrees), two drones held an old show file (498 of 500 selected), the geofence margin had not been updated (5 m), and nobody checked the set-up independently.",DroneTech::ch34
+What were Orlando's fixes?,"Independent verification: a second person and a signed pre-launch checklist, and updated geofence margins. Not more automation.",DroneTech::ch34
+Five steps of drone autonomy?,"Flying by hand with stabilisation; holding position and height; following a planned route; deciding during the mission (fallbacks, replanning); deciding the mission itself. Each step hands one more decision from the pilot to software.",DroneTech::ch34
+"The autonomy stack, top to bottom?","Operator and mission; mission logic; path planning; trajectory; the flight controller's position, velocity, attitude and rate loops; motors. Perception feeds the middle; failsafes live in the flight controller.",DroneTech::ch34
+Who wins when the companion and the flight controller disagree?,The flight controller. The companion yields at once when the mode leaves Guided and never disables a failsafe (R210).,DroneTech::ch34
+What happens to a position target in ArduCopter's Guided mode if the companion stops?,Position-only targets never time out: the drone holds the last one for ever. PVA targets have velocity and acceleration zeroed after GUID_TIMEOUT (3 s).,DroneTech::ch34
+Why re-send a Guided target every second?,"A lost or overtaken message would otherwise leave the drone holding a wrong target for ever (R210). Lab 34.3's halted action sent 'hold here' after the new target, and RD-2 hovered.",DroneTech::ch34
+How fast does each layer run on RD-2?,"Rate loop at 400 Hz (SCHEDULER_LOOP_RATE), trajectory 10 Hz streamed, behaviour tree 5 Hz, planning when something changes, operator in seconds.",DroneTech::ch34
+State machine vs behaviour tree?,"A state machine: states and transitions, clear for small fixed procedures, but transitions multiply. A behaviour tree: conditions and actions under sequences and fallbacks, ticked many times a second; modular and reactive.",DroneTech::ch34
+Sequence node?,"Ticks children left to right; fails at the first failure, succeeds if all succeed (AND).",DroneTech::ch34
+Fallback (selector) node?,"Ticks children left to right; succeeds at the first success, fails if all fail (OR).",DroneTech::ch34
+Reactive vs with-memory sequence?,Reactive re-checks every child from the start at every tick (for conditions that must hold everywhere); with memory resumes at the running child (for a job that must not restart).,DroneTech::ch34
+What is halting in a behaviour tree?,Stopping a running action when another branch takes over; its clean-up must happen before the new branch's first command.,DroneTech::ch34
+RD-2's energy condition?,"Q_need = t I / 3.6 + BATT_LOW_MAH + 150 mAh (t in s, I in A averaged over 30 s); come home if the remaining charge is less.",DroneTech::ch34
+Lab 34.3's battery fault: FC's RTL vs SmartRTL vs the tree?,"FC RTL flew 77.4 m through the school; SmartRTL retraced the path round it (251 s, 1,220 mAh left); the tree saw 'need 2374, have 1908' at P2 and came home with 1,742 mAh, no failsafe.",DroneTech::ch34
+SmartRTL?,"Returns along the path already flown (points 2 m apart, 300 kept by default), so it avoids what the outward flight avoided; falls back to RTL if its memory fills.",DroneTech::ch34
+Configuration space?,The space of the robot's positions (and orientations) in which it is a point and the obstacles are grown by its size; planning happens there.,DroneTech::ch34
+How much to grow obstacles for RD-2?,"Its radius (0.35 m) plus position error, tracking error and map error, with margin: about 4.3 m, rounded to 5 m (R212).",DroneTech::ch34
+Dijkstra's algorithm?,"Expands nodes in order of cost from the start; the first time the goal is taken off the queue, its cost is the lowest (non-negative edges). Dijkstra 1959.",DroneTech::ch34
+A*?,"Dijkstra with f = g + h; h estimates the remaining cost and must never exceed it (admissible) to keep the result optimal. Hart, Nilsson and Raphael 1968.",DroneTech::ch34
+Weighted A*?,"f = g + w h with w > 1: opens far fewer cells, path at most w times the best. Lab 34.1: weight 2, 602 cells instead of 25,910, 6.5 % longer.",DroneTech::ch34
+Lab 34.1: Dijkstra vs A*?,"Same length (877 m); Dijkstra opened 87,015 cells in 567 ms, A* 25,910 in 223 ms.",DroneTech::ch34
+Why shortcut a grid path?,A grid path zig-zags along 45 degree steps; joining points that see each other gives the true shorter route: 834.7 m against 877.4 m.,DroneTech::ch34
+Visibility graph?,"Nodes at the grown obstacles' corners, edges where they see each other; Dijkstra on it gives the exact shortest path among polygons in 2-D (834.6 m).",DroneTech::ch34
+Why does a 3-D grid get large?,"Cells multiply as the cube of the resolution: Lab 34.1's 800 x 500 m area from 10 to 120 m is 6 x 10^6 cells at 2 m, 3.8 x 10^8 (384 MB) at 0.5 m, 3.1 x 10^9 at 0.25 m. Octrees split space only where something is.",DroneTech::ch34
+RRT?,Grows a tree by sampling random points and extending the nearest node towards each; works in many dimensions with only collision tests; paths are jagged. LaValle 1998.,DroneTech::ch34
+RRT*?,RRT that rewires its tree to the cheapest parent; converges to the optimal path as samples grow. Karaman and Frazzoli 2011.,DroneTech::ch34
+Potential field?,"Goal attracts, obstacles repel; follow the downhill force. Fast and smooth, but stops in local minima such as a U. Khatib 1986.",DroneTech::ch34
+Lean and acceleration?,theta = arctan(a/g): 2.5 m/s^2 needs 14.3 degrees. Lean follows acceleration; body rate follows jerk; torque follows snap.,DroneTech::ch34
+Why minimum snap for quadrotors?,"Snap is the fourth derivative of position, linked to the rotors' torque changes; minimising it gives the smoothest commands. Mellinger and Kumar, ICRA 2011.",DroneTech::ch34
+How is a minimum-snap trajectory found?,"Degree-7 polynomial per leg per axis; constraints at waypoints, ends and joints; minimise the integral of snap squared: a quadratic programme with equality constraints, solved by one linear system (KKT).",DroneTech::ch34
+What decides a smooth trajectory's speed?,"The time allocation. Lab 34.2: equal-speed times gave 122 s, slower than stop-and-go's 81.5 s; timed by speed limits, 82.4 s; corners rounded, 76.2 s.",DroneTech::ch34
+Stop-and-go time for a leg?,L/v + v/a when the leg reaches full speed (L >= v^2/a); otherwise 2 sqrt(L/a).,DroneTech::ch34
+Corner speed?,"v <= sqrt(a R) with R = c / tan(delta/2), c the distance from the corner where the arc starts, delta the heading change. 90 degrees, c = 10 m, 2.5 m/s^2: 5 m/s.",DroneTech::ch34
+ArduPilot splines: the trap?,They pass through the waypoints but bulge between them: 28.5 m off the straight route in Lab 34.2. Not within 30 m of a fence or zone (R214).,DroneTech::ch34
+What does ArduCopter's fence pre-arm check look at?,"Only whether the drone breaches a fence now. It never checks the mission's legs, so the planning tool must (R213).",DroneTech::ch34
+RD-2's mission check rules?,Route at least 22 m inside the fence; 5 m under the ceiling; legs at least 10 m from zones; energy leaves BATT_LOW_MAH + 10 %; ends RTL or LAND; warnings for a straight return across a zone and splines.,DroneTech::ch34
+Fence margin?,"M_H = v^2/(2a) + GNSS error: RD-2 at 10 m/s, 2.5 m/s^2, 2 m: 22 m.",DroneTech::ch34
+Lab 34.4: fence alone vs OA_TYPE 2?,Fence alone flew 39.6 m inside the school before RTL; ArduPilot's Dijkstra round the fence kept 7.5 m clear.,DroneTech::ch34
+BendyRuler?,"ArduPilot's local avoider: tries bearings 5 degrees apart, alternating left and right up to 170 degrees, takes the first with clearance above OA_MARGIN_MAX along OA_BR_LOOKAHEAD, else the best.",DroneTech::ch34
+Speed a sensor allows?,"v t_d + v^2/(2a) + m <= R. 12 m camera, 0.2 s, 2.5 m/s^2, 5 m margin: 5 m/s with 1 m to spare; Lab 34.4's repeats set R215 at 3 m/s.",DroneTech::ch34
+Why must look-ahead be inside the sensor's range?,"Beyond the range the proximity data are empty, so a bearing is judged clear there. Lab 34.4, three flights at 5 m/s: look-ahead 15 m hit twice, 10 m once.",DroneTech::ch34
+Lab 34.4: poles at 10 m/s?,Every setting hit a pole: braking needs more than the camera sees.,DroneTech::ch34
+How does stereo depth reach ArduPilot?,"As OBSTACLE_DISTANCE messages (72 sectors of 5 degrees) at 10 Hz, PRX1_TYPE 2 (MAVLink).",DroneTech::ch34
+GNSS alternatives?,"Optical flow (velocity, low, over texture), VIO (camera + IMU, drift about 1 % of distance), LiDAR SLAM, UWB beacons, map matching.",DroneTech::ch34
+What does optical flow measure?,"The angular rate at which the ground slides past: v = h (omega_flow - omega_body). Velocity, not position; errors grow with height.",DroneTech::ch34
+EKF3 source sets?,"EK3_SRC1/2/3_POSXY, VELXY, POSZ, YAW; switched by MAV_CMD_SET_EKF_SOURCE_SET (42007) or an RC switch. RD-2's set 2: VELXY 5 (flow), POSXY 0, POSZ 1, YAW 1.",DroneTech::ch34
+Lab 34.5: GNSS lost with no other source?,"'EKF3 stopped aiding' at 15 s, failsafe LAND at 16 s; landed 18 m from home while believing 53 m.",DroneTech::ch34
+Lab 34.5: with flow and with VIO?,"Flow at 10 m: home within 0.85 m. VIO with 1 % drift: 3.02 m off, matching its 3.03 m drift over 303 m.",DroneTech::ch34
+VIO range budget?,Distance = allowed error / drift: 5 m at 1 % gives 500 m of flight after the loss.,DroneTech::ch34
+MPC for planning?,"Optimise the next seconds of motion with obstacles as constraints; keeping outside an obstacle is not convex, so a global planner gives convex corridors to stay inside.",DroneTech::ch34
+Q-learning update?,"Q(s,a) <- Q(s,a) + alpha [r + gamma max Q(s',a') - Q(s,a)].",DroneTech::ch34
+Lab 34.1's Q-learning vs A*?,"Goal first reached after 875 flights; within 2 % of A* after 1,500 flights (842,562 moves); A* needed 25,910 cells. The optimistic start never settled.",DroneTech::ch34
+What did Swift achieve and what are its limits?,Beat three champion drone-racing pilots (Nature 2023); trained in simulation for one track; 'not trained to recover after a crash'; humans are more robust to changes such as illumination.,DroneTech::ch34
+Three kinds of 'many drones'?,"Choreographed shows (central plan, no talk), fleets (independent jobs sharing airspace), swarms (local rules, emergent behaviour).",DroneTech::ch34
+Boids?,"Reynolds 1987: separation, alignment, cohesion from neighbours only; flocks emerge.",DroneTech::ch34
+Assignment problem for a show?,Which drone goes to which point: N! options (100! is about 10^158); the Hungarian method solves it exactly in about N^3.,DroneTech::ch34
+CAPT?,"Concurrent assignment and planning: assign by minimum sum of squared distances, fly straight synchronised paths; every pair stays at least delta/sqrt(2) apart. Turpin, Michael and Kumar, IJRR 2014.",DroneTech::ch34
+Why squared distances in CAPT?,"Swapping two goals cannot lower the sum; expanding squares gives dx . dg >= 0, which bounds the distance between every pair at all times.",DroneTech::ch34
+CAPT condition for safety?,"Start and goal points spaced more than 2 sqrt(2) R, R the drone radius.",DroneTech::ch34
+Lab 34.6: CAPT vs index order?,CAPT closest 1.44 m (bound 1.41) in 2.9 ms; index order 62 pairs within 1 m.,DroneTech::ch34
+Lab 34.6: Orlando's errors replayed?,"51 pairs within 1 m; the pre-launch check found 78 drones off slot, 26 slots empty, 9 doubled, heading 7.0 degrees off.",DroneTech::ch34
+Tolerance: what errors are safe in Lab 34.6?,0.5 m with 2 degrees: 0 pairs within 1 m; 1 m with 1 degree: 5; 2 m: 22; 7 degrees alone: 0 (all move together). Mixed errors are dangerous.,DroneTech::ch34
+R217's pre-launch check?,"Every drone within 0.5 m of its slot; every slot claimed once; heading within 1 degree; same show file, centre and geofence margins read back from every drone; two people sign; any failure stops the launch.",DroneTech::ch34
+Energy of a falling show drone?,"E = 1/2 m v^2: 1.05 kg at 29.9 m/s, 469 J; a cricket ball at about 128 J.",DroneTech::ch34
+Four RD-2s in SITL: crossing vs CAPT?,Crossing paths came within 0.02 m; CAPT kept 2.76 m (planned 2.81).,DroneTech::ch34
+In the loop vs on the loop?,In: the person makes each decision. On: the person watches the automation decide and can step in. The pilot remains responsible either way.,DroneTech::ch34
+Three things a supervisor needs?,"The system's intent shown, one control that always works, and time to act.",DroneTech::ch34
+Automation traps?,"Complacency, mode confusion and skill fade.",DroneTech::ch34
+India's UTM framework?,"Ministry of Civil Aviation, 24 Oct 2021: UTM in very low level airspace up to 1000 ft AGL, run by UTM service providers connected to DigitalSky.",DroneTech::ch34
+UTM services?,"Strategic deconfliction (flight intents before flight), dynamic deconfliction (live positions in flight), conformance monitoring (flying what was filed), remote identification.",DroneTech::ch34
+Remote identification in India's UTM framework?,"Broadcast over Wi-Fi or Bluetooth, range expected less than 100 m, or network-based.",DroneTech::ch34
+Passive vs active UTM participation?,Passive shares flight intents for planning; active also shares real-time telemetry.,DroneTech::ch34
+FAA Part 108?,The US BVLOS rule: proposed August 2025; final rule at review from 10 July 2026; missed its 7 Dec 2026 deadline; not published by 9 Dec 2026.,DroneTech::ch34
+R210?,Architecture: FC keeps failsafes; companion yields on mode change; targets re-sent at least each second; trajectories at 10 Hz as PVA.,DroneTech::ch34
+R212?,"Known zones as exclusion fences grown 5 m, FENCE_TYPE 7, OA_TYPE 3, OA_MARGIN_MAX 5 m.",DroneTech::ch34
+R213?,rd2_precheck.py on every plan before upload; FAIL blocks it. Closes R146 for ArduPilot.,DroneTech::ch34
+R215?,"Stereo to OBSTACLE_DISTANCE at 10 Hz, PRX1_TYPE 2, BendyRuler look-ahead 10 m, at most 3 m/s near unknown obstacles (replaces R203's 8 m/s).",DroneTech::ch34
+R216?,"GNSS loss: switch to source set 2 (flow + rangefinder) within 1 s, descend to 10 m, fly home; VIO accepted only with drift at most 1 %.",DroneTech::ch34
+Is reinforcement learning a shortcut for planning a known map?,No: Q-learning cost a thousand times A*'s work for a slightly worse path; use planners for known maps and keep learned policies inside checked envelopes.,DroneTech::ch34

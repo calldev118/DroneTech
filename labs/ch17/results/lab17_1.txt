@@ -1,0 +1,21 @@
+Lab 17.1: receiver captures decoded (simulated captures, labs/ch17/logic)
+
+SBUS frame 0 at   2.00 ms: 25 bytes
+SBUS frame 1 at  12.00 ms: 25 bytes
+SBUS frame 2 at  22.00 ms: 25 bytes
+SBUS frame 3 at  32.00 ms: 25 bytes, parity error in byte [5] -> frame dropped, the bad bit had changed channel [4] (ch4: 1501.2 us, true 1500.0 us)
+SBUS frame 4 at  42.00 ms: 25 bytes, channels [6, 7] WRONG but parity was fine (ch6: 1640.0 us, true 1000.0 us) (ch7: 1510.0 us, true 1500.0 us)
+SBUS frame 5 at  52.00 ms: 25 bytes, receiver flagged 'frame lost'
+
+CRSF at 24 MS/s, 420,000 baud: 432 characters, framing errors 0; 14 channel frames of 14 good ones, 3 link-statistics frames, CRC errors 1, wrong channel values 0
+  last link statistics: {'type': 'link', 'rssi1': -60, 'rssi2': -62, 'lq': 98, 'snr': 9, 'power': 2}
+
+Analyser sample rate (CRSF 420 kbaud, 432 bytes sent): MS/s, samples per bit, characters, bytes right, framing errors, good frames, CRC errors, wrong values
+  0.5  1.19  432  260  0  0  0  0
+  1.0  2.38  432  431  0  14  1  0
+  2.0  4.76  432  431  0  14  1  0
+  4.0  9.52  432  431  0  14  1  0
+  24.0  57.14  432  431  0  14  1  0
+Decoded at 416,666 baud instead of 420,000: 432 chars, 431 bytes right, framing errors 0, good frames 14, CRC errors 1
+Decoded at 400,000 baud instead of 420,000: 432 chars, 431 bytes right, framing errors 0, good frames 14, CRC errors 1
+Decoded at 115,200 baud instead of 420,000: 113 chars, 14 bytes right, framing errors 59, good frames 0, CRC errors 0

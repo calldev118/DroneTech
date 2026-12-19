@@ -1,0 +1,153 @@
+{
+ "map": {
+  "size_m": [
+   800.0,
+   500.0
+  ],
+  "cell_m": 2.0,
+  "r_safe_m": 5.0,
+  "start": [
+   40.0,
+   60.0
+  ],
+  "goal": [
+   760.0,
+   440.0
+  ],
+  "straight_m": 814.1,
+  "cells": 100000,
+  "blocked_cells": 11771,
+  "blocked_share": 0.118,
+  "obstacles": {
+   "red zone": 25300,
+   "school": 8850,
+   "telecom tower": 1951,
+   "kiln chimney": 200,
+   "towers (U)": 3675
+  }
+ },
+ "visgraph": {
+  "nodes": 203,
+  "edges": 4226,
+  "pair_tests": 20503
+ },
+ "rrt": {
+  "found": 20,
+  "of": 20,
+  "median_m": 1023.6,
+  "min_m": 923.6,
+  "max_m": 1066.7,
+  "median_samples": 481,
+  "median_ms": 36.7,
+  "shortcut_median_m": 862.1
+ },
+ "rrt_star": {
+  "found": 5,
+  "of": 5,
+  "samples": 4000,
+  "median_m": 894.3,
+  "min_m": 853.5,
+  "max_m": 915.7,
+  "first_found_median": 455,
+  "median_ms": 1468.8
+ },
+ "potential": {
+  "from_start": {
+   "reached": false,
+   "stuck_at": [
+    490.4,
+    440.4
+   ],
+   "steps": 1030
+  },
+  "from_start2": {
+   "start": [
+    400.0,
+    20.0
+   ],
+   "reached": true,
+   "length_m": 562.0,
+   "steps": 561,
+   "clearance_m": 17.68,
+   "astar_shortcut_m": 553.2
+  }
+ },
+ "qlearning": {
+  "cell_m": 10.0,
+  "states": 4000,
+  "astar_coarse_m": 877.4,
+  "hit": {
+   "episodes": 1500,
+   "steps": 842562,
+   "length": 889.1168824543142
+  },
+  "total_steps": 1143712,
+  "ms": 10926,
+  "astar_coarse_expanded": 1059
+ },
+ "qlearning_optimistic": {
+  "episodes": 1500,
+  "hit": null,
+  "total_steps": 1109615,
+  "greedy_found_goal": false
+ },
+ "table": [
+  {
+   "planner": "Dijkstra",
+   "length_m": 877.1,
+   "work": 87015,
+   "ms": 566.9,
+   "clearance_m": 5.0,
+   "waypoints": 361
+  },
+  {
+   "planner": "A*",
+   "length_m": 877.4,
+   "work": 25910,
+   "ms": 222.7,
+   "clearance_m": 5.0,
+   "waypoints": 361
+  },
+  {
+   "planner": "A*, weight 2",
+   "length_m": 934.5,
+   "work": 602,
+   "ms": 5.6,
+   "clearance_m": 4.15,
+   "waypoints": 385
+  },
+  {
+   "planner": "A* + shortcut",
+   "length_m": 834.7,
+   "work": 25910,
+   "ms": 232.2,
+   "clearance_m": 5.47,
+   "waypoints": 3
+  },
+  {
+   "planner": "visibility graph",
+   "length_m": 834.6,
+   "work": 20503,
+   "ms": 235.2,
+   "clearance_m": 5.31,
+   "waypoints": 3
+  },
+  {
+   "planner": "RRT (median of 20)",
+   "length_m": 1026.2,
+   "work": 455,
+   "ms": 36.5,
+   "clearance_m": 5.11,
+   "waypoints": 104
+  },
+  {
+   "planner": "RRT* (median of 5)",
+   "length_m": 894.3,
+   "work": 4000,
+   "ms": 1453.2,
+   "clearance_m": 5.25,
+   "waypoints": 42
+  }
+ ],
+ "seconds": 31.7
+}

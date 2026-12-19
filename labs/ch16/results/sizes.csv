@@ -1,0 +1,6 @@
+build,flash_bytes,ram_bytes
+flight,16260,43732
+fault1,16292,43732
+fault2,16320,43732
+pf_sem,14636,34100
+pf_mutex,14568,34100

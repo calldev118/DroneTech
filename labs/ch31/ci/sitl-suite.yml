@@ -1,0 +1,36 @@
+# sitl-suite.yml: Lab 31.4's requirement tests as a GitHub Actions job (Section 31.7).
+# NOT active: GitHub runs only files in .github/workflows/. A team that keeps RD-2's
+# parameters and scripts in its own repository would copy this there. Every push then
+# flies the 15 tests in ArduCopter 4.7.3 SITL (about 3 minutes once SITL is built) and
+# shows each verdict from results/suite.xml (JUnit); a FAIL or an unexpected pass
+# (XPASS) fails the job, and R17 says such a change is not loaded on RD-2.
+name: rd2-sitl-suite
+on: [push, pull_request]
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - name: ArduPilot 4.7.3, the version RD-2 flies
+        run: git clone --depth 1 --branch Copter-4.7.3 --recursive https://github.com/ArduPilot/ardupilot tools/sitl/ardupilot
+      - name: Python for the build and the tests (empy 3.3.4, as ArduPilot's own setup)
+        run: |
+          python3 -m venv tools/sitl/venv
+          tools/sitl/venv/bin/pip install empy==3.3.4 lxml pexpect pymavlink numpy scipy
+      - name: Build SITL (the slow step; a cache of build/ would speed it up)
+        working-directory: tools/sitl/ardupilot
+        run: |
+          ../venv/bin/python ./waf configure --board sitl
+          ../venv/bin/python ./waf copter
+      - name: Fly the suite
+        run: tools/sitl/venv/bin/python labs/ch31/suite.py
+      - uses: actions/upload-artifact@v4    # the verdicts, and the logs when it fails
+        if: always()
+        with:
+          name: sitl-suite
+          path: |
+            labs/ch31/results/suite.json
+            labs/ch31/results/suite.xml
+            tools/sitl/run-ch31/

@@ -1,0 +1,509 @@
+Excerpts from ArduPilot ArduCopter V4.7.3 (git d9c5097), GPLv3, as built in
+tools/sitl/ardupilot. Line numbers are those of that tree. They support Chapter 32's
+statements about precision landing (Labs 32.4, 32.5) and visual odometry inputs.
+
+--- libraries/AC_PrecLand/AC_PrecLand.cpp (Copter's sensor looks down), lines 17-24
+   17  
+   18  extern const AP_HAL::HAL& hal;
+   19  
+   20  #if APM_BUILD_TYPE(APM_BUILD_Rover)
+   21   # define AC_PRECLAND_ORIENT_DEFAULT Rotation::ROTATION_NONE
+   22  #else
+   23   # define AC_PRECLAND_ORIENT_DEFAULT Rotation::ROTATION_PITCH_270
+   24  #endif
+
+--- libraries/AC_PrecLand/AC_PrecLand.cpp (the PLND_ parameters), lines 31-191
+   31  
+   32  const AP_Param::GroupInfo AC_PrecLand::var_info[] = {
+   33      // @Param: ENABLED
+   34      // @DisplayName: Precision Land enabled/disabled
+   35      // @Description: Precision Land enabled/disabled
+   36      // @Values: 0:Disabled, 1:Enabled
+   37      // @User: Advanced
+   38      AP_GROUPINFO_FLAGS("ENABLED", 0, AC_PrecLand, _enabled, 0, AP_PARAM_FLAG_ENABLE),
+   39  
+   40      // @Param: TYPE
+   41      // @DisplayName: Precision Land Type
+   42      // @Description: Precision Land Type
+   43      // @Values: 0:None, 1:MAVLink, 2:IRLock, 3:SITL_Gazebo, 4:SITL
+   44      // @User: Advanced
+   45      AP_GROUPINFO("TYPE",    1, AC_PrecLand, _type, 0),
+   46  
+   47      // @Param: YAW_ALIGN
+   48      // @DisplayName: Sensor yaw alignment
+   49      // @Description: Yaw angle from body x-axis to sensor x-axis.
+   50      // @Range: 0 36000
+   51      // @Increment: 10
+   52      // @User: Advanced
+   53      // @Units: cdeg
+   54      AP_GROUPINFO("YAW_ALIGN",    2, AC_PrecLand, _yaw_align_cd, 0),
+   55  
+   56      // @Param: LAND_OFS_X
+   57      // @DisplayName: Land offset forward
+   58      // @Description: Desired landing position of the camera forward of the target in vehicle body frame
+   59      // @Range: -20 20
+   60      // @Increment: 1
+   61      // @User: Advanced
+   62      // @Units: cm
+   63      AP_GROUPINFO("LAND_OFS_X",    3, AC_PrecLand, _land_ofs_cm_x, 0),
+   64  
+   65      // @Param: LAND_OFS_Y
+   66      // @DisplayName: Land offset right
+   67      // @Description: desired landing position of the camera right of the target in vehicle body frame
+   68      // @Range: -20 20
+   69      // @Increment: 1
+   70      // @User: Advanced
+   71      // @Units: cm
+   72      AP_GROUPINFO("LAND_OFS_Y",    4, AC_PrecLand, _land_ofs_cm_y, 0),
+   73  
+   74      // @Param: EST_TYPE
+   75      // @DisplayName: Precision Land Estimator Type
+   76      // @Description: Specifies the estimation method to be used
+   77      // @Values: 0:RawSensor, 1:KalmanFilter
+   78      // @User: Advanced
+   79      AP_GROUPINFO("EST_TYPE",    5, AC_PrecLand, _estimator_type, 1),
+   80  
+   81      // @Param: ACC_P_NSE
+   82      // @DisplayName: Kalman Filter Accelerometer Noise
+   83      // @Description: Kalman Filter Accelerometer Noise, higher values weight the input from the camera more, accels less
+   84      // @Range: 0.5 5
+   85      // @User: Advanced
+   86      AP_GROUPINFO("ACC_P_NSE", 6, AC_PrecLand, _accel_noise, 2.5f),
+   87  
+   88      // @Param: CAM_POS_X
+   89      // @DisplayName: Camera X position offset
+   90      // @Description: X position of the camera in body frame. Positive X is forward of the origin.
+   91      // @Units: m
+   92      // @Range: -5 5
+   93      // @Increment: 0.01
+   94      // @User: Advanced
+   95  
+   96      // @Param: CAM_POS_Y
+   97      // @DisplayName: Camera Y position offset
+   98      // @Description: Y position of the camera in body frame. Positive Y is to the right of the origin.
+   99      // @Units: m
+  100      // @Range: -5 5
+  101      // @Increment: 0.01
+  102      // @User: Advanced
+  103  
+  104      // @Param: CAM_POS_Z
+  105      // @DisplayName: Camera Z position offset
+  106      // @Description: Z position of the camera in body frame. Positive Z is down from the origin.
+  107      // @Units: m
+  108      // @Range: -5 5
+  109      // @Increment: 0.01
+  110      // @User: Advanced
+  111      AP_GROUPINFO("CAM_POS", 7, AC_PrecLand, _cam_offset_m, 0.0f),
+  112  
+  113      // @Param: BUS
+  114      // @DisplayName: Sensor Bus
+  115      // @Description: Precland sensor bus for I2C sensors.
+  116      // @Values: -1:DefaultBus,0:InternalI2C,1:ExternalI2C
+  117      // @User: Advanced
+  118      AP_GROUPINFO("BUS",    8, AC_PrecLand, _bus, -1),
+  119  
+  120      // @Param: LAG
+  121      // @DisplayName: Precision Landing sensor lag
+  122      // @Description: Precision Landing sensor lag, to cope with variable landing_target latency
+  123      // @Range: 0.02 0.250
+  124      // @Increment: 1
+  125      // @Units: s
+  126      // @User: Advanced
+  127      // @RebootRequired: True
+  128      AP_GROUPINFO("LAG", 9, AC_PrecLand, _lag_s, 0.02f), // 20ms is the old default buffer size (8 frames @ 400hz/2.5ms)
+  129  
+  130      // @Param: XY_DIST_MAX
+  131      // @DisplayName: Precision Landing maximum distance to target before descending
+  132      // @Description: The vehicle will not start descending if the landing target is detected and it is further than this many meters away. Set 0 to always descend.
+  133      // @Range: 0 10
+  134      // @Units: m
+  135      // @User: Advanced
+  136      AP_GROUPINFO("XY_DIST_MAX", 10, AC_PrecLand, _xy_max_dist_desc_m, 2.5f),
+  137  
+  138      // @Param: STRICT
+  139      // @DisplayName: PrecLand strictness
+  140      // @Description: How strictly should the vehicle land on the target if target is lost
+  141      // @Values: 0: Land Vertically (Not strict), 1: Retry Landing(Normal Strictness), 2: Do not land (just Hover) (Very Strict)
+  142      AP_GROUPINFO("STRICT", 11, AC_PrecLand, _strict, 1),
+  143  
+  144      // @Param: RET_MAX
+  145      // @DisplayName: PrecLand Maximum number of retires for a failed landing
+  146      // @Description: PrecLand Maximum number of retires for a failed landing. Set to zero to disable landing retry.
+  147      // @Range: 0 10
+  148      // @Increment: 1
+  149      AP_GROUPINFO("RET_MAX", 12, AC_PrecLand, _retry_max, 4),
+  150  
+  151      // @Param: TIMEOUT
+  152      // @DisplayName: PrecLand retry timeout
+  153      // @Description: Time for which vehicle continues descend even if target is lost. After this time period, vehicle will attempt a landing retry depending on PLND_STRICT parameter.
+  154      // @Range: 0 20
+  155      // @Units: s
+  156      AP_GROUPINFO("TIMEOUT", 13, AC_PrecLand, _retry_timeout_s, 4),
+  157  
+  158      // @Param: RET_BEHAVE
+  159      // @DisplayName: PrecLand retry behaviour
+  160      // @Description: Prec Land will do the action selected by this parameter if a retry to a landing is needed
+  161      // @Values: 0: Go to the last location where landing target was detected, 1: Go towards the approximate location of the detected landing target
+  162      AP_GROUPINFO("RET_BEHAVE", 14, AC_PrecLand, _retry_behave, 0),
+  163  
+  164      // @Param: ALT_MIN
+  165      // @DisplayName: PrecLand minimum alt for retry
+  166      // @Description: Vehicle will continue landing vertically even if target is lost below this height. This needs a rangefinder to work. Set to zero to disable this.
+  167      // @Range: 0 5
+  168      // @Units: m
+  169      AP_GROUPINFO("ALT_MIN", 15, AC_PrecLand, _sensor_min_alt_m, 0.75),
+  170  
+  171      // @Param: ALT_MAX
+  172      // @DisplayName: PrecLand maximum alt for retry
+  173      // @Description: Vehicle will continue landing vertically until this height if target is not found. Below this height if landing target is not found, landing retry/failsafe might be attempted. This needs a rangefinder to work. Set to zero to disable this.
+  174      // @Range: 0 50
+  175      // @Units: m
+  176      AP_GROUPINFO("ALT_MAX", 16, AC_PrecLand, _sensor_max_alt_m, 8),
+  177  
+  178      // @Param: OPTIONS
+  179      // @DisplayName: Precision Landing Extra Options
+  180      // @Description: Precision Landing Extra Options
+  181      // @Bitmask: 0: Moving Landing Target, 1: Allow Precision Landing after manual reposition, 2: Maintain high speed in final descent
+  182      // @User: Advanced
+  183      AP_GROUPINFO("OPTIONS", 17, AC_PrecLand, _options, 0),
+  184  
+  185      // @Param{Rover}: ORIENT
+  186      // @DisplayName: Camera Orientation
+  187      // @Description: Orientation of camera/sensor on body
+  188      // @Values: 0:Forward, 4:Back, 25:Down
+  189      // @User: Advanced
+  190      // @RebootRequired: True
+  191      AP_GROUPINFO_FRAME("ORIENT", 18, AC_PrecLand, _orient, AC_PRECLAND_ORIENT_DEFAULT, AP_PARAM_FRAME_ROVER), 
+
+--- libraries/AC_PrecLand/AC_PrecLand.cpp (PLND_LAG sets the attitude history length), lines 224-233
+  224      // create inertial history buffer
+  225      // constrain lag parameter to be within bounds
+  226      _lag_s.set(constrain_float(_lag_s, 0.02f, 0.25f));  // must match LAG parameter range at line 124
+  227  
+  228      // calculate inertial buffer size from lag and minimum of main loop rate and update_rate_hz argument
+  229      const uint16_t inertial_buffer_size = MAX((uint16_t)roundf(_lag_s * update_rate_hz), 1);
+  230  
+  231      // instantiate ring buffer to hold inertial history, return on failure so no backends are created
+  232      _inertial_history = NEW_NOTHROW ObjectArray<inertial_data_frame_s>(inertial_buffer_size);
+  233      if (_inertial_history == nullptr) {
+
+--- libraries/AC_PrecLand/AC_PrecLand.cpp (line of sight to a position, with the delayed attitude), lines 622-716
+  622  // get 3D vector from vehicle to target and frame.  returns true on success, false on failure
+  623  bool AC_PrecLand::retrieve_los_meas(Vector3f& target_vec_unit, VectorFrame& frame)
+  624  {
+  625      const uint32_t los_meas_time_ms = _backend->los_meas_time_ms();
+  626      if ((los_meas_time_ms != _last_backend_los_meas_ms) && _backend->get_los_meas(target_vec_unit, frame)) {
+  627          _last_backend_los_meas_ms = los_meas_time_ms;
+  628          if (!is_zero(_yaw_align_cd)) {
+  629              // Apply sensor yaw alignment rotation
+  630              target_vec_unit.rotate_xy(cd_to_rad(_yaw_align_cd));
+  631          }
+  632  
+  633          // rotate vector based on sensor orientation to get correct body frame vector
+  634          if (_orient != ROTATION_PITCH_270) {
+  635              // by default, the vector is constructed downwards in body frame
+  636              // hence, we do not do any rotation if the orientation is downwards
+  637              // if it is some other orientation, we first bring the vector to forward
+  638              // and then we rotate it to desired orientation
+  639              // because the rotations are measured with respect to a vector pointing towards front in body frame
+  640              // for eg, if orientation is back, i.e., ROTATION_YAW_180, 
+  641              // the vector is first brought to front and then rotation by YAW 180 to take it to the back of vehicle
+  642              target_vec_unit.rotate(ROTATION_PITCH_90); // bring vector to front
+  643              target_vec_unit.rotate(_orient);           // rotate it to desired orientation
+  644          }
+  645  
+  646          return true;
+  647      }
+  648      return false;
+  649  }
+  650  
+  651  // If a new measurement was retrieved, sets _target_pos_rel_meas_ned_m and returns true
+  652  bool AC_PrecLand::construct_pos_meas_using_rangefinder(float rangefinder_alt_m, bool rangefinder_alt_valid)
+  653  {
+  654      Vector3f target_vec_unit;
+  655      VectorFrame target_vec_frame;
+  656      if (retrieve_los_meas(target_vec_unit, target_vec_frame)) {
+  657          _inertial_data_delayed = (*_inertial_history)[0];
+  658  
+  659          // sanity check vector is pointing in the right direction
+  660          const bool target_vec_valid = target_vec_unit.projected(_approach_vector_body).dot(_approach_vector_body) > 0.0f;
+  661  
+  662          // calculate 3D vector to target in NED frame
+  663          Vector3f target_vec_unit_ned;
+  664          switch (target_vec_frame) {
+  665          case VectorFrame::BODY_FRD:
+  666              // convert to NED
+  667              target_vec_unit_ned = _inertial_data_delayed->Tbn * target_vec_unit;
+  668              break;
+  669          case VectorFrame::LOCAL_FRD:
+  670              // rotate vector using delayed yaw
+  671              float roll_rad, pitch_rad, yaw_rad;
+  672              _inertial_data_delayed->Tbn.to_euler(&roll_rad, &pitch_rad, &yaw_rad);
+  673              target_vec_unit_ned = target_vec_unit;
+  674              target_vec_unit_ned.rotate_xy(yaw_rad);
+  675              break;
+  676          }
+  677  
+  678          const Vector3f approach_vector_NED_m = _inertial_data_delayed->Tbn * _approach_vector_body;
+  679          const bool alt_valid = (rangefinder_alt_valid && rangefinder_alt_m > 0.0f) || (_backend->distance_to_target() > 0.0f);
+  680          if (target_vec_valid && alt_valid) {
+  681              // distance to target and distance to target along approach vector
+  682              float dist_to_target_m, dist_to_target_along_av_m;
+  683              // figure out ned camera orientation w.r.t its offset
+  684              Vector3f cam_pos_ned_m;
+  685              if (!_cam_offset_m.get().is_zero()) {
+  686                  // user has specifed offset for camera
+  687                  // take its height into account while calculating distance
+  688                  cam_pos_ned_m = _inertial_data_delayed->Tbn * _cam_offset_m;
+  689              }
+  690              if (_backend->distance_to_target() > 0.0f) {
+  691                  // sensor has provided distance to landing target
+  692                  dist_to_target_m = _backend->distance_to_target();
+  693              } else {
+  694                  // sensor only knows the horizontal location of the landing target
+  695                  // rely on rangefinder for the vertical target
+  696                  dist_to_target_along_av_m = MAX(rangefinder_alt_m - cam_pos_ned_m.projected(approach_vector_NED_m).length(), 0.0f);
+  697                  dist_to_target_m = dist_to_target_along_av_m / target_vec_unit_ned.projected(approach_vector_NED_m).length();
+  698              }
+  699  
+  700              // Compute camera position relative to IMU
+  701              const Vector3f accel_pos_ned_m = _inertial_data_delayed->Tbn * AP::ins().get_imu_pos_offset(AP::ahrs().get_primary_accel_index());
+  702              const Vector3f cam_pos_ned_rel_imu_ned_m = cam_pos_ned_m - accel_pos_ned_m;
+  703  
+  704              // Compute target position relative to IMU
+  705              _target_pos_rel_meas_ned_m = (target_vec_unit_ned * dist_to_target_m) + cam_pos_ned_rel_imu_ned_m;
+  706  
+  707              // store the current relative down position so that if we need to retry landing, we know at this height landing target can be found
+  708              const AP_AHRS &_ahrs = AP::ahrs();
+  709              Vector3p pos_NED;
+  710              if (_ahrs.get_relative_position_NED_origin(pos_NED)) {
+  711                  _last_target_pos_rel_origin_ned_m.z = pos_NED.z;
+  712                  _last_vehicle_pos_ned_m = pos_NED;
+  713              }
+  714              return true;
+  715          }
+  716      }
+
+--- libraries/AC_PrecLand/AC_PrecLand_MAVLink.cpp (LANDING_TARGET: frames, angles), lines 17-52
+   17  void AC_PrecLand_MAVLink::update()
+   18  {
+   19      _los_meas.valid = _los_meas.valid && AP_HAL::millis() - _los_meas.time_ms <= 1000;
+   20  }
+   21  
+   22  void AC_PrecLand_MAVLink::handle_msg(const mavlink_landing_target_t &packet, uint32_t timestamp_ms)
+   23  {
+   24      // check frame is supported
+   25      if (packet.frame != MAV_FRAME_BODY_FRD && packet.frame != MAV_FRAME_LOCAL_FRD) {
+   26          if (!_wrong_frame_msg_sent) {
+   27              _wrong_frame_msg_sent = true;
+   28              GCS_SEND_TEXT(MAV_SEVERITY_INFO,"Plnd: Frame not supported");
+   29          }
+   30          return;
+   31      }
+   32  
+   33      if (packet.position_valid == 1) {
+   34          if (packet.distance > 0) {
+   35              _los_meas.vec_unit = Vector3f{packet.x, packet.y, packet.z};
+   36              _los_meas.vec_unit /= packet.distance;
+   37              _los_meas.frame = (packet.frame == MAV_FRAME_BODY_FRD) ? AC_PrecLand::VectorFrame::BODY_FRD : AC_PrecLand::VectorFrame::LOCAL_FRD;
+   38          } else {
+   39              // distance to target must be positive
+   40              return;
+   41          }
+   42      } else {
+   43          // compute unit vector towards target
+   44          _los_meas.vec_unit = Vector3f{-tanf(packet.angle_y), tanf(packet.angle_x), 1.0f};
+   45          _los_meas.vec_unit /= _los_meas.vec_unit.length();
+   46          _los_meas.frame = (packet.frame == MAV_FRAME_BODY_FRD) ? AC_PrecLand::VectorFrame::BODY_FRD : AC_PrecLand::VectorFrame::LOCAL_FRD;
+   47      }
+   48  
+   49      _distance_to_target = MAX(0, packet.distance);
+   50      _los_meas.time_ms = timestamp_ms;
+   51      _los_meas.valid = true;
+   52  }
+
+--- libraries/GCS_MAVLink/GCS_Common.cpp (time stamp corrected on arrival), lines 5471-5478
+ 5471  void GCS_MAVLINK::handle_landing_target(const mavlink_message_t &msg)
+ 5472  {
+ 5473      mavlink_landing_target_t m;
+ 5474      mavlink_msg_landing_target_decode(&msg, &m);
+ 5475      // correct offboard timestamp
+ 5476      const uint32_t corrected_ms = correct_offboard_timestamp_usec_to_ms(m.time_usec, PAYLOAD_SIZE(chan, LANDING_TARGET));
+ 5477      handle_landing_target(m, corrected_ms);
+ 5478  }
+
+--- libraries/AP_RTC/JitterCorrection.cpp (what the correction assumes), lines 18-34
+   18  
+   19    It takes the offboard_usec timestamp which is a timestamp provided
+   20    in a protocol from a remote device, and the time of arrival of the
+   21    message in local microseconds. It returns an improved estimate of
+   22    the time that the message was generated on the remote system in the
+   23    local time domain
+   24  
+   25    The algorithm assumes two things:
+   26  
+   27     1) the data did not come from the future in our local time-domain
+   28     2) the data is not older than max_lag_ms in our local time-domain
+   29  
+   30    It works by estimating the transport lag by looking for the incoming
+   31    packet that had the least lag, and converging on the offset that is
+   32    associated with that lag
+   33   */
+   34  
+
+--- libraries/AP_VisualOdom/AP_VisualOdom.cpp (the VISO_ parameters), lines 30-116
+   30  
+   31      // @Param: _TYPE
+   32      // @DisplayName: Visual odometry camera connection type
+   33      // @Description: Visual odometry camera connection type
+   34      // @Values: 0:None,1:MAVLink,2:IntelT265,3:VOXL(ModalAI)
+   35      // @User: Advanced
+   36      // @RebootRequired: True
+   37      AP_GROUPINFO_FLAGS("_TYPE", 0, AP_VisualOdom, _type, 0, AP_PARAM_FLAG_ENABLE),
+   38  
+   39      // @Param: _POS_X
+   40      // @DisplayName: Visual odometry camera X position offset
+   41      // @Description: X position of the camera in body frame. Positive X is forward of the origin.
+   42      // @Units: m
+   43      // @Range: -5 5
+   44      // @Increment: 0.01
+   45      // @User: Advanced
+   46  
+   47      // @Param: _POS_Y
+   48      // @DisplayName: Visual odometry camera Y position offset
+   49      // @Description: Y position of the camera in body frame. Positive Y is to the right of the origin.
+   50      // @Units: m
+   51      // @Range: -5 5
+   52      // @Increment: 0.01
+   53      // @User: Advanced
+   54  
+   55      // @Param: _POS_Z
+   56      // @DisplayName: Visual odometry camera Z position offset
+   57      // @Description: Z position of the camera in body frame. Positive Z is down from the origin.
+   58      // @Units: m
+   59      // @Range: -5 5
+   60      // @Increment: 0.01
+   61      // @User: Advanced
+   62      AP_GROUPINFO("_POS", 1, AP_VisualOdom, _pos_offset, 0.0f),
+   63  
+   64      // @Param: _ORIENT
+   65      // @DisplayName: Visual odometery camera orientation
+   66      // @Description: Visual odometery camera orientation
+   67      // @Values: 0:Forward, 2:Right, 4:Back, 6:Left, 24:Up, 25:Down
+   68      // @User: Advanced
+   69      AP_GROUPINFO("_ORIENT", 2, AP_VisualOdom, _orientation, ROTATION_NONE),
+   70  
+   71      // @Param: _SCALE
+   72      // @DisplayName: Visual odometry scaling factor
+   73      // @Description: Visual odometry scaling factor applied to position estimates from sensor
+   74      // @User: Advanced
+   75      AP_GROUPINFO("_SCALE", 3, AP_VisualOdom, _pos_scale, 1.0f),
+   76  
+   77      // @Param: _DELAY_MS
+   78      // @DisplayName: Visual odometry sensor delay
+   79      // @Description: Visual odometry sensor delay relative to inertial measurements
+   80      // @Units: ms
+   81      // @Range: 0 250
+   82      // @User: Advanced
+   83      AP_GROUPINFO("_DELAY_MS", 4, AP_VisualOdom, _delay_ms, 10),
+   84  
+   85      // @Param: _VEL_M_NSE
+   86      // @DisplayName: Visual odometry velocity measurement noise
+   87      // @Description: Visual odometry velocity measurement noise in m/s
+   88      // @Units: m/s
+   89      // @Range: 0.05 5.0
+   90      // @User: Advanced
+   91      AP_GROUPINFO("_VEL_M_NSE", 5, AP_VisualOdom, _vel_noise, 0.1),
+   92  
+   93      // @Param: _POS_M_NSE
+   94      // @DisplayName: Visual odometry position measurement noise 
+   95      // @Description: Visual odometry position measurement noise minimum (meters). This value will be used if the sensor provides a lower noise value (or no noise value)
+   96      // @Units: m
+   97      // @Range: 0.1 10.0
+   98      // @User: Advanced
+   99      AP_GROUPINFO("_POS_M_NSE", 6, AP_VisualOdom, _pos_noise, 0.2f),
+  100  
+  101      // @Param: _YAW_M_NSE
+  102      // @DisplayName: Visual odometry yaw measurement noise
+  103      // @Description: Visual odometry yaw measurement noise minimum (radians), This value will be used if the sensor provides a lower noise value (or no noise value)
+  104      // @Units: rad
+  105      // @Range: 0.05 1.0
+  106      // @User: Advanced
+  107      AP_GROUPINFO("_YAW_M_NSE", 7, AP_VisualOdom, _yaw_noise, 0.2f),
+  108  
+  109      // @Param: _QUAL_MIN
+  110      // @DisplayName: Visual odometry minimum quality
+  111      // @Description: Visual odometry will only be sent to EKF if over this value. -1 to always send (even bad values), 0 to send if good or unknown
+  112      // @Units: %
+  113      // @Range: -1 100
+  114      // @User: Advanced
+  115      AP_GROUPINFO("_QUAL_MIN", 8, AP_VisualOdom, _quality_min, 0),
+  116  
+
+--- libraries/AP_NavEKF/AP_NavEKF_Source.cpp (EK3_SRC1_ choices), lines 26-52
+   26  
+   27      // @Param: 1_POSXY
+   28      // @DisplayName: Position Horizontal Source (Primary)
+   29      // @Description: Position Horizontal Source (Primary)
+   30      // @Values: 0:None, 3:GPS, 4:Beacon, 6:ExternalNav
+   31      // @User: Advanced
+   32      AP_GROUPINFO("1_POSXY", 1, AP_NavEKF_Source, _source_set[0].posxy, (int8_t)AP_NavEKF_Source::SourceXY::GPS),
+   33  
+   34      // @Param: 1_VELXY
+   35      // @DisplayName: Velocity Horizontal Source
+   36      // @Description: Velocity Horizontal Source
+   37      // @Values: 0:None, 3:GPS, 4:Beacon, 5:OpticalFlow, 6:ExternalNav, 7:WheelEncoder
+   38      // @User: Advanced
+   39      AP_GROUPINFO("1_VELXY", 2, AP_NavEKF_Source, _source_set[0].velxy, (int8_t)AP_NavEKF_Source::SourceXY::GPS),
+   40  
+   41      // @Param: 1_POSZ
+   42      // @DisplayName: Position Vertical Source
+   43      // @Description: Position Vertical Source
+   44      // @Values: 0:None, 1:Baro, 2:RangeFinder, 3:GPS, 4:Beacon, 6:ExternalNav
+   45      // @User: Advanced
+   46      AP_GROUPINFO("1_POSZ", 3, AP_NavEKF_Source, _source_set[0].posz, (int8_t)AP_NavEKF_Source::SourceZ::BARO),
+   47  
+   48      // @Param: 1_VELZ
+   49      // @DisplayName: Velocity Vertical Source
+   50      // @Description: Velocity Vertical Source
+   51      // @Values: 0:None, 3:GPS, 4:Beacon, 6:ExternalNav
+   52      // @User: Advanced
+
+--- libraries/GCS_MAVLink/GCS_Common.cpp (vision messages accepted), lines 4555-4570
+ 4555      case MAVLINK_MSG_ID_VISION_POSITION_ESTIMATE:
+ 4556          handle_vision_position_estimate(msg);
+ 4557          break;
+ 4558  
+ 4559      case MAVLINK_MSG_ID_GLOBAL_VISION_POSITION_ESTIMATE:
+ 4560          handle_global_vision_position_estimate(msg);
+ 4561          break;
+ 4562  
+ 4563      case MAVLINK_MSG_ID_VICON_POSITION_ESTIMATE:
+ 4564          handle_vicon_position_estimate(msg);
+ 4565          break;
+ 4566  
+ 4567      case MAVLINK_MSG_ID_ODOMETRY:
+ 4568          handle_odometry(msg);
+ 4569          break;
+ 4570  
+
+--- modules/mavlink/message_definitions/v1.0/common.xml (LANDING_TARGET), lines 6362-6380
+ 6362      <message id="149" name="LANDING_TARGET">
+ 6363        <description>The location of a landing target. See: https://mavlink.io/en/services/landing_target.html</description>
+ 6364        <field type="uint64_t" name="time_usec" units="us">Timestamp (UNIX Epoch time or time since system boot). The receiving end can infer timestamp format (since 1.1.1970 or since system boot) by checking for the magnitude of the number.</field>
+ 6365        <field type="uint8_t" name="target_num">The ID of the target if multiple targets are present</field>
+ 6366        <field type="uint8_t" name="frame" enum="MAV_FRAME">Coordinate frame used for following fields.</field>
+ 6367        <field type="float" name="angle_x" units="rad">X-axis angular offset of the target from the center of the image</field>
+ 6368        <field type="float" name="angle_y" units="rad">Y-axis angular offset of the target from the center of the image</field>
+ 6369        <field type="float" name="distance" units="m">Distance to the target from the vehicle</field>
+ 6370        <field type="float" name="size_x" units="rad">Size of target along x-axis</field>
+ 6371        <field type="float" name="size_y" units="rad">Size of target along y-axis</field>
+ 6372        <extensions/>
+ 6373        <field type="float" name="x" units="m">X Position of the landing target in MAV_FRAME</field>
+ 6374        <field type="float" name="y" units="m">Y Position of the landing target in MAV_FRAME</field>
+ 6375        <field type="float" name="z" units="m">Z Position of the landing target in MAV_FRAME</field>
+ 6376        <field type="float[4]" name="q">Quaternion of landing target orientation (w, x, y, z order, zero-rotation is 1, 0, 0, 0)</field>
+ 6377        <field type="uint8_t" name="type" enum="LANDING_TARGET_TYPE">Type of landing target</field>
+ 6378        <field type="uint8_t" name="position_valid" enum="MAV_BOOL" default="0">Position fields (x, y, z, q, type) contain valid target position information (MAV_BOOL_FALSE: invalid values). Values not equal to 0 or 1 are invalid.</field>
+ 6379      </message>
+ 6380      <!-- imported from ardupilotmega.xml (2019) -->

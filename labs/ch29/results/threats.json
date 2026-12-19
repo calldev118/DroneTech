@@ -1,0 +1,136 @@
+{
+ "assumed": {
+  "noise_figure_db": 2.0,
+  "thresholds": {
+   "acquire": 35.0,
+   "track": 28.0
+  },
+  "jam_bw_hz": 10000000.0,
+  "gnss_sigma_m": 1.0,
+  "acc_bias": 0.02
+ },
+ "cn0_min_signal": 43.5,
+ "noise_in_2mhz_dbm": -108.89,
+ "measured_cn0": {
+  "n": 2610,
+  "median": 41.7655,
+  "above_60deg": 48.219,
+  "below_15deg": 27.641
+ },
+ "jam": [
+  {
+   "power_w": 0.01,
+   "antenna": "zenith-pointing patch, jammer at horizon",
+   "acquire_m": 1375,
+   "track_m": 577
+  },
+  {
+   "power_w": 0.01,
+   "antenna": "isotropic",
+   "acquire_m": 2445,
+   "track_m": 1027
+  },
+  {
+   "power_w": 0.1,
+   "antenna": "zenith-pointing patch, jammer at horizon",
+   "acquire_m": 4348,
+   "track_m": 1826
+  },
+  {
+   "power_w": 0.1,
+   "antenna": "isotropic",
+   "acquire_m": 7732,
+   "track_m": 3247
+  },
+  {
+   "power_w": 1.0,
+   "antenna": "zenith-pointing patch, jammer at horizon",
+   "acquire_m": 13749,
+   "track_m": 5773
+  },
+  {
+   "power_w": 1.0,
+   "antenna": "isotropic",
+   "acquire_m": 24450,
+   "track_m": 10267
+  },
+  {
+   "power_w": 10.0,
+   "antenna": "zenith-pointing patch, jammer at horizon",
+   "acquire_m": 43479,
+   "track_m": 18257
+  },
+  {
+   "power_w": 10.0,
+   "antenna": "isotropic",
+   "acquire_m": 77318,
+   "track_m": 32466
+  }
+ ],
+ "attacks": {
+  "jump": {
+   "true_offset_end": -50.21847853716546,
+   "est_offset_end": 0.01295807874726124,
+   "true_max": 54.97070857504276,
+   "first_reset_s": 10.0,
+   "rejected": 50,
+   "resets": 1
+  },
+  "drag": {
+   "true_offset_end": -54.23355080372071,
+   "est_offset_end": 0.009856298949712303,
+   "true_max": 54.23355080372071,
+   "first_reset_s": null,
+   "rejected": 0,
+   "resets": 0
+  },
+  "jump_two_receivers": {
+   "true_offset_end": -12.032215800984407,
+   "est_offset_end": 0.0009863902832818944,
+   "true_max": 12.032215800984407,
+   "first_reset_s": null,
+   "rejected": 0,
+   "resets": 0
+  },
+  "lost": {
+   "true_offset_end": -12.364917178667113,
+   "est_offset_end": 0.0007889496805633647,
+   "true_max": 12.364917178667113,
+   "first_reset_s": null,
+   "rejected": 0,
+   "resets": 0
+  }
+ },
+ "drag_sweep": [
+  {
+   "speed": 0.3,
+   "rejected": 0,
+   "resets": 0,
+   "true_offset_end": -54.2
+  },
+  {
+   "speed": 1.0,
+   "rejected": 60,
+   "resets": 1,
+   "true_offset_end": -180.2
+  },
+  {
+   "speed": 3.0,
+   "rejected": 369,
+   "resets": 7,
+   "true_offset_end": -541.6
+  },
+  {
+   "speed": 10.0,
+   "rejected": 805,
+   "resets": 16,
+   "true_offset_end": -1733.6
+  },
+  {
+   "speed": 30.0,
+   "rejected": 869,
+   "resets": 17,
+   "true_offset_end": -5206.9
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+segment,awg,conductors,length_m,runs,grams,mohm
+Power module leads,12,2,0.1,1,6.8916,1.04208
+Power module to PDB,12,2,0.06,1,4.13496,0.625247
+ESC power leads,18,2,0.15,4,12.2959,6.28397
+"ESC signal + ground, twisted",26,2,0.25,4,4.29942,66.9483
+BEC 2 in and out,22,2,0.33,1,2.79053,34.953
+Power module to FC (6-way),26,6,0.15,1,1.93474,20.0845
+XT60 socket on the power module,0,0,0,1,2.25,0
+XT30 pairs at the ESCs,0,0,0,4,7.2,0
+JST-GH and Dupont plugs,0,0,0,10,3,0
+Parallel lead (with the packs),12,2,0.06,3,19.1549,0.625247

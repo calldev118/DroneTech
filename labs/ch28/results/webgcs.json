@@ -1,0 +1,124 @@
+{
+ "steps": [
+  [
+   5.9,
+   "page open, drone seen",
+   true
+  ],
+  [
+   7.4,
+   "Guided",
+   true
+  ],
+  [
+   25.4,
+   "Arm",
+   true
+  ],
+  [
+   32.4,
+   "climbed to 25 m",
+   true
+  ],
+  [
+   33.4,
+   "survey uploaded",
+   true
+  ],
+  [
+   34.4,
+   "Auto",
+   true
+  ],
+  [
+   61.5,
+   "third lane, 70 m north",
+   true
+  ],
+  [
+   107.0,
+   "landed and disarmed",
+   true
+  ]
+ ],
+ "shown_at_screenshot": "SYSTEM\n1\nMODE\nAUTO\nARMED\nyes\nWAYPOINT\n7\nBATTERY\n16.8 V\nCHARGE LEFT\n94 %\nGPS FIX\n6 (10 sats)\nHEARTBEAT\n0.3 s ago\nFRAMES LOST\n0.3 %\nTELEMETRY IN\n1.6 kB/s\nSPEED\n10.0 m/s\nCLIMB\n-0.0 m/s",
+ "latency_ms": {
+  "n": 501,
+  "median": 0.3,
+  "p95": 0.8,
+  "max": 30.5
+ },
+ "age_ms": {
+  "n": 501,
+  "median": 25.7,
+  "p95": 48.7,
+  "max": 105.9
+ },
+ "ws": {
+  "bytes": 438805,
+  "msgs": 512
+ },
+ "vehicle": {
+  "rx": 4806,
+  "gaps": 8,
+  "bps": 1687,
+  "mode": "AUTO",
+  "wp": 0,
+  "alt": -0.013,
+  "armed": false,
+  "lat": 28.6128997,
+  "lon": 77.2295002
+ },
+ "events": [
+  [
+   "19:01:55",
+   "new drone: system 1"
+  ],
+  [
+   "19:01:55",
+   "system 1: telemetry requested"
+  ],
+  [
+   "19:02:01",
+   "mode system 1: ACCEPTED"
+  ],
+  [
+   "19:02:02",
+   "arm system 1: FAILED"
+  ],
+  [
+   "19:02:05",
+   "arm system 1: FAILED"
+  ],
+  [
+   "19:02:08",
+   "arm system 1: FAILED"
+  ],
+  [
+   "19:02:11",
+   "arm system 1: FAILED"
+  ],
+  [
+   "19:02:14",
+   "arm system 1: FAILED"
+  ],
+  [
+   "19:02:17",
+   "arm system 1: ACCEPTED"
+  ],
+  [
+   "19:02:20",
+   "takeoff system 1: ACCEPTED"
+  ],
+  [
+   "19:02:27",
+   "upload system 1: MAV_MISSION_ACCEPTED"
+  ],
+  [
+   "19:02:28",
+   "mode system 1: ACCEPTED"
+  ]
+ ],
+ "wall_s": 107.4,
+ "full_every": 10
+}

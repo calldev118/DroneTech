@@ -1,0 +1,66 @@
+{
+ "true_offset": [
+  0.12,
+  -0.08,
+  0.25
+ ],
+ "true_scale": [
+  1.012,
+  0.991,
+  1.005
+ ],
+ "noise_per_sample": 0.015349835222083818,
+ "noise_avg": 0.00034323274999999994,
+ "tilt_uncalibrated": 0.8601880552367853,
+ "sweep": [
+  {
+   "tilt": 0,
+   "simple_offset_mm": 0.5306684327002833,
+   "sphere_offset_mm": 0.5306847615323802,
+   "simple_level_deg": 0.0030166827516978313,
+   "sphere_level_deg": 0.0030165903235934988
+  },
+  {
+   "tilt": 1,
+   "simple_offset_mm": 1.0007397647205258,
+   "sphere_offset_mm": 0.5276047415306899,
+   "simple_level_deg": 0.0052826208327689,
+   "sphere_level_deg": 0.0030103388172624972
+  },
+  {
+   "tilt": 2,
+   "simple_offset_mm": 3.4491634129830007,
+   "sphere_offset_mm": 0.5244889653503704,
+   "simple_level_deg": 0.01738527828188009,
+   "sphere_level_deg": 0.0030138943698078823
+  },
+  {
+   "tilt": 3,
+   "simple_offset_mm": 7.777549063216857,
+   "sphere_offset_mm": 0.5223359413099037,
+   "simple_level_deg": 0.03885286357930883,
+   "sphere_level_deg": 0.003037066503815725
+  },
+  {
+   "tilt": 5,
+   "simple_offset_mm": 22.001452414709448,
+   "sphere_offset_mm": 0.5202463635658655,
+   "simple_level_deg": 0.10740636067886723,
+   "sphere_level_deg": 0.0030826356195352927
+  },
+  {
+   "tilt": 7,
+   "simple_offset_mm": 43.28238108605639,
+   "sphere_offset_mm": 0.5189195726306043,
+   "simple_level_deg": 0.21091263509166872,
+   "sphere_level_deg": 0.003077665699592967
+  },
+  {
+   "tilt": 10,
+   "simple_offset_mm": 88.27817145685488,
+   "sphere_offset_mm": 0.5274077043782576,
+   "simple_level_deg": 0.42983123350497326,
+   "sphere_level_deg": 0.0030691760296171085
+  }
+ ]
+}

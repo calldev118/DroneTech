@@ -1,0 +1,268 @@
+{
+ "messages": {
+  "basic": "022255412d5244322d44454d4f2d3030343200000000000000",
+  "location": "12248714ff379e670ab998d92e990c7d0c02084b5339300100",
+  "system": "4201c270670a526dd92e01000000000000004b0c80b2e60e00",
+  "operator": "5200494e442d4f502d44454d4f2d3030303100000000000000"
+ },
+ "pack": "f21904022255412d5244322d44454d4f2d303034320000000000000012248714ff379e670ab998d92e990c7d0c02084b53393001004201c270670a526dd92e01000000000000004b0c80b2e60e005200494e442d4f502d44454d4f2d3030303100000000000000",
+ "decoded": {
+  "basic": {
+   "type": "basic",
+   "id_type": 2,
+   "ua_type": 2,
+   "uas_id": "UA-RD2-DEMO-0042"
+  },
+  "location": {
+   "type": "location",
+   "status": 2,
+   "direction": 135,
+   "speed": 5.0,
+   "vspeed": -0.5,
+   "lat": 17.4562871,
+   "lon": 78.6012345,
+   "alt_baro": 612.5,
+   "alt_geo": 598.5,
+   "height": 25.0,
+   "ts": 1234.5
+  },
+  "system": {
+   "type": "system",
+   "op_lat": 17.4551234,
+   "op_lon": 78.6001234,
+   "op_alt": 573.5,
+   "sys_ts": 250000000
+  },
+  "operator": {
+   "type": "operator",
+   "op_id": "IND-OP-DEMO-0001"
+  }
+ },
+ "errors": {
+  "lat_m": 0.0,
+  "lon_m": 0.0,
+  "alt_baro_m": 0.20000000000004547,
+  "speed": 0.0,
+  "ts": 0.0
+ },
+ "steps": {
+  "lat_lon_cm": 1.11,
+  "alt_m": 0.5,
+  "speed_slow": 0.25,
+  "speed_fast": 0.75,
+  "top_speed": 255.0,
+  "vspeed": 0.5,
+  "ts_s": 0.1,
+  "alt_range": [
+   -1000,
+   31767.5
+  ]
+ },
+ "ref_check": {
+  "available": true,
+  "checks": [
+   {
+    "name": "ODID_BasicID_encoded is 25 bytes",
+    "ok": true
+   },
+   {
+    "name": "ODID_BasicID_encoded.ProtoVersion at byte 0 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_BasicID_encoded.MessageType at byte 0 bit 4",
+    "ok": true
+   },
+   {
+    "name": "ODID_BasicID_encoded.UAType at byte 1 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_BasicID_encoded.IDType at byte 1 bit 4",
+    "ok": true
+   },
+   {
+    "name": "ODID_BasicID_encoded.UASID at byte 2 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded is 25 bytes",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.SpeedMult at byte 1 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.EWDirection at byte 1 bit 1",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.HeightType at byte 1 bit 2",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.Status at byte 1 bit 4",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.Direction at byte 2 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.SpeedHorizontal at byte 3 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.SpeedVertical at byte 4 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.Latitude at byte 5 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.Longitude at byte 9 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.AltitudeBaro at byte 13 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.AltitudeGeo at byte 15 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.Height at byte 17 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.HorizAccuracy at byte 19 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.VertAccuracy at byte 19 bit 4",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.SpeedAccuracy at byte 20 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.BaroAccuracy at byte 20 bit 4",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.TimeStamp at byte 21 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_Location_encoded.TSAccuracy at byte 23 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded is 25 bytes",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.OperatorLocationType at byte 1 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.ClassificationType at byte 1 bit 2",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.OperatorLatitude at byte 2 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.OperatorLongitude at byte 6 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.AreaCount at byte 10 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.AreaRadius at byte 12 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.AreaCeiling at byte 13 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.AreaFloor at byte 15 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.ClassEU at byte 17 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.CategoryEU at byte 17 bit 4",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.OperatorAltitudeGeo at byte 18 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_System_encoded.Timestamp at byte 20 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_OperatorID_encoded is 25 bytes",
+    "ok": true
+   },
+   {
+    "name": "ODID_OperatorID_encoded.OperatorIdType at byte 1 bit 0",
+    "ok": true
+   },
+   {
+    "name": "ODID_OperatorID_encoded.OperatorId at byte 2 bit 0",
+    "ok": true
+   },
+   {
+    "name": "constant SPEED_DIV = (0.25, 0.75)",
+    "ok": true
+   },
+   {
+    "name": "constant VSPEED_DIV = 0.5",
+    "ok": true
+   },
+   {
+    "name": "constant LATLON_MULT = 10000000",
+    "ok": true
+   },
+   {
+    "name": "constant ALT_DIV = 0.5",
+    "ok": true
+   },
+   {
+    "name": "constant ALT_ADDER = 1000",
+    "ok": true
+   }
+  ],
+  "passed": 46,
+  "total": 46
+ },
+ "reach": {
+  "Bluetooth 4 legacy advertising (1 Mb/s)": {
+   "range_m": 246,
+   "budget_db": 88.0
+  },
+  "Bluetooth 5 long range (coded, 125 kb/s)": {
+   "range_m": 777,
+   "budget_db": 98.0
+  },
+  "Wi-Fi beacon (1 Mb/s)": {
+   "range_m": 1231,
+   "budget_db": 102.0
+  }
+ },
+ "fspl_1m_db": 40.2,
+ "margin_db": 10.0
+}

@@ -1,0 +1,45 @@
+# ---- Programs you install into tools/ (Appendix I); only the helper scripts are kept ----
+tools/*
+!tools/freecad/
+tools/freecad/*
+!tools/freecad/fc.sh
+!tools/kicad/
+tools/kicad/*
+!tools/kicad/kicad.sh
+!tools/dds/
+tools/dds/*
+!tools/dds/run_agent.sh
+!tools/dds/build_agent.sh
+
+# ---- Your own lab recordings and rebuilt data ----
+labs/*/sitl/myrun*/
+labs/**/flight_log.csv
+labs/**/mission_plot.png
+labs/ch03/cpp/lowpass/build/
+labs/ch03/cpp/lowpass/filtered.csv
+labs/ch03/python/thrust_fit.png
+labs/ch15/fw/build/
+labs/ch16/fw/build/
+labs/ch17/fw/build/
+labs/ch30/build/
+*.FCBak
+images/ch10/
+images/ch19/
+labs/ch10/fea/results/*.FCStd
+labs/ch10/fea/results/ccx/
+labs/ch19/kicad/out/
+labs/ch19/kicad/pm19/*.kicad_prl
+labs/ch19/kicad/pm19/fp-info-cache
+labs/ch29/data/
+labs/ch33/cache/
+
+# ---- Python, editors and operating systems ----
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

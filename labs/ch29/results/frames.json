@@ -1,0 +1,132 @@
+{
+ "sites": {
+  "RD-2 home, New Delhi": {
+   "lat": 28.6129,
+   "lon": 77.2295,
+   "h_ellipsoid": 163.349,
+   "h_msl": 216.0,
+   "geoid_N": -52.651,
+   "ecef": [
+    1238667.629,
+    5465038.659,
+    3036385.385
+   ],
+   "ecef_minus_pyproj_mm": 0.0,
+   "round_trip_mm": 0.0,
+   "utm_zone": "43N",
+   "utm_e": 717987.253,
+   "utm_n": 3167131.197,
+   "utm_scale": 1.000186,
+   "grid_convergence_deg": 1.0681
+  },
+  "IISC, Bangalore": {
+   "lat": 13.021173,
+   "lon": 77.570384,
+   "h_ellipsoid": 843.703,
+   "h_msl": 929.918,
+   "geoid_N": -86.215,
+   "ecef": [
+    1337935.56,
+    6070317.129,
+    1427877.553
+   ],
+   "ecef_minus_pyproj_mm": 0.0,
+   "round_trip_mm": 0.0,
+   "utm_zone": "43N",
+   "utm_e": 778796.893,
+   "utm_n": 1440886.878,
+   "utm_scale": 1.000562,
+   "grid_convergence_deg": 0.5795
+  },
+  "SEYG, Seychelles": {
+   "lat": -4.67873,
+   "lon": 55.530634,
+   "h_ellipsoid": -37.596,
+   "h_msl": 3.67,
+   "geoid_N": -41.266,
+   "ecef": [
+    3597835.752,
+    5240884.237,
+    -516780.85
+   ],
+   "ecef_minus_pyproj_mm": 0.0,
+   "round_trip_mm": 1e-06,
+   "utm_zone": "40S",
+   "utm_e": 337019.814,
+   "utm_n": 9482677.737,
+   "utm_scale": 0.999929,
+   "grid_convergence_deg": 0.1199
+  }
+ },
+ "enu_round_trip_mm": 1.85e-07,
+ "enu_point": {
+  "lat": 28.6156067,
+  "lon": 77.2346124,
+  "h": 223.376,
+  "h_gain_from_curvature": 0.0267
+ },
+ "flat_earth": [
+  {
+   "distance": 100,
+   "direction": "north",
+   "ardupilot": 100.442,
+   "error_m": 0.442,
+   "error_pct": 0.442
+  },
+  {
+   "distance": 100,
+   "direction": "east",
+   "ardupilot": 99.923,
+   "error_m": -0.077,
+   "error_pct": -0.077
+  },
+  {
+   "distance": 1000,
+   "direction": "north",
+   "ardupilot": 1004.415,
+   "error_m": 4.415,
+   "error_pct": 0.442
+  },
+  {
+   "distance": 1000,
+   "direction": "east",
+   "ardupilot": 999.226,
+   "error_m": -0.774,
+   "error_pct": -0.077
+  },
+  {
+   "distance": 10000,
+   "direction": "north",
+   "ardupilot": 10044.095,
+   "error_m": 44.095,
+   "error_pct": 0.441
+  },
+  {
+   "distance": 10000,
+   "direction": "east",
+   "ardupilot": 9992.263,
+   "error_m": -7.737,
+   "error_pct": -0.077
+  },
+  {
+   "distance": 100000,
+   "direction": "north",
+   "ardupilot": 100434.884,
+   "error_m": 434.884,
+   "error_pct": 0.435
+  },
+  {
+   "distance": 100000,
+   "direction": "east",
+   "ardupilot": 99922.951,
+   "error_m": -77.049,
+   "error_pct": -0.077
+  }
+ ],
+ "radii_delhi": {
+  "meridian_M": 6350057.2,
+  "prime_vertical_N": 6383038.7,
+  "ardupilot_R": 6378100
+ },
+ "worst_mm": 1e-06
+}

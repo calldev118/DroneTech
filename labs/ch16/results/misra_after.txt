@@ -1,0 +1,3 @@
+param_store.c:61: misra-c2012-21.15: misra violation (use --rule-texts=<file> to get proper output)
+param_store.c:68: misra-c2012-21.15: misra violation (use --rule-texts=<file> to get proper output)
+param_store.c:77: misra-c2012-21.15: misra violation (use --rule-texts=<file> to get proper output)

@@ -1,0 +1,117 @@
+{
+ "mass": 3.188,
+ "v_stall": 9.2,
+ "hand": {
+  "8": {
+   "z_min": -0.01,
+   "v_min": 7.97,
+   "alpha_max": 28.0,
+   "crashed": true,
+   "z_3s": -0.0
+  },
+  "9": {
+   "z_min": 1.48,
+   "v_min": 8.91,
+   "alpha_max": 12.1,
+   "crashed": false,
+   "z_3s": 4.8
+  },
+  "10": {
+   "z_min": 1.73,
+   "v_min": 9.85,
+   "alpha_max": 8.5,
+   "crashed": false,
+   "z_3s": 5.8
+  },
+  "11": {
+   "z_min": 1.78,
+   "v_min": 10.79,
+   "alpha_max": 6.9,
+   "crashed": false,
+   "z_3s": 6.5
+  },
+  "12": {
+   "z_min": 1.8,
+   "v_min": 11.73,
+   "alpha_max": 5.6,
+   "crashed": false,
+   "z_3s": 7.2
+  },
+  "13": {
+   "z_min": 1.8,
+   "v_min": 12.67,
+   "alpha_max": 4.6,
+   "crashed": false,
+   "z_3s": 7.8
+  }
+ },
+ "hand_need": 10.0,
+ "launchers": {
+  "bungee 3 m rail": {
+   "a_peak_g": 4.67,
+   "a_mean_g": 3.5,
+   "force_peak_N": 146.1,
+   "time_s": 0.375,
+   "energy_J": 328.7
+  },
+  "bungee 5 m rail": {
+   "a_peak_g": 2.9,
+   "a_mean_g": 2.17,
+   "force_peak_N": 90.6,
+   "time_s": 0.624,
+   "energy_J": 339.6
+  },
+  "catapult 3 m rail": {
+   "a_peak_g": 3.5,
+   "a_mean_g": 3.33,
+   "time_s": 0.429
+  },
+  "catapult 1.5 m, 16 m/s": {
+   "a_peak_g": 8.88,
+   "a_mean_g": 8.7,
+   "time_s": 0.188
+  }
+ },
+ "recovery": {
+  "belly, wind 0": {
+   "ground_speed": 11.96,
+   "slide_m": 18.2,
+   "energy_J": 228.0
+  },
+  "belly, wind 4": {
+   "ground_speed": 7.96,
+   "slide_m": 8.1,
+   "energy_J": 101.0
+  },
+  "approach": {
+   "best_glide_deg": 4.1,
+   "path_deg": 4.0,
+   "distance_from_30m": 429.0,
+   "sink_ms": 0.83
+  },
+  "parachute 4 m/s": {
+   "area_m2": 2.13,
+   "diameter_m": 1.65,
+   "fall_s": 30.0,
+   "drift_6ms_m": 180,
+   "impact_J": 25.5,
+   "like_drop_m": 0.82
+  },
+  "parachute 5 m/s": {
+   "area_m2": 1.36,
+   "diameter_m": 1.32,
+   "fall_s": 24.0,
+   "drift_6ms_m": 144,
+   "impact_J": 39.9,
+   "like_drop_m": 1.27
+  },
+  "hook, 3 m": {
+   "a_mean_g": 4.35,
+   "time_s": 0.38
+  },
+  "hook, 6 m": {
+   "a_mean_g": 2.18,
+   "time_s": 0.75
+  }
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "stride": [
+  {
+   "part": "RC link (ExpressLRS)",
+   "threats": {
+    "S": true,
+    "T": true,
+    "R": false,
+    "I": false,
+    "D": true,
+    "E": false
+   },
+   "control": "binding phrase kept private (R161); jamming answered by failsafe (R91, R145)"
+  },
+  {
+   "part": "Telemetry link (MAVLink 2)",
+   "threats": {
+    "S": true,
+    "T": true,
+    "R": true,
+    "I": true,
+    "D": true,
+    "E": false
+   },
+   "control": "signing on, unsigned refused (R161); radio encrypted; logs on board (R147)"
+  },
+  {
+   "part": "Ground station laptop",
+   "threats": {
+    "S": true,
+    "T": true,
+    "R": false,
+    "I": true,
+    "D": false,
+    "E": true
+   },
+   "control": "own user account, disk encryption, signing key kept off the internet (R161)"
+  },
+  {
+   "part": "Companion computer and Wi-Fi",
+   "threats": {
+    "S": true,
+    "T": true,
+    "R": false,
+    "I": true,
+    "D": true,
+    "E": true
+   },
+   "control": "Wi-Fi off in flight, no default passwords, SSH keys only (open: Ch 41)"
+  },
+  {
+   "part": "Firmware update path",
+   "threats": {
+    "S": false,
+    "T": true,
+    "R": false,
+    "I": false,
+    "D": false,
+    "E": true
+   },
+   "control": "signed firmware and secure bootloader (Ch 41); build from a recorded release (R149)"
+  },
+  {
+   "part": "GNSS",
+   "threats": {
+    "S": true,
+    "T": false,
+    "R": false,
+    "I": false,
+    "D": true,
+    "E": false
+   },
+   "control": "two receivers on different bands (R174), alarms and pilot takeover (R179)"
+  },
+  {
+   "part": "Photos and logs",
+   "threats": {
+    "S": false,
+    "T": false,
+    "R": true,
+    "I": true,
+    "D": false,
+    "E": false
+   },
+   "control": "stored on the drone's card, blurred before sharing (R16, R226), DPDP Act (Ch 42)"
+  }
+ ],
+ "attack": {
+  "before": {
+   "TAKE CONTROL": 0,
+   "FORGE MAVLINK": 6000,
+   "WIFI SHELL": 0,
+   "BAD FIRMWARE": 2000,
+   "RC TAKEOVER": 1500,
+   "GNSS DRAG": 80000
+  },
+  "after": {
+   "TAKE CONTROL": 101500,
+   "FORGE MAVLINK": 206000,
+   "WIFI SHELL": Infinity,
+   "BAD FIRMWARE": 502000,
+   "RC TAKEOVER": 101500,
+   "GNSS DRAG": 380000
+  },
+  "cheapest_before": [
+   0,
+   [
+    "be within Wi-Fi range",
+    "default or weak password"
+   ]
+  ],
+  "cheapest_after": [
+   101500,
+   [
+    "ExpressLRS receiver",
+    "know the binding phrase"
+   ]
+  ],
+  "controls": {
+   "link accepts unsigned": "MAVLink signing (R161): steal the key first",
+   "default or weak password": "Wi-Fi off in flight, keys only",
+   "bootloader takes any": "signed firmware: steal the signing key",
+   "know the binding phrase": "phrase never published (R161)",
+   "drag goes unnoticed": "two receivers and alarms (R174, R179)"
+  }
+ },
+ "signing": {
+  "image_bytes": 65642,
+  "offset": 26222,
+  "public_key": "31a6a6e3842fa6c425624acc369a2a86b2ed97db1605fdcc4670cc3ef3d44770",
+  "python_verify": true,
+  "signature": "82f8e528f1654219bbb4bf854b118ea41a57e882c23e6a8174320d24381b28a4cad64241182f4bcb9e13e4e50a8072bc4357cdd8b839c46e273564e9f4e30a0b",
+  "monocypher_signature": "82f8e528f1654219bbb4bf854b118ea41a57e882c23e6a8174320d24381b28a4cad64241182f4bcb9e13e4e50a8072bc4357cdd8b839c46e273564e9f4e30a0b",
+  "identical": true,
+  "t_sign_s": 0.006321184802800417,
+  "t_verify_s": 0.007796960882842541,
+  "cases": {
+   "signed image": "OK",
+   "one bit changed in the code": "BAD verification",
+   "board id changed": "BAD verification",
+   "git hash in the descriptor changed": "OK",
+   "signed with another key": "BAD verification",
+   "older firmware, signed with the same key": "OK",
+   "signature removed (length 0)": "BAD signature length 0"
+  }
+ }
+}

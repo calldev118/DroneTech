@@ -1,0 +1,96 @@
+{
+ "scenes": [
+  "S2C_43REQ_20250302_0_L2A",
+  "S2C_43REQ_20250521_0_L2A"
+ ],
+ "pixel_m": 10.0,
+ "2025-03-02": {
+  "valid_pct": 100.0,
+  "water_pct": 0.0,
+  "dense_ha": 790.6,
+  "sparse_ha": 463.5,
+  "bare_ha": 345.9,
+  "median": 0.486,
+  "p10": 0.158,
+  "p90": 0.919,
+  "negative_pct": {
+   "blue": {
+    "as_stored": 0.0,
+    "with_offset": 98.27
+   },
+   "green": {
+    "as_stored": 0.0,
+    "with_offset": 85.72
+   },
+   "red": {
+    "as_stored": 0.0,
+    "with_offset": 75.69
+   },
+   "nir": {
+    "as_stored": 0.0,
+    "with_offset": 0.56
+   }
+  },
+  "with_offset": {
+   "median": 1.539,
+   "outside_pm1_pct": 75.1,
+   "err_median_where_valid": 0.346
+  }
+ },
+ "2025-05-21": {
+  "valid_pct": 100.0,
+  "water_pct": 0.0,
+  "dense_ha": 804.7,
+  "sparse_ha": 214.2,
+  "bare_ha": 581.0,
+  "median": 0.509,
+  "p10": 0.068,
+  "p90": 0.878,
+  "negative_pct": {
+   "blue": {
+    "as_stored": 0.0,
+    "with_offset": 96.64
+   },
+   "green": {
+    "as_stored": 0.0,
+    "with_offset": 73.54
+   },
+   "red": {
+    "as_stored": 0.0,
+    "with_offset": 56.84
+   },
+   "nir": {
+    "as_stored": 0.0,
+    "with_offset": 1.46
+   }
+  },
+  "with_offset": {
+   "median": 1.349,
+   "outside_pm1_pct": 56.3,
+   "err_median_where_valid": 0.146
+  }
+ },
+ "change": {
+  "dropped_03_pct": 40.5,
+  "rose_03_pct": 40.3,
+  "dropped_ha": 647.5,
+  "area_ha": 1600.0
+ },
+ "mixed": {
+  "10 m": 23.0,
+  "20 m": 41.5,
+  "60 m": 80.6
+ },
+ "calibration": {
+  "crop": {
+   "red": 0.05,
+   "nir": 0.4,
+   "ndvi": 0.7778
+  },
+  "same_cut_30": 0.0,
+  "bands_differ": 0.011,
+  "haze_added": -0.0278,
+  "soil_ndvi": 0.2,
+  "soil_haze": 0.0075
+ }
+}

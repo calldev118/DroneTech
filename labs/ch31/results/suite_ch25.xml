@@ -1,0 +1,36 @@
+<testsuite name="rd2-sitl" tests="15" failures="2">
+  <testcase classname="R11" name="prearm" time="6.6">
+  </testcase>
+  <testcase classname="R17, R32, R34" name="mission" time="26.1">
+    <failure message="baseline mission: no failsafe, speed &lt;= 12.5 m/s, lean &lt;= 30 deg, descent &lt;= 1.5 m/s, lands at home">{"upload": "MAV_MISSION_ACCEPTED", "landed": true, "flight_s": 198.4, "max_speed": 10.1, "max_lean": 20.0, "max_descent": 1.6, "touchdown_from_home_m": 0.05, "alarms": []}</failure>
+  </testcase>
+  <testcase classname="R32" name="pilot_descent" time="10.8">
+    <failure message="AltHold, throttle stick fully down: descent &lt;= 1.5 m/s">{"max_descent": 2.54, "from_m": 40.0, "to_m": 10.0, "still": "ALT_HOLD"}</failure>
+  </testcase>
+  <testcase classname="R103" name="imu_dead" time="12.9">
+  </testcase>
+  <testcase classname="R103" name="imu_wrong" time="12.9">
+  </testcase>
+  <testcase classname="R128, R180" name="gnss_loss" time="13.1">
+  </testcase>
+  <testcase classname="R179" name="gps_glitch" time="15.9">
+  </testcase>
+  <testcase classname="R179" name="gps_jam" time="13.6">
+  </testcase>
+  <testcase classname="R116, R140" name="motor_quad" time="9.6">
+    <skipped message="expected failure: three rotors cannot balance roll, pitch and yaw (Ch 20, 24)"/>
+  </testcase>
+  <testcase classname="R140" name="motor_hexa" time="10.0">
+    <skipped message="expected failure: PNPNPN keeps zero authority after a failure (Lab 24.3)"/>
+  </testcase>
+  <testcase classname="R140" name="motor_x8" time="16.0">
+  </testcase>
+  <testcase classname="R8" name="rc_loss" time="16.3">
+  </testcase>
+  <testcase classname="R13, R146" name="fence" time="17.3">
+  </testcase>
+  <testcase classname="R62, R73" name="battery" time="0.0">
+  </testcase>
+  <testcase classname="R5, R35" name="wind" time="0.0">
+  </testcase>
+</testsuite>

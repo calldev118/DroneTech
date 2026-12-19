@@ -1,0 +1,64 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What moves through the electrolyte when a lithium cell discharges, and what goes through the wires?",Lithium ions (Li+) cross the electrolyte from the graphite anode to the cathode; the electrons go round through the wires and the load.,DroneTech::ch12
+What are the five layers of a lithium-ion cell?,"Aluminium foil with the cathode coating, the separator, the anode coating (graphite) on copper foil, all soaked in electrolyte.",DroneTech::ch12
+Why is 'LiPo' a package rather than a chemistry?,"It names a pouch cell with a gel electrolyte; inside is usually LCO or NMC on graphite, the same family as phone and cylindrical cells.",DroneTech::ch12
+Why does a damaged LiPo swell?,"Gas forms inside (from overcharge, over-discharge, heat, damage or age) and the soft pouch stretches; a steel-can cell holds the pressure until its vent opens.",DroneTech::ch12
+"Full, nominal and storage voltage of a LiPo cell?","Full 4.20 V, nominal 3.7 V, storage 3.80–3.85 V (about 55 %); stop at about 3.3–3.5 V under load.",DroneTech::ch12
+What is LiHV?,"High-voltage LCO cells charged to 4.35 V: 5–10 % more energy, a shorter life if kept full, and they need a LiHV charger setting.",DroneTech::ch12
+"Why is LFP rare on aircraft, and why is it hard to gauge?","About 3.2 V and 110–160 Wh/kg: heavy. Its resting voltage is almost flat (about 2 mV per 1 % of charge), so voltage says little about charge.",DroneTech::ch12
+"Typical cell specific energy: LiPo, 21700 Li-ion, LFP?",LiPo about 150–200 Wh/kg (RD-2's pack 142 with wrap and leads); 21700 Li-ion 230–270; LFP 110–160.,DroneTech::ch12
+"Why compare packs in Wh, not mAh?","Energy = nominal voltage × capacity. A 3S 6,000 mAh pack holds 66.6 Wh, a 4S 5,000 mAh pack 74 Wh.",DroneTech::ch12
+What is a C-rate?,"Current relative to capacity: I = C × Q. For 5,000 mAh, 1C = 5 A (one hour), 10C = 50 A (six minutes).",DroneTech::ch12
+"What does a '50C' label promise on a 5,000 mAh pack, and what happens if you take it?","250 A. Each 5 mΩ cell would sag to about 2.6 V and the pack would make 1.25 kW of heat, warming 145 °C per minute.",DroneTech::ch12
+What sets a pack's honest current rating?,Its internal resistance: the voltage limit (OCV − 3.5 V)/R per cell and the heat limit I²R against the pack's heat capacity and cooling.,DroneTech::ch12
+RD-2's honest continuous rating?,"About 36 A (7C) for ever in the downwash, 39 A for 10 min, 71 A for 3 min, 68 A by voltage; it needs 34 A for seconds and 12.6 A in hover.",DroneTech::ch12
+What is the equivalent circuit model of a cell?,"OCV(SoC) in series with R0 (instant) and a parallel R1C1 (slow, τ = R1C1); both resistances rise in the cold and near empty.",DroneTech::ch12
+The model's LiPo cell values?,"R0 4.0 mΩ, R1 1.0 mΩ, τ 15 s, 5 Ah; RD-2's 4S pack 16 mΩ instant, 20 mΩ after a few seconds.",DroneTech::ch12
+Step response of the cell model?,"v(t) = OCV − I R0 − I R1 (1 − e^(−t/τ)): an instant drop, then a slow one with time constant τ.",DroneTech::ch12
+RD-2's sag at a 34 A punch from 60 %?,0.545 V at once (16 mΩ); 0.641 V after 10 s; 0.748 V after 30 s (part of it is the 283 mAh used).,DroneTech::ch12
+Why must a resistance be quoted with a time?,The R1C1 part builds up over seconds: RD-2's pack is 16 mΩ at 1 ms and appears 22 mΩ after 30 s.,DroneTech::ch12
+How was ecm.py checked?,Against PyBaMM's own Thevenin model on a flight-like profile: both reach 3.3 V at 34.53 min and agree within microvolts away from load steps.,DroneTech::ch12
+Specific energy vs specific power?,"Wh/kg decides how long you fly; W/kg how hard you can climb and punch. Thick electrode coatings give energy, thin ones power.",DroneTech::ch12
+LG M50 vs Molicel P45B?,"M50: 268 Wh/kg, 1.5C (7.3 A) max, an energy cell. P45B: 231 Wh/kg, 45 A max, a power cell.",DroneTech::ch12
+What happens to an energy cell at high current?,It sags more and stops before it is empty: the M50 at 2C gives 84 % of its slow-rate energy (PyBaMM).,DroneTech::ch12
+Why do long-range drones use Li-ion and racers LiPo?,At gentle C-rates Li-ion's 50–80 % more energy per kg becomes flight time; racers need 30C bursts that only power cells deliver.,DroneTech::ch12
+Pack formulas for sSpP?,"V = s Vc, Q = p Qc, E = s p Ec, R = (s/p) Rc.",DroneTech::ch12
+Why does the weakest cell decide in a series pack?,"Every series cell carries the same current; the one with least capacity or most resistance empties (or overcharges) first, hidden by the pack average.",DroneTech::ch12
+RD-2 with one tired cell: what happens at R14's 3.5 V?,The tired cell is already at 3.09 V under load; it passed 3.5 V 1.2 min earlier; flown on to 3.3 V average it would reach 2.36 V.,DroneTech::ch12
+What does a balance lead do?,"It brings a thin wire from every junction between series cells to the charger, which can measure and bleed each cell.",DroneTech::ch12
+Passive vs active balancing?,"Passive bleeds the highest cells through resistors (a few hundred mA, as heat); active moves charge from high cells to low ones with a converter.",DroneTech::ch12
+Charging without balancing: what happens to a tired cell?,The charger stops at 16.8 V total; the tired cell is pushed to 4.24 V (101 %) while the others stop at 98 %.,DroneTech::ch12
+Why CC then CV?,At 4.20 V under charge current the cell's own OCV is lower by I·R; holding 4.20 V lets the rest in without the cell ever passing 4.20 V.,DroneTech::ch12
+When does CV end?,When the current has tapered to about C/10 to C/20 (the M50 datasheet: 50 mA).,DroneTech::ch12
+How long does RD-2's pack take to charge at 1C from 20 %?,"50 min: 46.5 min CC plus 3.5 min CV; 2C takes 27.1 min, not 25, because the CV phase grows.",DroneTech::ch12
+What happens if a charger skips CV?,"RD-2's cells reach 4.63 V and 114 % of their charge in ten minutes: lithium plating, gas and heat.",DroneTech::ch12
+Why does tripling the M50's charge current save only 45 %?,"Only the CC phase shrinks; the CV phase, set by resistance and the speed of the chemistry, grows to take its place.",DroneTech::ch12
+Rules for charging lithium packs?,"Balance charger, right chemistry and cell count, at most 1C, on a tile in a LiPo bag, attended, never below 0 °C, never puffed or hot packs.",DroneTech::ch12
+Why not charge below 0 °C?,Lithium plates on the anode as metal instead of slotting into the graphite; it costs capacity and can grow through the separator.,DroneTech::ch12
+What is storage charge and why?,"3.80–3.85 V per cell (about 55 %): a full cell ages several times faster, especially when warm.",DroneTech::ch12
+What causes calendar ageing?,"Growth of the SEI film on the anode, fastest when the cell is full and warm: it locks up lithium (capacity) and thickens the ion path (resistance).",DroneTech::ch12
+"BU-702: capacity after a year at 25 °C, stored at 40 % vs full?","96 % vs 80 %; at 40 °C, 85 % vs 65 %; full at 60 °C loses 40 % in three months.",DroneTech::ch12
+What causes cycle ageing?,"Particles swell and crack as lithium moves in and out, exposing fresh surface for SEI; high currents, heat, full charges and deep discharges speed it up.",DroneTech::ch12
+Molicel P45B cycle life?,At least 80 % after 500 cycles at 4.5 A; 75 % at 10 A; 70 % at 20 A.,DroneTech::ch12
+How does an end-of-life RD-2 pack fly?,"80 % capacity and 1.5 × resistance: 19.0 instead of 24.1 min to 3.3 V, and 90 mV more sag per cell at a punch.",DroneTech::ch12
+Do lithium batteries have a memory effect?,No: that was nickel–cadmium. Running lithium cells flat stresses them; below about 3.0 V per cell damages them.,DroneTech::ch12
+How much does the resistance rise in the cold?,"About twice at 0 °C and four times at −20 °C (Arrhenius, Ea about 18.8 kJ/mol in the model).",DroneTech::ch12
+RD-2 on a 5 °C morning with a cold pack?,R14's 3.5 V fires at 21.6 min instead of 23.4; a pack kept warm until take-off gets back about 40 % of that.,DroneTech::ch12
+Why does a phone die at a hill station with 40 % left?,"The cold raises its resistance; a burst of current sags the voltage below the cut-off. Warm again, the charge is usable.",DroneTech::ch12
+What does a BMS do?,"Measures every cell, current and temperature; protects (voltage, current, temperature); balances; estimates charge and health; communicates.",DroneTech::ch12
+Why must an aircraft BMS not disconnect the battery in flight?,"Cutting the power makes the aircraft fall; it warns, and leaves the decision to the autopilot and pilot.",DroneTech::ch12
+What do smart batteries add?,"A BMS in the case: balancing, cycle and fault logs, a fuel gauge; many self-discharge to storage after about 10 days; some heat themselves in the cold.",DroneTech::ch12
+Four ways to estimate state of charge?,A raw voltage; B load-compensated voltage (v + i·R_est); C coulomb counting; D fusion of B and C.,DroneTech::ch12
+What fools each SoC estimator?,"A: sag and cold. B: a wrong R_est (cold, age). C: a wrong starting charge, capacity or current scale. D: least of all.",DroneTech::ch12
+Why does ArduPilot need BATT_ARM_VOLT?,Its mAh count assumes a full pack at every boot; a half-charged pack would read 100 % and be 50 % wrong all flight.,DroneTech::ch12
+RD-2's battery failsafes (R62)?,Return at 20 % and land at 10 % of the measured capacity by mAh; sag-compensated backups 14.9 V and 14.6 V; arm only above 16.3 V.,DroneTech::ch12
+How long does RD-2 hover to 20 % left?,"19.9 min on the model (new pack, 25 °C), against 19.1 min from the 80 %-of-label rule: the label hides about 5 %.",DroneTech::ch12
+Why doesn't a bigger battery always fly longer?,"Hover power grows as mass^1.5: time peaks when the battery weighs twice the rest of the drone; thrust margin, mass and airline limits run out long before.",DroneTech::ch12
+Doubling RD-2's pack from 5 to 10 Ah?,"+7.1 min (38 %) for 520 g, and it breaks R1 (2.0 kg) and R12 (100 Wh); 6.5 Ah (21.6 min) is the largest within limits.",DroneTech::ch12
+RD-3's best battery (R65)?,"Three 4S1P Molicel P45B packs, 194 Wh, 924 g: 127.9 min against 97.7 min on the 4S 10 Ah LiPo, each pack under 100 Wh.",DroneTech::ch12
+What happens in thermal runaway?,"Heat breaks down the SEI, melts the separator (internal short), the cathode releases oxygen and the electrolyte burns; the heat spreads to neighbouring cells.",DroneTech::ch12
+What did the 787 battery fix assume?,"That a cell would fail again: insulation between cells, a stainless-steel enclosure and a vent duct overboard, so the failure stays contained.",DroneTech::ch12
+Airline rules for lithium batteries?,"Spares in the cabin only, terminals protected; ≤ 100 Wh free; 100–160 Wh with airline approval, at most two spares; > 160 Wh not on passenger aircraft.",DroneTech::ch12
+How do you retire a drone pack?,"Discharge it slowly on the charger to its lowest setting in a safe place, tape the connectors, and hand it to a registered collector (Battery Waste Management Rules, 2022).",DroneTech::ch12

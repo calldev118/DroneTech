@@ -1,0 +1,133 @@
+Excerpts from the Gazette of India (text extracted with pdftotext -layout). Fetched 2026-12-17.
+
+=== G.S.R. 45(E), 28 January 2005 (2.4-2.4835 GHz), copy hosted at e2e.ti.com ===
+               Ministry of Communications and Information Technology
+                      (Wireless Planning and Coordination Wing)
+                                       NOTIFICATION
+                             New Delhi, the 28th January, 2005
+       G.S.R. 45 (E).- In exercise of the powers conferred by sections 4 and 7 of the Indian
+Telegraph Act, 1885 (13 of 1885) and sections 4 and 10 of the Indian Wireless Telegraphy
+Act, 1933 (17 of 1933) and in supersession of the Indoor Use of low power Equipment in the
+frequency band 2.4 GHz to 2.4835 GHz (Exemption from Licensing Requirement) Rules,
+2004, except as respects things done or omitted to be done before such supersession, the
+Central Government hereby makes the following rules, namely:-
+1.     Short title and commencement.- (1) These rules may be called the Use of low
+power Equipment in the frequency band 2.4 GHz to 2.4835 GHz (Exemption from Licensing
+Requirement) Rules, 2005.
+[...]
+3.      Use of wireless equipment in the band 2.4 GHz to 2.4835 GHz.- Notwithstanding
+anything contained in any law for the time being in force, no licence shall be required by any
+person to establish, maintain, work, possess or deal in any wireless equipment, on non-
+interference, non-protection and shared (non-exclusive) basis, in the frequency band 2.4
+GHz to 2.4835 GHz with the transmitter power, Effective Radiated Power and height of
+antenna as specified in the Table below, namely :-
+                                           TABLE
+              Maximum out power of     Maximum Effective       Height of Antenna
+                     transmitter        Radiated Power
+                         (1)                  (2)                       (3)
+              1 W (30 dBm) in Spread     4 W (36 dBm)        Within 5 metres above
+              of 10 MHz or higher                            the roof top of existing
+                                                               authorized building
+                                            -2-
+6.     Equipment.- (1) The wireless equipment shall be type approved and designed and
+constructed in such a manner that the bandwidth of emission and other parameters shall
+conform to the limits specified in the Table referred to in rule 3.
+(2) The application for obtaining equipment type approval shall be made to the Central
+
+=== G.S.R. 853(E), 10 December 2021 (865-868 MHz), copy at thc.nic.in ===
+                                  (Wireless Planning and Coordination Wing)
+                                                 NOTIFICATION
+                                        New Delhi, the 10th December 2021
+        G.S.R. 853(E).—In exercise of the powers conferred by sections 4 and 7 of the Indian Telegraph
+Act, 1885 (13 of 1885) and sections 4 and 10 of the Indian Wireless Telegraphy Act, 1933 (17 of 1933),
+and in supersession of the Use of low power equipment in the frequency band 865-867 MHz for (RFID)
+Radio Frequency Identification Devices (Exemption from Licensing Requirement) Rules, 2005, the Central
+Government hereby makes the following rules, namely: —
+1.     Short title, commencement and application. — (1) These rules may be called the Use of Low
+Power Equipment in the Frequency Band 865-868 MHz for Short Range Devices (Exemption from
+Licence) Rules, 2021.
+(2) They shall come into force on the date of their publication in the Official Gazette.
+[...]
+Tables-I to IV below, namely: —
+[भाग II—खण्ड 3(i)]                           भारत का रािपत्र : असाधारण                                              7
+                                                      Table-I
+                                      Non-Specific Short Range Devices
+S.No.    Frequency    Transmit/   Radiated Additional          Other                             usage *EN No.
+         range     in power limit          parameters          restrictions
+         MHz                               (channeling and/ or
+                                           channel access and
+                                           occupation rules)
+  (1)         (2)                    (3)                         (4)                 (5)                     (6)
+                                                                              #
+  1      865-868         25 mW e.r.p.                 Duty cycle limit : FHSS;      Maximum EN                     300
+                                                      1%                 occupied bandwidth ≤ 220
+                                                                         50 kHz for 58 or
+                                                                         more hop channels
+# The duty cycle applies to the entire transmission (not to each hop channel)
+*EN: is a number and acronym used for Harmonized European Standard as produced by European
+Telecommunications Standards Institute (ETSI).
+Note: For the purpose of this Table, Non-Specific Short Range Devices primarily include devices for
+Telemetry, Telecommand, Alarms and Data in general and other similar applications.
+                                                     Table-II
+                            Tracking, Tracing and Data Acquisition Devices
+S.No. Frequency   Transmit/      Additional parameters (channeling and/ Other         *EN No.
+      range    in Radiated power or channel access and occupation rules) usage
+      MHz         limit                                                  restrictions
+ (1)         (2)              (3)                                 (4)                            (5)          (6)
+  1     865-868       500 mW e.r.p.          Adaptive Power Control (APC) required     ≤ 200 kHz        EN 300
+                                             and the following Duty Cycle                               220
+                                             restrictions:
+                                             Duty cycle ≤ 10% for network access
+                                             points;
+                                             ≤ 2.5% otherwise
+    *EN: is a number and acronym used for Harmonized European Standard as produced by European
+Telecommunications Standards Institute (ETSI).
+Note: For the purpose of this Table, Tracking, Tracing and Data Acquisition Devices also include devices
+for Emergency detection of buried victims and valuable items such as detecting avalanche victims; Person
+detection and collision avoidance; Meter reading; Sensors (water, gas, electricity, meteorology, pollution,
+etc.) and actuators (controlling devices such as street or traffic lights, etc.); Data acquisition; Wireless
+Industrial Applications (WIA) to be used in industrial environments including monitoring and worker
+communications, wireless sensors and actuators.
+                                                     Table-III
+                                    Wideband Data Transmission Systems
+S.No.    Frequency    Transmit/ Radiated power Additional parameters Other usage *EN No.
+         range     in limit                    (channelling and/ or restrictions
+         MHz                                   channel access and
+                                               occupation rules)
+  (1)         (2)                      (3)                              (4)                (5)               (6)
+  1      865-868         25 mW e.r.p.                     Duty cycle ≤ 10% for     > 600 kHz ≤         EN          304
+                                                          network access points;   1 MHz               220
+8                         THE GAZETTE OF INDIA : EXTRAORDINARY                         [PART II—SEC. 3(i)]
+
+                                                       ≤ 2.8% otherwise
+
+
+                                                Table-IV
+                             Radio Frequency Identification Applications
+S.No.     Frequency    Transmit/      Additional        Other usage restrictions                 *EN
+          range     in Radiated power parameters                                                 No.
+          MHz          limit          (channelling and/
+                                      or channel access
+                                      and    occupation
+                                      rules)
+    (1)       (2)             (3)                (4)                         (5)                    (6)
+    1     865-868      2 W e.r.p.^       ≤ 200 kHz            The      maximum    period    of EN 302
+                                                              continuous          interrogator 208
+                                                              transmission on a channel shall
+                                                              not exceed 4s and the period
+                                                              between             consecutive
+                                                              transmissions of an interrogator
+                                                              on the same channel shall be at
+                                                              least 100ms in order to ensure
+                                                              most efficient use of available
+                                                              channels for the general benefit
+                                                              of all users
+^ Interrogator transmissions at 2 W e.r.p. are only permitted within the four channels centred at 865.7
+MHz, 866.3 MHz, 866.9 MHz and 867.5 MHz; each with a maximum bandwidth of 200 kHz. RFID tags
+respond at a very low power level (-20 dBm e.r.p.) in a frequency range around the RFID interrogator
+channels.
+[...]
+5.       Equipment type approval. — (1) The wireless equipment shall be designed and constructed in
+such a manner that the bandwidth of emission and other parameters shall conform to the limits specified in
+rule 3 and such equipment shall be type approved. The application for obtaining equipment type approval
+shall be made to the Central Government in the format given in Annexure.

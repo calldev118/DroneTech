@@ -1,0 +1,5 @@
+# Lab 11.1: your own LM2596 module, one row per load. Lines starting with # are ignored.
+# Measure Vin and Iin at the module's input and Vout and Iout at its output, with the meters
+# as close to the module as you can; vpp_mV is the output ripple peak to peak from an
+# oscilloscope (leave it empty if you have none). Save your copy as my_measurements.csv.
+vin_V,iin_A,vout_V,iout_A,vpp_mV

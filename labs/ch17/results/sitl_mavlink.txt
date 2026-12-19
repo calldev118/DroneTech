@@ -1,0 +1,24 @@
+ArduCopter SITL (tools/sitl, Copter-4.7.3), raw MAVLink on TCP 5760
+
+before any request: 307 bytes in 5 s = 61 B/s (1 % of a 57,600 baud radio), 7 frames; CRC ok 7, bad 0, not in table 0, MAVLink 1 0, other bytes 160
+    HEARTBEAT                     1.4 /s       29 B/s
+  a HEARTBEAT as sent: FD 09 00 00 00 01 01 00 00 00 00 00 00 00 02 03 59 01 03 82 C2
+
+after REQUEST_DATA_STREAM all at 4 Hz: 34037 bytes in 10 s = 3404 B/s (59 % of a 57,600 baud radio), 986 frames; CRC ok 986, bad 0, not in table 0, MAVLink 1 0, other bytes 0
+    RAW_IMU                       3.9 /s      160 B/s
+    AHRS                          3.8 /s      152 B/s
+    AHRS2                         3.8 /s      115 B/s
+    ATTITUDE                      3.8 /s      152 B/s
+    GLOBAL_POSITION_INT           3.8 /s      151 B/s
+    VFR_HUD                       3.8 /s      112 B/s
+    SYS_STATUS                    3.8 /s      163 B/s
+    POWER_STATUS                  3.8 /s       53 B/s
+    MEMINFO                       3.8 /s       72 B/s
+    NAV_CONTROLLER_OUTPUT         3.8 /s      102 B/s
+    MISSION_CURRENT               3.8 /s       65 B/s
+    SERVO_OUTPUT_RAW              3.8 /s       91 B/s
+    RC_CHANNELS                   3.8 /s      205 B/s
+    SCALED_IMU2                   3.8 /s      137 B/s
+  a HEARTBEAT as sent: FD 09 00 00 3E 01 01 00 00 00 00 00 00 00 02 03 51 03 03 FC 14
+
+The 'other bytes' before the request are ArduCopter's boot messages, printed as plain text on the same port before MAVLink starts.

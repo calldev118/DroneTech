@@ -1,0 +1,2063 @@
+{
+ "nominal": {
+  "case": "nominal",
+  "tree": [
+   253.3,
+   "SUCCESS"
+  ],
+  "captured": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "events": [],
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "metres_in_school": 0.0,
+  "closest_to_school_m": 9.8,
+  "landed_from_home_m": 0.0,
+  "left_at_landing_mah": 7620,
+  "flight_s": 211.0,
+  "autopilot_texts": [],
+  "plans": [
+   [
+    58.9,
+    "go to P1",
+    [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      180.0,
+      0.0
+     ]
+    ]
+   ],
+   [
+    85.3,
+    "go to P2",
+    [
+     [
+      180.1,
+      -0.0
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    108.8,
+    "go to P3",
+    [
+     [
+      29.9,
+      30.1
+     ],
+     [
+      8.9,
+      115.4
+     ],
+     [
+      8.0,
+      200.0
+     ],
+     [
+      60.0,
+      280.0
+     ]
+    ]
+   ],
+   [
+    149.9,
+    "go to P4",
+    [
+     [
+      60.1,
+      280.1
+     ],
+     [
+      170.0,
+      320.0
+     ]
+    ]
+   ],
+   [
+    169.8,
+    "return home",
+    [
+     [
+      170.1,
+      320.0
+     ],
+     [
+      112.0,
+      120.0
+     ],
+     [
+      104.6,
+      108.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  "trace": [
+   [
+    41.55,
+    "autopilot lets us fly?",
+    "SUCCESS"
+   ],
+   [
+    41.55,
+    "energy short?",
+    "FAILURE"
+   ],
+   [
+    41.55,
+    "return early",
+    "FAILURE"
+   ],
+   [
+    41.55,
+    "take off 30 m",
+    "RUNNING"
+   ],
+   [
+    41.55,
+    "job",
+    "RUNNING"
+   ],
+   [
+    41.55,
+    "job or return",
+    "RUNNING"
+   ],
+   [
+    41.55,
+    "RD-2 inspection",
+    "RUNNING"
+   ],
+   [
+    58.85,
+    "take off 30 m",
+    "SUCCESS"
+   ],
+   [
+    58.85,
+    "go to P1",
+    "RUNNING"
+   ],
+   [
+    80.1,
+    "go to P1",
+    "SUCCESS"
+   ],
+   [
+    80.1,
+    "capture P1",
+    "RUNNING"
+   ],
+   [
+    85.3,
+    "capture P1",
+    "SUCCESS"
+   ],
+   [
+    85.3,
+    "go to P2",
+    "RUNNING"
+   ],
+   [
+    103.75,
+    "go to P2",
+    "SUCCESS"
+   ],
+   [
+    103.75,
+    "capture P2",
+    "RUNNING"
+   ],
+   [
+    108.8,
+    "capture P2",
+    "SUCCESS"
+   ],
+   [
+    108.8,
+    "go to P3",
+    "RUNNING"
+   ],
+   [
+    144.65,
+    "go to P3",
+    "SUCCESS"
+   ],
+   [
+    144.65,
+    "capture P3",
+    "RUNNING"
+   ],
+   [
+    149.9,
+    "capture P3",
+    "SUCCESS"
+   ],
+   [
+    149.9,
+    "go to P4",
+    "RUNNING"
+   ],
+   [
+    164.75,
+    "go to P4",
+    "SUCCESS"
+   ],
+   [
+    164.75,
+    "capture P4",
+    "RUNNING"
+   ],
+   [
+    169.8,
+    "capture P4",
+    "SUCCESS"
+   ],
+   [
+    169.8,
+    "return home",
+    "RUNNING"
+   ],
+   [
+    215.65,
+    "return home",
+    "SUCCESS"
+   ],
+   [
+    215.65,
+    "land",
+    "RUNNING"
+   ],
+   [
+    253.3,
+    "land",
+    "SUCCESS"
+   ],
+   [
+    253.3,
+    "job",
+    "SUCCESS"
+   ],
+   [
+    253.3,
+    "job or return",
+    "SUCCESS"
+   ],
+   [
+    253.3,
+    "RD-2 inspection",
+    "SUCCESS"
+   ]
+  ],
+  "need_log": [
+   [
+    42.9,
+    1830,
+    8400
+   ],
+   [
+    48.2,
+    2307,
+    8386
+   ],
+   [
+    53.7,
+    2439,
+    8366
+   ],
+   [
+    59.3,
+    2473,
+    8346
+   ],
+   [
+    64.8,
+    2483,
+    8325
+   ],
+   [
+    70.8,
+    2469,
+    8302
+   ],
+   [
+    76.6,
+    2452,
+    8282
+   ],
+   [
+    82.4,
+    2478,
+    8259
+   ],
+   [
+    88.1,
+    2457,
+    8239
+   ],
+   [
+    93.7,
+    2432,
+    8218
+   ],
+   [
+    99.2,
+    2409,
+    8197
+   ],
+   [
+    105.4,
+    2392,
+    8173
+   ],
+   [
+    111.1,
+    2372,
+    8152
+   ],
+   [
+    117.1,
+    2348,
+    8129
+   ],
+   [
+    122.6,
+    2334,
+    8108
+   ],
+   [
+    128.3,
+    2309,
+    8085
+   ],
+   [
+    134.1,
+    2296,
+    8064
+   ],
+   [
+    139.8,
+    2273,
+    8041
+   ],
+   [
+    145.4,
+    2254,
+    8021
+   ],
+   [
+    151.1,
+    2233,
+    8000
+   ],
+   [
+    156.7,
+    2214,
+    7979
+   ],
+   [
+    162.5,
+    2185,
+    7956
+   ],
+   [
+    167.8,
+    2179,
+    7935
+   ],
+   [
+    173.4,
+    2153,
+    7914
+   ],
+   [
+    178.9,
+    2128,
+    7893
+   ],
+   [
+    184.3,
+    2102,
+    7872
+   ],
+   [
+    189.7,
+    2076,
+    7853
+   ],
+   [
+    195.1,
+    2059,
+    7832
+   ],
+   [
+    200.8,
+    2049,
+    7809
+   ],
+   [
+    206.2,
+    2024,
+    7788
+   ],
+   [
+    211.7,
+    1998,
+    7769
+   ],
+   [
+    216.9,
+    1982,
+    7748
+   ],
+   [
+    222.7,
+    1982,
+    7728
+   ],
+   [
+    228.7,
+    1981,
+    7704
+   ],
+   [
+    234.7,
+    1981,
+    7683
+   ],
+   [
+    240.0,
+    1980,
+    7662
+   ],
+   [
+    245.1,
+    1980,
+    7643
+   ],
+   [
+    250.1,
+    1980,
+    7624
+   ]
+  ]
+ },
+ "fc_rtl": {
+  "case": "fc_rtl",
+  "tree": [
+   169.1,
+   "FAILURE"
+  ],
+  "captured": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "events": [
+   [
+    108.8,
+    "fault: capacity estimate now 2150 mAh, 1910 left"
+   ],
+   [
+    169.1,
+    "tree yields: the autopilot has taken over"
+   ]
+  ],
+  "modes": [
+   "GUIDED",
+   "RTL"
+  ],
+  "metres_in_school": 77.4,
+  "closest_to_school_m": 0.0,
+  "landed_from_home_m": 0.0,
+  "left_at_landing_mah": 1364,
+  "flight_s": 213.0,
+  "autopilot_texts": [
+   "Battery 1 is low 16.14V used 470 mAh",
+   "Battery Failsafe",
+   "PreArm: Battery 1 low capacity failsafe",
+   "PreArm: Battery failsafe"
+  ],
+  "plans": [
+   [
+    58.7,
+    "go to P1",
+    [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      180.0,
+      0.0
+     ]
+    ]
+   ],
+   [
+    85.1,
+    "go to P2",
+    [
+     [
+      180.1,
+      -0.0
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    108.6,
+    "go to P3",
+    [
+     [
+      29.9,
+      30.1
+     ],
+     [
+      8.9,
+      115.4
+     ],
+     [
+      8.0,
+      200.0
+     ],
+     [
+      60.0,
+      280.0
+     ]
+    ]
+   ],
+   [
+    149.5,
+    "go to P4",
+    [
+     [
+      60.1,
+      280.1
+     ],
+     [
+      170.0,
+      320.0
+     ]
+    ]
+   ]
+  ],
+  "trace": [
+   [
+    41.48,
+    "autopilot lets us fly?",
+    "SUCCESS"
+   ],
+   [
+    41.48,
+    "energy short?",
+    "FAILURE"
+   ],
+   [
+    41.48,
+    "return early",
+    "FAILURE"
+   ],
+   [
+    41.48,
+    "take off 30 m",
+    "RUNNING"
+   ],
+   [
+    41.48,
+    "job",
+    "RUNNING"
+   ],
+   [
+    41.48,
+    "job or return",
+    "RUNNING"
+   ],
+   [
+    41.48,
+    "RD-2 inspection",
+    "RUNNING"
+   ],
+   [
+    58.73,
+    "take off 30 m",
+    "SUCCESS"
+   ],
+   [
+    58.73,
+    "go to P1",
+    "RUNNING"
+   ],
+   [
+    79.98,
+    "go to P1",
+    "SUCCESS"
+   ],
+   [
+    79.98,
+    "capture P1",
+    "RUNNING"
+   ],
+   [
+    85.13,
+    "capture P1",
+    "SUCCESS"
+   ],
+   [
+    85.13,
+    "go to P2",
+    "RUNNING"
+   ],
+   [
+    103.63,
+    "go to P2",
+    "SUCCESS"
+   ],
+   [
+    103.63,
+    "capture P2",
+    "RUNNING"
+   ],
+   [
+    108.63,
+    "capture P2",
+    "SUCCESS"
+   ],
+   [
+    108.63,
+    "go to P3",
+    "RUNNING"
+   ],
+   [
+    144.43,
+    "go to P3",
+    "SUCCESS"
+   ],
+   [
+    144.43,
+    "capture P3",
+    "RUNNING"
+   ],
+   [
+    149.53,
+    "capture P3",
+    "SUCCESS"
+   ],
+   [
+    149.53,
+    "go to P4",
+    "RUNNING"
+   ],
+   [
+    164.48,
+    "go to P4",
+    "SUCCESS"
+   ],
+   [
+    164.48,
+    "capture P4",
+    "RUNNING"
+   ],
+   [
+    169.08,
+    "autopilot lets us fly?",
+    "FAILURE"
+   ],
+   [
+    169.08,
+    "RD-2 inspection",
+    "FAILURE"
+   ]
+  ],
+  "need_log": []
+ },
+ "fc_smartrtl": {
+  "case": "fc_smartrtl",
+  "tree": [
+   169.1,
+   "FAILURE"
+  ],
+  "captured": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "events": [
+   [
+    109.0,
+    "fault: capacity estimate now 2150 mAh, 1910 left"
+   ],
+   [
+    169.1,
+    "tree yields: the autopilot has taken over"
+   ]
+  ],
+  "modes": [
+   "GUIDED",
+   "SMART_RTL"
+  ],
+  "metres_in_school": 0.0,
+  "closest_to_school_m": 9.1,
+  "landed_from_home_m": 0.0,
+  "left_at_landing_mah": 1220,
+  "flight_s": 250.9,
+  "autopilot_texts": [
+   "Battery 1 is low 16.14V used 470 mAh",
+   "Battery Failsafe",
+   "PreArm: Battery 1 below minimum arming voltage",
+   "PreArm: Battery failsafe"
+  ],
+  "plans": [
+   [
+    58.7,
+    "go to P1",
+    [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      180.0,
+      0.0
+     ]
+    ]
+   ],
+   [
+    85.2,
+    "go to P2",
+    [
+     [
+      180.1,
+      -0.0
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    108.8,
+    "go to P3",
+    [
+     [
+      29.9,
+      30.1
+     ],
+     [
+      8.9,
+      115.4
+     ],
+     [
+      8.0,
+      200.0
+     ],
+     [
+      60.0,
+      280.0
+     ]
+    ]
+   ],
+   [
+    150.0,
+    "go to P4",
+    [
+     [
+      60.1,
+      280.0
+     ],
+     [
+      170.0,
+      320.0
+     ]
+    ]
+   ]
+  ],
+  "trace": [
+   [
+    41.58,
+    "autopilot lets us fly?",
+    "SUCCESS"
+   ],
+   [
+    41.58,
+    "energy short?",
+    "FAILURE"
+   ],
+   [
+    41.58,
+    "return early",
+    "FAILURE"
+   ],
+   [
+    41.58,
+    "take off 30 m",
+    "RUNNING"
+   ],
+   [
+    41.58,
+    "job",
+    "RUNNING"
+   ],
+   [
+    41.58,
+    "job or return",
+    "RUNNING"
+   ],
+   [
+    41.58,
+    "RD-2 inspection",
+    "RUNNING"
+   ],
+   [
+    58.68,
+    "take off 30 m",
+    "SUCCESS"
+   ],
+   [
+    58.68,
+    "go to P1",
+    "RUNNING"
+   ],
+   [
+    80.03,
+    "go to P1",
+    "SUCCESS"
+   ],
+   [
+    80.03,
+    "capture P1",
+    "RUNNING"
+   ],
+   [
+    85.18,
+    "capture P1",
+    "SUCCESS"
+   ],
+   [
+    85.18,
+    "go to P2",
+    "RUNNING"
+   ],
+   [
+    103.68,
+    "go to P2",
+    "SUCCESS"
+   ],
+   [
+    103.68,
+    "capture P2",
+    "RUNNING"
+   ],
+   [
+    108.83,
+    "capture P2",
+    "SUCCESS"
+   ],
+   [
+    108.83,
+    "go to P3",
+    "RUNNING"
+   ],
+   [
+    144.83,
+    "go to P3",
+    "SUCCESS"
+   ],
+   [
+    144.83,
+    "capture P3",
+    "RUNNING"
+   ],
+   [
+    150.03,
+    "capture P3",
+    "SUCCESS"
+   ],
+   [
+    150.03,
+    "go to P4",
+    "RUNNING"
+   ],
+   [
+    164.88,
+    "go to P4",
+    "SUCCESS"
+   ],
+   [
+    164.88,
+    "capture P4",
+    "RUNNING"
+   ],
+   [
+    169.08,
+    "autopilot lets us fly?",
+    "FAILURE"
+   ],
+   [
+    169.08,
+    "RD-2 inspection",
+    "FAILURE"
+   ]
+  ],
+  "need_log": []
+ },
+ "bt_energy": {
+  "case": "bt_energy",
+  "tree": [
+   156.2,
+   "SUCCESS"
+  ],
+  "captured": [
+   "P1",
+   "P2"
+  ],
+  "events": [
+   [
+    109.0,
+    "fault: capacity estimate now 2150 mAh, 1910 left"
+   ],
+   [
+    109.2,
+    "energy short: need 2374, have 1908"
+   ]
+  ],
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "metres_in_school": 0.0,
+  "closest_to_school_m": 88.6,
+  "landed_from_home_m": 0.0,
+  "left_at_landing_mah": 1742,
+  "flight_s": 113.9,
+  "autopilot_texts": [],
+  "plans": [
+   [
+    58.7,
+    "go to P1",
+    [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      180.0,
+      0.0
+     ]
+    ]
+   ],
+   [
+    85.2,
+    "go to P2",
+    [
+     [
+      180.1,
+      -0.0
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    108.7,
+    "go to P3",
+    [
+     [
+      29.9,
+      30.1
+     ],
+     [
+      8.9,
+      115.4
+     ],
+     [
+      8.0,
+      200.0
+     ],
+     [
+      60.0,
+      280.0
+     ]
+    ]
+   ],
+   [
+    109.2,
+    "return home early",
+    [
+     [
+      29.9,
+      30.1
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  "trace": [
+   [
+    41.53,
+    "autopilot lets us fly?",
+    "SUCCESS"
+   ],
+   [
+    41.53,
+    "energy short?",
+    "FAILURE"
+   ],
+   [
+    41.53,
+    "return early",
+    "FAILURE"
+   ],
+   [
+    41.53,
+    "take off 30 m",
+    "RUNNING"
+   ],
+   [
+    41.53,
+    "job",
+    "RUNNING"
+   ],
+   [
+    41.53,
+    "job or return",
+    "RUNNING"
+   ],
+   [
+    41.53,
+    "RD-2 inspection",
+    "RUNNING"
+   ],
+   [
+    58.68,
+    "take off 30 m",
+    "SUCCESS"
+   ],
+   [
+    58.68,
+    "go to P1",
+    "RUNNING"
+   ],
+   [
+    79.93,
+    "go to P1",
+    "SUCCESS"
+   ],
+   [
+    79.93,
+    "capture P1",
+    "RUNNING"
+   ],
+   [
+    85.18,
+    "capture P1",
+    "SUCCESS"
+   ],
+   [
+    85.18,
+    "go to P2",
+    "RUNNING"
+   ],
+   [
+    103.68,
+    "go to P2",
+    "SUCCESS"
+   ],
+   [
+    103.68,
+    "capture P2",
+    "RUNNING"
+   ],
+   [
+    108.73,
+    "capture P2",
+    "SUCCESS"
+   ],
+   [
+    108.73,
+    "go to P3",
+    "RUNNING"
+   ],
+   [
+    109.18,
+    "energy short?",
+    "SUCCESS"
+   ],
+   [
+    109.18,
+    "return home early",
+    "RUNNING"
+   ],
+   [
+    109.18,
+    "return early",
+    "RUNNING"
+   ],
+   [
+    118.23,
+    "return home early",
+    "SUCCESS"
+   ],
+   [
+    118.23,
+    "land",
+    "RUNNING"
+   ],
+   [
+    156.23,
+    "land",
+    "SUCCESS"
+   ],
+   [
+    156.23,
+    "return early",
+    "SUCCESS"
+   ],
+   [
+    156.23,
+    "job or return",
+    "SUCCESS"
+   ],
+   [
+    156.23,
+    "RD-2 inspection",
+    "SUCCESS"
+   ]
+  ],
+  "need_log": [
+   [
+    42.7,
+    1830,
+    8400
+   ],
+   [
+    48.7,
+    2338,
+    8385
+   ],
+   [
+    54.5,
+    2450,
+    8364
+   ],
+   [
+    60.3,
+    2479,
+    8342
+   ],
+   [
+    66.2,
+    2481,
+    8319
+   ],
+   [
+    71.9,
+    2467,
+    8299
+   ],
+   [
+    77.5,
+    2450,
+    8279
+   ],
+   [
+    83.3,
+    2479,
+    8256
+   ],
+   [
+    88.9,
+    2454,
+    8235
+   ],
+   [
+    94.6,
+    2430,
+    8213
+   ],
+   [
+    100.3,
+    2402,
+    8192
+   ],
+   [
+    106.0,
+    2392,
+    8171
+   ]
+  ]
+ },
+ "replan": {
+  "case": "replan",
+  "tree": [
+   265.1,
+   "SUCCESS"
+  ],
+  "captured": [
+   "P1",
+   "P2",
+   "P3",
+   "P4"
+  ],
+  "events": [
+   [
+    88.6,
+    "crane reported across the P1-P2 leg"
+   ],
+   [
+    88.6,
+    "go to P2: zones changed, replanned"
+   ]
+  ],
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "metres_in_school": 0.0,
+  "closest_to_school_m": 9.8,
+  "landed_from_home_m": 0.0,
+  "left_at_landing_mah": 7573,
+  "flight_s": 223.0,
+  "autopilot_texts": [],
+  "plans": [
+   [
+    58.9,
+    "go to P1",
+    [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      180.0,
+      0.0
+     ]
+    ]
+   ],
+   [
+    85.3,
+    "go to P2",
+    [
+     [
+      180.1,
+      -0.0
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    88.6,
+    "go to P2",
+    [
+     [
+      169.5,
+      2.1
+     ],
+     [
+      141.1,
+      34.6
+     ],
+     [
+      130.0,
+      42.0
+     ],
+     [
+      85.4,
+      41.1
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    119.9,
+    "go to P3",
+    [
+     [
+      29.9,
+      30.0
+     ],
+     [
+      8.9,
+      115.4
+     ],
+     [
+      8.0,
+      200.0
+     ],
+     [
+      60.0,
+      280.0
+     ]
+    ]
+   ],
+   [
+    161.5,
+    "go to P4",
+    [
+     [
+      60.1,
+      280.1
+     ],
+     [
+      170.0,
+      320.0
+     ]
+    ]
+   ],
+   [
+    181.4,
+    "return home",
+    [
+     [
+      170.1,
+      320.0
+     ],
+     [
+      112.0,
+      120.0
+     ],
+     [
+      104.6,
+      108.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  "trace": [
+   [
+    41.6,
+    "autopilot lets us fly?",
+    "SUCCESS"
+   ],
+   [
+    41.6,
+    "energy short?",
+    "FAILURE"
+   ],
+   [
+    41.6,
+    "return early",
+    "FAILURE"
+   ],
+   [
+    41.6,
+    "take off 30 m",
+    "RUNNING"
+   ],
+   [
+    41.6,
+    "job",
+    "RUNNING"
+   ],
+   [
+    41.6,
+    "job or return",
+    "RUNNING"
+   ],
+   [
+    41.6,
+    "RD-2 inspection",
+    "RUNNING"
+   ],
+   [
+    58.85,
+    "take off 30 m",
+    "SUCCESS"
+   ],
+   [
+    58.85,
+    "go to P1",
+    "RUNNING"
+   ],
+   [
+    80.1,
+    "go to P1",
+    "SUCCESS"
+   ],
+   [
+    80.1,
+    "capture P1",
+    "RUNNING"
+   ],
+   [
+    85.3,
+    "capture P1",
+    "SUCCESS"
+   ],
+   [
+    85.3,
+    "go to P2",
+    "RUNNING"
+   ],
+   [
+    114.6,
+    "go to P2",
+    "SUCCESS"
+   ],
+   [
+    114.6,
+    "capture P2",
+    "RUNNING"
+   ],
+   [
+    119.9,
+    "capture P2",
+    "SUCCESS"
+   ],
+   [
+    119.9,
+    "go to P3",
+    "RUNNING"
+   ],
+   [
+    156.2,
+    "go to P3",
+    "SUCCESS"
+   ],
+   [
+    156.2,
+    "capture P3",
+    "RUNNING"
+   ],
+   [
+    161.5,
+    "capture P3",
+    "SUCCESS"
+   ],
+   [
+    161.5,
+    "go to P4",
+    "RUNNING"
+   ],
+   [
+    176.3,
+    "go to P4",
+    "SUCCESS"
+   ],
+   [
+    176.3,
+    "capture P4",
+    "RUNNING"
+   ],
+   [
+    181.4,
+    "capture P4",
+    "SUCCESS"
+   ],
+   [
+    181.4,
+    "return home",
+    "RUNNING"
+   ],
+   [
+    227.25,
+    "return home",
+    "SUCCESS"
+   ],
+   [
+    227.25,
+    "land",
+    "RUNNING"
+   ],
+   [
+    265.05,
+    "land",
+    "SUCCESS"
+   ],
+   [
+    265.05,
+    "job",
+    "SUCCESS"
+   ],
+   [
+    265.05,
+    "job or return",
+    "SUCCESS"
+   ],
+   [
+    265.05,
+    "RD-2 inspection",
+    "SUCCESS"
+   ]
+  ],
+  "need_log": [
+   [
+    42.9,
+    1830,
+    8400
+   ],
+   [
+    48.7,
+    2346,
+    8385
+   ],
+   [
+    54.4,
+    2454,
+    8364
+   ],
+   [
+    59.8,
+    2480,
+    8344
+   ],
+   [
+    65.1,
+    2486,
+    8325
+   ],
+   [
+    70.8,
+    2472,
+    8303
+   ],
+   [
+    76.3,
+    2455,
+    8282
+   ],
+   [
+    82.1,
+    2473,
+    8261
+   ],
+   [
+    87.6,
+    2458,
+    8241
+   ],
+   [
+    93.1,
+    2448,
+    8219
+   ],
+   [
+    98.6,
+    2444,
+    8198
+   ],
+   [
+    104.1,
+    2429,
+    8177
+   ],
+   [
+    109.9,
+    2419,
+    8154
+   ],
+   [
+    115.6,
+    2403,
+    8133
+   ],
+   [
+    121.0,
+    2383,
+    8113
+   ],
+   [
+    127.1,
+    2362,
+    8089
+   ],
+   [
+    132.4,
+    2342,
+    8069
+   ],
+   [
+    137.9,
+    2323,
+    8047
+   ],
+   [
+    143.3,
+    2301,
+    8027
+   ],
+   [
+    149.1,
+    2284,
+    8005
+   ],
+   [
+    154.4,
+    2259,
+    7984
+   ],
+   [
+    160.2,
+    2255,
+    7962
+   ],
+   [
+    165.6,
+    2227,
+    7942
+   ],
+   [
+    171.7,
+    2198,
+    7918
+   ],
+   [
+    177.1,
+    2179,
+    7899
+   ],
+   [
+    182.6,
+    2160,
+    7878
+   ],
+   [
+    188.3,
+    2139,
+    7855
+   ],
+   [
+    193.7,
+    2113,
+    7836
+   ],
+   [
+    199.2,
+    2087,
+    7813
+   ],
+   [
+    205.1,
+    2061,
+    7792
+   ],
+   [
+    210.6,
+    2054,
+    7771
+   ],
+   [
+    216.2,
+    2032,
+    7750
+   ],
+   [
+    221.8,
+    2004,
+    7727
+   ],
+   [
+    227.3,
+    1983,
+    7706
+   ],
+   [
+    233.0,
+    1982,
+    7686
+   ],
+   [
+    238.7,
+    1982,
+    7665
+   ],
+   [
+    244.2,
+    1982,
+    7644
+   ],
+   [
+    250.2,
+    1981,
+    7620
+   ],
+   [
+    255.6,
+    1980,
+    7601
+   ],
+   [
+    261.1,
+    1980,
+    7580
+   ]
+  ],
+  "closest_to_crane_m": 9.9,
+  "crane_reported_at_from_crane_m": 39.8
+ },
+ "bt_energy_noresend": {
+  "case": "bt_energy_noresend",
+  "tree": [
+   169.8,
+   "FAILURE"
+  ],
+  "captured": [
+   "P1",
+   "P2"
+  ],
+  "events": [
+   [
+    109.1,
+    "fault: capacity estimate now 2150 mAh, 1910 left"
+   ],
+   [
+    110.1,
+    "energy short: need 2373, have 1906"
+   ],
+   [
+    169.8,
+    "tree yields: the autopilot has taken over"
+   ]
+  ],
+  "modes": [
+   "GUIDED",
+   "RTL"
+  ],
+  "metres_in_school": 0.0,
+  "closest_to_school_m": 84.8,
+  "landed_from_home_m": 0.0,
+  "left_at_landing_mah": 1482,
+  "flight_s": 183.0,
+  "autopilot_texts": [
+   "Battery 1 is low 16.14V used 470 mAh",
+   "Battery Failsafe",
+   "PreArm: Battery 1 low capacity failsafe",
+   "PreArm: Battery failsafe"
+  ],
+  "plans": [
+   [
+    58.7,
+    "go to P1",
+    [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      180.0,
+      0.0
+     ]
+    ]
+   ],
+   [
+    85.3,
+    "go to P2",
+    [
+     [
+      180.1,
+      -0.0
+     ],
+     [
+      30.0,
+      30.0
+     ]
+    ]
+   ],
+   [
+    108.9,
+    "go to P3",
+    [
+     [
+      29.9,
+      30.1
+     ],
+     [
+      8.9,
+      115.4
+     ],
+     [
+      8.0,
+      200.0
+     ],
+     [
+      60.0,
+      280.0
+     ]
+    ]
+   ],
+   [
+    110.1,
+    "return home early",
+    [
+     [
+      29.8,
+      30.8
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   ]
+  ],
+  "trace": [
+   [
+    41.55,
+    "autopilot lets us fly?",
+    "SUCCESS"
+   ],
+   [
+    41.55,
+    "energy short?",
+    "FAILURE"
+   ],
+   [
+    41.55,
+    "return early",
+    "FAILURE"
+   ],
+   [
+    41.55,
+    "take off 30 m",
+    "RUNNING"
+   ],
+   [
+    41.55,
+    "job",
+    "RUNNING"
+   ],
+   [
+    41.55,
+    "job or return",
+    "RUNNING"
+   ],
+   [
+    41.55,
+    "RD-2 inspection",
+    "RUNNING"
+   ],
+   [
+    58.7,
+    "take off 30 m",
+    "SUCCESS"
+   ],
+   [
+    58.7,
+    "go to P1",
+    "RUNNING"
+   ],
+   [
+    80.1,
+    "go to P1",
+    "SUCCESS"
+   ],
+   [
+    80.1,
+    "capture P1",
+    "RUNNING"
+   ],
+   [
+    85.25,
+    "capture P1",
+    "SUCCESS"
+   ],
+   [
+    85.25,
+    "go to P2",
+    "RUNNING"
+   ],
+   [
+    103.8,
+    "go to P2",
+    "SUCCESS"
+   ],
+   [
+    103.8,
+    "capture P2",
+    "RUNNING"
+   ],
+   [
+    108.85,
+    "capture P2",
+    "SUCCESS"
+   ],
+   [
+    108.85,
+    "go to P3",
+    "RUNNING"
+   ],
+   [
+    110.05,
+    "energy short?",
+    "SUCCESS"
+   ],
+   [
+    110.05,
+    "return home early",
+    "RUNNING"
+   ],
+   [
+    110.05,
+    "return early",
+    "RUNNING"
+   ],
+   [
+    169.75,
+    "autopilot lets us fly?",
+    "FAILURE"
+   ],
+   [
+    169.75,
+    "RD-2 inspection",
+    "FAILURE"
+   ]
+  ],
+  "need_log": [
+   [
+    42.9,
+    1830,
+    8400
+   ],
+   [
+    48.4,
+    2341,
+    8387
+   ],
+   [
+    54.0,
+    2456,
+    8366
+   ],
+   [
+    59.8,
+    2484,
+    8344
+   ],
+   [
+    65.4,
+    2488,
+    8323
+   ],
+   [
+    70.8,
+    2474,
+    8303
+   ],
+   [
+    76.6,
+    2455,
+    8282
+   ],
+   [
+    82.5,
+    2482,
+    8260
+   ],
+   [
+    88.1,
+    2456,
+    8239
+   ],
+   [
+    93.8,
+    2431,
+    8216
+   ],
+   [
+    99.6,
+    2406,
+    8196
+   ],
+   [
+    105.4,
+    2392,
+    8173
+   ]
+  ]
+ },
+ "world": {
+  "points": {
+   "P1": [
+    180.0,
+    0.0
+   ],
+   "P2": [
+    30.0,
+    30.0
+   ],
+   "P3": [
+    60.0,
+    280.0
+   ],
+   "P4": [
+    170.0,
+    320.0
+   ]
+  },
+  "school": [
+   [
+    20,
+    120
+   ],
+   [
+    100,
+    120
+   ],
+   [
+    100,
+    200
+   ],
+   [
+    20,
+    200
+   ]
+  ],
+  "crane": [
+   [
+    90,
+    -10
+   ],
+   [
+    130,
+    -10
+   ],
+   [
+    130,
+    30
+   ],
+   [
+    90,
+    30
+   ]
+  ],
+  "r_zone": 10.0,
+  "above_low_mah": 230.0,
+  "margin_mah": 150.0
+ }
+}

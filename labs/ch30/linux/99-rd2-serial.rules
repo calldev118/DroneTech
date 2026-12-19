@@ -1,0 +1,5 @@
+# Section 30.3: a fixed name for the flight controller's USB port, whatever order the
+# devices appear in at boot: /dev/rd2-fc. NOT INSTALLED here. Find the numbers with
+#   udevadm info -a /dev/ttyACM0 | grep -E "idVendor|idProduct|serial"
+# and copy this file to /etc/udev/rules.d/. The values below are examples (ASSUMED).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5741", SYMLINK+="rd2-fc"

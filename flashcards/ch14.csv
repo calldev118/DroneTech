@@ -1,0 +1,71 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is the mass spiral?,"A bigger battery needs more thrust, so bigger motors, props and frame, which add mass and power, which need more battery again. Usually it converges; past a limit it runs away.",DroneTech::ch14
+Write the mass-spiral equation.,"m = (m_fix + P_av t/e) / (F − p t/e): fixed masses m_fix, fraction F left after structure and propulsion, power per kg p, usable Wh per kg of pack e.",DroneTech::ch14
+When does the mass spiral run away?,"When p t/e reaches F: t_max = F e / p. It depends only on the battery fraction available, the pack's usable energy per kg and the power per kg of drone.",DroneTech::ch14
+RD-2's runaway endurance on LiPo and on Li-ion?,About 40 min on LiPo (e 118.5 Wh/kg) and 53 min on Li-ion (157.5 Wh/kg) for a design of RD-2's kind that scales with the battery.,DroneTech::ch14
+"Within R1's 2.0 kg, how long can RD-2's kind hover?","LiPo 20.9 min, Li-ion 27.8 min (new design scaled); 22.5 and 29.9 min on RD-2's fixed frame with only the battery changed.",DroneTech::ch14
+What are the six mass groups?,"Structure, propulsion, battery, avionics, wiring, payload. Payload, avionics and wiring are 'fixed' when sizing starts.",DroneTech::ch14
+RD-2 v3's mass budget?,"1,897.6 g: structure 344.6, propulsion 372, battery 641 (two 4S1P P45B + parallel lead), avionics 150, wiring 90, payload 300; 102 g under R1.",DroneTech::ch14
+Typical battery fractions?,"Mavic 3 Classic 37.5 %, 5-inch FPV about 29 %, RD-2 29–34 %, Agras T50 23 % empty and 13 % with 40 kg; Ingenuity 15 %.",DroneTech::ch14
+Why is the spiral a feedback loop?,"Each kg of drone calls for β = p t/(e F) kg more; m = m0/(1 − β), like an amplifier with positive feedback that grows without bound as the loop gain reaches 1.",DroneTech::ch14
+Where does R35's T/W of 1.68 come from?,"8 m/s wind needs 6.5° lean, so thrust = W/cos 6.5°; keeping 40 % reserve on every motor means that is at most 60 % of full thrust: 1/(0.6 cos 6.5°) = 1.68.",DroneTech::ch14
+Why does a drone need T/W above 1 even to hover in place?,"To climb, to lean into wind and to control attitude: a motor already at full throttle cannot speed up to correct a tilt.",DroneTech::ch14
+Rule-of-thumb T/W by class?,"Camera/survey about 2; heavy-lift and agricultural 1.6–2 at maximum mass; FPV freestyle 5 or more, racing 10 or more.",DroneTech::ch14
+What is RD-2's 'worst moment' for thrust?,"20 % left (the return point), 1,000 m and 40 °C (R4), an old pack with 1.5 × the resistance: T/W 1.70–1.73 on Li-ion, 1.93–1.95 on LiPo.",DroneTech::ch14
+Why does the T/W fall as the pack drains?,"Its voltage falls and its resistance rises; with the 40 A cap the available power is 40 A × the bus voltage, so less voltage means less thrust.",DroneTech::ch14
+Why is RD-2 on Li-ion not cleared for Leh?,"At 3,500 m (0.768 kg/m³) and 20 % left its T/W is 1.52, below 1.68. It is short of voltage, not current: removing the cap does not help. Fly the LiPo there.",DroneTech::ch14
+In which order are propulsion parts sized?,"Propeller, then motor, then ESC, then battery; then check the whole and go round again (the battery changes the mass).",DroneTech::ch14
+What is disk loading?,"Weight per unit of rotor disk area, W/(nA), in N/m². RD-2 v3: 91.8 N/m². Ideal hover power goes as its square root.",DroneTech::ch14
+Ideal hover power of n rotors?,P_ideal = n (W/n)^(3/2) / √(2ρA). RD-2 v3 at sea level: 113.9 W.,DroneTech::ch14
+RD-2's hover power chain on Li-ion?,113.9 W ideal ÷ FM 0.694 = 164.1 W shaft; ÷ motor+ESC+wiring 0.791 = 207.4 W; + 10.3 W avionics and camera = 217.9 W.,DroneTech::ch14
+Why does RD-2 keep 10-inch propellers?,"The largest with a safe tip gap at 0.318 m spacing (64 mm). 11 in gives 30.5 min but 39 mm and needs new arm, camera-view and heat checks; 12 in leaves 13 mm.",DroneTech::ch14
+Is KV780 still right on Li-ion?,Yes: the lowest KV that reaches the 40 A cap at 20 % left (T/W 1.80). Above it the cap sets the thrust; higher KV only adds current.,DroneTech::ch14
+Why does KV stop mattering above 780 for RD-2?,"With the 40 A battery-current cap the full-throttle power is 40 A × bus voltage, whatever the KV; any motor that can draw 40 A gives the same thrust.",DroneTech::ch14
+How is RD-2's ESC checked?,"Each motor draws 13.3 A at the cap with a full Li-ion pack, 14.3 A uncapped at half charge; a 30 A ESC gives more than twice that for hot days.",DroneTech::ch14
+LiPo versus high-power 21700 Li-ion?,"LiPo: very low resistance, high peak power. Li-ion: about 230 Wh/kg per cell vs 140 for RD-2's pack, but more sag and a voltage that falls further.",DroneTech::ch14
+Molicel P45B key numbers?,"21700 cell, 4.5 Ah rated (about 4.2 Ah at 7.5 A), 45 A continuous, about 70 g, maximum DC resistance 13.8 mΩ.",DroneTech::ch14
+Why two 4S1P packs instead of one 4S2P?,"4S2P would be 129.6 Wh, over R12's 100 Wh per pack; two 64.8 Wh packs are each allowed on airliners and are joined on the drone.",DroneTech::ch14
+Why did RD-2 move from LiPo to Li-ion?,"Only the two 4S1P P45B packs meet R1, R3 at end of life (22.0 min), R12 and R35 (1.73); every LiPo option fails R3 with an old pack.",DroneTech::ch14
+RD-2 v3's hover times?,"27.8 min new, 22.0 end of life, 25.8 at 1,000 m and 40 °C, 27.3 at 5 °C, 23.0 at Leh (to 20 % left, camera on).",DroneTech::ch14
+Costs of the Li-ion choice?,"121 g heavier, less T/W reserve, not cleared for Leh, new failsafe voltages, cells must be spot-welded (never soldered).",DroneTech::ch14
+Flight-time formula?,"t = 60 (1 − r) C V̄ / P minutes: reserve r, capacity C in Ah, V̄ the real average terminal voltage over the used part, P the battery power.",DroneTech::ch14
+Why is the label voltage wrong for flight time?,"It is the average over a full gentle discharge; a drone uses the top 80 %, where voltage is higher, at a heavy current that sags it. On RD-2's Li-ion the label is 2.5 % optimistic.",DroneTech::ch14
+Why does each extra Ah add less flight time?,"It adds mass; hover power rises as m^1.5, so each step of battery buys less time. LiPo 4→5 Ah adds 2.4 min, 12→13 Ah only 0.5.",DroneTech::ch14
+Why does a survey take less power than a hover?,"In forward flight the rotors meet fresh air, so they need less induced velocity for the same thrust (Ch 8): 10–12 % less at 5–10 m/s.",DroneTech::ch14
+RD-2's 20-minute survey mission result?,"LiPo: 60.8 Wh, lands with 21 % (just above RTL). Li-ion pair: 66.8 Wh, lands with 49 %.",DroneTech::ch14
+How should you treat an online drone calculator?,"Use it to shortlist parts; before trusting it, feed it a design you have measured and check it reproduces your numbers.",DroneTech::ch14
+What moved RD-2's hover estimate most?,"Models changed it by about a minute; conditions (camera, pack age, heat) by four; the battery choice by nine.",DroneTech::ch14
+What is a tornado chart?,"One-at-a-time sensitivity: each input moved by a plausible amount, bars sorted by length, showing which inputs most affect the result.",DroneTech::ch14
+What matters most for RD-2's hover time?,"Mass (±10 % → 24.3–32.3 min), then reserve, capacity, propeller FM and motor efficiency; avionics power hardly matters.",DroneTech::ch14
+"What is v_h, and why is it the least power per newton?","The ideal induced velocity √(DL/2ρ). An ideal rotor's power is T v_h, so P/T = v_h; no real rotor does better.",DroneTech::ch14
+How do you compare drones' efficiency from specs?,"FM·η = v_h / (P/W), with P = pack energy / hover time. RD-2 0.52, Agras T50 0.53, Mavic 3 Classic 0.34, FPV and Ingenuity about 0.25.",DroneTech::ch14
+What does a thrust stand measure?,"Thrust, torque, rpm, voltage, current and temperature, plus the air's pressure and temperature; from these, C_T, C_P, FM, efficiency and thermal constants.",DroneTech::ch14
+Define C_T and C_P.,"C_T = T/(ρ n² D⁴), C_P = 2πQ/(ρ n² D⁵), with n in rev/s; nearly constant, so one reading predicts any speed and air density.",DroneTech::ch14
+FM from the coefficients?,FM = √(2/π) C_T^(3/2) / C_P.,DroneTech::ch14
+Why must a thrust stand's propeller blow away from it?,"Blowing onto the stand or bench measures blockage and ground effect, not free-air thrust; leave at least one diameter free behind.",DroneTech::ch14
+Lab 14.1's simulated finding for RD-2?,"Propeller 2.5 % weaker, 2 % hungrier than UIUC: 231.2 W, 26.2 min, T/W 1.66 at the worst moment; remedy: return at 30 % (1.69), not a 45 A cap.",DroneTech::ch14
+Why fit the two-node thermal model rather than one exponential?,The windings heat faster than the bell and stator; a single time constant averages them and overestimates the time to a limit by about a fifth.,DroneTech::ch14
+Why was R69 tightened?,"Ch 13 set 60 s climbs from the cap current at half charge (12.6 A); a full pack gives 13.3 A per motor, reaching 100 °C in about 40 s: bursts now ≤ 30 s.",DroneTech::ch14
+RD-2 v3's current path?,"Two packs → parallel lead → PM02 V3 (V, I, 5.2 V) → PDB star point → four 18 AWG ESC leads and a fused 22 AWG lead to BEC 2.",DroneTech::ch14
+PM02 V3 key numbers?,"2S–12S; PCB 60 A continuous, 100 A < 60 s; sensing to 120 A; leads 30 A/60 A burst; BATT_VOLT_MULT 18.182, BATT_AMP_PERVLT 36.364.",DroneTech::ch14
+Resolution or calibration in a power module?,"Calibration: one ADC count is 29 mA, but a 3 % scale error moves the 20 % return point by 2.5 points. Calibrate against a clamp meter.",DroneTech::ch14
+Why must Li-ion failsafe voltages differ from LiPo's?,"At 20 % left a LiPo rests at about 3.73 V/cell, a P45B-type Li-ion at 3.48: with LiPo thresholds a Li-ion drone would return at about half charge.",DroneTech::ch14
+RD-2's Li-ion failsafe settings?,"BATT_CAPACITY 8,400; LOW_MAH 1,680; CRT_MAH 840; LOW_VOLT 13.9 V; CRT_VOLT 13.2 V; ARM_VOLT 16.4 V; FS_VOLTSRC 1.",DroneTech::ch14
+How do parallel packs share current?,"Each gives I_k = (E_k − V)/R_k into a common bus (Millman's theorem); the lower-resistance pack gives more, drains faster, its EMF falls, so they balance.",DroneTech::ch14
+When is joining parallel packs dangerous?,When their voltages differ: ΔV / R_loop. RD-2's 88 mΩ loop: 0.2 V → 2.3 A; full against storage (1.4 V) → 16 A and a spark. Join within 0.05 V per cell.,DroneTech::ch14
+Does BEC 2's TPS54202 meet R18?,"At 1.5 A, 0.74 W in the chip: 88 °C on TI's evaluation board (57.2 °C/W), 133 °C on the JEDEC board (118.6 °C/W). At 2 A it fails even on good copper.",DroneTech::ch14
+What does a fuse protect?,"The wire behind it, from overheating and fire; not the appliance. A house's MCB is rated for its circuit's wire.",DroneTech::ch14
+Adiabatic check for a fuse and a wire?,"The wire survives a short if I²t ≤ k² S² (k = 115 for PVC, S in mm²): 22 AWG tolerates about 1,400 A²s; a 3 A fast fuse melts at about 1.5 A²s.",DroneTech::ch14
+Why no fuse in a drone's main battery path?,"A main fuse must never open in flight (≥ 60 A for RD-2), so it would open only on a dead short, when the drone is falling anyway; it is also a joint that can fail.",DroneTech::ch14
+What is a smoke stopper?,"A fuse or bulb in series with the pack for the first power-up after wiring work, so a short blows the fuse or lights the bulb instead of destroying a board.",DroneTech::ch14
+Why no disconnecting BMS on a drone's flight pack?,"A cut-off in the air is a crash. Protection is the flight controller's failsafes, the pilot and a balance charger.",DroneTech::ch14
+Three harness rules?,"Run every supply with its return, twisted; give every signal its own ground; bring every return to one star point (the PDB).",DroneTech::ch14
+Why did RD-2's GNSS mast grow to 115 mm?,"Compass error from a twisted pair goes as I/d². At 40 A instead of 34, keeping 3° needs 139 √(40/34) = 151 mm from the power-module leads.",DroneTech::ch14
+Corners of a trapezoid's spectrum?,"f1 = 1/(π D T): flat below; −20 dB/decade to f2 = 1/(π t_r), set by the rise time; −40 dB/decade above. 24 kHz, D 0.56, 20 ns: 13.6 kHz and 15.9 MHz.",DroneTech::ch14
+How strong is a GNSS signal at the antenna?,"About −130 dBm, 71 nV in 50 Ω (−23 dBµV), 19 dB below the thermal noise in 2 MHz; recovered by correlation.",DroneTech::ch14
+Why does a tether use hundreds of volts?,"For a fixed fraction lost, the copper needed falls as 1/V². RD-2 at 100 m, 220 W, 5 % drop: 106 kg of copper at 16 V, 170 g at 400 V.",DroneTech::ch14
+Petrol's usable electricity per kg?,"12.9 kWh/kg of fuel × about 0.2 (engine) × 0.7 (generator) ≈ 1.8 kWh/kg, before the engine's own mass: why hybrids fly for hours.",DroneTech::ch14
+Could RD-3 cruise on sunlight?,"0.5 m² × 70 % × 22 % × 900 W/m² × 85 % = 58.9 W at noon, 81 % of its 72.7 W cruise: no, but it could stretch a flight.",DroneTech::ch14
+Ingenuity's energy budget?,"44.4 Wh new at 25 °C, 38.8 Wh at 0 °C (six 18650 cells, 273 g); a 90 s flight at about 350 W used under 10 Wh; most of the energy went to night heating, and in the 2022 winter heating needed more than it had.",DroneTech::ch14

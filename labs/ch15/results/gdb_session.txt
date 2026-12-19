@@ -1,0 +1,67 @@
+
+(gdb) set pagination off
+
+(gdb) set confirm off
+
+(gdb) set print pretty off
+
+(gdb) target remote :3333
+wait_for_sample () at main.c:255
+255	        __asm volatile ("cpsie i\n isb\n cpsid i"); /* let it run, test again   */
+
+(gdb) break DMA2_Stream0_IRQHandler
+Breakpoint 1 at 0x8000680: file main.c, line 237.
+
+(gdb) continue
+
+Breakpoint 1, DMA2_Stream0_IRQHandler () at main.c:237
+237	    if (DMA2->LISR & DMA_LISR_TCIF0) {
+
+(gdb) bt
+#0  DMA2_Stream0_IRQHandler () at main.c:237
+#1  <signal handler called>
+#2  0x08000abe in wait_for_sample () at main.c:255
+#3  main () at main.c:357
+
+(gdb) info registers pc sp lr xpsr
+pc             0x8000680           0x8000680 <DMA2_Stream0_IRQHandler>
+sp             0x2001ff10          0x2001ff10
+lr             0xffffffe9          0xffffffe9
+xpsr           0x1000048           16777288
+
+(gdb) print started
+$1 = 2
+
+(gdb) print/x imu_rx
+$2 = {0x0, 0x2, 0x96, 0xff, 0xff, 0x0, 0x3, 0x8, 0x1, 0x0, 0x34, 0xff, 0xff, 0x1, 0x48}
+
+(gdb) x/4wx 0x40026400
+0x40026400:	0x08000020	0x00000800	0x00000000	0x00000000
+
+(gdb) print/x ((SPI_t *)0x40013000)->CR2
+$3 = 0x3
+
+(gdb) delete
+
+(gdb) break dshot_fill
+Breakpoint 2 at 0x8001200: file dshot.c, line 21.
+
+(gdb) continue
+
+Breakpoint 2, dshot_fill (buf=buf@entry=0x20000014 <dshot_buf>, value=value@entry=0x2001ffb0, t0h=t0h@entry=105, t1h=t1h@entry=210) at dshot.c:21
+21	    for (int m = 0; m < MOTORS; m++) {
+
+(gdb) print value[0]@4
+$4 = {1003, 997, 997, 1003}
+
+(gdb) finish
+main () at main.c:369
+369	        dshot_send(dshot_buf);                 /* DMA sends it; done in 30 us */
+
+(gdb) print/x dshot_buf[0]@8
+$5 = {0x69, 0x69, 0x69, 0x69, 0xd2, 0xd2, 0xd2, 0xd2}
+
+(gdb) monitor quit
+[Inferior 1 (Remote target) detached]
+Renode is quitting
+

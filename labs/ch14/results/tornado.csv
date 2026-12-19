@@ -1,0 +1,8 @@
+input,worse_min,better_min,base_min
+All-up mass ±10 %,24.2715,32.3267,27.825
+Reserve 30 % / 10 %,24.3469,31.3031,27.825
+Pack capacity ±10 %,25.0425,30.6075,27.825
+Propeller FM ±10 %,25.1618,30.4631,27.825
+Motor+ESC efficiency ±10 %,25.1618,30.4631,27.825
+Air density ±10 %,26.4615,29.1158,27.825
+Avionics+camera power ±50 %,27.1809,28.5004,27.825

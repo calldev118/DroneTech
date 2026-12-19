@@ -1,0 +1,83 @@
+Excerpts from ArduPilot ArduCopter V4.7.3 (git d9c5097), GPLv3, as built in
+tools/sitl/ardupilot. Line numbers are those of that tree.
+
+--- ArduCopter/Parameters.cpp, lines 869-876
+  869      // @Param: GUID_TIMEOUT
+  870      // @DisplayName: Guided mode timeout
+  871      // @Description: Guided mode timeout after which vehicle will stop or return to level if no updates are received from caller. Only applicable during any combination of velocity, acceleration, angle control, and/or angular rate control
+  872      // @Units: s
+  873      // @Range: 0.1 5
+  874      // @User: Advanced
+  875      AP_GROUPINFO("GUID_TIMEOUT", 46, ParametersG2, guided_timeout, 3.0),
+  876  #endif
+
+--- ArduCopter/mode_guided.cpp (velocity control), lines 793-805
+  793  
+  794      // set velocity to zero and stop rotating if no updates received for 3 seconds
+  795      uint32_t tnow = millis();
+  796      if (tnow - update_time_ms > get_timeout_ms()) {
+  797          guided_vel_target_ned_ms.zero();
+  798          guided_accel_target_ned_mss.zero();
+  799          if ((auto_yaw.mode() == AutoYaw::Mode::RATE) || (auto_yaw.mode() == AutoYaw::Mode::ANGLE_RATE)) {
+  800              auto_yaw.set_mode(AutoYaw::Mode::HOLD);
+  801          }
+  802          pos_control->input_vel_accel_NE_m(guided_vel_target_ned_ms.xy(), guided_accel_target_ned_mss.xy(), false);
+  803          pos_control->input_vel_accel_D_m(guided_vel_target_ned_ms.z, guided_accel_target_ned_mss.z, false);
+  804      } else {
+  805          // update position controller with new target
+
+--- ArduCopter/mode_guided.cpp, lines 1195-1198
+ 1195  uint32_t ModeGuided::get_timeout_ms() const
+ 1196  {
+ 1197      return MAX(copter.g2.guided_timeout, 0.1) * 1000;
+ 1198  }
+
+--- libraries/AP_DDS/AP_DDS_Client.cpp, lines 122-128
+  122      // @Param: _ENABLE
+  123      // @DisplayName: DDS enable
+  124      // @Description: Enable DDS subsystem
+  125      // @Values: 0:Disabled,1:Enabled
+  126      // @RebootRequired: True
+  127      // @User: Advanced
+  128      AP_GROUPINFO_FLAGS("_ENABLE", 1, AP_DDS_Client, enabled, ENABLED_BY_DEFAULT, AP_PARAM_FLAG_ENABLE),
+
+--- libraries/AP_DDS/README.md, lines 73-79
+   73  Run the simulator with the following command. If using UDP, the only parameter you need to set it `DDS_ENABLE`.
+   74  
+   75  | Name | Description | Default |
+   76  | - | - | - |
+   77  | DDS_ENABLE | Set to 1 to enable DDS, or 0 to disable | 1 |
+   78  | SERIAL1_BAUD | The serial baud rate for DDS | 57 |
+   79  | SERIAL1_PROTOCOL | Set this to 45 to use DDS on the serial port | 0 |
+
+--- libraries/AP_DDS/README.md, lines 117-117
+  117    ros2 run micro_ros_agent micro_ros_agent udp4 -p 2019
+
+--- libraries/AP_DDS/AP_DDS_Topic_Table.h, lines 108-108
+  108          .topic_name = "rt/ap/navsat",
+
+--- AP_DDS_Topic_Table.h, lines 180-180
+  180          .topic_name = "rt/ap/pose/filtered",
+
+--- AP_DDS_Topic_Table.h, lines 378-378
+  378          .topic_name = "rt/ap/cmd_vel",
+
+--- libraries/AP_SerialManager/AP_SerialManager.cpp, lines 169-169
+  169      // @Values: 1:1200,2:2400,4:4800,9:9600,19:19200,38:38400,57:57600,111:111100,115:115200,230:230400,256:256000,460:460800,500:500000,921:921600,1500:1.5MBaud,2000:2MBaud,12500000:12.5MBaud
+
+--- libraries/AP_SerialManager/AP_SerialManager.h, lines 41-41
+   41          SerialProtocol_MAVLink2 = 2,                 // do not use - use MAVLink and provide instance of 1
+
+--- AP_SerialManager.h, lines 84-84
+   84          SerialProtocol_DDS_XRCE = 45,
+
+--- libraries/GCS_MAVLink/GCS_Common.cpp, lines 3754-3762
+ 3754  /*
+ 3755    return a timesync request
+ 3756    Sends back ts1 as received, and tc1 is the local timestamp in usec
+ 3757   */
+ 3758  void GCS_MAVLINK::handle_timesync(const mavlink_message_t &msg)
+ 3759  {
+ 3760      // decode incoming timesync message
+ 3761      mavlink_timesync_t tsync;
+ 3762      mavlink_msg_timesync_decode(&msg, &tsync);

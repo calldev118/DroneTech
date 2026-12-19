@@ -1,0 +1,51 @@
+module_name: rd2_watch
+
+parameters:
+    - group: RD-2 watch
+      definitions:
+        RD2_LIM_HOR:
+            description:
+                short: Horizontal limit the drone must never cross
+                long: The legal or agreed distance from home (R13), not the geofence.
+            type: float
+            default: 500.0
+            unit: m
+            min: 10.0
+            max: 10000.0
+            decimal: 0
+        RD2_STOP_TAU:
+            description:
+                short: Time from a breach to the start of braking
+            type: float
+            default: 0.5
+            unit: s
+            min: 0.0
+            max: 10.0
+            decimal: 2
+        RD2_STOP_ACC:
+            description:
+                short: Braking deceleration
+            type: float
+            default: 2.5
+            unit: m/s^2
+            min: 0.5
+            max: 10.0
+            decimal: 2
+        RD2_RNG_TOL:
+            description:
+                short: Largest accepted difference between rangefinder and height
+            type: float
+            default: 1.0
+            unit: m
+            min: 0.1
+            max: 10.0
+            decimal: 2
+        RD2_RNG_HMAX:
+            description:
+                short: Compare the rangefinder only below this height
+            type: float
+            default: 10.0
+            unit: m
+            min: 1.0
+            max: 100.0
+            decimal: 1

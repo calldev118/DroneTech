@@ -1,0 +1,12 @@
+chip,year,core,mhz,flash_kb,ram_kb,fpu,dmips,use
+Intel 8085,1976,"8-bit",3,0,0,none,0.37,"college lab kits (MPMC)"
+Intel 8051,1980,"8-bit",12,4,0.125,none,1.0,"college lab kits; toys"
+ATmega328P,2009,"8-bit AVR",16,32,2,none,16,"MultiWii on an Arduino Pro Mini (2010)"
+ATmega2560,2005,"8-bit AVR",16,256,8,none,16,"ArduPilot APM 2.x (2012)"
+STM32F103,2007,"Cortex-M3",72,128,20,none,90,"Naze32, early Cleanflight (2013)"
+STM32F427,2013,"Cortex-M4F",180,2048,256,single,225,"Pixhawk 1 (2013)"
+STM32F405,2011,"Cortex-M4F",168,1024,192,single,210,"Betaflight F4 boards; RD-1"
+STM32F722,2016,"Cortex-M7",216,512,256,single,462,"Betaflight F7 boards"
+STM32H743,2017,"Cortex-M7",480,2048,1024,double,1027,"Pixhawk 6C, Cube Orange; RD-2"
+RP2040,2021,"2 x Cortex-M0+",133,0,264,none,126,"hobby boards; PIO for LEDs, DShot"
+ESP32-S3,2021,"2 x Xtensa LX7",240,0,512,single,600,"ESP-Drone; Wi-Fi telemetry"

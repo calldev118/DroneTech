@@ -1,0 +1,701 @@
+Excerpts from ArduPilot ArduCopter V4.7.3 (git d9c5097), GPLv3, as built in
+tools/sitl/ardupilot. Line numbers are those of that tree. They support Chapter 31's
+statements about how SITL models RD-2 (Lab 31.1), the wind (31.2), faults (31.3, 31.4)
+and the battery monitor (31.6).
+
+--- libraries/SITL/SIM_Frame.cpp (frame file keys), lines 490-513
+  490  #define FRAME_VAR(s) { #s, &model.s, VarType::FLOAT }
+  491          FRAME_VAR(mass),
+  492          FRAME_VAR(diagonal_size),
+  493          FRAME_VAR(refSpd),
+  494          FRAME_VAR(refAngle),
+  495          FRAME_VAR(refVoltage),
+  496          FRAME_VAR(refCurrent),
+  497          FRAME_VAR(refAlt),
+  498          FRAME_VAR(refTempC),
+  499          FRAME_VAR(maxVoltage),
+  500          FRAME_VAR(battCapacityAh),
+  501          FRAME_VAR(refBatRes),
+  502          FRAME_VAR(propExpo),
+  503          FRAME_VAR(refRotRate),
+  504          FRAME_VAR(hoverThrOut),
+  505          FRAME_VAR(pwmMin),
+  506          FRAME_VAR(pwmMax),
+  507          FRAME_VAR(spin_min),
+  508          FRAME_VAR(spin_max),
+  509          FRAME_VAR(slew_max),
+  510          FRAME_VAR(disc_area),
+  511          FRAME_VAR(mdrag_coef),
+  512          {"moment_inertia", &model.moment_of_inertia, VarType::VECTOR3F},
+  513          FRAME_VAR(num_motors),
+
+--- libraries/SITL/SIM_Frame.cpp (Frame::init: power from refCurrent), lines 606-631
+  606          areaCd = (drag_force - momentum_drag) / (0.5f * ref_air_density * sq(model.refSpd));
+  607          ::printf("Suggested EK3_DRAG_BCOEF_* = %.3f, EK3_DRAG_MCOEF = %.3f\n", model.mass / areaCd, (momentum_drag / (model.mass * airspeed_bf)) * sqrtf(1.225f / ref_air_density));
+  608      }
+  609  
+  610      terminal_rotation_rate = model.refRotRate;
+  611  
+  612      float hover_thrust = mass * GRAVITY_MSS;
+  613      float hover_power = model.refCurrent * model.refVoltage;
+  614      float hover_velocity_out = 2 * hover_power / hover_thrust;
+  615      float effective_disc_area = hover_thrust / (0.5 * ref_air_density * sq(hover_velocity_out));
+  616      float velocity_max = hover_velocity_out / sqrtf(model.hoverThrOut);
+  617      float effective_prop_area = effective_disc_area / num_motors;
+  618      float true_prop_area = model.disc_area / num_motors;
+  619  
+  620      // power_factor is ratio of power consumed per newton of thrust
+  621      float power_factor = hover_power / hover_thrust;
+  622  
+  623      battery->setup(model.battCapacityAh, model.refBatRes, model.maxVoltage);
+  624  
+  625      if (uint8_t(model.num_motors) != num_motors) {
+  626          ::printf("Warning model expected %u motors and got %u\n", uint8_t(model.num_motors), num_motors);
+  627      }
+  628  
+  629      for (uint8_t i=0; i<num_motors; i++) {
+  630          motors[i].setup_params(model.pwmMin, model.pwmMax, model.spin_min, model.spin_max, model.propExpo, model.slew_max,
+  631                                 model.diagonal_size, power_factor, model.maxVoltage, effective_prop_area, velocity_max,
+
+--- libraries/SITL/SIM_Motor.cpp (electrical power proportional to thrust), lines 126-131
+  126  
+  127      // calculate current
+  128      float power = power_factor * fabsf(motor_thrust);
+  129      current = power / MAX(voltage, 0.1);
+  130  }
+  131  
+
+--- libraries/SITL/SIM_Battery.cpp (state-of-charge table, first rows), lines 22-34
+   22  
+   23  /*
+   24    state of charge table for a single cell battery.
+   25   */
+   26  static const struct {
+   27      float volt_per_cell;
+   28      float soc_pct;
+   29  } soc_table[] = {
+   30      { 4.173, 100 },
+   31      { 4.112, 96.15 },
+   32      { 4.085, 92.31 },
+   33      { 4.071, 88.46 },
+   34      { 4.039, 84.62 },
+
+--- libraries/SITL/SIM_Battery.cpp (voltage = table - I R), lines 129-150
+  129  }
+  130  
+  131  void Battery::init_capacity(float capacity)
+  132  {
+  133      capacity_Ah = capacity;
+  134      set_initial_SoC(voltage_set);
+  135  }
+  136  
+  137  void Battery::set_current(float current)
+  138  {
+  139      uint64_t now = AP_HAL::micros64();
+  140      float dt = (now - last_us) * 1.0e-6;
+  141      if (dt > 0.1) {
+  142          // we stopped updating
+  143          dt = 0;
+  144      }
+  145      last_us = now;
+  146      float delta_Ah = current * dt / 3600;
+  147      remaining_Ah -= delta_Ah;
+  148      remaining_Ah = MAX(0, remaining_Ah);
+  149  
+  150      float voltage_delta = current * resistance;
+
+--- libraries/SITL/SITL.cpp (physics rate), lines 44-51
+   44  extern const AP_HAL::HAL& hal;
+   45  
+   46  #ifndef SIM_RATE_HZ_DEFAULT
+   47  #if CONFIG_HAL_BOARD == HAL_BOARD_SITL
+   48  #define SIM_RATE_HZ_DEFAULT 1200
+   49  #else
+   50  #define SIM_RATE_HZ_DEFAULT 400
+   51  #endif
+
+--- libraries/SITL/SITL.cpp (gyro drift, engine failure, wind), lines 66-112
+   66  
+   67  // table of user settable parameters
+   68  const AP_Param::GroupInfo SIM::var_info[] = {
+   69  
+   70      // @Param: DRIFT_SPEED
+   71      // @DisplayName: Gyro drift speed
+   72      // @Description: Gyro drift rate of change in degrees/second/minute
+   73      AP_GROUPINFO("DRIFT_SPEED",    5, SIM,  drift_speed, 0.05f),
+   74      // @Param: DRIFT_TIME
+   75      // @DisplayName: Gyro drift time
+   76      // @Description: Gyro drift duration of one full drift cycle (period in minutes)
+   77      AP_GROUPINFO("DRIFT_TIME",     6, SIM,  drift_time,  5),
+   78      // @Param: ENGINE_MUL
+   79      // @DisplayName: Engine failure thrust scaler
+   80      // @Description: Thrust from Motors in SIM_ENGINE_FAIL will be multiplied by this factor
+   81      // @Range: 0 1
+   82      AP_GROUPINFO("ENGINE_MUL",     8, SIM,  engine_mul,  0),
+   83      // @Param: WIND_SPD
+   84      // @DisplayName: Simulated Wind speed
+   85      // @Description: Allows you to emulate wind in sim
+   86      // @Units: m/s
+   87      // @User: Advanced
+   88      AP_GROUPINFO("WIND_SPD",       9, SIM,  wind_speed,  0),
+   89      // @Param: WIND_DIR
+   90      // @DisplayName: Direction simulated wind is coming from
+   91      // @Description: Allows you to set wind direction (true deg) in sim
+   92      // @Units: deg
+   93      // @User: Advanced
+   94      AP_GROUPINFO("WIND_DIR",      10, SIM,  wind_direction,  180),
+   95  
+   96      // @Param: WIND_TURB
+   97      // @DisplayName: Simulated Wind variation
+   98      // @Description: Allows you to emulate random wind variations in sim
+   99      // @Units: m/s
+  100      // @User: Advanced
+  101      AP_GROUPINFO("WIND_TURB",     11, SIM,  wind_turbulance,  0),
+  102  
+  103      // @Param: WIND_TC
+  104      // @DisplayName: Wind variation time constant
+  105      // @Description: this controls the time over which wind changes take effect
+  106      // @Units: s
+  107      // @User: Advanced
+  108      AP_GROUPINFO("WIND_TC",       12, SIM,  wind_change_tc,  5),
+  109  
+  110      // @Group: SERVO_
+  111      // @Path: ./ServoModel.cpp
+  112      AP_SUBGROUPINFO(servo, "SERVO_", 16, SIM, ServoParams),
+
+--- libraries/SITL/SITL.cpp (engine failure mask), lines 250-256
+  250      AP_GROUPINFO("FLOW_POS",      56, SIM,  optflow_pos_offset, 0),
+  251      // @Param: ENGINE_FAIL
+  252      // @DisplayName: Engine Fail Mask
+  253      // @Description: mask of motors which SIM_ENGINE_MUL will be applied to
+  254      // @Bitmask: 0: Servo 1, 1: Servo 2, 2: Servo 3, 3: Servo 4, 4: Servo 5, 5: Servo 6, 6: Servo 7, 7: Servo 8, 8: Servo 9, 9: Servo 10, 10: Servo 11, 11: Servo 12, 12: Servo 13, 13: Servo 14, 14: Servo 15, 15: Servo 16, 16: Servo 17, 17: Servo 18, 18: Servo 19, 19: Servo 20, 20: Servo 21, 21: Servo 22, 22: Servo 23, 23: Servo 24, 24: Servo 25, 25: Servo 26, 26: Servo 27, 27: Servo 28, 28: Servo 29, 29: Servo 30, 30: Servo 31, 31: Servo 32
+  255      AP_GROUPINFO("ENGINE_FAIL",   58, SIM,  engine_fail,  0),
+  256      AP_SUBGROUPINFO(models, "",   59, SIM, SIM::ModelParm),
+
+--- libraries/SITL/SITL.cpp (wind direction and height profile), lines 294-316
+  294      // @Description: Allows you to set vertical wind direction (true deg) in sim. 0 means pure horizontal wind. 90 means pure updraft.
+  295      // @Units: deg
+  296      // @User: Advanced
+  297      AP_GROUPINFO("WIND_DIR_Z",  10, SIM,  wind_dir_z,     0),
+  298      // @Param: WIND_T
+  299      // @DisplayName: Wind Profile Type
+  300      // @Description: Selects how wind varies from surface to WIND_T_ALT
+  301      // @Values: 0:square law,1: none, 2:linear-see WIND_T_COEF
+  302      // @User: Advanced
+  303      AP_GROUPINFO("WIND_T"      ,15, SIM,  wind_type, SIM::WIND_TYPE_SQRT),
+  304      // @Param: WIND_T_ALT
+  305      // @DisplayName: Full Wind Altitude
+  306      // @Description: Altitude at which wind reaches full strength, decaying from full strength as altitude lowers to ground level
+  307      // @Units: m
+  308      // @User: Advanced
+  309      AP_GROUPINFO("WIND_T_ALT"  ,16, SIM,  wind_type_alt, 60),
+  310      // @Param: WIND_T_COEF
+  311      // @DisplayName: Linear Wind Curve Coeff
+  312      // @Description: For linear wind profile,wind is reduced by (Altitude-WIND_T_ALT) x this value
+  313      // @User: Advanced
+  314      AP_GROUPINFO("WIND_T_COEF", 17, SIM,  wind_type_coef, 0.01f),
+  315      // @Param: RC_CHANCOUNT
+  316      // @DisplayName: RC channel count
+
+--- libraries/SITL/SITL.cpp (IMU failures), lines 1085-1120
+ 1085  #endif
+ 1086      // @Param: ACCEL1_FAIL
+ 1087      // @DisplayName: ACCEL1 Failure
+ 1088      // @Description: Simulated failure of ACCEL1
+ 1089      // @Values: 0:Disabled, 1:ACCEL1 Failure
+ 1090      // @User: Advanced
+ 1091      AP_GROUPINFO("ACCEL1_FAIL",  17, SIM, accel_fail[0],  0),
+ 1092  #if INS_MAX_INSTANCES > 1
+ 1093      // @Param: ACCEL2_FAIL
+ 1094      // @DisplayName: ACCEL2 Failure
+ 1095      // @Description: Simulated failure of ACCEL2
+ 1096      // @Values: 0:Disabled, 1:ACCEL2 Failure
+ 1097      // @User: Advanced
+ 1098      AP_GROUPINFO("ACCEL2_FAIL",  18, SIM, accel_fail[1],  0),
+ 1099  #endif
+ 1100  #if INS_MAX_INSTANCES > 2
+ 1101      // @Param: ACCEL3_FAIL
+ 1102      // @DisplayName: ACCEL3 Failure
+ 1103      // @Description: Simulated failure of ACCEL3
+ 1104      // @Values: 0:Disabled, 1:ACCEL3 Failure
+ 1105      // @User: Advanced
+ 1106      AP_GROUPINFO("ACCEL3_FAIL",  19, SIM, accel_fail[2],  0),
+ 1107  #endif
+ 1108      // @Param: GYR_FAIL_MSK
+ 1109      // @DisplayName: Gyro Failure Mask
+ 1110      // @Description: Determines if the gyro reading updates are stopped when for an IMU simulated failure by ACCELx_FAIL params
+ 1111      // @Values: 0:Disabled, 1:Readings stopped
+ 1112      // @User: Advanced
+ 1113      AP_GROUPINFO("GYR_FAIL_MSK", 20, SIM, gyro_fail_mask,  0),
+ 1114      // @Param: ACC_FAIL_MSK
+ 1115      // @DisplayName: Accelerometer Failure Mask
+ 1116      // @Description: Determines if the acclerometer reading updates are stopped when for an IMU simulated failure by ACCELx_FAIL params
+ 1117      // @Values: 0:Disabled, 1:Readings stopped
+ 1118      // @User: Advanced
+ 1119      AP_GROUPINFO("ACC_FAIL_MSK", 21, SIM, accel_fail_mask,  0),
+ 1120  
+
+--- libraries/AP_HAL/SIMState.cpp (wind filter and profile), lines 296-332
+  296      }
+  297      // give 5 seconds to calibrate airspeed sensor at 0 wind speed
+  298      if (wind_start_delay_micros == 0) {
+  299          wind_start_delay_micros = now;
+  300      } else if ((now - wind_start_delay_micros) > 5000000) {
+  301          // The EKF does not like step inputs so this LPF keeps it happy.
+  302          uint32_t dt_us = now - last_wind_update_us;
+  303          if (dt_us > 1000) {
+  304              last_wind_update_us = now;
+  305              // slew wind based on the configured time constant
+  306              const float dt = dt_us * 1.0e-6;
+  307              const float tc = MAX(_sitl->wind_change_tc, 0.1);
+  308              const float alpha = calc_lowpass_alpha_dt(dt, 1.0/tc);
+  309              _sitl->wind_speed_active     += (_sitl->wind_speed - _sitl->wind_speed_active) * alpha;
+  310              _sitl->wind_direction_active += (wrap_180(_sitl->wind_direction - _sitl->wind_direction_active)) * alpha;
+  311              _sitl->wind_dir_z_active     += (_sitl->wind_dir_z - _sitl->wind_dir_z_active) * alpha;
+  312              _sitl->wind_direction_active = wrap_180(_sitl->wind_direction_active);
+  313          }
+  314          wind_speed =     _sitl->wind_speed_active;
+  315          wind_direction = _sitl->wind_direction_active;
+  316          wind_dir_z =     _sitl->wind_dir_z_active;
+  317  
+  318          // pass wind into simulators using different wind types via param SIM_WIND_T*.
+  319          const float altitude = _sitl->state.height_agl;
+  320          switch (_sitl->wind_type) {
+  321          case SITL::SIM::WIND_TYPE_SQRT:
+  322              if (altitude < _sitl->wind_type_alt) {
+  323                  wind_speed *= sqrtf(MAX(altitude / _sitl->wind_type_alt, 0));
+  324              }
+  325              break;
+  326  
+  327          case SITL::SIM::WIND_TYPE_COEF:
+  328              wind_speed += (altitude - _sitl->wind_type_alt) * _sitl->wind_type_coef;
+  329              break;
+  330  
+  331          case SITL::SIM::WIND_TYPE_NO_LIMIT:
+  332          default:
+
+--- libraries/SITL/SIM_Aircraft.cpp (turbulence), lines 888-917
+  888  void Aircraft::update_wind(const struct sitl_input &input)
+  889  {
+  890      // wind vector in earth frame
+  891      wind_ef = Vector3f(cosf(radians(input.wind.direction))*cosf(radians(input.wind.dir_z)), 
+  892                         sinf(radians(input.wind.direction))*cosf(radians(input.wind.dir_z)), 
+  893                         sinf(radians(input.wind.dir_z))) * input.wind.speed;
+  894  
+  895      wind_ef.z += get_local_updraft(position + home.get_distance_NED_double(origin));
+  896  
+  897      const float wind_turb = input.wind.turbulence * 10.0f;  // scale input.wind.turbulence to match standard deviation when using iir_coef=0.98
+  898      const float iir_coef = 0.98f;  // filtering high frequencies from turbulence
+  899  
+  900      if (wind_turb > 0 && !on_ground()) {
+  901  
+  902          turbulence_azimuth = turbulence_azimuth + (2 * rand());
+  903  
+  904          turbulence_horizontal_speed =
+  905                  static_cast<float>(turbulence_horizontal_speed * iir_coef+wind_turb * rand_normal(0, 1) * (1 - iir_coef));
+  906  
+  907          turbulence_vertical_speed = static_cast<float>((turbulence_vertical_speed * iir_coef) + (wind_turb * rand_normal(0, 1) * (1 - iir_coef)));
+  908  
+  909          wind_ef += Vector3f(
+  910              cosf(radians(turbulence_azimuth)) * turbulence_horizontal_speed,
+  911              sinf(radians(turbulence_azimuth)) * turbulence_horizontal_speed,
+  912              turbulence_vertical_speed);
+  913      }
+  914  
+  915      // the AHRS wants wind with opposite sense
+  916      wind_ef = -wind_ef;
+  917  }
+
+--- libraries/SITL/SIM_GPS.cpp (glitch and jamming switches), lines 554-566
+  554      d = interpolate_data(d, params.delay_ms);
+  555  
+  556      // Applying GPS glitch
+  557      // Using first gps glitch
+  558      Vector3f glitch_offsets = params.glitch;
+  559      d.latitude += glitch_offsets.x;
+  560      d.longitude += glitch_offsets.y;
+  561      d.altitude += glitch_offsets.z;
+  562  
+  563      if (params.jam == 1) {
+  564          simulate_jamming(d);
+  565      }
+  566  
+
+--- libraries/SITL/SIM_GPS.cpp (jamming model), lines 272-296
+  272    simple simulation of jamming
+  273   */
+  274  void GPS::simulate_jamming(struct GPS_Data &d)
+  275  {
+  276      auto &jam = jamming[instance];
+  277      const uint32_t now_ms = AP_HAL::millis();
+  278      if (now_ms - jam.last_jam_ms > 1000) {
+  279          jam.jam_start_ms = now_ms;
+  280          jam.latitude = d.latitude;
+  281          jam.longitude = d.longitude;
+  282      }
+  283      jam.last_jam_ms = now_ms;
+  284  
+  285      // how often each of the key state variables change during jamming
+  286      const float vz_change_hz = 0.5;
+  287      const float vel_change_hz = 0.8;
+  288      const float pos_change_hz = 1.1;
+  289      const float sats_change_hz = 3;
+  290      const float acc_change_hz = 3;
+  291  
+  292      if (now_ms - jam.jam_start_ms < unsigned(1000U+(get_random16()%5000))) {
+  293          // total loss of signal for a period at the start is common
+  294          d.num_sats = 0;
+  295          d.have_lock = false;
+  296      } else {
+
+--- libraries/AP_InertialSensor/AP_InertialSensor_SITL.cpp (ACCELx_FAIL), lines 178-180
+  178          if (fabsf(sitl->accel_fail[accel_instance]) > 1.0e-6f) {
+  179              accel.x = accel.y = accel.z = sitl->accel_fail[accel_instance];
+  180          }
+
+--- libraries/AP_InertialSensor_SITL.cpp (fail masks stop samples), lines 331-351
+  331      if (now >= next_accel_sample) {
+  332          if (((1U << accel_instance) & sitl->accel_fail_mask) == 0) {
+  333  #if AP_SIM_INS_FILE_ENABLED
+  334              if (sitl->accel_file_rw == SITL::SIM::INSFileMode::INS_FILE_READ
+  335                  || sitl->accel_file_rw == SITL::SIM::INSFileMode::INS_FILE_READ_STOP_ON_EOF) {
+  336                  read_accel_from_file();
+  337              } else
+  338  #endif
+  339              generate_accel();
+  340              if (next_accel_sample == 0) {
+  341                  next_accel_sample = now + 1000000UL / accel_sample_hz;
+  342              } else {
+  343                  while (now >= next_accel_sample) {
+  344                      next_accel_sample += 1000000UL / accel_sample_hz;
+  345                  }
+  346              }
+  347          }
+  348      }
+  349      if (now >= next_gyro_sample) {
+  350          if (((1U << gyro_instance) & sitl->gyro_fail_mask) == 0) {
+  351  #if AP_SIM_INS_FILE_ENABLED
+
+--- libraries/AP_Motors/AP_MotorsMulticopter.h, lines 14-16
+   14  #define AP_MOTORS_SPIN_MIN_DEFAULT      0.15f   // throttle out ratio which produces the minimum thrust.  (i.e. 0 ~ 1 ) of the full throttle range
+   15  #define AP_MOTORS_SPIN_MAX_DEFAULT      0.95f   // throttle out ratio which produces the maximum thrust.  (i.e. 0 ~ 1 ) of the full throttle range
+   16  #define AP_MOTORS_SPIN_ARM_DEFAULT      0.10f   // throttle out ratio which produces the armed spin rate.  (i.e. 0 ~ 1 ) of the full throttle range
+
+--- ArduCopter/mode_land.cpp (LAND parameters), lines 6-31
+    6      // @Param: SPD_MS
+    7      // @DisplayName: Land speed
+    8      // @Description: The descent speed for the final stage of landing in m/s
+    9      // @Units: m/s
+   10      // @Range: 0.3 2
+   11      // @Increment: 0.1
+   12      // @User: Standard
+   13      AP_GROUPINFO("SPD_MS", 1, ModeLand, land_speed_ms, LAND_SPD_MS_DEFAULT),
+   14  
+   15      // @Param: SPD_HIGH_MS
+   16      // @DisplayName: Land speed high
+   17      // @Description: The descent speed for the first stage of landing in m/s. If this is zero then WP_SPD_DN is used
+   18      // @Units: m/s
+   19      // @Range: 0 5
+   20      // @Increment: 0.1
+   21      // @User: Standard
+   22      AP_GROUPINFO("SPD_HIGH_MS", 2, ModeLand, land_speed_high_ms, 0),
+   23  
+   24      // @Param: ALT_LOW_M
+   25      // @DisplayName: Land alt low
+   26      // @Description: Altitude during Landing at which vehicle slows to LAND_SPD_MS
+   27      // @Units: m
+   28      // @Range: 1 100
+   29      // @Increment: 0.1
+   30      // @User: Advanced
+   31      AP_GROUPINFO("ALT_LOW_M", 3, ModeLand, land_alt_low_m, 10),
+
+--- ArduCopter/mode_guided.cpp (targets outside the fence), lines 368-377
+  368  {
+  369  #if AP_FENCE_ENABLED
+  370      // reject destination if outside the fence
+  371      const Location dest_loc = Location::from_ekf_offset_NED_m(pos_ned_m, is_terrain_alt ? Location::AltFrame::ABOVE_TERRAIN : Location::AltFrame::ABOVE_ORIGIN);
+  372      if (!copter.fence.check_destination_within_fence(dest_loc)) {
+  373          LOGGER_WRITE_ERROR(LogErrorSubsystem::NAVIGATION, LogErrorCode::DEST_OUTSIDE_FENCE);
+  374          // failure is propagated to GCS with NAK
+  375          return false;
+  376      }
+  377  #endif
+
+--- libraries/AP_NavEKF3/AP_NavEKF3.cpp (EK3_NOAID_M_NSE), lines 421-427
+  421      // @Param: NOAID_M_NSE
+  422      // @DisplayName: Non-GPS operation position uncertainty (m)
+  423      // @Description: This sets the amount of position variation that the EKF allows for when operating without external measurements (eg GPS or optical flow). Increasing this parameter makes the EKF attitude estimate less sensitive to vehicle manoeuvres but more sensitive to IMU errors.
+  424      // @Range: 0.5 50.0
+  425      // @User: Advanced
+  426      // @Units: m
+  427      AP_GROUPINFO("NOAID_M_NSE", 35, NavEKF3, _noaidHorizNoise, 10.0f),
+
+--- libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp (last known position), lines 664-676
+  664              if (resetVelNE) {
+  665                  stateStruct.velocity.x = 0.0f;
+  666                  stateStruct.velocity.y = 0.0f;
+  667              }
+  668          } else {
+  669              fusePosData = true;
+  670              fuseVelData = false;
+  671              fuseVelVertData = false;
+  672              velPosObs[3] = lastKnownPositionNE.x;
+  673              velPosObs[4] = lastKnownPositionNE.y;
+  674          }
+  675      }
+  676  
+
+--- libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp (its noise), lines 708-716
+  708          // estimate the velocity, horiz position and height measurement variances.
+  709          // Use different errors if operating without external aiding using an assumed position or velocity of zero
+  710          if (PV_AidingMode == AID_NONE) {
+  711              if (tiltAlignComplete && motorsArmed) {
+  712                  // This is a compromise between corrections for gyro errors and reducing effect of manoeuvre accelerations on tilt estimate
+  713                  R_OBS[0] = sq(constrain_ftype(frontend->_noaidHorizNoise, 0.5f, 50.0f));
+  714              } else {
+  715                  // Use a smaller value to give faster initial alignment
+  716                  R_OBS[0] = sq(0.5f);
+
+--- libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp (resistance estimate), lines 88-133
+   88  void AP_BattMonitor_Backend::update_resistance_estimate()
+   89  {
+   90      // return immediately if no current
+   91      if (!has_current() || !is_positive(_state.current_amps)) {
+   92          return;
+   93      }
+   94  
+   95      // update maximum current seen since startup and protect against divide by zero
+   96      _current_max_amps = MAX(_current_max_amps, _state.current_amps);
+   97      float current_delta = _state.current_amps - _current_filt_amps;
+   98      if (is_zero(current_delta)) {
+   99          return;
+  100      }
+  101  
+  102      // update reference voltage and current
+  103      if (_state.voltage > _resistance_voltage_ref) {
+  104          _resistance_voltage_ref = _state.voltage;
+  105          _resistance_current_ref = _state.current_amps;
+  106      }
+  107  
+  108      // calculate time since last update
+  109      uint32_t now = AP_HAL::millis();
+  110      float loop_interval = (now - _resistance_timer_ms) * 0.001f;
+  111      _resistance_timer_ms = now;
+  112  
+  113      // estimate short-term resistance
+  114      float filt_alpha = constrain_float(loop_interval/(loop_interval + AP_BATT_MONITOR_RES_EST_TC_1), 0.0f, 0.5f);
+  115      float resistance_alpha = MIN(1, AP_BATT_MONITOR_RES_EST_TC_2*fabsf((_state.current_amps-_current_filt_amps)/_current_max_amps));
+  116      float resistance_estimate = -(_state.voltage-_voltage_filt)/current_delta;
+  117      if (is_positive(resistance_estimate)) {
+  118          _state.resistance = _state.resistance*(1-resistance_alpha) + resistance_estimate*resistance_alpha;
+  119      }
+  120  
+  121      // calculate maximum resistance
+  122      if ((_resistance_voltage_ref > _state.voltage) && (_state.current_amps > _resistance_current_ref)) {
+  123          float resistance_max = (_resistance_voltage_ref - _state.voltage) / (_state.current_amps - _resistance_current_ref);
+  124          _state.resistance = MIN(_state.resistance, resistance_max);
+  125      }
+  126  
+  127      // update the filtered voltage and currents
+  128      _voltage_filt = _voltage_filt*(1-filt_alpha) + _state.voltage*filt_alpha;
+  129      _current_filt_amps = _current_filt_amps*(1-filt_alpha) + _state.current_amps*filt_alpha;
+  130  
+  131      // update estimated voltage without sag
+  132      _state.voltage_resting_estimate = _state.voltage + _state.current_amps * _state.resistance;
+  133  }
+
+--- Tools/autotest/arducopter.py (ArduPilot's own motor-failure test), lines 4388-4400
+ 4388      def MotorFail(self, ):
+ 4389          """Test flight with reduced motor efficiency"""
+ 4390          # we only expect an octocopter to survive ATM:
+ 4391          self.MotorFail_test_frame('octa', 8, frame_class=3)
+ 4392          # self.MotorFail_test_frame('hexa', 6, frame_class=2)
+ 4393          # self.MotorFail_test_frame('y6', 6, frame_class=5)
+ 4394  
+ 4395      def MotorFail_test_frame(self, model, servo_count, frame_class, fail_servo=0, fail_mul=0.0, holdtime=30):
+ 4396          self.set_parameters({
+ 4397              'FRAME_CLASS': frame_class,
+ 4398          })
+ 4399          self.customise_SITL_commandline([], model=model)
+ 4400  
+
+--- Tools/autotest/arducopter.py (the copter test lists begin), lines 13740-13746
+13740      def tests1a(self):
+13741          '''return list of all tests'''
+13742          ret = super(AutoTestCopter, self).tests()  # about 5 mins and ~20 initial tests from autotest/vehicle_test_suite.py
+13743          ret.extend([
+13744               self.NavDelayTakeoffAbsTime,
+13745               self.NavDelayAbsTime,
+13746               self.NavDelay,
+
+--- .github/workflows/test_sitl_copter.yml, lines 1-6
+    1  name: test copter
+    2  
+    3  on:
+    4    push:
+    5      branches: ['**']  # excludes tag pushes
+    6      paths-ignore:
+
+--- .github/workflows/test_sitl_copter.yml, lines 80-82
+   80  
+   81    pull_request:
+   82      paths-ignore:
+
+--- libraries/SITL/examples/JSON/readme.md (the JSON physics interface), lines 1-70
+    1  # JSON Simulation Format
+    2  
+    3  The JSON SITL backend allows software to easily interface with ArduPilot using a standard JSON interface.
+    4  
+    5  To launch the JSON backend run SITL with ```--model JSON:127.0.0.1``` where 127.0.0.1 is replaced with the IP the physics backend is running at. For example: ```sim_vehicle.py -v ArduCopter -f octaquad --model JSON:127.0.0.1 --map --console```
+    6  
+    7  Connection to SITL is made via a UDP link. The physics backend should listen for incoming messages on port 9002 it should then reply to the IP and port the messages were received from. This removes the need to configure a target
+    8  IP and port for SITL in the physics backend. SITL will send a output message every 10 seconds allowing the physics backend to auto detect.
+    9  
+   10  ## SITL output
+   11  
+   12  Data is output from SITL in a binary format:
+   13  
+   14  ```text
+   15      uint16 magic = 18458
+   16      uint16 frame_rate
+   17      uint32 frame_count
+   18      uint16 pwm[16]
+   19  ```
+   20  
+   21  The magic value is a constant of 18458, this is used to confirm the packet is from ArduPilot and is used for protocol versioning.
+   22  
+   23  The number of output channels may be increased to 32 by setting the parameter
+   24  SERVO_32_ENABLE = 1. The SITL output packet is then
+   25  
+   26  ```text
+   27      uint16 magic = 29569
+   28      uint16 frame_rate
+   29      uint32 frame_count
+   30      uint16 pwm[32]
+   31  ```
+   32  
+   33  and uses a magic value 29569.
+   34  
+   35  The frame rate represents the time step the simulation should take, this can be changed with the SIM_RATE_HZ ArduPilot parameter. The physics backend is free to ignore this value, a maximum time step size would typically be set. The SIM_RATE_HZ should value be kept above the vehicle loop rate, by default this 400hz on copter and quadplanes and 50 hz on plane and rover.
+   36  
+   37  The frame_count will increment for each output frame sent by ArduPilot, this count can be used to detect lost or duplicate frames. This count will be reset when SITL is re-started allowing the physics backend to reset the vehicle. If not input data is received after 10 seconds ArduPilot will re-send the output frame without incrementing the counter. This allows the physics model to be restarted and re-connect. Note that this may fill up the input buffer of the physics backend after some time.
+   38  
+   39  PWM is a array of 16 (or 32) servo values in micro seconds, typically in the 1000 to 2000 range as set by the servo output functions.
+   40  
+   41  ## SITL input
+   42  
+   43  Data is received from the physics backend in a plain text JSON format. The data must contain the following fields:
+   44  
+   45  ```text
+   46      timestamp (s) physics time
+   47      imu:
+   48          gyro(roll, pitch, yaw) (radians/sec) body frame
+   49          accel_body(x, y, z) (m/s^2) body frame
+   50      position(north, east, down) (m) earth frame
+   51      velocity(north, east, down) (m/s) earth frame
+   52  ```
+   53  
+   54  It is possible to send the attitude in a euler format using ```attitude``` or as a quaternion with ```quaternion```, one of these fields must be received. If both are received the quaternion attitude will be used.
+   55  
+   56  ```text
+   57      attitude(roll, pitch yaw) (radians)
+   58      quaternion(q1, q2, q3, q4)
+   59  ```
+   60  
+   61  This is a example input frame, it should be preceded by and terminated with a carriage return ("\n") :
+   62  
+   63  ```json
+   64  {"timestamp":2500,"imu":{"gyro":[0,0,0],"accel_body":[0,0,0]},"position":[0,0,0],"attitude":[0,0,0],"velocity":[0,0,0]}
+   65  ```
+   66  
+   67  The order of fields is not important.
+   68  Note that the timestamp is the absolute physics time, not the timestep.
+   69  
+   70  It is possible to send optional fields to provide data for additional sensors, in most cases this will require setting the relevant sensor type param to the SITL driver.
+
+--- libraries/SITL/examples/JSON/MATLAB/readme.md, lines 1-40
+    1  # MATLAB
+    2  
+    3  The SITL_connector function can be used to simplify the connection process. SITL_connector.m uses the TCP/UDP/IP Toolbox 2.0.6 by Peter Rydesäter and is much (10x) faster than the MATLAB functions available with the instrument control toolbox (and free!). However this may require compilation of a mex file, prebuilt mex files are included in most cases they will work without the need to re-compile.
+    4  
+    5  see Copter/SIM_multicopter.m for example usage.
+    6  
+    7  The function is defined as:
+    8  
+    9  ```matlab
+   10      SITL_connector(state,init_function,physics_function,max_timestep)
+   11  ```
+   12  
+   13  - state: this is the persistent physics state of the vehicle its is a structure and must contain the following felids:
+   14  
+   15  ```matlab
+   16      state.gyro(roll, pitch, yaw) (radians/sec) body frame
+   17      state.attitude(roll, pitch yaw) (radians)
+   18      state.accel(x, y, z) (m/s^2) body frame
+   19      state.velocity(north, east,down) (m/s) earth frame
+   20      state.position(north, east, down) (m) earth frame
+   21  ```
+   22  
+   23  the structure can have also any other felids required for the physics model
+   24  
+   25  - init_function: function handle that will be called to init the physics model, this will be called on the first run and after a SITL reboot. It should take and return the state.
+   26  
+   27      function state init(state)
+   28      init_function = @init;
+   29  
+   30  - physics_function: function handle that will be called to update the physics model by a single time step. It should take in the state and array of 16 PWM inputs and return the state.
+   31  
+   32  ```matlab
+   33      function state = physics_step(pwm_in,state)
+   34      physics_function = @physics_step;
+   35  ```
+   36  
+   37  - max_timestep: this is the maximum allowed time step size, the desired time step can be set with the SIM_RATE_HZ ArduPilot parameter.
+   38  
+   39  The JSON SITL interface is lock-step scheduled. This allows matlab breakpoints to work as normal.
+   40  
+
+--- libraries/AP_HAL_ChibiOS/hwdef/CubeOrange-SimOnHardWare/hwdef.dat, lines 1-7
+    1  # Firmware suitable for flashing into a CubeOrange to experience Simulation-on-Hardware
+    2  
+    3  include ../CubeOrange/hwdef.dat
+    4  include ../include/SimOnHW.inc
+    5  
+    6  # short board name override (23 chars)
+    7  define CHIBIOS_SHORT_BOARD_NAME "CubeOrangeSimOnHardWare"
+
+--- libraries/AP_HAL_ChibiOS/hwdef/include/SimOnHW.inc, lines 1-1
+    1  env SIM_ENABLED 1
+
+--- libraries/AP_Terrain/AP_Terrain.cpp (TERRAIN_SPACING), lines 50-56
+   50      // @Param: SPACING
+   51      // @DisplayName: Terrain grid spacing
+   52      // @Description: Distance between terrain grid points in meters. This controls the horizontal resolution of the terrain data that is stored on te SD card and requested from the ground station. If your GCS is using the ArduPilot SRTM database like Mission Planner or MAVProxy, then a resolution of 100 meters is appropriate. Grid spacings lower than 100 meters waste SD card space if the GCS cannot provide that resolution. The grid spacing also controls how much data is kept in memory during flight. A larger grid spacing will allow for a larger amount of data in memory. A grid spacing of 100 meters results in the vehicle keeping 12 grid squares in memory with each grid square having a size of 2.7 kilometers by 3.2 kilometers. Any additional grid squares are stored on the SD once they are fetched from the GCS and will be loaded as needed.
+   53      // @Units: m
+   54      // @Increment: 1
+   55      // @User: Advanced
+   56      AP_GROUPINFO("SPACING",   1, AP_Terrain, grid_spacing, 100),
+
+--- ArduCopter/Parameters.cpp (PILOT_SPD_UP, PILOT_SPD_DN), lines 1145-1161
+ 1145      // @Param: PILOT_SPD_UP
+ 1146      // @DisplayName: Pilot maximum vertical speed ascending
+ 1147      // @Description: The maximum vertical ascending velocity the pilot may request in m/s
+ 1148      // @Units: m/s
+ 1149      // @Range: 0.5 5
+ 1150      // @Increment: 0.1
+ 1151      // @User: Standard
+ 1152      AP_GROUPINFO("PILOT_SPD_UP", 18, ParametersG2, pilot_speed_up_ms, PILOT_SPD_UP_DEFAULT),
+ 1153  
+ 1154      // @Param: PILOT_SPD_DN
+ 1155      // @DisplayName: Pilot maximum vertical speed descending
+ 1156      // @Description: The maximum vertical descending velocity the pilot may request in m/s.  If 0 PILOT_SPD_UP value is used.
+ 1157      // @Units: m/s
+ 1158      // @Range: 0 5
+ 1159      // @Increment: 0.1
+ 1160      // @User: Standard
+ 1161      AP_GROUPINFO("PILOT_SPD_DN", 19, ParametersG2, pilot_speed_dn_ms, 0),
+
+--- ArduCopter/config.h (PILOT_SPD_UP_DEFAULT), lines 513-515
+  513  #ifndef PILOT_SPD_UP_DEFAULT
+  514   # define PILOT_SPD_UP_DEFAULT  2.5f    // maximum vertical velocity in m/s
+  515  #endif

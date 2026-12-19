@@ -1,0 +1,74 @@
+Excerpts from pymavlink 2.4.50 (LGPLv3) and MAVProxy 1.8.75 (GPLv3), as
+installed in tools/sitl/venv.
+
+--- pymavlink/mavutil.py, lines 59-61
+   59  def mavlink20() -> bool:
+   60      '''return True if using MAVLink 2.0'''
+   61      return 'MAVLINK20' in os.environ
+
+--- pymavlink/mavutil.py, lines 118-127
+  118  
+  119      if with_type_annotations is not None:
+  120          print("with_type_annotations ignored; remove parameter")
+  121  
+  122      if 'MAVLINK20' in os.environ:
+  123          wire_protocol = mavparse.PROTOCOL_2_0
+  124          modname = "pymavlink.dialects.v20." + dialect
+  125      else:
+  126          wire_protocol = mavparse.PROTOCOL_1_0
+  127          modname = "pymavlink.dialects.v10." + dialect
+
+--- pymavlink/mavutil.py, lines 290-298
+  290          except:
+  291              magic = buf[0]
+  292          if not magic in [ 254, 253 ]:
+  293              return
+  294          self.first_byte = False
+  295          if self.WIRE_PROTOCOL_VERSION != "2.0" and magic == 253:
+  296              self.WIRE_PROTOCOL_VERSION = "2.0"
+  297              os.environ['MAVLINK20'] = '1'
+  298              set_dialect(current_dialect)
+
+--- MAVProxy/mavproxy.py, lines 896-925
+  896  def process_mavlink(slave):
+  897      '''process packets from MAVLink slaves, forwarding to the master'''
+  898      try:
+  899          buf = slave.recv()
+  900      except socket.error:
+  901          return
+  902      try:
+  903          if slave.first_byte and mavversion is None:
+  904              slave.auto_mavlink_version(buf)
+  905          msgs = slave.mav.parse_buffer(buf)
+  906      except mavutil.mavlink.MAVError as e:
+  907          mpstate.console.error("Bad MAVLink slave message from %s: %s" % (slave.address, e.message))
+  908          return
+  909      if msgs is None:
+  910          return
+  911      allow_fwd = mpstate.settings.mavfwd
+  912      if not allow_fwd and mpstate.settings.mavfwd_disarmed and not mpstate.master(-1).motors_armed():
+  913          allow_fwd = True
+  914      if mpstate.status.setup_mode:
+  915          allow_fwd = False
+  916      if allow_fwd:
+  917          for m in msgs:
+  918              target_sysid = getattr(m, 'target_system', -1)
+  919              if mpstate.settings.mavfwd_link > 0 and mpstate.settings.mavfwd_link <= len(mpstate.mav_master):
+  920                  output = mpstate.mav_master[mpstate.settings.mavfwd_link-1]
+  921              else:
+  922                  # find best link by sysid
+  923                  output = mpstate.master(target_sysid)
+  924              if (mpstate.settings.mavfwd_signing and
+  925                      output.mav.signing.sign_outgoing and
+
+--- MAVProxy/modules/lib/mission_item_protocol.py, lines 350-358
+  350                  print("BUG! wp.x is not integer")
+  351              if not isinstance(wp.y, int):
+  352                  print("BUG! wp.y is not integer")
+  353              return wp
+  354          if self.has_location(wp.command):
+  355              p5 = int(wp.x*1.0e7)
+  356              p6 = int(wp.y*1.0e7)
+  357          else:
+  358              p5 = int(wp.x)
+

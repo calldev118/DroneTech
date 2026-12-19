@@ -1,0 +1,5 @@
+PASS  DroneCAN esc.RawCommand, 4 and 8 ESCs, frames + 29-bit ID identical  (4 ESCs: 1 frame, 8 ESCs: 3 frames)
+PASS  MAVLink 2 HEARTBEAT + 200 random ATTITUDE frames byte-identical  
+PASS  MAVLink CRC_EXTRA and payload sizes for 47 messages  
+PASS  NMEA GGA parsed by pynmeagps (checksum, lat, lon, satellites)  lat 28.6129, lon 77.2295
+PASS  UBX NAV-PVT parsed by pyubx2 (checksum and fields)  NAV-PVT lat 28.6129 lon 77.2295 hMSL 216400 mm

@@ -1,0 +1,2403 @@
+{
+ "ap_base": {
+  "t_inj": null,
+  "texts": [
+   [
+    0.0,
+    "Barometer 1 calibration complete"
+   ],
+   [
+    0.0,
+    "Barometer 2 calibration complete"
+   ],
+   [
+    0.0,
+    "ArduPilot Ready"
+   ],
+   [
+    0.0,
+    "AHRS: DCM active"
+   ],
+   [
+    2.65,
+    "RC7: SaveWaypoint LOW"
+   ],
+   [
+    4.35,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    4.35,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    4.45,
+    "AHRS: EKF3 active"
+   ],
+   [
+    5.75,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    5.75,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    5.85,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    5.85,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    9.75,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    9.75,
+    "GPS 1: detected u-blox"
+   ],
+   [
+    19.95,
+    "EKF3 IMU0 origin set"
+   ],
+   [
+    19.95,
+    "Field Elevation Set: 216m"
+   ],
+   [
+    20.15,
+    "EKF3 IMU1 origin set"
+   ],
+   [
+    30.35,
+    "PreArm: Fence enabled, need position estimate"
+   ],
+   [
+    41.35,
+    "EKF3 IMU0 is using GPS"
+   ],
+   [
+    41.55,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    41.55,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    41.55,
+    "Frame: QUAD/X"
+   ],
+   [
+    41.55,
+    "EKF3 IMU1 is using GPS"
+   ],
+   [
+    46.54,
+    "Flight plan received"
+   ],
+   [
+    46.54,
+    "Arming motors"
+   ],
+   [
+    51.64,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    51.64,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    55.04,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    55.14,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    67.04,
+    "Mission: 2 WP"
+   ],
+   [
+    92.14,
+    "Reached command #2"
+   ],
+   [
+    92.14,
+    "Mission: 3 WP"
+   ],
+   [
+    114.54,
+    "Reached command #3"
+   ],
+   [
+    114.54,
+    "Mission: 4 WP"
+   ],
+   [
+    139.14,
+    "Reached command #4"
+   ],
+   [
+    139.14,
+    "Mission: 5 RTL"
+   ],
+   [
+    207.24,
+    "SIM Hit ground at 0.500733 m/s"
+   ],
+   [
+    209.44,
+    "Disarming motors"
+   ]
+  ],
+  "t_end": 225.137,
+  "max_dist": 281.0747573538271,
+  "land_n": -0.03339584723276292,
+  "land_e": 0.01954492376321483,
+  "land_dist": 0.03869478850315529,
+  "batt_end": 88,
+  "landed": true,
+  "modes": [
+   [
+    10.05,
+    "STABILIZE"
+   ],
+   [
+    46.74,
+    "GUIDED"
+   ],
+   [
+    51.74,
+    "AUTO"
+   ]
+  ],
+  "true_land": [
+   -0.044527796442179315,
+   0.02931738495044707
+  ],
+  "true_land_dist": 0.05331260372865742,
+  "fly_time": 152.39999999999998,
+  "wall_s": 47.0,
+  "log": "tools/sitl/run-ch25/logs/ap_base.bin",
+  "log_mb": 12.87
+ },
+ "ap_rc": {
+  "t_inj": 94.952,
+  "texts": [
+   [
+    94.95,
+    "*** lab: injected rc ***"
+   ],
+   [
+    95.25,
+    "Radio Failsafe"
+   ],
+   [
+    164.95,
+    "SIM Hit ground at 0.501058 m/s"
+   ],
+   [
+    167.15,
+    "Disarming motors"
+   ],
+   [
+    168.45,
+    "PreArm: Radio failsafe on"
+   ]
+  ],
+  "t_end": 183.454,
+  "max_dist": 210.46585189755766,
+  "land_n": 0.02226389802334652,
+  "land_e": 0.0,
+  "land_dist": 0.02226389802334652,
+  "batt_end": 91,
+  "landed": true,
+  "modes": [
+   [
+    10.05,
+    "STABILIZE"
+   ],
+   [
+    43.75,
+    "GUIDED"
+   ],
+   [
+    48.75,
+    "AUTO"
+   ],
+   [
+    95.35,
+    "RTL"
+   ]
+  ],
+  "first_mode_after": [
+   95.35,
+   "RTL"
+  ],
+  "pos_inj": [
+   200.06338885351664,
+   44.73832997043987
+  ],
+  "batt_inj": 96,
+  "true_land": [
+   0.03339584723276292,
+   0.009772461187232243
+  ],
+  "true_land_dist": 0.034796316041357016,
+  "fly_time": 113.00200000000001,
+  "wall_s": 38.6,
+  "log": "tools/sitl/run-ch25/logs/ap_rc.bin",
+  "log_mb": 10.04
+ },
+ "ap_gcs": {
+  "t_inj": 94.952,
+  "texts": [
+   [
+    96.45,
+    "*** lab: injected gcs ***"
+   ],
+   [
+    100.15,
+    "GCS Failsafe"
+   ],
+   [
+    169.55,
+    "SIM Hit ground at 0.501373 m/s"
+   ],
+   [
+    171.75,
+    "Disarming motors"
+   ],
+   [
+    184.45,
+    "PreArm: GCS failsafe on"
+   ]
+  ],
+  "t_end": 187.454,
+  "max_dist": 211.3510903778307,
+  "land_n": 0.02226389802334652,
+  "land_e": 0.01954492376321483,
+  "land_dist": 0.02962575231287558,
+  "batt_end": 90,
+  "landed": true,
+  "modes": [
+   [
+    10.05,
+    "STABILIZE"
+   ],
+   [
+    43.65,
+    "GUIDED"
+   ],
+   [
+    48.75,
+    "AUTO"
+   ],
+   [
+    95.05,
+    "GUIDED"
+   ],
+   [
+    100.25,
+    "RTL"
+   ]
+  ],
+  "first_mode_after": [
+   95.05,
+   "GUIDED"
+  ],
+  "pos_inj": [
+   200.0522569047027,
+   45.34422260015578
+  ],
+  "batt_inj": 96,
+  "true_land": [
+   0.03339584723276292,
+   0.02931738495044707
+  ],
+  "true_land_dist": 0.04443862815981991,
+  "fly_time": 117.80199999999999,
+  "wall_s": 39.4,
+  "log": "tools/sitl/run-ch25/logs/ap_gcs.bin",
+  "log_mb": 10.35
+ },
+ "ap_battery21": {
+  "t_inj": 95.031,
+  "texts": [
+   [
+    95.03,
+    "*** lab: injected battery21 ***"
+   ],
+   [
+    108.13,
+    "Battery 1 is low 16.80V used 6720 mAh"
+   ],
+   [
+    108.13,
+    "Battery Failsafe"
+   ],
+   [
+    184.63,
+    "SIM Hit ground at 0.500874 m/s"
+   ],
+   [
+    186.83,
+    "Disarming motors"
+   ],
+   [
+    189.43,
+    "PreArm: Battery 1 low capacity failsafe"
+   ],
+   [
+    189.43,
+    "PreArm: Battery failsafe"
+   ]
+  ],
+  "t_end": 202.131,
+  "max_dist": 278.4154232447977,
+  "land_n": 0.02226389802334652,
+  "land_e": 0.0,
+  "land_dist": 0.02226389802334652,
+  "batt_end": 14,
+  "landed": true,
+  "modes": [
+   [
+    10.03,
+    "STABILIZE"
+   ],
+   [
+    43.73,
+    "GUIDED"
+   ],
+   [
+    48.73,
+    "AUTO"
+   ],
+   [
+    108.23,
+    "RTL"
+   ]
+  ],
+  "first_mode_after": [
+   108.23,
+   "RTL"
+  ],
+  "pos_inj": [
+   200.0522569047027,
+   45.62762399125051
+  ],
+  "batt_inj": 96,
+  "true_land": [
+   0.03339584723276292,
+   0.009772461187232243
+  ],
+  "true_land_dist": 0.034796316041357016,
+  "fly_time": 132.8,
+  "wall_s": 42.3,
+  "log": "tools/sitl/run-ch25/logs/ap_battery21.bin",
+  "log_mb": 11.46
+ },
+ "ap_battery12": {
+  "t_inj": 94.952,
+  "texts": [
+   [
+    94.95,
+    "*** lab: injected battery12 ***"
+   ],
+   [
+    111.65,
+    "Reached command #3"
+   ],
+   [
+    111.65,
+    "Mission: 4 WP"
+   ],
+   [
+    121.05,
+    "Battery 1 is critical 16.80V used 7560 mAh"
+   ],
+   [
+    121.05,
+    "Battery Failsafe"
+   ],
+   [
+    160.15,
+    "SIM Hit ground at 0.500724 m/s"
+   ],
+   [
+    162.35,
+    "Disarming motors"
+   ],
+   [
+    163.35,
+    "PreArm: Battery 1 low capacity failsafe"
+   ],
+   [
+    163.35,
+    "PreArm: Battery failsafe"
+   ]
+  ],
+  "t_end": 178.554,
+  "max_dist": 281.0662041927744,
+  "land_n": 94.84420615607517,
+  "land_e": 200.00320253171054,
+  "land_dist": 221.35199223028582,
+  "batt_end": 7,
+  "landed": true,
+  "modes": [
+   [
+    10.05,
+    "STABILIZE"
+   ],
+   [
+    43.75,
+    "GUIDED"
+   ],
+   [
+    48.85,
+    "AUTO"
+   ],
+   [
+    121.15,
+    "LAND"
+   ]
+  ],
+  "first_mode_after": [
+   121.15,
+   "LAND"
+  ],
+  "pos_inj": [
+   200.0522569047027,
+   44.503790888058795
+  ],
+  "batt_inj": 96,
+  "true_land": [
+   94.83307420686575,
+   200.01297499289777
+  ],
+  "true_land_dist": 221.3560528402927,
+  "fly_time": 108.29999999999998,
+  "wall_s": 37.6,
+  "log": "tools/sitl/run-ch25/logs/ap_battery12.bin",
+  "log_mb": 9.72
+ },
+ "ap_gps": {
+  "t_inj": 95.054,
+  "texts": [
+   [
+    95.05,
+    "*** lab: injected gps ***"
+   ],
+   [
+    103.15,
+    "EKF variance"
+   ],
+   [
+    103.15,
+    "EKF Failsafe: changed to Land Mode"
+   ],
+   [
+    110.15,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    110.15,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    117.45,
+    "SmartRTL deactivated: bad position"
+   ],
+   [
+    142.35,
+    "SIM Hit ground at 0.493050 m/s"
+   ],
+   [
+    144.65,
+    "Disarming motors"
+   ],
+   [
+    146.45,
+    "PreArm: GPS 1: Bad fix"
+   ],
+   [
+    146.45,
+    "PreArm: Fence requires position"
+   ]
+  ],
+  "t_end": 160.454,
+  "max_dist": 265.81855893911296,
+  "land_n": 200.39734732623975,
+  "land_e": 174.50684978048372,
+  "land_dist": 265.7286914047896,
+  "batt_end": 92,
+  "landed": true,
+  "modes": [
+   [
+    10.05,
+    "STABILIZE"
+   ],
+   [
+    43.75,
+    "GUIDED"
+   ],
+   [
+    48.75,
+    "AUTO"
+   ],
+   [
+    103.25,
+    "LAND"
+   ]
+  ],
+  "first_mode_after": [
+   103.25,
+   "LAND"
+  ],
+  "pos_inj": [
+   200.06338885351664,
+   45.69603122372739
+  ],
+  "batt_inj": 96,
+  "true_land": [
+   220.02297355305882,
+   170.08969706138095
+  ],
+  "true_land_dist": 278.1018049879618,
+  "fly_time": 90.30199999999999,
+  "wall_s": 34.0,
+  "log": "tools/sitl/run-ch25/logs/ap_gps.bin",
+  "log_mb": 8.31
+ },
+ "ap_fence0": {
+  "t_inj": null,
+  "texts": [
+   [
+    0.0,
+    "Barometer 1 calibration complete"
+   ],
+   [
+    0.0,
+    "Barometer 2 calibration complete"
+   ],
+   [
+    0.0,
+    "ArduPilot Ready"
+   ],
+   [
+    0.0,
+    "AHRS: DCM active"
+   ],
+   [
+    2.65,
+    "RC7: SaveWaypoint LOW"
+   ],
+   [
+    4.35,
+    "EKF3 IMU0 initialised"
+   ],
+   [
+    4.35,
+    "EKF3 IMU1 initialised"
+   ],
+   [
+    4.35,
+    "AHRS: EKF3 active"
+   ],
+   [
+    5.75,
+    "EKF3 IMU0 tilt alignment complete"
+   ],
+   [
+    5.75,
+    "EKF3 IMU1 tilt alignment complete"
+   ],
+   [
+    5.85,
+    "EKF3 IMU0 MAG0 initial yaw alignment complete"
+   ],
+   [
+    5.85,
+    "EKF3 IMU1 MAG0 initial yaw alignment complete"
+   ],
+   [
+    9.75,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    9.75,
+    "GPS 1: detected u-blox"
+   ],
+   [
+    19.95,
+    "EKF3 IMU0 origin set"
+   ],
+   [
+    19.95,
+    "Field Elevation Set: 216m"
+   ],
+   [
+    20.15,
+    "EKF3 IMU1 origin set"
+   ],
+   [
+    30.35,
+    "PreArm: Fence enabled, need position estimate"
+   ],
+   [
+    41.35,
+    "EKF3 IMU0 is using GPS"
+   ],
+   [
+    41.55,
+    "EKF3 IMU1 is using GPS"
+   ],
+   [
+    43.65,
+    "Flight plan received"
+   ],
+   [
+    43.65,
+    "Arming motors"
+   ],
+   [
+    48.65,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.65,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.05,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.15,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.05,
+    "Mission: 2 WP"
+   ],
+   [
+    89.15,
+    "Reached command #2"
+   ],
+   [
+    89.15,
+    "Mission: 3 WP"
+   ],
+   [
+    105.45,
+    "Circle fence breached"
+   ],
+   [
+    105.45,
+    "Manual recovery started"
+   ],
+   [
+    111.95,
+    "Fence breach cleared"
+   ],
+   [
+    180.85,
+    "SIM Hit ground at 0.499272 m/s"
+   ],
+   [
+    183.05,
+    "Disarming motors"
+   ]
+  ],
+  "t_end": 199.454,
+  "max_dist": 262.0351245460222,
+  "land_n": 0.02226389802334652,
+  "land_e": 0.01954492376321483,
+  "land_dist": 0.02962575231287558,
+  "batt_end": 89,
+  "landed": true,
+  "modes": [
+   [
+    10.05,
+    "STABILIZE"
+   ],
+   [
+    43.75,
+    "GUIDED"
+   ],
+   [
+    48.75,
+    "AUTO"
+   ],
+   [
+    105.55,
+    "RTL"
+   ]
+  ],
+  "true_land": [
+   0.03339584723276292,
+   0.02931738495044707
+  ],
+  "true_land_dist": 0.04443862815981991,
+  "fly_time": 129.0,
+  "wall_s": 41.8,
+  "log": "tools/sitl/run-ch25/logs/ap_fence0.bin",
+  "log_mb": 11.19
+ },
+ "px4_base": {
+  "t_inj": null,
+  "texts": [
+   [
+    0.0,
+    "Preflight Fail: No connection to the GCS"
+   ],
+   [
+    84.94,
+    "Armed by external command"
+   ],
+   [
+    84.94,
+    "Executing Mission"
+   ],
+   [
+    85.04,
+    "Climb to 30.0 meters above home"
+   ],
+   [
+    86.75,
+    "Takeoff detected"
+   ],
+   [
+    171.04,
+    "Mission finished, loitering"
+   ],
+   [
+    171.04,
+    "Returning to launch"
+   ],
+   [
+    171.14,
+    "RTL: start return at 246 m (30 m above destination"
+   ],
+   [
+    171.14,
+    ")"
+   ],
+   [
+    194.74,
+    "RTL: land at destination"
+   ],
+   [
+    231.04,
+    "Landing detected"
+   ],
+   [
+    233.04,
+    "Disarmed by landing"
+   ]
+  ],
+  "t_end": 246.74,
+  "max_dist": 280.43170014367627,
+  "land_n": -0.1669792361638146,
+  "land_e": -0.8306592509097531,
+  "land_dist": 0.847276139420793,
+  "batt_end": 90,
+  "landed": true,
+  "modes": [
+   [
+    10.54,
+    "?"
+   ],
+   [
+    10.84,
+    "LOITER"
+   ],
+   [
+    82.84,
+    "MISSION"
+   ],
+   [
+    171.84,
+    "RTL"
+   ],
+   [
+    233.84,
+    "LOITER"
+   ]
+  ],
+  "fly_time": 149.50400000000002,
+  "wall_s": 57.4,
+  "log": "tools/sitl/run-ch25/logs/px4_base.ulg",
+  "log_mb": 53.89
+ },
+ "px4_rc": {
+  "t_inj": 95.868,
+  "texts": [
+   [
+    95.87,
+    "*** lab: injected rc ***"
+   ],
+   [
+    96.27,
+    "Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    101.27,
+    "Failsafe activated"
+   ],
+   [
+    101.37,
+    "RTL: start return at 247 m (30 m above destination"
+   ],
+   [
+    101.37,
+    ")"
+   ],
+   [
+    124.27,
+    "RTL: land at destination"
+   ],
+   [
+    157.57,
+    "Landing detected"
+   ],
+   [
+    159.67,
+    "Disarmed by landing"
+   ]
+  ],
+  "t_end": 172.972,
+  "max_dist": 209.3688302174592,
+  "land_n": -0.07792364367494224,
+  "land_e": -0.1856767736674154,
+  "land_dist": 0.2013652366301591,
+  "batt_end": 92,
+  "landed": true,
+  "modes": [
+   [
+    10.57,
+    "?"
+   ],
+   [
+    10.87,
+    "LOITER"
+   ],
+   [
+    45.87,
+    "MISSION"
+   ],
+   [
+    96.87,
+    "LOITER"
+   ],
+   [
+    101.87,
+    "RTL"
+   ],
+   [
+    159.87,
+    "MISSION"
+   ]
+  ],
+  "first_mode_after": [
+   96.87,
+   "LOITER"
+  ],
+  "pos_inj": [
+   198.9947217420682,
+   37.15489963919254
+  ],
+  "batt_inj": 97,
+  "fly_time": 101.2,
+  "wall_s": 40.7,
+  "log": "tools/sitl/run-ch25/logs/px4_rc.ulg",
+  "log_mb": 37.07
+ },
+ "ap_fence": {
+  "t_inj": 95.031,
+  "texts": [
+   [
+    95.03,
+    "*** lab: injected fence ***"
+   ],
+   [
+    105.43,
+    "Circle fence breached"
+   ],
+   [
+    105.43,
+    "Manual recovery started"
+   ],
+   [
+    111.93,
+    "Fence breach cleared"
+   ],
+   [
+    180.83,
+    "SIM Hit ground at 0.500190 m/s"
+   ],
+   [
+    183.03,
+    "Disarming motors"
+   ]
+  ],
+  "t_end": 199.131,
+  "max_dist": 261.99280935662114,
+  "land_n": 0.02226389802334652,
+  "land_e": 0.01954492376321483,
+  "land_dist": 0.02962575231287558,
+  "batt_end": 89,
+  "landed": true,
+  "modes": [
+   [
+    10.03,
+    "STABILIZE"
+   ],
+   [
+    43.73,
+    "GUIDED"
+   ],
+   [
+    48.73,
+    "AUTO"
+   ],
+   [
+    105.53,
+    "RTL"
+   ]
+  ],
+  "first_mode_after": [
+   105.53,
+   "RTL"
+  ],
+  "pos_inj": [
+   200.0522569047027,
+   45.87193553620757
+  ],
+  "batt_inj": 96,
+  "true_land": [
+   0.03339584723276292,
+   0.02931738495044707
+  ],
+  "true_land_dist": 0.04443862815981991,
+  "fly_time": 128.9,
+  "wall_s": 41.7,
+  "log": "tools/sitl/run-ch25/logs/ap_fence.bin",
+  "log_mb": 11.19
+ },
+ "px4_gcs": {
+  "t_inj": 96.312,
+  "texts": [
+   [
+    97.51,
+    "*** lab: injected gcs ***"
+   ]
+  ],
+  "t_end": 186.008,
+  "max_dist": 209.3069851035966,
+  "land_n": -0.21150703260599393,
+  "land_e": 0.6254375534791228,
+  "land_dist": 0.6602328060190159,
+  "batt_end": 92,
+  "landed": true,
+  "modes": [
+   [
+    10.61,
+    "?"
+   ],
+   [
+    10.91,
+    "LOITER"
+   ],
+   [
+    45.91,
+    "MISSION"
+   ],
+   [
+    96.91,
+    "LOITER"
+   ],
+   [
+    115.92,
+    "RTL"
+   ],
+   [
+    172.91,
+    "LOITER"
+   ]
+  ],
+  "first_mode_after": [
+   96.91,
+   "LOITER"
+  ],
+  "pos_inj": [
+   199.01698564009158,
+   40.89775249610254
+  ],
+  "batt_inj": 97,
+  "fly_time": 114.69599999999998,
+  "wall_s": 43.2,
+  "log": "tools/sitl/run-ch25/logs/px4_gcs.ulg",
+  "log_mb": 40.0
+ },
+ "px4_battery21": {
+  "t_inj": 96.584,
+  "texts": [
+   [
+    96.58,
+    "*** lab: injected battery21 ***"
+   ],
+   [
+    100.29,
+    "Low battery"
+   ],
+   [
+    101.78,
+    "*** lab: battery at 24 %, now draining at RD-2's rate ***"
+   ],
+   [
+    114.78,
+    "Critical battery"
+   ],
+   [
+    114.78,
+    "Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    119.78,
+    "Failsafe activated"
+   ],
+   [
+    119.78,
+    "RTL: start return at 246 m (30 m above destination"
+   ],
+   [
+    119.78,
+    ")"
+   ],
+   [
+    148.69,
+    "RTL: land at destination"
+   ],
+   [
+    182.29,
+    "Landing detected"
+   ],
+   [
+    184.29,
+    "Disarmed by landing"
+   ],
+   [
+    184.58,
+    "Low battery"
+   ]
+  ],
+  "t_end": 198.084,
+  "max_dist": 279.6514088160245,
+  "land_n": -0.3673543195603921,
+  "land_e": 0.9088389445738622,
+  "land_dist": 0.9802741571998164,
+  "batt_end": 70,
+  "landed": true,
+  "modes": [
+   [
+    10.59,
+    "?"
+   ],
+   [
+    10.79,
+    "LOITER"
+   ],
+   [
+    45.79,
+    "MISSION"
+   ],
+   [
+    115.78,
+    "LOITER"
+   ],
+   [
+    120.78,
+    "RTL"
+   ],
+   [
+    184.79,
+    "MISSION"
+   ]
+  ],
+  "first_mode_after": [
+   115.78,
+   "LOITER"
+  ],
+  "pos_inj": [
+   198.9947217420682,
+   37.24285179543263
+  ],
+  "batt_inj": 97,
+  "fly_time": 123.69600000000001,
+  "wall_s": 46.2,
+  "log": "tools/sitl/run-ch25/logs/px4_battery21.ulg",
+  "log_mb": 42.9
+ },
+ "px4_battery12": {
+  "t_inj": 95.532,
+  "texts": [
+   [
+    95.53,
+    "*** lab: injected battery12 ***"
+   ],
+   [
+    98.73,
+    "Low battery"
+   ],
+   [
+    99.44,
+    "Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    100.84,
+    "*** lab: battery at 15 %, now draining at RD-2's rate ***"
+   ],
+   [
+    104.44,
+    "Failsafe activated"
+   ],
+   [
+    104.53,
+    "RTL: start return at 246 m (30 m above destination"
+   ],
+   [
+    104.53,
+    ")"
+   ],
+   [
+    125.23,
+    "Emergency battery level"
+   ],
+   [
+    125.23,
+    "System does not support shutdown"
+   ],
+   [
+    125.34,
+    "Failsafe activated"
+   ],
+   [
+    158.64,
+    "Landing detected"
+   ],
+   [
+    160.64,
+    "Disarmed by landing"
+   ],
+   [
+    160.84,
+    "Critical battery"
+   ]
+  ],
+  "t_end": 173.932,
+  "max_dist": 220.25282129978055,
+  "land_n": 14.382478210484319,
+  "land_e": 6.4302798431051595,
+  "land_dist": 15.754497082918919,
+  "batt_end": 69,
+  "landed": true,
+  "modes": [
+   [
+    10.54,
+    "?"
+   ],
+   [
+    10.94,
+    "LOITER"
+   ],
+   [
+    45.94,
+    "MISSION"
+   ],
+   [
+    99.93,
+    "LOITER"
+   ],
+   [
+    104.93,
+    "RTL"
+   ],
+   [
+    125.94,
+    "LAND"
+   ],
+   [
+    160.93,
+    "MISSION"
+   ]
+  ],
+  "first_mode_after": [
+   99.93,
+   "LOITER"
+  ],
+  "pos_inj": [
+   199.11717318178987,
+   31.48687181452025
+  ],
+  "batt_inj": 97,
+  "fly_time": 101.9,
+  "wall_s": 40.5,
+  "log": "tools/sitl/run-ch25/logs/px4_battery12.ulg",
+  "log_mb": 37.32
+ },
+ "px4_gps": {
+  "t_inj": 96.168,
+  "texts": [
+   [
+    96.17,
+    "*** lab: injected gps ***"
+   ],
+   [
+    101.47,
+    "Failsafe activated"
+   ],
+   [
+    164.77,
+    "Landing detected"
+   ],
+   [
+    166.77,
+    "Disarmed by landing"
+   ]
+  ],
+  "t_end": 180.972,
+  "max_dist": 397.71550549668257,
+  "land_n": 361.7438172818425,
+  "land_e": -151.463384933071,
+  "land_dist": 392.17310759028686,
+  "batt_end": 92,
+  "landed": true,
+  "modes": [
+   [
+    10.47,
+    "?"
+   ],
+   [
+    10.87,
+    "LOITER"
+   ],
+   [
+    45.87,
+    "MISSION"
+   ],
+   [
+    101.87,
+    "LAND"
+   ],
+   [
+    167.87,
+    "MISSION"
+   ]
+  ],
+  "first_mode_after": [
+   101.87,
+   "LAND"
+  ],
+  "pos_inj": [
+   199.05038148732436,
+   38.38622982238757
+  ],
+  "batt_inj": 97,
+  "fly_time": 108.30399999999999,
+  "wall_s": 42.0,
+  "log": "tools/sitl/run-ch25/logs/px4_gps.ulg",
+  "log_mb": 38.17
+ },
+ "px4_fence": {
+  "t_inj": 96.252,
+  "texts": [
+   [
+    96.25,
+    "*** lab: injected fence ***"
+   ],
+   [
+    107.55,
+    "Geofence: exceeding maximum distance to Home"
+   ],
+   [
+    107.65,
+    "Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    112.65,
+    "Failsafe activated"
+   ],
+   [
+    112.65,
+    "RTL: start return at 246 m (30 m above destination"
+   ],
+   [
+    112.65,
+    ")"
+   ],
+   [
+    141.25,
+    "RTL: land at destination"
+   ],
+   [
+    176.55,
+    "Landing detected"
+   ],
+   [
+    178.55,
+    "Disarmed by landing"
+   ]
+  ],
+  "t_end": 191.848,
+  "max_dist": 264.87041672232186,
+  "land_n": -0.46754186125868086,
+  "land_e": -0.009772462575982587,
+  "land_dist": 0.4676439810946256,
+  "batt_end": 91,
+  "landed": true,
+  "modes": [
+   [
+    10.45,
+    "?"
+   ],
+   [
+    10.85,
+    "LOITER"
+   ],
+   [
+    45.85,
+    "MISSION"
+   ],
+   [
+    107.85,
+    "LOITER"
+   ],
+   [
+    112.85,
+    "RTL"
+   ],
+   [
+    178.85,
+    "MISSION"
+   ]
+  ],
+  "first_mode_after": [
+   107.85,
+   "LOITER"
+  ],
+  "pos_inj": [
+   199.15056902902262,
+   38.23964289624658
+  ],
+  "batt_inj": 97,
+  "fly_time": 117.3,
+  "wall_s": 44.6,
+  "log": "tools/sitl/run-ch25/logs/px4_fence.ulg",
+  "log_mb": 41.56
+ },
+ "px4_fence0": {
+  "t_inj": null,
+  "texts": [
+   [
+    0.0,
+    "Preflight Fail: No connection to the GCS"
+   ],
+   [
+    44.89,
+    "Geofence violation for waypoint 3"
+   ],
+   [
+    47.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    47.09,
+    "t"
+   ],
+   [
+    51.38,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    51.38,
+    "t"
+   ],
+   [
+    55.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    55.79,
+    "t"
+   ],
+   [
+    60.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    60.09,
+    "t"
+   ],
+   [
+    64.38,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    64.38,
+    "t"
+   ],
+   [
+    68.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    68.78,
+    "t"
+   ],
+   [
+    73.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    73.09,
+    "t"
+   ],
+   [
+    77.38,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    77.38,
+    "t"
+   ],
+   [
+    81.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    81.78,
+    "t"
+   ],
+   [
+    86.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    86.08,
+    "t"
+   ],
+   [
+    90.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    90.48,
+    "t"
+   ],
+   [
+    94.68,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    94.68,
+    "t"
+   ],
+   [
+    98.98,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    98.98,
+    "t"
+   ],
+   [
+    103.38,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    103.38,
+    "t"
+   ],
+   [
+    107.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    107.78,
+    "t"
+   ],
+   [
+    112.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    112.08,
+    "t"
+   ],
+   [
+    116.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    116.48,
+    "t"
+   ],
+   [
+    120.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    120.79,
+    "t"
+   ],
+   [
+    125.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    125.08,
+    "t"
+   ],
+   [
+    129.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    129.49,
+    "t"
+   ],
+   [
+    133.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    133.79,
+    "t"
+   ],
+   [
+    138.18,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    138.18,
+    "t"
+   ],
+   [
+    142.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    142.49,
+    "t"
+   ],
+   [
+    146.69,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    146.69,
+    "t"
+   ],
+   [
+    151.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    151.09,
+    "t"
+   ],
+   [
+    155.38,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    155.38,
+    "t"
+   ],
+   [
+    159.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    159.79,
+    "t"
+   ],
+   [
+    164.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    164.09,
+    "t"
+   ],
+   [
+    168.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    168.49,
+    "t"
+   ],
+   [
+    172.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    172.78,
+    "t"
+   ],
+   [
+    177.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    177.09,
+    "t"
+   ],
+   [
+    181.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    181.49,
+    "t"
+   ],
+   [
+    185.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    185.89,
+    "t"
+   ],
+   [
+    190.19,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    190.19,
+    "t"
+   ],
+   [
+    194.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    194.48,
+    "t"
+   ],
+   [
+    198.88,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    198.88,
+    "t"
+   ],
+   [
+    203.29,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    203.29,
+    "t"
+   ],
+   [
+    207.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    207.59,
+    "t"
+   ],
+   [
+    211.88,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    211.88,
+    "t"
+   ],
+   [
+    216.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    216.08,
+    "t"
+   ],
+   [
+    220.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    220.49,
+    "t"
+   ],
+   [
+    224.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    224.78,
+    "t"
+   ],
+   [
+    229.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    229.09,
+    "t"
+   ],
+   [
+    233.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    233.49,
+    "t"
+   ],
+   [
+    237.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    237.89,
+    "t"
+   ],
+   [
+    242.19,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    242.19,
+    "t"
+   ],
+   [
+    246.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    246.59,
+    "t"
+   ],
+   [
+    250.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    250.99,
+    "t"
+   ],
+   [
+    255.39,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    255.39,
+    "t"
+   ],
+   [
+    259.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    259.78,
+    "t"
+   ],
+   [
+    264.09,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    264.09,
+    "t"
+   ],
+   [
+    268.38,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    268.38,
+    "t"
+   ],
+   [
+    272.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    272.79,
+    "t"
+   ],
+   [
+    277.18,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    277.18,
+    "t"
+   ],
+   [
+    281.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    281.49,
+    "t"
+   ],
+   [
+    285.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    285.89,
+    "t"
+   ],
+   [
+    290.29,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    290.29,
+    "t"
+   ],
+   [
+    294.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    294.59,
+    "t"
+   ],
+   [
+    298.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    298.89,
+    "t"
+   ],
+   [
+    303.29,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    303.29,
+    "t"
+   ],
+   [
+    307.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    307.59,
+    "t"
+   ],
+   [
+    311.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    311.99,
+    "t"
+   ],
+   [
+    316.29,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    316.29,
+    "t"
+   ],
+   [
+    320.69,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    320.69,
+    "t"
+   ],
+   [
+    324.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    324.99,
+    "t"
+   ],
+   [
+    329.39,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    329.39,
+    "t"
+   ],
+   [
+    333.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    333.48,
+    "t"
+   ],
+   [
+    337.88,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    337.88,
+    "t"
+   ],
+   [
+    342.28,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    342.28,
+    "t"
+   ],
+   [
+    346.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    346.59,
+    "t"
+   ],
+   [
+    350.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    350.99,
+    "t"
+   ],
+   [
+    355.39,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    355.39,
+    "t"
+   ],
+   [
+    359.68,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    359.68,
+    "t"
+   ],
+   [
+    364.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    364.08,
+    "t"
+   ],
+   [
+    368.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    368.48,
+    "t"
+   ],
+   [
+    372.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    372.89,
+    "t"
+   ],
+   [
+    377.18,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    377.18,
+    "t"
+   ],
+   [
+    381.58,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    381.58,
+    "t"
+   ],
+   [
+    385.98,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    385.98,
+    "t"
+   ],
+   [
+    390.39,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    390.39,
+    "t"
+   ],
+   [
+    394.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    394.78,
+    "t"
+   ],
+   [
+    399.19,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    399.19,
+    "t"
+   ],
+   [
+    403.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    403.49,
+    "t"
+   ],
+   [
+    407.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    407.89,
+    "t"
+   ],
+   [
+    412.18,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    412.18,
+    "t"
+   ],
+   [
+    416.58,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    416.58,
+    "t"
+   ],
+   [
+    420.89,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    420.89,
+    "t"
+   ],
+   [
+    425.29,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    425.29,
+    "t"
+   ],
+   [
+    429.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    429.59,
+    "t"
+   ],
+   [
+    433.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    433.99,
+    "t"
+   ],
+   [
+    438.28,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    438.28,
+    "t"
+   ],
+   [
+    442.68,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    442.68,
+    "t"
+   ],
+   [
+    447.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    447.08,
+    "t"
+   ],
+   [
+    451.39,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    451.39,
+    "t"
+   ],
+   [
+    455.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    455.49,
+    "t"
+   ],
+   [
+    459.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    459.79,
+    "t"
+   ],
+   [
+    464.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    464.08,
+    "t"
+   ],
+   [
+    468.49,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    468.49,
+    "t"
+   ],
+   [
+    472.78,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    472.78,
+    "t"
+   ],
+   [
+    477.18,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    477.18,
+    "t"
+   ],
+   [
+    481.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    481.48,
+    "t"
+   ],
+   [
+    485.88,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    485.88,
+    "t"
+   ],
+   [
+    490.19,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    490.19,
+    "t"
+   ],
+   [
+    494.59,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    494.59,
+    "t"
+   ],
+   [
+    498.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    498.99,
+    "t"
+   ],
+   [
+    503.28,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    503.28,
+    "t"
+   ],
+   [
+    507.68,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    507.68,
+    "t"
+   ],
+   [
+    512.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    512.08,
+    "t"
+   ],
+   [
+    516.39,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    516.39,
+    "t"
+   ],
+   [
+    520.68,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    520.68,
+    "t"
+   ],
+   [
+    525.08,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    525.08,
+    "t"
+   ],
+   [
+    529.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    529.48,
+    "t"
+   ],
+   [
+    533.79,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    533.79,
+    "t"
+   ],
+   [
+    538.19,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    538.19,
+    "t"
+   ],
+   [
+    542.58,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    542.58,
+    "t"
+   ],
+   [
+    546.88,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    546.88,
+    "t"
+   ],
+   [
+    551.19,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    551.19,
+    "t"
+   ],
+   [
+    555.48,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    555.48,
+    "t"
+   ],
+   [
+    559.68,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    559.68,
+    "t"
+   ],
+   [
+    563.99,
+    "Arming denied: Resolve system health failures firs"
+   ],
+   [
+    563.99,
+    "t"
+   ]
+  ],
+  "t_end": 581.188,
+  "max_dist": 0.14026369646151046,
+  "land_n": -0.06679169446552584,
+  "land_e": 0.0,
+  "land_dist": 0.06679169446552584,
+  "batt_end": 97,
+  "landed": false,
+  "modes": [
+   [
+    10.48,
+    "?"
+   ],
+   [
+    10.79,
+    "LOITER"
+   ],
+   [
+    45.78,
+    "MISSION"
+   ]
+  ],
+  "fly_time": 0.0,
+  "refused": "PX4 would not arm: t; Arming denied: Resolve system health failures firs; t; Arming denied: Resolve system health failures firs; t",
+  "wall_s": 134.3,
+  "log": "tools/sitl/run-ch25/logs/px4_fence0.ulg",
+  "log_mb": 129.28
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "rows": [
+  {
+   "segment": "Pack leads 12 AWG, 2 x 100 mm",
+   "carries": "all",
+   "r_mohm": 1.0420781749311685,
+   "mv_test": 5.210390874655842,
+   "mv_hover": 15.005925719008825,
+   "mv_cap": 41.68312699724674,
+   "w_cap": 1.6673250798898693,
+   "limit_mv": 7.815586311983763
+  },
+  {
+   "segment": "XT60, 2 contacts",
+   "carries": "all",
+   "r_mohm": 1.0,
+   "mv_test": 5.0,
+   "mv_hover": 14.400000000000002,
+   "mv_cap": 40.0,
+   "w_cap": 1.6,
+   "limit_mv": 7.5
+  },
+  {
+   "segment": "Power module (shunt + copper)",
+   "carries": "all",
+   "r_mohm": 1.0,
+   "mv_test": 5.0,
+   "mv_hover": 14.400000000000002,
+   "mv_cap": 40.0,
+   "w_cap": 1.6,
+   "limit_mv": 7.5
+  },
+  {
+   "segment": "Leads to PDB 12 AWG, 2 x 60 mm",
+   "carries": "all",
+   "r_mohm": 0.6252469049587009,
+   "mv_test": 3.126234524793505,
+   "mv_hover": 9.003555431405294,
+   "mv_cap": 25.00987619834804,
+   "w_cap": 1.0003950479339214,
+   "limit_mv": 4.689351787190257
+  },
+  {
+   "segment": "PDB copper",
+   "carries": "all",
+   "r_mohm": 0.3,
+   "mv_test": 1.4999999999999998,
+   "mv_hover": 4.32,
+   "mv_cap": 11.999999999999998,
+   "w_cap": 0.48,
+   "limit_mv": 2.25
+  },
+  {
+   "segment": "XT30 at arm root, 2 contacts",
+   "carries": "one ESC",
+   "r_mohm": 2.0,
+   "mv_test": 10.0,
+   "mv_hover": 7.200000000000001,
+   "mv_cap": 20.0,
+   "w_cap": 0.2,
+   "limit_mv": 15.0
+  },
+  {
+   "segment": "ESC leads 18 AWG, 2 x 150 mm",
+   "carries": "one ESC",
+   "r_mohm": 6.283968041712207,
+   "mv_test": 31.419840208561034,
+   "mv_hover": 22.622284950163944,
+   "mv_cap": 62.83968041712207,
+   "w_cap": 0.6283968041712207,
+   "limit_mv": 47.129760312841555
+  }
+ ],
+ "total": {
+  "main_mohm": 3.9673250798898696,
+  "branch_mohm": 8.283968041712207,
+  "drop_cap_v": 0.24153268361271682,
+  "drop_hover_v": 0.08695176610057807,
+  "r55_limit_v": 0.25
+ },
+ "two_wire": {
+  "r_path_mohm": 3.9673250798898696,
+  "leads_ohm": 0.15,
+  "reading_ohm": 0.15396732507988986,
+  "resolution_ohm": 0.1,
+  "uncertainty_ohm": 0.3012317386006392,
+  "ratio": 75.92817138367728
+ },
+ "bad_joint": [
+  {
+   "r_mohm": 1,
+   "mv_test": 5.0,
+   "drop_cap_v": 0.04,
+   "w_cap": 1.6
+  },
+  {
+   "r_mohm": 2,
+   "mv_test": 10.0,
+   "drop_cap_v": 0.08,
+   "w_cap": 3.2
+  },
+  {
+   "r_mohm": 5,
+   "mv_test": 25.0,
+   "drop_cap_v": 0.2,
+   "w_cap": 8.0
+  },
+  {
+   "r_mohm": 10,
+   "mv_test": 50.0,
+   "drop_cap_v": 0.4,
+   "w_cap": 16.0
+  },
+  {
+   "r_mohm": 20,
+   "mv_test": 100.0,
+   "drop_cap_v": 0.8,
+   "w_cap": 32.0
+  }
+ ],
+ "i_test": 5.0,
+ "i_hover": 14.4,
+ "i_cap": 40.0
+}

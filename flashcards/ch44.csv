@@ -1,0 +1,124 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is a capstone project?,"The last, biggest piece of work in a course, using everything before it; it is finished when its acceptance tests pass, not when the drone first flies.",DroneTech::ch44
+Name the seven parts of a capstone project sheet.,"Goal, specifications (with R-numbers), bill of materials, skills (chapters), milestones in hours, acceptance tests, stretch goals.",DroneTech::ch44
+Which part of a project sheet do student projects most often leave vague?,"The specifications: ""flies well"" cannot fail a test; ""hover within ±1 m for 2 minutes (R6)"" can.",DroneTech::ch44
+What must each acceptance test state?,"What is done, the pass mark, the method (T, A, I or D) and the requirement it checks (or *new*).",DroneTech::ch44
+Name the four gates of a one-person project.,"Plan review (before buying), build review (before first power), test-readiness review (before first flight), acceptance review (the end).",DroneTech::ch44
+What must be true at the build review?,"Wiring matches the diagram, continuity and isolation are checked, and first power goes through the smoke stopper (R259).",DroneTech::ch44
+What must be true at the test-readiness review?,"Bench tests passed, parameters read back with nothing absent or different (R143), site, airspace and paperwork checked, test card with stop rules written (R268).",DroneTech::ch44
+Name the rungs of the test ladder.,"Desk (SITL, models), bench (props off, smoke stopper), rig or tether, net or field (low and slow), mission (automatic, faults put in on purpose).",DroneTech::ch44
+"After a change, where do you restart on the test ladder?",At the lowest rung that could show the change is wrong; change one thing at a time.,DroneTech::ch44
+Why should a drone's first flight be boring?,Every risk has already been retired on lower rungs; a surprise on the first flight means a rung was skipped.,DroneTech::ch44
+Never change what after a test result is known?,"The pass mark. Change the design, or the requirement with a written reason, and test again.",DroneTech::ch44
+How many hours do Lab 44.1's nine projects need?,"656 hours, about 383 calendar days of work at 2 h a day, 6 days a week.",DroneTech::ch44
+"How long does the nine-project programme take with parts ordered early, and one by one?","56.6 weeks (13.0 months, 11 idle days) against 70.1 weeks (91 idle days): 13.5 weeks saved.",DroneTech::ch44
+What two rules save most time in a hardware programme?,Order parts the moment the plan review passes; work on something that needs no parts while they travel.,DroneTech::ch44
+What do all nine capstones cost (ASSUMED prices)?,"₹3,47,000: parts ₹3,18,700 plus workshop items ₹28,300.",DroneTech::ch44
+"Which workshop items does P1 buy, and for how much?","Handset, balance charger with LiPo bag and fire-safe tin, bench supply, thrust stand, smoke stopper: ₹20,800.",DroneTech::ch44
+"How many acceptance tests do the nine projects have, by method?","60: test 44, inspection 10, analysis 3, demonstration 3.",DroneTech::ch44
+"Which four tests had no requirement in the log, and which rows now cover them?","1.4 and 1.6 (RD-1 rig step and hover box), 3.6 (own firmware vs stock): R307; 5.1 (web GCS latency): R308.",DroneTech::ch44
+Which chapters do the capstone milestones use most?,"Chapters 40 and 43 (by 9 milestones each), then Chapter 31 (8); all 43 chapters are used.",DroneTech::ch44
+"Which project must be finished before P3, P4, P5, P6, P8 and P9?",P3 after P1; P4 after P2; P5 and P6 after P4; P8 after P7; P9 after P4 and P5 (P7 after P2 as advice).,DroneTech::ch44
+What is P1?,"RD-1: design, build and fly a sub-250 g quad on a pivot and three-axis rig, then in a net, with stock firmware, as P3's baseline.",DroneTech::ch44
+RD-1's all-up mass and category?,143.4 g: a nano drone (≤ 250 g).,DroneTech::ch44
+"Does RD-1 need a UIN, an RPC, insurance?","A UIN before any outdoor flight (rule 14 has no nano exemption, R286); no RPC; no insurance.",DroneTech::ch44
+RD-1 hover thrust per rotor?,T = 0.1434 × 9.81 / 4 = 0.352 N.,DroneTech::ch44
+RD-1 ideal hover power per rotor?,T^1.5 / sqrt(2ρA) with A = 0.00456 m² (3-inch): 1.97 W.,DroneTech::ch44
+"RD-1 battery power in hover, and hover time?",4 × 1.97 / 0.5 (FM) / 0.75 = 21.0 W; 3S 450 mAh at 80 % = 4.0 Wh: about 11.4 min.,DroneTech::ch44
+How does hover power scale with mass at fixed propellers?,As m^1.5: 8 % more mass costs about 11 % of the hover time.,DroneTech::ch44
+"What is a pivot rig, and what does it tune?","A rod through two bearings with the drone clamped at its CG: one degree of freedom, to tune roll, then pitch.",DroneTech::ch44
+Why must a three-axis gimbal rig be centred on the drone's CG?,Otherwise gravity makes a torque as the drone tilts; the rig becomes a pendulum and the gains tuned on it are wrong in free flight.,DroneTech::ch44
+R307's RD-1 acceptance numbers?,"20° roll step on the pivot: overshoot ≤ 10 %, settled in 0.5 s; free hover 60 s in a 1 m box; own firmware within 20 % of stock.",DroneTech::ch44
+What is P2?,"Build RD-2 from its design log as RD-2S with the telemetry radio back, bench-test it in 13 stages, tune it, pass flight cards T1 to T7.",DroneTech::ch44
+Why is P2's RD-2 an RD-2S?,"The study build costs ₹90,860, 1.82 × R10's ₹50,000; RD-2S (₹41,700) meets it.",DroneTech::ch44
+Why does P2 put the telemetry radio back in RD-2S?,"P4 and P5 need a proper MAVLink link (R95, R166); it costs ₹3,500.",DroneTech::ch44
+P2's aircraft cost and mass?,"₹45,200 (RD-2S ₹41,700 + radio ₹3,500) ≤ ₹50,000; 1,575.3 g ≤ 2,000 g.",DroneTech::ch44
+RD-2 with P6's companion and cameras: mass?,"1,575.3 + 184 = 1,759.3 g, still under R1's 2,000 g.",DroneTech::ch44
+Which project uses the most chapters?,P2: 29 chapters.,DroneTech::ch44
+"When a part does not match the design log during a build, what do you do?","Stop, write an ECO, change the log, then change the drone.",DroneTech::ch44
+What is P3?,"Your own STM32 flight-control firmware for RD-1: timer loop, SPI+DMA IMU, FreeRTOS, CRSF, estimator, PIDs, mixer, DShot; 117 h.",DroneTech::ch44
+Why keep the stock firmware image during P3?,To compare against P1's baseline and to return to a known-good drone; the ROM bootloader (DFU) or SWD always recovers it (R82).,DroneTech::ch44
+How long is a DShot600 frame?,16 bits × 1.67 µs = 26.7 µs (DShot300: 53.3 µs).,DroneTech::ch44
+What fraction of a 1 kHz and an 8 kHz loop does DShot600 use?,"2.7 % of 1,000 µs; 21 % of 125 µs.",DroneTech::ch44
+Why start P3 with a complementary filter?,It needs a few lines and no matrices; compare it with the EKF later.,DroneTech::ch44
+Name two of P3's acceptance tests.,"Loop on a logic analyser 10 min: 0 overruns, tick to motors ≤ 25 µs (R79); handset off on the rig: failsafe at 300 ms (R91).",DroneTech::ch44
+What is P4?,"Fly RD-2 on planned missions and prove every failsafe does what the log says, in SITL (Lab 44.2) then in the field.",DroneTech::ch44
+What did Lab 44.2's audit find?,"13 failsafe values checked, 11 match; FS_OPTIONS 18 (log: 26, R278) and BATT_FS_LOW_ACT 2 (log: 3, SmartRTL, R211).",DroneTech::ch44
+Why had nobody noticed the two stale failsafe values?,"They were decided and tested in Chapters 34 and 41 but never put into Chapter 25's decision table; nothing crashed, because they matter only in rare events.",DroneTech::ch44
+What is ECO-44?,The change order that puts FS_OPTIONS 26 and BATT_FS_LOW_ACT 3 into the decision table (R312).,DroneTech::ch44
+How does Lab 44.2's audit avoid trusting a hand-typed list?,"For each value it finds the words in the design-log row itself, e.g. ""FS_OPTIONS 26"" in R278.",DroneTech::ch44
+What does FS_OPTIONS 26 mean?,"Bits 1, 3 and 4: continue a mission and a pilot mode on GCS loss, and continue any landing on any link or battery event.",DroneTech::ch44
+Lab 44.2: what happened when the radio was lost in Auto?,RTL 0.35 s later; straight home at 30 m; landed 0.05 m from home.,DroneTech::ch44
+Lab 44.2: what happened when the ground station went silent?,"""GCS Failsafe - Continuing Auto Mode"" 4.8 s after the last heartbeat; mission continued; cleared when heartbeats returned.",DroneTech::ch44
+Lab 44.2: SmartRTL vs RTL after low battery 24.6 m from home?,"SmartRTL flew 312.5 m, 94.9 s, 351 mAh; RTL 26.0 m, 54.0 s, 194 mAh.",DroneTech::ch44
+Why does SmartRTL fly so far on a survey?,"It flies back along the path flown (points 2 m apart), so on a survey it retraces the zig-zag of lines.",DroneTech::ch44
+Extra charge for each extra metre of SmartRTL path (Lab 44.2)?,About 0.55 mAh per metre.,DroneTech::ch44
+What does R309 decide about the battery action?,"Per mission: SmartRTL where a straight return crosses a zone (pre-flight rule 4), RTL otherwise; budget the SmartRTL path when it is set.",DroneTech::ch44
+Lab 44.2: how far past a 150 m fence did RD-2 go at 10 m/s?,"20.5 m, within the 25 m that Worked example 25.11 predicted.",DroneTech::ch44
+How far must a fence sit inside a line that must never be crossed?,At least the worst overshoot: about 25 m for RD-2 flying straight out at 10 m/s (R146).,DroneTech::ch44
+Lab 44.2: what happened after GNSS loss?,"8.1 s and 29.7 m on dead reckoning, EKF failsafe to Land, 59.2 m coasting: 79.4 m from the loss point; no climb.",DroneTech::ch44
+Why does Land not hold position after GNSS loss?,With no position estimate it can only level the drone and descend; the drone keeps its speed and drifts.,DroneTech::ch44
+"Which buffer covers GNSS-loss drift, and does 79.4 m fit?","R194's 360 m ground-risk buffer; yes, in still air.",DroneTech::ch44
+How should the real GNSS-loss test be flown?,"Only after SITL, over open ground, with an EKF source-set switch (RCx_OPTION 90, set 2 without GNSS) so the fault can be undone (R310).",DroneTech::ch44
+"What does SITL test, and what does it not?","The failsafe logic (mode, when, where); not real radios, batteries, wind, compass or GNSS errors.",DroneTech::ch44
+Nominal survey: predicted and flown energy?,"544 mAh planned, 545 flown; not independent, as both use the same 15 A hover current.",DroneTech::ch44
+What did the fence-breaking plan do in the pre-flight check?,Failed rule 1: 200 m from the centre of a 150 m fence.,DroneTech::ch44
+What is P5?,"A web ground station: map, attitude, battery, mode, mission and fence upload, parameters, safe commands; SITL first, then RD-2.",DroneTech::ch44
+"What is a 57,600-baud radio's byte rate?","5,760 B/s (10 bits a byte with start and stop).",DroneTech::ch44
+"What is the telemetry budget on a 57,600-baud radio, and how much did Lab 28.6 use?","A third, 1,920 B/s; 822 B/s, 14.3 % of the radio.",DroneTech::ch44
+"When does the web GCS mark the link lost, and what then?","After 3 s without a heartbeat; it refuses commands (R165, R171).",DroneTech::ch44
+Why download a mission after uploading it?,ArduPilot can keep a mixture after an error and report ERROR when only the final ACK was lost; only a download and compare proves what it holds (R167).,DroneTech::ch44
+Which web-GCS commands need confirmation?,"Irreversible ones: arm, take-off, Auto, motor tests; and the station waits for the ACK from the right system and component (R168).",DroneTech::ch44
+How is a web GCS secured?,"Local computer or VPN only, a token, MAVLink 2 signing with unsigned commands refused, the RC transmitter primary (R161, R171).",DroneTech::ch44
+What does R308 require of the web GCS's display?,"Attitude at most 250 ms behind the vehicle, updated at least 4 times a second, end to end over the real radio.",DroneTech::ch44
+How long does a MAVLink 2 mission item take on the link?,"49 bytes (37 payload + 12); a 100-item mission at 1,074 B/s takes at least 4.6 s.",DroneTech::ch44
+What is P6?,Vision for RD-2: precision landing on an ArUco pad and stopping or steering round obstacles seen by a stereo camera.,DroneTech::ch44
+"What does P6's companion use, and how is it powered and linked?","A Raspberry Pi 5 with its own 5 V 5 A supply (never the FC's rail), MAVLink on TELEM2 at 921,600 baud (R181, R182).",DroneTech::ch44
+Why a global-shutter camera for P6?,"One time stamp per frame and no rolling-shutter skew from vibration and motion (R196, R200).",DroneTech::ch44
+How many pixels per marker cell from 10 m?,0.5 × 463.8 / 10 = 23.2 px across 6 cells: 3.9 px a cell.,DroneTech::ch44
+How much ground does P6's camera see from 1 m?,2 tan(38°) × 2 tan(30.5°) = 1.56 m × 1.18 m.,DroneTech::ch44
+Lab 32.5's precision landing results?,GNSS only 1.87 m off; vision 2.7 cm (still air) and 4.3 cm (6 m/s wind); pass mark 10 cm (R199).,DroneTech::ch44
+Which two watchdogs does P6 test?,"The companion's (stale camera input: zero velocity, then Loiter, R187) and the FC's GUID_TIMEOUT 0.5 s (silent companion, R183).",DroneTech::ch44
+What is the most expensive part of P6?,"The stereo depth camera, ₹16,000, 45 % of P6's ₹36,250.",DroneTech::ch44
+What is P7?,"Build RD-3, the 2 m mapping aircraft, fly it under ArduPlane and map a field to a client's accuracy.",DroneTech::ch44
+"RD-3's mass, wing loading and stall?","3.188 kg, 62.5 N/m², 9.2 m/s (R227).",DroneTech::ch44
+RD-3's CG band?,"64 to 89 mm behind the wing's leading edge, nominal 76 mm (R36).",DroneTech::ch44
+"What category is RD-3, and what does its pilot need?","Small (2 to 25 kg): UIN, insurance and a remote pilot certificate for the class.",DroneTech::ch44
+RD-3's GSD at 120 m?,p h / f = 3.92 µm × 120 / 0.020 = 2.35 cm.,DroneTech::ch44
+P7's map pass mark?,"Check-point RMSE ≤ 2 × GSD horizontally (4.7 cm), ≤ 3 × GSD vertically (7.1 cm) (ASSUMED rule of thumb); R252 rejects > 10 cm urban, 20 cm rural.",DroneTech::ch44
+Why must check points differ from control points?,The map is fitted to its control points and always agrees with them; only independent points show its true error.,DroneTech::ch44
+"How did Lab 38.2's map do with GNSS only, with 5 GCPs, with RTK?",1.46/2.44 m; 1.8/6.8 cm; 1.0/0.8 cm (horizontal/vertical).,DroneTech::ch44
+What share of RD-3's cost is the camera?,"43 % (₹40,000 of ₹93,400).",DroneTech::ch44
+How is RD-3's endurance tested?,"Fly 20 minutes, measure the watt-hours used and extrapolate; never fly a new aircraft to its reserve.",DroneTech::ch44
+What is P8?,"Add RD-3Q's lift system to RD-3, hover it, transition both ways, and fly a VTOL mapping mission.",DroneTech::ch44
+RD-3Q's mass?,3.188 + 0.958 = 4.146 kg (R242).,DroneTech::ch44
+How much thrust must each RD-3Q lift motor give?,T/W 1.8 at 20 % charge: 1.8 × 40.7 / 4 = 18.3 N (1.87 kgf); hover 10.2 N.,DroneTech::ch44
+Why is T/W 1.8 measured at 20 % charge?,"The pack voltage, and so the motors' top speed, is lowest there.",DroneTech::ch44
+Why must RD-3Q never descend faster than 1.5 m/s?,Its lift propellers run rough from 1.60 m/s and into an unstable vortex ring state from 3.5 m/s (R245).,DroneTech::ch44
+Why does RD-3Q hover only over clear ground?,As a quad X it cannot survive a lift-motor failure in the hover (R249).,DroneTech::ch44
+"What is P8's transition pass mark, and what did SITL show?",≤ 12 s and ≤ 100 m; Lab 37.4: 10.7 s and 90 m.,DroneTech::ch44
+What is P9?,"Three drones as one fleet: ten in SITL first, then RD-2 and two 5-inch fleet quads, one safety pilot each.",DroneTech::ch44
+CAPT's separation guarantee?,"With CAPT goals and synchronised straight paths, two drones never come closer than δ/√2; safe if δ > 2√2 R.",DroneTech::ch44
+R217's spacing for RD-2 and FQ?,"2√2 R + 1 m: RD-2 (R 0.352 m) 2.0 m, FQ (R 0.174 m) 1.49 m.",DroneTech::ch44
+Why does a real fleet need more spacing than SITL?,CAPT assumes true positions; two single GPS fixes (95 % within 3.66 m) can disagree by 5.2 m if independent.,DroneTech::ch44
+R311's fleet spacing on single-receiver GNSS?,2.0 + 5.2 = 7.2 m with RD-2 in the fleet; 2.0 m only with RTK on every drone.,DroneTech::ch44
+How many safety pilots does P9 need?,"One per drone, each with an RTL switch that overrides the companion and the GCS (R218): three handsets.",DroneTech::ch44
+What did a duplicate system ID do in Lab 28.7?,Made the map jump 721 times in 50 s and sent one command to the wrong drone; the GCS must alarm on duplicates (R172).,DroneTech::ch44
+What does a fleet quad (FQ) weigh and cost?,"501 g, ₹22,400 on the aircraft (₹24,600 with a spare pack): a micro drone.",DroneTech::ch44
+Which path through the projects gives most hours per rupee?,"Firmware (P1 → P3): 169 h, 3.5 months, ₹48,950.",DroneTech::ch44
+What does the autonomy path cost?,"P2 → P4 → P5 → P6: 285 h, 6.3 months, ₹1,21,450.",DroneTech::ch44
+"What does the aircraft path cost, and why does it wait most?","P2 → P7 → P8: 243 h, 6.7 months, ₹2,10,700; P7 and P8 each wait 3 weeks and P8 must follow P7, so 54 idle days.",DroneTech::ch44
+What does the fleet path cost?,"P2 → P4 → P5 → P9: 277 h, 6.8 months, ₹1,50,900.",DroneTech::ch44
+How is the money spent in the overlapped plan?,"₹1,49,600 by week 27, nothing until week 38, then ₹1,97,400 in under eleven weeks for P7, P9 and P8.",DroneTech::ch44
+Three ways to cut the capstones' cash peaks?,"Borrow or rent P7's camera, buy P6's stereo camera only after the landing tests pass, share a workshop.",DroneTech::ch44
+What goes in a capstone report?,"Goal, specifications, design and BOM as built, results with evidence for every test, what failed and what was learned, design-log rows added; repository and short video.",DroneTech::ch44
+Why show a failure in an interview?,"A failure found, explained and fixed (like Lab 44.2's audit and ECO-44) shows the engineering habit employers want.",DroneTech::ch44
+What does R312 require before a parameter file is flown?,A script compares every failsafe value with the design-log row that sets it.,DroneTech::ch44
+"What does R313 say ""done"" means?",Every acceptance test has its evidence.,DroneTech::ch44
+"Who started PIXHAWK, where and when?","Lorenz Meier, a master's student at ETH Zurich, in 2008, aiming for an indoor drone that navigates by computer vision.",DroneTech::ch44
+How big was the first PIXHAWK team?,"Meier recruited 14 fellow students, many more experienced than him.",DroneTech::ch44
+Where does the name PX4 come from?,"The fourth rewrite of the PX (Pixhawk) flight software, 2011.",DroneTech::ch44
+What did the Pixhawk student team create?,"MAVLink, Pixhawk, PX4 and QGroundControl.",DroneTech::ch44
+When were PX4 and the Pixhawk released?,"PX4 July 2012, Pixhawk November 2013, with 3D Robotics; Dronecode formed October 2014.",DroneTech::ch44

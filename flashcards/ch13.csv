@@ -1,0 +1,65 @@
+#separator:Comma
+#html:false
+#tags column:3
+What are F = BIL and E = BLv?,Lorentz force on a current I in a field B over length L; voltage induced in a conductor moved at speed v. Motor action and generator action: the same law seen from two sides.,DroneTech::ch13
+What is back-EMF?,"The voltage a spinning motor generates in its own windings, proportional to speed, opposing the supply. It is how the motor takes in electrical power (E × I).",DroneTech::ch13
+Why does a brushed motor need a commutator?,The loop's current must reverse every half turn to keep the torque in one direction; the split ring and brushes do it mechanically.,DroneTech::ch13
+Why do drones use brushless motors?,"No brushes to wear, spark or rub: longer life, less noise and loss, coils on the stator where they can be cooled; switching is done by the ESC.",DroneTech::ch13
+What is KV?,"No-load speed per volt of back-EMF, in rpm/V: E = rpm / KV.",DroneTech::ch13
+How are KV and Kt related?,Kt = 60 / (2π KV) N·m/A. They are the same constant: E I = Q ω.,DroneTech::ch13
+What does 920 KV mean on 4S?,"920 × 14.8 V = 13,616 rpm with no load; Kt = 0.0104 N·m/A.",DroneTech::ch13
+Does a higher KV mean a more powerful motor?,No. KV sets the gearing (speed per volt). Power depends on how much current the motor can carry without overheating.,DroneTech::ch13
+What is an outrunner?,"A brushless motor whose stator is inside and whose magnets are glued inside a spinning bell: high torque at low speed, no gearbox.",DroneTech::ch13
+What does 9N12P mean?,"9 stator teeth (slots, German Nuten) and 12 magnet poles: 6 pole pairs.",DroneTech::ch13
+How is electrical frequency related to rpm?,"f_e = p × rpm / 60, eRPM = p × rpm, with p the pole pairs. RD-2 hover: 5,002 rpm × 6 = 30,009 eRPM, 500 Hz.",DroneTech::ch13
+What does a motor size code like 2212 mean?,Stator diameter 22 mm and height 12 mm (makers vary; T-Motor's MN2212 is 22 × 13 mm).,DroneTech::ch13
+How do turns per tooth set KV?,"KV ∝ 1/N; resistance ∝ N². RD-2's stator: about 13.5 turns per tooth for 780 KV, 11.4 for 920 KV.",DroneTech::ch13
+BLDC or PMSM?,"BLDC: trapezoidal back-EMF, driven six-step. PMSM: sinusoidal back-EMF, driven with sinusoidal currents (FOC). Drone outrunners lie between.",DroneTech::ch13
+What are the three equations of the first-order motor model?,E = rpm/KV; V = E + I Rm + ΔVc; Q = Kt (I − I0).,DroneTech::ch13
+What is I0?,"The no-load current: iron loss, bearings and air friction expressed as a current, measured with no propeller at a stated voltage.",DroneTech::ch13
+What is the commutation drop?,ΔVc = (3/π) ωe Ls I: voltage spent moving current between phases at each six-step commutation. Not heat: like a three-phase rectifier's overlap.,DroneTech::ch13
+Where does RD-2's hover power go (one motor)?,"Of 47.9 W from the cells: copper 6.7 W, iron/bearings 2.6 W, pack + wiring + ESC under 1.4 W, shaft 37.3 W (77.8 %).",DroneTech::ch13
+RD-2's motor in hover?,"MN2212 KV780: 5,002 rpm, 0.0711 N·m, 6.21 A at 7.86 V, duty 0.525, 80.1 % motor efficiency; 187.3 W from the pack.",DroneTech::ch13
+What is the best-efficiency current?,I* = √(I0 V / Rm): where copper loss about equals no-load loss. RD-2: 4.26 A against 6.21 A in hover.,DroneTech::ch13
+Why does hover efficiency hardly depend on KV?,"The propeller fixes torque and speed; I ∝ KV and R ∝ 1/KV², so copper loss I²R is unchanged.",DroneTech::ch13
+How do you check a bench table?,P = V × I; T/rpm² and P/rpm³ constant for one propeller; plausible C_T (0.10–0.16 for two blades); voltage budget E + IR + ΔVc adds to the supply.,DroneTech::ch13
+What did the MN2212 spec check find?,"A typo (6,000 rpm should be about 6,500–6,600), two tables that cannot be the same propeller (C_T 0.144 vs 0.081), 18 % of the voltage unexplained at 100 %.",DroneTech::ch13
+"Why did RD-2 choose 780 KV, not 920 KV?",Both meet T/W 2; the KV920 draws 20.4 A per motor and 73 A from the pack at full throttle and 5 W more in hover. 920 KV is a 3S choice.,DroneTech::ch13
+What does MOT_BAT_CURR_MAX do?,"ArduPilot scales down maximum throttle when the battery current exceeds the cap. RD-2: 40 A, T/W 2.08 at 12.6 A per motor.",DroneTech::ch13
+Why must the propeller still be rated for the uncapped speed?,"The cap is software; with it unset or the propeller unloaded the motor can reach 7,686 rpm. RD-2: props rated ≥ 8,500 rpm.",DroneTech::ch13
+What is a three-phase inverter?,Three half-bridges (six MOSFETs) driving the motor's three wires; the windings meet at a star point inside the motor.,DroneTech::ch13
+What is shoot-through?,Both MOSFETs of one leg on at once: a short across the battery. Dead time prevents it.,DroneTech::ch13
+How does an ESC set the motor's voltage?,PWM: switching at 24–96 kHz with duty D; the motor's inductance averages it to D × V_bus. Each leg is a synchronous buck converter.,DroneTech::ch13
+ESC input capacitor ripple?,"I √(D(1−D)) rms, largest at D = 0.5. RD-2: 3.1 A in hover, worst 4.6 A at three-quarters throttle; capacitor rated ≥ 5 A (R67).",DroneTech::ch13
+What is six-step commutation?,"Two phases on, one floating; the pair changes every 60 electrical degrees, following the largest back-EMFs; 6 steps per electrical turn.",DroneTech::ch13
+How does a sensorless ESC find the rotor?,"It compares the floating phase's terminal with a virtual neutral, detects the back-EMF zero crossing, waits 30° (half the interval) and commutates.",DroneTech::ch13
+What is demagnetisation in a sensorless ESC?,"After a phase is switched off its current dies through a MOSFET diode, holding the terminal at a rail; the ESC must ignore that window.",DroneTech::ch13
+Why do sensorless motors twitch at start-up?,At standstill there is no back-EMF; the ESC drives the first steps blind until the back-EMF can be detected.,DroneTech::ch13
+What is field-oriented control?,"Sinusoidal currents kept at right angles to the rotor's field: measure currents, Clarke and Park transforms, PI control of i_d and i_q, inverse transforms, space-vector PWM.",DroneTech::ch13
+What do i_d and i_q mean?,Current components in the rotor's frame: i_q makes torque (Q = 3/2 p λ i_q); i_d along the magnets makes none and is held at zero (or negative to weaken the field).,DroneTech::ch13
+How is the Park transform like I/Q demodulation?,"Multiplying by cos and sin of the rotor angle turns the f_e sinusoids into DC, as a receiver brings a carrier to baseband.",DroneTech::ch13
+Six-step vs FOC on RD-2 in hover?,"FOC: 11 % less copper loss (0.8 W per motor, ~20 s of hover), torque ripple 32 % → 4.6 %, quieter. Six-step: cheaper, simpler.",DroneTech::ch13
+Name the main ESC firmware.,"Bluejay (open, 8-bit BLHeli_S hardware), AM32 (open, 32-bit), BLHeli_32 (closed, ended June 2024), VESC (open, FOC).",DroneTech::ch13
+What happened to BLHeli_32?,It stopped abruptly in June 2024: no more updates or licences. Makers moved to AM32.,DroneTech::ch13
+Why turn off an ESC's low-voltage cut-off on an aircraft?,Cutting a motor makes a multirotor fall; the flight controller's battery failsafes should land it under control.,DroneTech::ch13
+What is in a DShot frame?,"16 bits: 11-bit value (0 stop, 1–47 commands, 48–2047 throttle), 1 telemetry bit, 4-bit CRC; MSB first.",DroneTech::ch13
+How is the DShot CRC computed?,packet = value<<1 | telem; crc = (packet ^ packet>>4 ^ packet>>8) & 0xF; inverted for bidirectional.,DroneTech::ch13
+DShot600 timing?,"Bit 1.67 µs; a 1 is high 1.25 µs, a 0 high 0.625 µs; frame 26.7 µs.",DroneTech::ch13
+RD-2's hover throttle as DShot?,"Value 1,097 → frame 0x8923 (bidirectional 0x892C).",DroneTech::ch13
+What does bidirectional DShot send back?,"About 30 µs after each frame, on the same wire: the electrical period as m × 2^e µs with a CRC, GCR-coded, 21 transitions at 5/4 the bit rate.",DroneTech::ch13
+Why GCR coding in the eRPM reply?,"A run-length-limited 4-to-5-bit code (like 4B/5B): at most two zeros in a row, so the receiver sees a transition every three bit times and keeps its clock.",DroneTech::ch13
+Why must the pole count be set right?,"rpm = eRPM / pole pairs. ArduPilot's default 14 poles on RD-2's 12-pole motor reads 14 % low, and the notches miss the noise.",DroneTech::ch13
+What is extended DShot telemetry?,"Occasional frames with temperature, voltage and current instead of rpm; version 2 adds demag, desync and stall events.",DroneTech::ch13
+What is the rpm notch filter for?,"Narrow notches that follow each motor's rotation and blade-passing frequencies, removing gyro noise with little delay. Betaflight: 36 notches.",DroneTech::ch13
+RD-2's notch frequencies?,"Hover: 83 Hz rotation, 167 Hz blade passing (500 Hz electrical); at the 40 A cap 117 and 234 Hz.",DroneTech::ch13
+ArduPilot settings for an rpm notch?,"INS_HNTCH_MODE 3 (ESC telemetry), INS_HNTCH_REF 1, INS_HNTCH_OPTS 2 (Multi-Source), HMNCS 3; SERVO_BLH_BDMASK, SERVO_BLH_POLES.",DroneTech::ch13
+Why DroneCAN ESCs?,"Long arms and noisy environments: a differential, checked, shared bus with rich telemetry. ArduPilot: CAN_P1_DRIVER 1, CAN_D1_PROTOCOL 1, CAN_D1_UC_ESC_BM.",DroneTech::ch13
+Why does inductance cost torque at high speed?,"The L/R time is fixed (0.23 ms for RD-2) while a commutation step shrinks with speed (0.24 ms at 7,000 rpm): the current never settles. RD-2 loses a third.",DroneTech::ch13
+What does timing advance do?,"Commutates early so the current is built up when needed; 30° recovers 15 % at 7,000 rpm. Too much wastes current and invites desync.",DroneTech::ch13
+What is active braking?,"With complementary PWM, lowering the duty makes the motor generate: the propeller slows fast and energy returns to the battery and capacitors.",DroneTech::ch13
+What is a desync?,"The ESC loses the rotor's position and commutates wrongly: the motor stutters or stops, current surges, a multirotor flips.",DroneTech::ch13
+Why is a time limit not a temperature limit?,"The time to a limit depends on how far the steady temperature lies above it. RD-2: 95 s at 12 A, 48 s at 13.5 A (+12 % current, half the time). The Wingcopter's 120 s limit failed in 72 s.",DroneTech::ch13
+What limits a drone motor's temperature?,"Mostly the magnets (neodymium loses strength above 80 °C for cheap grades, 150 °C+ for high-temperature grades); RD-2 designs to 100 °C in the windings.",DroneTech::ch13
+Why measure motor resistance with four wires?,"Leads and contacts add tens of milliohms, comparable to the motor's 173 mΩ; four wires measure the voltage at the motor itself.",DroneTech::ch13
+Why does the drill KV method use 1.35 × V_rms?,KV is defined against DC; a three-phase back-EMF rectified by a six-pulse bridge averages 3√2/π = 1.35 times the line-to-line rms.,DroneTech::ch13
+Why do ESCs burn?,"Heat (undersized, no airflow), voltage spikes (long leads, no capacitor, braking), desync surges, water, crash damage, bad joints.",DroneTech::ch13

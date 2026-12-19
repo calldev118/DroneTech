@@ -1,0 +1,35 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is the Swiss cheese model of safety?,"Every defence is a slice with holes. An accident happens only when the holes in all layers line up, so one working layer is enough to stop it (James Reason).",DroneTech::ch02
+What are the three main hazards on a drone bench?,"Spinning parts (propellers), stored energy (the LiPo battery) and heat and fumes (soldering, fire).",DroneTech::ch02
+List the hierarchy of controls from most to least effective.,"Eliminate, substitute, engineer, procedures, protective gear. The higher the control, the less it depends on someone remembering.",DroneTech::ch02
+Give a drone-workshop example of an engineering control.,"A propeller guard or shield, a current-limited bench supply, a fire-safe LiPo bag on ceramic tiles, or a clamp that holds the drone.",DroneTech::ch02
+Short-circuit current formula for a battery?,"I = V / (R_int + R_ext). With a full 4S pack (16.8 V), R_int 16 mΩ and a 4 mΩ spanner: I = 840 A.",DroneTech::ch02
+"Why does a shorted LiPo heat itself, not just the wire?","Heat in each part is I²R. The pack's internal resistance carries the same huge current, so most of the heat is released inside the pack (11.3 kW for a 4S 5000 mAh short).",DroneTech::ch02
+Energy stored in a LiPo pack (Wh)?,"E = cells × 3.7 V × capacity (Ah). RD-2's 4S 5000 mAh pack: 4 × 3.7 × 5 = 74 Wh.",DroneTech::ch02
+What is thermal runaway?,"A loop in which heat inside a cell starts reactions that release more heat (SEI breakdown, separator melting, electrolyte burning) until the cell vents and burns.",DroneTech::ch02
+Name four triggers of LiPo thermal runaway.,"Overcharging, over-discharging, short circuit, crash or puncture, overheating, and manufacturing defects.",DroneTech::ch02
+LiPo cell voltages: full and nominal?,"Full 4.20 V per cell (never above). Nominal 3.7 V per cell.",DroneTech::ch02
+LiPo storage voltage per cell?,"3.80–3.85 V per cell. Store packs there if they will not be used for more than a day or two.",DroneTech::ch02
+"LiPo ""land now"" voltage and absolute minimum?","Land at 3.5 V per cell under load. Never let a cell fall below 3.0 V at rest.",DroneTech::ch02
+What does the balance lead do during charging?,"It lets the charger measure every cell and bleed a little current around the fullest ones, so all cells end at 4.20 V together.",DroneTech::ch02
+What is a 1C charge for a 5000 mAh pack?,"5.0 A. 1C means a current equal to the capacity in Ah, so a full charge takes about an hour.",DroneTech::ch02
+What cell spread after charging means a pack is getting weak?,"Healthy cells finish within 0.01–0.02 V of each other. 0.05 V or more means one cell is weakening; 0.10 V or more means retire the pack.",DroneTech::ch02
+What do you do with a puffed (swollen) LiPo?,"Retire it. Do not charge or fly it. Discharge it safely, store it in a fire-safe place and dispose of it through an e-waste or battery recycler.",DroneTech::ch02
+Airline rule for spare lithium batteries?,"Cabin baggage only, never checked. Up to 100 Wh freely (max 20); 100–160 Wh with airline approval (max 2); above 160 Wh forbidden.",DroneTech::ch02
+What should you do if a LiPo catches fire?,"Get people away from the toxic smoke; switch off the charger at the wall if you can reach it safely; never pick up the pack; let it burn out in its bag or box under dry sand; then cool it with plenty of water. Call 101 or 112 if anything else catches fire.",DroneTech::ch02
+What lesson did the 2013 Boeing 787 battery fires teach?,"Lithium cells can go into thermal runaway. The fix was containment: a steel enclosure with a vent to carry gas outside the aircraft.",DroneTech::ch02
+Tip speed formula for a propeller?,"v_tip = π D N / 60 (D in metres, N in RPM, v in m/s).",DroneTech::ch02
+How fast is the tip of RD-2's 10-inch propeller in hover?,"About 69 m/s (249 km/h) at 5,200 RPM, almost a mixie blade tip's 271 km/h; at full power (7,200 RPM) about 345 km/h.",DroneTech::ch02
+What is the props-off rule?,"Propellers come off for every bench job: flashing firmware, configuring, ESC calibration and motor tests. They go on last, only on the flying field.",DroneTech::ch02
+What is the danger plane of a propeller?,"The plane of rotation. A broken blade or a loose propeller flies out in that plane, so never put your face or body level with a spinning propeller.",DroneTech::ch02
+Safe power-up order?,"Transmitter on (throttle low, disarmed) → plug in the drone battery → wait for beeps, sensors and GNSS → pre-arm checks pass → step back and call arming → arm.",DroneTech::ch02
+Safe power-down order?,"Land and disarm → unplug the drone battery → transmitter off. The transmitter is first on and last off.",DroneTech::ch02
+What are UIN and RPC under India's Drone Rules 2021?,"UIN: unique identification number for the drone, from Digital Sky. RPC: remote pilot certificate for the person, from a DGCA-authorised RPTO, valid 10 years.",DroneTech::ch02
+Who needs an RPC in India?,"Pilots of micro drones flown commercially and of all small, medium and large drones. Nano drones and non-commercial micro drones need none. Age 18–65, class 10 pass.",DroneTech::ch02
+What do green yellow and red zones mean on India's airspace map?,"Green: fly without permission (up to 120 m; 60 m in the 8–12 km airport band). Yellow: ATC permission needed. Red: central government permission only.",DroneTech::ch02
+Green zone height limit in the 8–12 km airport band?,"200 ft (60 m) above ground. Above that it is yellow zone. From the ground up, the 5–8 km band is yellow.",DroneTech::ch02
+Wind gradient formula (power law)?,"v(h) = v_ref × (h / h_ref)^α, with α about 1/7 over open ground. 4 m/s at 2 m becomes 7.2 m/s at 120 m.",DroneTech::ch02
+What does I'M SAFE stand for?,"Illness, Medication, Stress, Alcohol, Fatigue, Emotion (some versions: Eating). The pilot's own pre-flight check.",DroneTech::ch02
+Ground sample distance (GSD) formula?,"GSD = H × s_w / (f × N): height × sensor width ÷ (focal length × image width in pixels). 1-inch camera at 120 m: about 3.3 cm per pixel.",DroneTech::ch02

@@ -1,0 +1,7 @@
+{
+ "note": "ArduCopter 4.7.3: rd2_qsurvey.lua v1 with vehicle:set_target_pos_NED; target accepted (GUIP logged 40 m north) but drone did not move",
+ "t_in": 60.009,
+ "t_out": 666.709,
+ "seconds": 606.7,
+ "max_move_m": 0.037
+}

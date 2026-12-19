@@ -1,0 +1,512 @@
+{
+ "weights": {
+  "cost": 0.2296,
+  "time": 0.1206,
+  "robust": 0.2296,
+  "rid": 0.0699,
+  "supply": 0.2296,
+  "support": 0.1206
+ },
+ "lambda_max": 6.0138,
+ "ci": 0.0028,
+ "cr": 0.0022,
+ "totals": {
+  "Pixhawk 6C": 3.183,
+  "Pixhawk 6X": 3.622,
+  "Cube Orange+": 3.502,
+  "Own board": 3.627
+ },
+ "rank": [
+  "Own board",
+  "Pixhawk 6X",
+  "Cube Orange+",
+  "Pixhawk 6C"
+ ],
+ "p_first": {
+  "Pixhawk 6C": 0.0,
+  "Pixhawk 6X": 0.4641,
+  "Cube Orange+": 0.03895,
+  "Own board": 0.49695
+ },
+ "switch_supply": [
+  [
+   0.23,
+   "Pixhawk 6X",
+   "Own board"
+  ]
+ ],
+ "switch_cost": [
+  [
+   0.13,
+   "Cube Orange+",
+   "Pixhawk 6X"
+  ],
+  [
+   0.23,
+   "Pixhawk 6X",
+   "Own board"
+  ]
+ ],
+ "notes": {
+  "cost": "6C about Rs 28,000 bare (listed Rs 33,560 with PM02), 6X about Rs 45,000, Cube about Rs 60,000, own board about Rs 9,000 at 500 a year (ASSUMED)",
+  "time": "bought: today; own board: 9 months and about Rs 15 lakh of design, layout, test and certification work (ASSUMED)",
+  "robust": "6C two IMUs; 6X and Cube three, isolated and heated; own board two (laid out by Chapter 19's methods)",
+  "rid": "ArduPilot -ODID builds exist for 6X and Cube Orange, not 6C (Chapter 42); own board: our own build",
+  "supply": "single foreign source for each bought board; own board: our design, Indian assembly, chips from several makers",
+  "support": "Pixhawk and Cube: large user base; own board: only us"
+ },
+ "options": {
+  "Pixhawk 6C": {
+   "cost": 3,
+   "time": 5,
+   "robust": 3,
+   "rid": 2,
+   "supply": 2,
+   "support": 5
+  },
+  "Pixhawk 6X": {
+   "cost": 2,
+   "time": 5,
+   "robust": 5,
+   "rid": 5,
+   "supply": 2,
+   "support": 5
+  },
+  "Cube Orange+": {
+   "cost": 1,
+   "time": 5,
+   "robust": 5,
+   "rid": 5,
+   "supply": 3,
+   "support": 4
+  },
+  "Own board": {
+   "cost": 5,
+   "time": 1,
+   "robust": 3,
+   "rid": 4,
+   "supply": 5,
+   "support": 2
+  }
+ },
+ "long": {
+  "cost": "unit cost at 500 a year",
+  "time": "NRE and time to market",
+  "robust": "redundancy and robustness",
+  "rid": "Remote ID readiness",
+  "supply": "supply-chain control",
+  "support": "ecosystem and support"
+ },
+ "subs": [
+  "BAT",
+  "PROP",
+  "FC",
+  "GNSS",
+  "RC",
+  "TEL",
+  "COMP",
+  "PAY",
+  "RNG",
+  "RID",
+  "FRM"
+ ],
+ "sub_names": {
+  "BAT": "Battery and power (packs, PM02, PDB, BECs)",
+  "PROP": "Propulsion (4 ESCs, motors, propellers)",
+  "FC": "Flight controller (Pixhawk 6C)",
+  "GNSS": "GNSS receiver and compass (mast)",
+  "RC": "RC receiver (ExpressLRS 2.4 GHz)",
+  "TEL": "Telemetry radio",
+  "COMP": "Companion (Raspberry Pi 5)",
+  "PAY": "Payload pod (SIYI ZT6)",
+  "RNG": "Rangefinder (TFmini-S)",
+  "RID": "Remote ID module (reserved)",
+  "FRM": "Frame and landing gear"
+ },
+ "ifaces": [
+  [
+   "BAT",
+   "PROP",
+   "power",
+   "4S 12.0-16.8 V, XT30 per arm, 18 AWG",
+   "R55"
+  ],
+  [
+   "BAT",
+   "FC",
+   "power",
+   "PM02 5.2 V 3 A to POWER1; V and I sense",
+   "R75"
+  ],
+  [
+   "BAT",
+   "FC",
+   "power",
+   "BEC 2, 5 V 2 A to POWER2 (backup)",
+   "R56"
+  ],
+  [
+   "BAT",
+   "COMP",
+   "power",
+   "5 V converter for the Pi 5, own fuse",
+   "R181"
+  ],
+  [
+   "BAT",
+   "PAY",
+   "power",
+   "pack voltage to the pod, own fuse",
+   "R219"
+  ],
+  [
+   "FC",
+   "PROP",
+   "signal",
+   "DShot600, one wire per ESC",
+   "R67"
+  ],
+  [
+   "PROP",
+   "FC",
+   "data",
+   "bidirectional DShot rpm and telemetry",
+   "R112"
+  ],
+  [
+   "GNSS",
+   "FC",
+   "data",
+   "UART, UBX at 115,200 baud, 10 Hz",
+   "R95"
+  ],
+  [
+   "GNSS",
+   "FC",
+   "data",
+   "I2C compass on the mast",
+   "R51"
+  ],
+  [
+   "RC",
+   "FC",
+   "data",
+   "CRSF, 420,000 baud, 250 Hz frames",
+   "R90"
+  ],
+  [
+   "FC",
+   "RC",
+   "data",
+   "CRSF telemetry to the handset",
+   "R90"
+  ],
+  [
+   "TEL",
+   "FC",
+   "data",
+   "MAVLink 2, 57,600 baud (TELEM1)",
+   "R95"
+  ],
+  [
+   "FC",
+   "TEL",
+   "data",
+   "MAVLink 2 streams within a third of the link",
+   "R166"
+  ],
+  [
+   "COMP",
+   "FC",
+   "data",
+   "MAVLink 2, 921,600 baud (TELEM2)",
+   "R182"
+  ],
+  [
+   "FC",
+   "COMP",
+   "data",
+   "MAVLink 2 telemetry, time sync",
+   "R182"
+  ],
+  [
+   "FC",
+   "PAY",
+   "data",
+   "serial gimbal control (MNT1_TYPE 8)",
+   "R219"
+  ],
+  [
+   "PAY",
+   "COMP",
+   "data",
+   "Ethernet: video stream and pod control",
+   "R219"
+  ],
+  [
+   "RNG",
+   "FC",
+   "data",
+   "UART, TFmini-S distance (RNGFND1_TYPE 20)",
+   "R102"
+  ],
+  [
+   "FC",
+   "RID",
+   "data",
+   "MAVLink OpenDroneID messages (serial)",
+   "R290"
+  ],
+  [
+   "BAT",
+   "RID",
+   "power",
+   "5 V from BEC 2",
+   "R290"
+  ],
+  [
+   "FRM",
+   "PROP",
+   "mech",
+   "motor mounts rev B, M3 at 0.8 N m",
+   "R48"
+  ],
+  [
+   "FRM",
+   "FC",
+   "mech",
+   "isolated mount, natural frequency ~30 Hz",
+   "R23"
+  ],
+  [
+   "FRM",
+   "GNSS",
+   "mech",
+   "mast 115 mm above the top plate",
+   "R77"
+  ],
+  [
+   "FRM",
+   "BAT",
+   "mech",
+   "battery rails, CG marks",
+   "R47"
+  ],
+  [
+   "FRM",
+   "PAY",
+   "mech",
+   "pod mount and longer legs",
+   "R224"
+  ]
+ ],
+ "n2": [
+  [
+   [],
+   [
+    "power"
+   ],
+   [
+    "power",
+    "power"
+   ],
+   [],
+   [],
+   [],
+   [
+    "power"
+   ],
+   [
+    "power"
+   ],
+   [],
+   [
+    "power"
+   ],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "data"
+   ],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [
+    "signal"
+   ],
+   [],
+   [],
+   [
+    "data"
+   ],
+   [
+    "data"
+   ],
+   [
+    "data"
+   ],
+   [
+    "data"
+   ],
+   [],
+   [
+    "data"
+   ],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "data",
+    "data"
+   ],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "data"
+   ],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "data"
+   ],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "data"
+   ],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [
+    "data"
+   ],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [],
+   [
+    "data"
+   ],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  [
+   [
+    "mech"
+   ],
+   [
+    "mech"
+   ],
+   [
+    "mech"
+   ],
+   [
+    "mech"
+   ],
+   [],
+   [],
+   [],
+   [
+    "mech"
+   ],
+   [],
+   [],
+   []
+  ]
+ ],
+ "degree": {
+  "BAT": 7,
+  "PROP": 4,
+  "FC": 16,
+  "GNSS": 3,
+  "RC": 2,
+  "TEL": 2,
+  "COMP": 4,
+  "PAY": 4,
+  "RNG": 1,
+  "RID": 2,
+  "FRM": 5
+ },
+ "n_ifaces": 25,
+ "n_pairs": 19,
+ "possible_pairs": 55
+}

@@ -1,0 +1,212 @@
+{
+ "budget": [
+  [
+   "motor, propeller, mount",
+   0.2,
+   0.2
+  ],
+  [
+   "ESC",
+   0.05,
+   0.05
+  ],
+  [
+   "autopilot, GNSS, radio",
+   0.12,
+   0.12
+  ],
+  [
+   "mapping camera",
+   0.27,
+   0.27
+  ],
+  [
+   "fuselage pod",
+   0.55,
+   0.55
+  ],
+  [
+   "wing (Ch 9)",
+   0.9,
+   0.564
+  ],
+  [
+   "wing servos",
+   0.04,
+   0.04
+  ],
+  [
+   "tail boom",
+   0.1,
+   0.1
+  ],
+  [
+   "horizontal tail + servo",
+   0.12,
+   0.12
+  ],
+  [
+   "vertical tail + servo",
+   0.08,
+   0.08
+  ],
+  [
+   "wiring, skid, pitot",
+   0.17,
+   0.17
+  ],
+  [
+   "battery: 3 x 4S1P P45B (Ch 12)",
+   0.9,
+   0.924
+  ]
+ ],
+ "mass": 3.188,
+ "inertia": [
+  0.1908,
+  0.2731,
+  0.4553
+ ],
+ "layout": {
+  "camera, 3 packs": {
+   "mark_mm": 85.2,
+   "block_mm": [
+    -25,
+    195
+   ],
+   "fits": true,
+   "mass": 3.188
+  },
+  "no camera, 3 packs": {
+   "mark_mm": 77.6,
+   "block_mm": [
+    -32,
+    188
+   ],
+   "fits": true,
+   "mass": 2.918
+  },
+  "camera, 2 packs": {
+   "mark_mm": 89.8,
+   "block_mm": [
+    17,
+    162
+   ],
+   "fits": true,
+   "mass": 2.88
+  }
+ },
+ "mistakes": {
+  "camera removed, mark not moved": 78.4,
+  "150 g heavier camera": 74.8,
+  "rear pack left out": 67.0,
+  "front pack left out": 83.0
+ },
+ "ws_stall": 73.9,
+ "points": {
+  "Ch 8 (3.50 kg)": [
+   68.6,
+   6.584
+  ],
+  "v2 (3.19 kg)": [
+   62.5,
+   7.229
+  ]
+ },
+ "need": {
+  "cruise 16 m/s": 1.893,
+  "cruise 16 m/s IAS at 2,500 m": 2.142,
+  "climb 2.5 m/s at 16 m/s": 5.318,
+  "45 deg turn at 16 m/s": 2.302,
+  "dash 22 m/s": 4.155
+ },
+ "v_tas_2500": 18.1,
+ "perf_v2": {
+  "mass": 3.188,
+  "v_stall": 9.2,
+  "v_min_cmd": 11.96,
+  "v_best_glide": 12.0,
+  "ld_max": 14.03,
+  "v_best_endurance": 12.0,
+  "p_batt_16": 69.6,
+  "endurance_16_min": 134.0,
+  "endurance_best_min": 216.6,
+  "range_16_km": 128.7,
+  "climb_16": 3.9,
+  "turn_r_35": 37.3,
+  "v_top": 26.8
+ },
+ "perf_350": {
+  "mass": 3.5,
+  "v_stall": 9.64,
+  "v_min_cmd": 12.53,
+  "v_best_glide": 12.55,
+  "ld_max": 14.04,
+  "v_best_endurance": 12.55,
+  "p_batt_16": 72.7,
+  "endurance_16_min": 128.3,
+  "endurance_best_min": 188.7,
+  "range_16_km": 123.2,
+  "climb_16": 3.49,
+  "turn_r_35": 37.3,
+  "v_top": 26.7
+ },
+ "perf_3524": {
+  "mass": 3.524,
+  "v_stall": 9.67,
+  "v_min_cmd": 12.58,
+  "v_best_glide": 12.6,
+  "ld_max": 14.03,
+  "v_best_endurance": 12.6,
+  "p_batt_16": 73.0,
+  "endurance_16_min": 127.9,
+  "endurance_best_min": 186.6,
+  "range_16_km": 122.8,
+  "climb_16": 3.46,
+  "turn_r_35": 37.3,
+  "v_top": 26.7
+ },
+ "survey": {
+  "gsd_cm": 2.35,
+  "footprint_m": [
+   141.1,
+   94.1
+  ],
+  "spacing_m": 42.3,
+  "trigger_m": 18.8,
+  "photo_interval_s": 1.18,
+  "blur_px_1000": 0.68,
+  "turn_r_35": 37.3,
+  "skip": 2,
+  "turn_r": 42.3,
+  "turn_bank": 31.7,
+  "cases": {
+   "450": {
+    "efficiency": 0.632,
+    "hectares": 313
+   },
+   "150": {
+    "efficiency": 0.779,
+    "hectares": 386
+   }
+  },
+  "wind": {
+   "4.0": {
+    "crab_deg": 14.5,
+    "gs_down": 20.0,
+    "gs_up": 12.0,
+    "interval_down_s": 0.94,
+    "interval_up_s": 1.57,
+    "interval_cross_s": 1.21
+   },
+   "8.0": {
+    "crab_deg": 30.0,
+    "gs_down": 24.0,
+    "gs_up": 8.0,
+    "interval_down_s": 0.78,
+    "interval_up_s": 2.35,
+    "interval_cross_s": 1.36
+   }
+  }
+ }
+}

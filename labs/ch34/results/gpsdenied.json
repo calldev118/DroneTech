@@ -1,0 +1,107 @@
+{
+ "none": {
+  "case": "none",
+  "alt": 10.0,
+  "switch": null,
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "touchdown_from_home_m": 18.24,
+  "believed_touchdown_m": 53.06,
+  "max_gap_m": 70.76,
+  "gap_at_home_cmd_end": 7.12,
+  "seconds_after_loss": 43.6,
+  "texts": [
+   [
+    15.1,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    15.1,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    16.1,
+    "EKF variance"
+   ],
+   [
+    16.1,
+    "EKF Failsafe: changed to Land Mode"
+   ],
+   [
+    44.0,
+    "PreArm: GPS 1: Bad fix"
+   ]
+  ],
+  "mode_change_s": 16.2
+ },
+ "flow": {
+  "case": "flow",
+  "alt": 10.0,
+  "switch": "MAV_RESULT_ACCEPTED",
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "touchdown_from_home_m": 0.85,
+  "believed_touchdown_m": 0.07,
+  "max_gap_m": 0.98,
+  "gap_at_home_cmd_end": 0.75,
+  "seconds_after_loss": 44.6,
+  "texts": [
+   [
+    1.0,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    1.0,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "mode_change_s": 21.8
+ },
+ "vio": {
+  "case": "vio",
+  "alt": 10.0,
+  "switch": "MAV_RESULT_ACCEPTED",
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "touchdown_from_home_m": 3.02,
+  "believed_touchdown_m": 0.05,
+  "max_gap_m": 3.14,
+  "gap_at_home_cmd_end": 3.11,
+  "seconds_after_loss": 44.7,
+  "texts": [],
+  "mode_change_s": 21.9,
+  "vio_travelled_m": 303.2,
+  "vio_drift_m": 3.03
+ },
+ "flow30": {
+  "case": "flow30",
+  "alt": 30.0,
+  "switch": "MAV_RESULT_ACCEPTED",
+  "modes": [
+   "GUIDED",
+   "LAND"
+  ],
+  "touchdown_from_home_m": 0.66,
+  "believed_touchdown_m": 0.06,
+  "max_gap_m": 4.55,
+  "gap_at_home_cmd_end": 2.26,
+  "seconds_after_loss": 58.6,
+  "texts": [
+   [
+    1.1,
+    "EKF3 IMU1 fusing optical flow"
+   ],
+   [
+    1.1,
+    "EKF3 IMU0 fusing optical flow"
+   ]
+  ],
+  "mode_change_s": 22.0
+ }
+}

@@ -1,0 +1,78 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to NASA's Helios Prototype on 26 June 2003?,"About 30 min after take-off from Kauai it met turbulence and morphed into a persistent high dihedral; a divergent pitch oscillation followed, it overspeeded to about 2.5 times its design maximum, broke up and fell into the ocean. Root cause: inadequate analysis methods for the reconfigured, point-loaded aircraft.",DroneTech::ch36
+What is a constraint diagram?,"Power loading (P/W) against wing loading (W/S), one curve per requirement (cruise, climb, turn, ceiling) and a vertical stall line. The design point must lie above every curve and left of the stall line.",DroneTech::ch36
+What sets a small UAV's wing loading?,"Its slowest speed: launch and landing. Vs = sqrt(2 (W/S) / (rho CLmax)). RD-3: 62.5 N/m2, CLmax 1.2, 9.2 m/s.",DroneTech::ch36
+Why is the stall requirement a vertical line on the constraint diagram?,"Stall speed depends only on W/S and CLmax, not on power.",DroneTech::ch36
+RD-3 v2's mass and stall speed?,"3.188 kg (lighter wing from Ch 9, three P45B packs from Ch 12); 62.5 N/m2; stall 9.2 m/s; slowest commanded 12 m/s.",DroneTech::ch36
+Induced drag formula?,"CDi = CL^2 / (pi A e): falls with aspect ratio. Longer wings also weigh more, flex more and run at lower Reynolds number.",DroneTech::ch36
+Why does the albatross glide so far?,Wings up to 3.5 m with aspect ratio about 12 to 15: glide ratio about 21 (Richardson and Wakefield 2022).,DroneTech::ch36
+What is a vortex-lattice method?,Panels each carrying a horseshoe vortex; strengths solved so the flow does not pass through any panel (flow tangency); then forces by Kutta-Joukowski.,DroneTech::ch36
+What does a VLM not give you?,"Profile drag, stall and maximum lift, viscous effects, the fuselage. Its induced drag from panel forces is optimistic (RD-3: e 0.987).",DroneTech::ch36
+How was Lab 36.2's VLM checked?,"Against AeroSandbox's VLM (4.628 vs 4.63 per rad), Helmbold's elliptical-wing formula (4.91, rectangular a few % lower) and Ch 6's lifting line (4.74).",DroneTech::ch36
+Helmbold's lift slope?,a = 2 pi A / (2 + sqrt(A^2 + 4)) for an elliptical wing: 4.91 per rad at A = 8.,DroneTech::ch36
+"Where does a tapered wing stall first, and the cure?","Outboard, in front of the ailerons (Lab 36.2: peak cl at 53 % semispan for taper 0.5). Washout lowers the tips' angle so the root stalls first.",DroneTech::ch36
+What does dihedral do?,"In a sideslip the wing the air comes from lifts more, rolling the aircraft level (Cl_beta negative). It slows the spiral but reduces Dutch-roll damping.",DroneTech::ch36
+RD-3's dihedral choice and why?,"3 deg: spiral doubles in 14.9 s (easy for the autopilot), Dutch roll zeta 0.17; 6 deg makes the spiral stable but damping 0.15.",DroneTech::ch36
+Spiral mode?,A slow roll-off into a tightening turn; stable if Cl_beta Cn_r - Cn_beta Cl_r > 0. Autopilots handle a slow divergence easily.,DroneTech::ch36
+Dutch roll?,"A coupled yaw-roll oscillation; RD-3: 1.42 s period, lightly damped. Too much dihedral or too small a fin makes it worse.",DroneTech::ch36
+Tail volume coefficients?,"V_H = St lt / (S c); V_V = Sv lv / (S b). Pitching moments scale with chord, yawing with span.",DroneTech::ch36
+What moves the neutral point aft?,A bigger tail or a longer tail arm (and anything that adds lift slope behind the CG).,DroneTech::ch36
+Neutral point from a VLM?,x_NP = x_ref - (Cm_alpha / CL_alpha) c. RD-3: 108.4 mm with the fuselage correction (-3 % of chord).,DroneTech::ch36
+Static margin?,SM = (x_NP - x_CG) / c. RD-3: 13 % at 76 mm; band 64 to 89 mm (17.8 to 7.8 %).,DroneTech::ch36
+How do you find the neutral point in flight?,Trim at several speeds at two or three CGs; plot elevator against CL; the slope shrinks as the CG moves aft and would vanish at the NP. RD-3: about 107 mm.,DroneTech::ch36
+Why must Cm0 about the CG be positive?,"With a falling Cm curve, a negative Cm0 would trim only at negative lift.",DroneTech::ch36
+Pod-and-boom layout's advantages?,"Short pod for payload and battery, light boom to the tail, clear camera view, pusher propeller behind; light and simple.",DroneTech::ch36
+Tractor or pusher on a mapping drone?,"Pusher: clean air over the nose and camera, propeller protected in belly landings, no slipstream over the pod; but the prop works in the pod's wake and must clear the boom.",DroneTech::ch36
+Where do RD-3's three battery packs go?,"Marked positions: 85.2 mm with camera and 3 packs, 77.6 mm without camera, 89.8 mm with 2 packs; CG checked on a balance stand.",DroneTech::ch36
+Adverse yaw?,"The down-going aileron's wing has more drag, yawing the nose away from the turn. Cures: rudder mix (KFF_RDDRMIX), differential ailerons, yaw damper.",DroneTech::ch36
+Roll helix angle?,"pb/2V = -Cl_da da / Cl_p: steady roll balanced by roll damping. RD-3: 0.132 at +-15 deg, 121 deg/s at 16 m/s.",DroneTech::ch36
+What sets the elevator's throw?,"Trimming to the stall at the forward CG limit. RD-3: -12 deg at 64 mm, so +-12 deg.",DroneTech::ch36
+Why does the elevator set the forward CG limit?,"Further forward, the static margin and the nose-down moment grow; the elevator must overcome it to raise the angle of attack and fly slowly.",DroneTech::ch36
+What sets the rudder's throw on a mapping drone?,"Crosswind and coordination: sideslip held at full rudder, Cn_dr dr = Cn_beta beta. RD-3: 14.6 deg at +-20 deg (3 m/s crosswind at 12 m/s).",DroneTech::ch36
+Flap/control effectiveness used in Ch 36?,Real 0.5 against thin-airfoil 0.66: every inviscid control derivative multiplied by 0.758 (ASSUMED for all surfaces).,DroneTech::ch36
+Hinge moment formula?,"H = Ch q Sf cf, Ch = Ch_alpha alpha + Ch_delta delta (negative: the air pushes the surface back to neutral).",DroneTech::ch36
+At what speed do you size servos?,"The dive speed (RD-3: 27.5 m/s), with a gust angle and a 2x margin: hinge moment grows with V^2.",DroneTech::ch36
+RD-3's aileron servo?,"Hinge 0.14 N m at 27.5 m/s; 1.07 kg cm at the servo through a 12 mm arm and 16 mm horn; 17 g digital (3.5 kg cm), metal gears.",DroneTech::ch36
+Effect of a longer horn?,"Less torque at the servo (arm/horn), more servo travel for the same surface throw, finer resolution.",DroneTech::ch36
+Why must a control surface have no play?,"Play lets a surface oscillate in the flow (flutter), wastes resolution, and hinges should be sealed to avoid leakage.",DroneTech::ch36
+Why does a flying wing need reflex?,"Ordinary cambered airfoils have a nose-down Cm; without a tail the elevons must hold it up all the time (drag, less lift). A reflexed camber line gives Cm near zero.",DroneTech::ch36
+Two ways for a flying wing to trim?,"A reflexed airfoil; or sweep with washout, so the tips behind the CG carry less lift and act as a tail.",DroneTech::ch36
+Lab 36.4's reflex design?,"Camber z = h x (1 - x)(1 - k x): thin-airfoil k 1.143 for Cm 0; XFOIL needed k 1.906 (viscous effects weaken reflex). Camber 1.2 %, reflex 1.0 %.",DroneTech::ch36
+Cost of RD3-R10's reflex?,At cl 0.4: L/D 31.8 vs 43.3 (SD7037); clmax 1.06 vs 1.30.,DroneTech::ch36
+RD-3W flying wing results?,"SD7037: elevons -15.4 deg, e 0.55; RD3-R10: -4.3 deg, e 0.96 (-1.9 with 3 deg washout). Short period 0.39 s, zeta 0.53; whole margin 21 mm.",DroneTech::ch36
+Minimum-power vs minimum-drag speed?,Minimum power (best endurance) is slower than minimum drag (best range and glide). For RD-3 both lie below its 1.3 Vs floor of 12 m/s.,DroneTech::ch36
+Best L/D formula?,"1 / (2 sqrt(CD0 K)), K = 1/(pi A e). RD-3: 14.0 at 12 m/s.",DroneTech::ch36
+RD-3 v2's endurance at 16 m/s?,"69.6 W from the battery, 155.5 Wh usable (80 % of 194): 134 min, 128.7 km.",DroneTech::ch36
+Why map at 16 m/s rather than the best-endurance speed?,Area grows with speed; a margin above the stall for gusts; headway into wind. 134 min at 16 vs 217 at 12 m/s.,DroneTech::ch36
+RD-3's survey plan from 120 m?,"GSD 2.35 cm; footprint 141.1 x 94.1 m; lines 42.3 m apart (70 %); photos every 18.8 m (80 %), 1.18 s.",DroneTech::ch36
+Why does RD-3 fly lines 1-3-2-4?,A U-turn to the next line (21 m radius) needs 51 deg of bank; skipping a line gives 42.3 m radius at 31.7 deg.,DroneTech::ch36
+Survey efficiency?,"Line / (line + lead-in + pi r): 0.632 with 450 m lead-in, 0.779 with 150 m (313 vs 386 ha per flight).",DroneTech::ch36
+Turn radius?,r = V^2 / (g tan phi): 37.3 m at 16 m/s and 35 deg.,DroneTech::ch36
+Why must a fixed wing's structure be stiff in twist?,Twist under aileron load reduces or reverses roll control (aileron reversal) and can couple with bending into flutter.,DroneTech::ch36
+RD-3's construction?,"Hot-wire foam wing with carbon spar caps and glass skins, nylon wing bolt, ASA printed pod with inserts and replaceable skid, clamped carbon boom, tail on a printed saddle.",DroneTech::ch36
+"Why ASA, not PLA, for a pod?",PLA softens near 55 deg C; a pod in the sun gets hotter. ASA about 95 deg C and UV-resistant.,DroneTech::ch36
+What is TECS?,Total Energy Control System: throttle controls total energy rate (g hdot + V Vdot = (T - D) V / m); pitch controls the balance between height and speed.,DroneTech::ch36
+ArduPlane's energy balance?,"B = (2 - w) g h - w V^2/2 with w = TECS_SPDWEIGHT, each weight capped at 1.",DroneTech::ch36
+"TECS_SPDWEIGHT 0, 1, 2?",0: pitch holds height only (no airspeed sensor); 1: equal; 2: pitch holds speed only (gliders; forced when underspeed and in take-off).,DroneTech::ch36
+Lab 36.5's TECS result?,40 m climb: w = 0 sagged to 13.0 m/s (nose 13.8 deg); w = 1 stayed 14.9-16.8 m/s; w = 2 14.7-17.3 with height overshoot. RD-3 keeps w = 1.,DroneTech::ch36
+How much height is 16 to 20 m/s worth?,Delta E = (400 - 256)/2 = 72 J/kg = 7.3 m.,DroneTech::ch36
+Who developed TECS?,"A. A. Lambregts at Boeing (IR&D 1979-82), flight-tested on NASA's Boeing 737 research aircraft; AIAA Paper 83-2239.",DroneTech::ch36
+L1 distance?,"L1 = (1/pi) zeta T Vg; lateral acceleration 4 zeta^2 Vg^2 sin(eta) / L1. RD-3 (17 s, 0.75, 15.4 m/s): 62.5 m.",DroneTech::ch36
+What is NPFG?,"PX4's nonlinear path following guidance: period and damping like L1, adapts the period to wind and curvature, and is designed for winds near or above airspeed (Stastny and Siegwart).",DroneTech::ch36
+Crab angle?,asin(Vwind / Vair): 22 deg in 6 m/s across 16 m/s (SITL 21.2 deg).,DroneTech::ch36
+Lab 36.5's survey result?,"6 m/s crosswind: worst 3.16 m off-line with period 17 and 150 m lead-in (2.2 % of footprint), 1.93 m with period 12, 0.33 m with 450 m but 127 s longer.",DroneTech::ch36
+Why did RD-3 bank 48 deg in SITL survey turns?,"Downwind the ground speed is about 22 m/s; a 42.3 m ground radius needs 49 deg, so it hit the 45 deg limit and swung wide.",DroneTech::ch36
+Why must TECS_LAND_SINK be below the approach sink?,"The flare aims at that sink; if it is higher, the flare pushes the nose down. Lab 36.5: 0.6 gave 1.08 m/s nose first; 0.25 gave 0.62 m/s, nose +1 deg.",DroneTech::ch36
+"Why was the SITL approach at 14 m/s, not 12?","LAND_WIND_COMP (50 %) adds half the headwind to TECS_LAND_ARSPD; SITL's wind weakens near the ground, so it fell to 13.3.",DroneTech::ch36
+ALT_SLOPE_MIN?,Height changes above it (15 m) are spread along the leg to the next waypoint instead of done at once; 0 disables.,DroneTech::ch36
+Slowest safe hand throw for RD-3?,"10 m/s (1.09 Vs) with motor on after 0.3 s; 9 m/s stalls briefly, 8 m/s crashes.",DroneTech::ch36
+TKOFF_THR_MINACC and TKOFF_THR_DELAY?,"Motor off until a real throw (about 15 m/s2 for hand/bungee) and then a delay in 1/10 s: at least 2 for pusher hand launches, about 30 for bungees.",DroneTech::ch36
+Bungee vs catapult?,"A bungee's force falls along the rail, so its peak is higher than a constant-force catapult's for the same length. RD-3 to 14 m/s on 3 m: 4.67 g vs 3.5 g; 5 m bungee 2.9 g.",DroneTech::ch36
+Zipline's launch and recovery?,"13 m electric catapult on supercapacitors, 100 km/h in half a second (about 5.7 g); caught by a hook on a cable between two 10 m towers.",DroneTech::ch36
+Belly landing numbers for RD-3?,"Touchdown 11.96 m/s: slide 18.2 m on grass (mu 0.4), 228 J; into 4 m/s wind 8.1 m. Approach 4 deg (best glide 4.1 deg): 429 m from 30 m.",DroneTech::ch36
+Why can't RD-3 make a steep approach?,No flaps: with the motor idle it glides no steeper than about 4.1 deg (L/D 14) without speeding up.,DroneTech::ch36
+Parachute sizing?,"A = 2 W / (rho Cd v^2). RD-3 at 5 m/s: 1.36 m2, 1.32 m across; 144 m drift from 120 m in 6 m/s; lands like a 1.27 m drop.",DroneTech::ch36
+Design tools for small fixed wings?,"XFOIL (airfoils), XFLR5 (whole aircraft, GUI), OpenVSP + VSPAERO (3-D geometry), AeroSandbox (Python, optimisation), CFD for detail.",DroneTech::ch36
+What should a design tool's prediction be checked against?,"Flight tests built up step by step: trim curves (NP), roll rate, cruise power, flare, wing twist under load.",DroneTech::ch36

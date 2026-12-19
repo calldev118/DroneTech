@@ -1,0 +1,114 @@
+{
+ "mass_q": 4.146,
+ "t20": 74.1,
+ "m_max": 4.199,
+ "pack_kg": 0.308,
+ "cases": {
+  "3 packs": {
+   "mass_empty": 3.996,
+   "payload_max": 0.203,
+   "i_cell_full": 28.9,
+   "cell_ok": true,
+   "radius_empty": 39.0,
+   "radius_full": 37.7,
+   "p16_full": 104.1,
+   "v_stall_full": 10.56
+  },
+  "2 packs": {
+   "mass_empty": 3.688,
+   "payload_max": 0.511,
+   "i_cell_full": 43.3,
+   "cell_ok": true,
+   "radius_empty": 25.8,
+   "radius_full": 23.4,
+   "p16_full": 104.1,
+   "v_stall_full": 10.56
+  },
+  "1 packs": {
+   "mass_empty": 3.38,
+   "payload_max": 0.819,
+   "i_cell_full": 86.6,
+   "cell_ok": false,
+   "radius_empty": 11.5,
+   "radius_full": 9.0,
+   "p16_full": 104.1,
+   "v_stall_full": 10.56
+  }
+ },
+ "wind_radius_200g": {
+  "0": 37.8,
+  "4": 35.4,
+  "6": 32.5,
+  "8": 28.3,
+  "10": 23.0
+ },
+ "winch_radius_200g": 39.1,
+ "land_radius_200g": 37.8,
+ "trips": [
+  {
+   "name": "PHC A",
+   "km": 6,
+   "flight_min": 6.2,
+   "trip_min": 25.0,
+   "road_min": 20.2
+  },
+  {
+   "name": "PHC B",
+   "km": 9,
+   "flight_min": 9.4,
+   "trip_min": 31.3,
+   "road_min": 30.2
+  },
+  {
+   "name": "PHC C",
+   "km": 11,
+   "flight_min": 11.5,
+   "trip_min": 35.5,
+   "road_min": 37.0
+  },
+  {
+   "name": "PHC D",
+   "km": 14,
+   "flight_min": 14.6,
+   "trip_min": 41.7,
+   "road_min": 47.0
+  },
+  {
+   "name": "PHC E",
+   "km": 17,
+   "flight_min": 17.7,
+   "trip_min": 48.0,
+   "road_min": 57.1
+  },
+  {
+   "name": "PHC F",
+   "km": 20,
+   "flight_min": 20.8,
+   "trip_min": 54.2,
+   "road_min": 67.2
+  },
+  {
+   "name": "PHC G",
+   "km": 23,
+   "flight_min": 24.0,
+   "trip_min": 60.5,
+   "road_min": 77.3
+  },
+  {
+   "name": "PHC H",
+   "km": 25,
+   "flight_min": 26.0,
+   "trip_min": 64.6,
+   "road_min": 84.0
+  }
+ ],
+ "fleet": {
+  "hours_needed": 12.0,
+  "drones": 2,
+  "deliveries": 16
+ },
+ "idrone": {
+  "km": 15,
+  "min_at_16": 15.6
+ }
+}

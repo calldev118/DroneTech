@@ -1,0 +1,81 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is the difference between open-loop and closed-loop control?,"Open loop sends a precomputed command and never checks the result; closed loop (feedback) measures the output, compares it with the reference and corrects.",DroneTech::ch21
+Name the parts of a feedback loop.,"Reference r, sensor, error e = r - y, controller, control signal u, actuator, plant, output y, and disturbances acting on the plant.",DroneTech::ch21
+What makes feedback negative?,The minus sign at the summing junction: the correction always opposes the error.,DroneTech::ch21
+Why does the geyser shower oscillate for an impatient bather?,The pipe's dead time makes every correction act on old information; with high gain the stale corrections are large and pile on top of the swings.,DroneTech::ch21
+What did Maxwell's 1868 paper 'On Governors' explain?,Why some governed steam engines 'hunted' (oscillated): the first mathematical stability analysis of a feedback loop.,DroneTech::ch21
+What three things does feedback buy?,"It fights disturbances, forgives a wrong model, and can stabilise an unstable plant.",DroneTech::ch21
+What does the sensitivity function tell you?,"S = 1/(1 + L): a plant change dP/P becomes about S dP/P in the closed loop; with loop gain L(0) = 13.4, a 23 % model error becomes about 2 %.",DroneTech::ch21
+What are the costs of feedback?,"Sensor noise enters the loop, it acts only after an error appears, and with delay and high gain it can make a loop oscillate.",DroneTech::ch21
+How does an op-amp show the benefit of feedback?,"Closed-loop gain A/(1 + A beta); a change dA/A becomes (dA/A)/(1 + A beta): the same formula as the sensitivity, with A beta the loop gain.",DroneTech::ch21
+Write RD-2's roll dynamics on the rig.,"J p_dot = L - b p + L_d, with phi_dot = p; J = 0.01491 kg m^2, b = 0.0224 N m s/rad.",DroneTech::ch21
+Where does the rotor roll damping b come from?,"When the drone rolls, the descending rotors see more inflow angle and make more thrust, the rising ones less: b = 4 (dT/dV) y^2.",DroneTech::ch21
+Write RD-2's roll plant from moment command to angle.,P(s) = (1/J)/(s (s + a)(tau s + 1)) = 67.06/(s (s + 1.502)(0.0858 s + 1)).,DroneTech::ch21
+Name the poles of RD-2's roll plant.,"0 (the angle integrates the rate), -1.502 (rotor damping, a = b/J), -11.66 (the motors, 1/tau).",DroneTech::ch21
+Write a PID with a filtered D term.,"C(s) = kp + ki/s + kd s wd/(s + wd); RD-2: 0.30, 0.30, 0.010, D filter 20 Hz.",DroneTech::ch21
+"What do the P, I and D terms each look at?","P: the present error; I: the accumulated past error (removes steady error); D: the rate of change of the error (damping, a guess at the near future).",DroneTech::ch21
+D on the error or on the measurement?,ArduPilot's AC_PID uses D on the error; PX4 uses D on the measured rate (no kick on setpoint steps). The loop transfer function and margins are the same.,DroneTech::ch21
+What is the transfer function of a pure time delay?,"e^(-sT): gain 1 at all frequencies, phase -omega T.",DroneTech::ch21
+What delay does RD-2's loop have at 400 Hz?,1.5 sample periods (3.75 ms) plus 1 ms in the ESC (ASSUMED): 4.75 ms.,DroneTech::ch21
+Write the rig's state-space model.,"x = (phi, p, L): phi_dot = p, p_dot = -a p + L/J, L_dot = (L* - L)/tau.",DroneTech::ch21
+How do you get a transfer function from state space?,G(s) = C (sI - A)^-1 B + D; the poles are the eigenvalues of A.,DroneTech::ch21
+When is state space better than a transfer function?,"For many inputs and outputs, computer calculation, controllability/observability, Kalman filters and optimal control.",DroneTech::ch21
+"What fraction does a first-order lag reach after tau, 3 tau, 4 tau?","63 %, 95 %, 98 %.",DroneTech::ch21
+Write the standard second-order system and its poles.,wn^2/(s^2 + 2 zeta wn s + wn^2); poles -zeta wn +/- j wn sqrt(1 - zeta^2).,DroneTech::ch21
+How do overshoot and damping ratio relate?,"Mp = exp(-pi zeta/sqrt(1 - zeta^2)): 53 % at 0.2, 25 % at 0.4, 9.5 % at 0.6, 1.5 % at 0.8, 0 at 1.",DroneTech::ch21
+Peak time and settling time of a second-order step?,tp = pi/(wn sqrt(1 - zeta^2)); ts (2 %) about 4/(zeta wn).,DroneTech::ch21
+What damping ratio gives 10 % overshoot?,zeta = 0.591.,DroneTech::ch21
+What does the P rate loop look like with RD-2's motor lag?,"s^2 + 13.16 s + 252.1: wn 15.9 rad/s, zeta 0.41, 24 % overshoot (46 ms first-order if the motors were instant).",DroneTech::ch21
+What is the angle-loop rule for a cascade?,"With the rate loop as a first-order lag w_r: wn = sqrt(k w_r), zeta = 1/2 sqrt(w_r/k); valid only for k up to about w_r/4.",DroneTech::ch21
+Why did the angle rule fail for k = 10 and k = 20 on RD-2?,"It ignores the rate loop's own overshoot, delay and filters: k = 10 gave 35 % on the rig (rule 4 %), k = 20 was unstable (rule 16 %); the true limit is 17.",DroneTech::ch21
+How much faster should the rate loop be than the angle loop?,At least about 4 times: RD-2's angle crossover 4.65 rad/s vs rate bandwidth 20.1 rad/s.,DroneTech::ch21
+State the final value theorem.,"If y settles, lim t->inf y(t) = lim s->0 s Y(s): the steady state depends only on gains at zero frequency.",DroneTech::ch21
+Why does a P-only cascade lean with a CG offset?,It needs an error to make the opposing moment: error = L_d/(kp k) = 0.093/1.35 = 0.069 rad (3.95 deg; rig 3.67 deg).,DroneTech::ch21
+"Why did the rig lean 3.67 deg, not 3.95 deg?","Differential thrust is 7.5 % stronger than the thrust map: in a roll the total current hardly changes, so the bus does not sag as when all four speed up.",DroneTech::ch21
+What is integrator windup and how is it prevented?,"The integral grows while the output saturates or the drone cannot move, then overshoots; clamp it, stop integrating during saturation, hold it at zero on the ground.",DroneTech::ch21
+When is a linear system stable?,When every pole lies in the left half of the s-plane (strictly negative real part).,DroneTech::ch21
+What does a pole at the origin or on the imaginary axis mean?,Marginal stability: an integrator holds its value; an imaginary pair rings for ever.,DroneTech::ch21
+State Routh's condition for a cubic.,a3 s^3 + a2 s^2 + a1 s + a0: all coefficients positive and a2 a1 > a3 a0; at the limit it oscillates at sqrt(a1/a3).,DroneTech::ch21
+What is the angle-only P limit on the rig?,"K < J a (1 + a tau)/tau = 0.295 N m/rad, oscillating at sqrt(a/tau) = 4.19 rad/s (period 1.50 s).",DroneTech::ch21
+Why can the cascade run at 1.35 N m/rad of angle stiffness?,"The inner rate loop measures rate directly and adds damping, like a D term on the angle.",DroneTech::ch21
+Give four root-locus rules.,"Starts at open-loop poles, ends at zeros or infinity; on the real axis left of an odd number of poles+zeros; asymptotes at (2q+1)180/(n-m) from the centroid; axis crossing from Routh.",DroneTech::ch21
+At what angle gain does RD-2's cascade go unstable?,k = 17.0: gain margin 3.8x (11.6 dB) at the design value 4.5.,DroneTech::ch21
+How fast does a stick fall on your palm?,"lambda = sqrt(3g/(2l)): a 1.2 m broom 3.5/s (catchable), a 15 cm pencil 9.9/s (faster than human reaction).",DroneTech::ch21
+Why can P alone never hold the pendulum rig (pivot 20 mm below the CG)?,"With the motor lag, the s coefficient b - mgd tau = -0.0095 is negative whatever K is; rate feedback is needed.",DroneTech::ch21
+What is the rule for controlling an unstable plant?,The loop must be several times faster than the instability: RD-2's 20 rad/s rate loop vs the pendulum's 4.2/s.,DroneTech::ch21
+Define phase margin.,PM = 180 deg + phase of L(j wc) where |L| = 1: the extra phase lag the loop can take before it oscillates.,DroneTech::ch21
+Define gain margin.,GM = -20 log |L(j w180)| where the phase is -180 deg: the extra gain the loop can take.,DroneTech::ch21
+Usual targets for the margins?,"PM >= 45 deg, GM >= 6 dB; PM in degrees is roughly 100 zeta.",DroneTech::ch21
+RD-2's rate-loop margins?,"Crossover 14.3 rad/s, PM 52.9 deg, GM 16.0 dB at 57.7 rad/s, Ms 1.44; hidden truth PM 49.4 deg.",DroneTech::ch21
+Where does RD-2's phase go at crossover?,"Plant -134.7 deg (airframe -84, motors -51), PID +20.8, gyro filter -9.2, delay -3.9: total -127.1, PM 52.9.",DroneTech::ch21
+Define delay margin.,"T_DM = PM (rad)/wc: the extra delay that brings PM to zero; RD-2 65 ms, 0.82 deg per ms.",DroneTech::ch21
+What is the sensitivity peak Ms?,"max |1/(1 + L(jw))|, one over the closest approach to -1; up to 2 accepted, 1.5 careful; RD-2 1.44 at 23 rad/s.",DroneTech::ch21
+How were RD-2's starting gains chosen?,"Crossover a little above the motor pole (kp 0.30), PI zero a decade below (ki/kp = 1/s), D zero a little above crossover (kp/kd = 30 rad/s).",DroneTech::ch21
+ArduCopter's default roll rate gains?,"ATC_RAT_RLL_P 0.135, I 0.135, D 0.0036, IMAX 0.5, FLTT/FLTD 20 Hz; ATC_ANG_RLL_P 4.5.",DroneTech::ch21
+PX4's default roll gains?,"MC_ROLLRATE_P 0.15, I 0.2, D 0.003, K 1.0; MC_ROLL_P 4.0; IMU_GYRO_CUTOFF 40 Hz, IMU_DGYRO_CUTOFF 20 Hz.",DroneTech::ch21
+How do you convert N m gains to ArduPilot units?,"Divide by the moment of a full roll command: 4 x 0.5 x T_full x arm = 3.162 N m on RD-2, so kp 0.30 becomes 0.095.",DroneTech::ch21
+How much delay does a digital loop add?,About 1.5/fs: half a period from the zero-order hold plus one period before the new output goes out.,DroneTech::ch21
+How does a continuous pole map to the z-plane?,z = e^(sT); stable inside the unit circle |z| = 1.,DroneTech::ch21
+Write a digital PI as one difference equation.,"u[k] = u[k-1] + b0 e[k] + b1 e[k-1]; backward Euler b0 = kp + ki T, b1 = -kp; Tustin b0 = kp + ki T/2, b1 = -kp + ki T/2.",DroneTech::ch21
+What does the loop rate cost in phase?,wc x 1.5/fs: RD-2 3.1 deg at 400 Hz (24.5 deg at 50 Hz); a racer with wc 48 rad/s 10.3 deg at 400 Hz.,DroneTech::ch21
+What is aliasing?,A sampled signal cannot tell f from |f - n fs|: everything above fs/2 folds into the band below.,DroneTech::ch21
+Where does RD-2's 171.7 Hz blade passage appear at 200 Hz sampling?,"|171.7 - 200| = 28.3 Hz, close to the control band; at 400 Hz and above it is seen as itself.",DroneTech::ch21
+Why can't a digital filter remove an aliased vibration?,After sampling it is the same sequence of numbers as a real motion at the alias frequency.,DroneTech::ch21
+Why do autopilots sample the gyro at kilohertz rates?,To see rotor vibration (hundreds of Hz to over 1 kHz) without aliasing and filter it properly; the loop itself may run at 400 Hz-2 kHz.,DroneTech::ch21
+How do PX4 and ArduPilot split sampling and control?,"PX4 reads and filters at the raw rate (often 8 kHz), rate loop at IMU_GYRO_RATEMAX (400 Hz); ArduPilot filters at INS_GYRO_RATE (1-8 kHz) with fast sampling, main loop SCHED_LOOP_RATE 400 Hz.",DroneTech::ch21
+Write the first-order digital low-pass.,"y[k] = y[k-1] + alpha (x[k] - y[k-1]), alpha = dt/(dt + 1/(2 pi fc)); 20 Hz at 8 kHz: 0.01547.",DroneTech::ch21
+What is a biquad?,"A second-order IIR section H(z) = (b0 + b1 z^-1 + b2 z^-2)/(1 + a1 z^-1 + a2 z^-2); five numbers make a low-pass, notch or anything between.",DroneTech::ch21
+What is direct form II?,w[n] = x[n] - a1 w[n-1] - a2 w[n-2]; y[n] = b0 w[n] + b1 w[n-1] + b2 w[n-2]: only two stored values per filter.,DroneTech::ch21
+Why pre-warp the bilinear transform?,The bilinear transform squeezes all frequencies below Nyquist; pre-warping (Omega = tan(pi fc/fs)) puts the digital corner exactly at fc.,DroneTech::ch21
+"What does a notch filter do, and what is its depth?","Removes a narrow band around f0; ArduPilot's notch has gain A^2 at f0, A = 10^(-att/40); Q about f0/BW.",DroneTech::ch21
+"What does a 20 Hz biquad cost RD-2 at crossover, and a notch?",Biquad -9.23 deg (11.3 ms); notch at 172 Hz -0.19 deg; biquad 80 Hz -2.3 deg.,DroneTech::ch21
+Why do notches beat a low low-pass on a drone?,"Two rpm notches + an 80 Hz biquad: gyro error 0.0048 rad/s with 2.9 deg lag, vs 0.0152 rad/s and 9.2 deg for a 20 Hz biquad.",DroneTech::ch21
+How does a harmonic notch follow the rotors?,"Its base frequency comes from throttle, rpm sensor, ESC telemetry (INS_HNTCH_MODE 3) or FFT; PX4 IMU_GYRO_DNF_EN uses ESC rpm or FFT.",DroneTech::ch21
+State the controllability rank test.,"rank [B, AB, ..., A^(n-1) B] = n.",DroneTech::ch21
+State the observability rank test.,rank [C; CA; ...; CA^(n-1)] = n.,DroneTech::ch21
+Why is the rig's roll angle unobservable from the gyro alone?,Adding any constant to the angle changes nothing the gyro measures (the observability matrix has a zero column): you need an angle reference.,DroneTech::ch21
+RD-2's observability rank with each sensor set?,"Gyro 10, + accelerometer 12, + barometer 13, + GNSS position 15, + compass 16; without GNSS 14 (position hidden).",DroneTech::ch21
+What does controllability say about tied or failed motors?,Four motors: rank 16; collective only: 3; one stuck: 15; diagonal pairs tied: 9 (roll and pitch lost). Rank ignores input limits.,DroneTech::ch21
+What caused the 1993 Gripen crash in Stockholm?,"A pilot-induced oscillation in roll and pitch: rate-limited control surfaces added growing delay to the pilot-computer-aircraft loop, which ran out of phase margin.",DroneTech::ch21

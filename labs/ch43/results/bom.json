@@ -1,0 +1,1159 @@
+{
+ "study": {
+  "mass_g": 1619.6,
+  "cost": 90860,
+  "by_asm": {
+   "RD2-100 Airframe": [
+    351.6,
+    6100.0
+   ],
+   "RD2-200 Propulsion": [
+    372.0,
+    28000.0
+   ],
+   "RD2-300 Battery": [
+    641.0,
+    4800.0
+   ],
+   "RD2-400 Avionics": [
+    150.0,
+    48660.0
+   ],
+   "RD2-500 Wiring": [
+    105.0,
+    3300.0
+   ]
+  },
+  "origin": {
+   "India (sheet imported)": 0.0308,
+   "China": 0.8866,
+   "India": 0.0385,
+   "Taiwan": 0.044
+  },
+  "top": [
+   [
+    "RD2-401",
+    "Flight controller Pixhawk 6C",
+    28000
+   ],
+   [
+    "RD2-201",
+    "Motor MN2212 V2.0 KV780",
+    20000
+   ],
+   [
+    "RD2-202",
+    "ESC 35 A, AM32, bidirectional DShot",
+    7200
+   ],
+   [
+    "RD2-403",
+    "GNSS u-blox M10 with compass",
+    6000
+   ],
+   [
+    "RD2-402",
+    "Power module PM02 V3",
+    5560
+   ]
+  ],
+  "lead_max": 4,
+  "lead_item": "Motor MN2212 V2.0 KV780"
+ },
+ "study + Pi": {
+  "mass_g": 1704.6,
+  "cost": 100910,
+  "by_asm": {
+   "RD2-100 Airframe": [
+    351.6,
+    6100.0
+   ],
+   "RD2-200 Propulsion": [
+    372.0,
+    28000.0
+   ],
+   "RD2-300 Battery": [
+    641.0,
+    4800.0
+   ],
+   "RD2-400 Avionics": [
+    150.0,
+    48660.0
+   ],
+   "RD2-500 Wiring": [
+    105.0,
+    3300.0
+   ],
+   "RD2-600 Companion": [
+    85.0,
+    10050.0
+   ]
+  },
+  "origin": {
+   "India (sheet imported)": 0.0277,
+   "China": 0.8073,
+   "India": 0.0386,
+   "Taiwan": 0.0396,
+   "UK": 0.0867
+  },
+  "top": [
+   [
+    "RD2-401",
+    "Flight controller Pixhawk 6C",
+    28000
+   ],
+   [
+    "RD2-201",
+    "Motor MN2212 V2.0 KV780",
+    20000
+   ],
+   [
+    "RD2-601",
+    "Raspberry Pi 5, 8 GB",
+    8250
+   ],
+   [
+    "RD2-202",
+    "ESC 35 A, AM32, bidirectional DShot",
+    7200
+   ],
+   [
+    "RD2-403",
+    "GNSS u-blox M10 with compass",
+    6000
+   ]
+  ],
+  "lead_max": 4,
+  "lead_item": "Motor MN2212 V2.0 KV780"
+ },
+ "survey (as built)": {
+  "mass_g": 1901.6,
+  "cost": 315910,
+  "by_asm": {
+   "RD2-100 Airframe": [
+    351.6,
+    6100.0
+   ],
+   "RD2-200 Propulsion": [
+    372.0,
+    28000.0
+   ],
+   "RD2-300 Battery": [
+    641.0,
+    4800.0
+   ],
+   "RD2-400 Avionics": [
+    150.0,
+    48660.0
+   ],
+   "RD2-500 Wiring": [
+    105.0,
+    3300.0
+   ],
+   "RD2-600 Companion": [
+    85.0,
+    10050.0
+   ],
+   "RD2-700 Payload": [
+    197.0,
+    215000.0
+   ]
+  },
+  "origin": {
+   "India (sheet imported)": 0.0089,
+   "China": 0.9384,
+   "India": 0.0123,
+   "Taiwan": 0.0127,
+   "UK": 0.0277
+  },
+  "top": [
+   [
+    "RD2-701",
+    "Gimbal pod SIYI ZT6 (thermal + 4K)",
+    215000
+   ],
+   [
+    "RD2-401",
+    "Flight controller Pixhawk 6C",
+    28000
+   ],
+   [
+    "RD2-201",
+    "Motor MN2212 V2.0 KV780",
+    20000
+   ],
+   [
+    "RD2-601",
+    "Raspberry Pi 5, 8 GB",
+    8250
+   ],
+   [
+    "RD2-202",
+    "ESC 35 A, AM32, bidirectional DShot",
+    7200
+   ]
+  ],
+  "lead_max": 6,
+  "lead_item": "Gimbal pod SIYI ZT6 (thermal + 4K)"
+ },
+ "rd2s": {
+  "mass_g": 1550.3,
+  "cost": 41700,
+  "by_asm": {
+   "RD2-100 Airframe": [
+    351.6,
+    6100.0
+   ],
+   "RD2-200 Propulsion": [
+    384.0,
+    15200.0
+   ],
+   "RD2-300 Battery": [
+    641.0,
+    4800.0
+   ],
+   "RD2-400 Avionics": [
+    68.7,
+    12300.0
+   ],
+   "RD2-500 Wiring": [
+    105.0,
+    3300.0
+   ]
+  },
+  "origin": {
+   "India (sheet imported)": 0.0671,
+   "China": 0.753,
+   "India": 0.0839,
+   "Taiwan": 0.0959
+  },
+  "top": [
+   [
+    "RD2-401",
+    "H743 flight controller (two IMUs, ArduPilot)",
+    8000
+   ],
+   [
+    "RD2-201",
+    "2212 KV780-class motor, generic",
+    7200
+   ],
+   [
+    "RD2-202",
+    "ESC 35 A, AM32, bidirectional DShot",
+    7200
+   ],
+   [
+    "RD2-301",
+    "Cell Molicel P45B 21700 (welded, wrapped)",
+    4000
+   ],
+   [
+    "RD2-101",
+    "Carbon plates, top and bottom (CNC cut)",
+    2800
+   ]
+  ],
+  "lead_max": 4,
+  "lead_item": "2212 KV780-class motor, generic"
+ },
+ "r10": {
+  "limit": 50000,
+  "study": 90860,
+  "ratio": 1.82,
+  "rd2s": 41700
+ },
+ "where_used": {
+  "RD2-101": [
+   "R16",
+   "R44",
+   "R55",
+   "R226",
+   "R294"
+  ],
+  "RD2-102": [
+   "R11",
+   "R40",
+   "R48",
+   "R53",
+   "R55",
+   "R60",
+   "R123",
+   "R158",
+   "R164",
+   "R168",
+   "R201",
+   "R221",
+   "R265"
+  ],
+  "RD2-103": [
+   "R48"
+  ],
+  "RD2-104": [
+   "R41",
+   "R49",
+   "R114",
+   "R213",
+   "R223",
+   "R224"
+  ],
+  "RD2-105": [
+   "R44",
+   "R51",
+   "R77",
+   "R148",
+   "R159",
+   "R176",
+   "R225"
+  ],
+  "RD2-106": [
+   "R42",
+   "R53"
+  ],
+  "RD2-201": [
+   "R79",
+   "R91",
+   "R11",
+   "R22",
+   "R35",
+   "R40",
+   "R48",
+   "R66",
+   "R69",
+   "R70",
+   "R74",
+   "R111",
+   "R112",
+   "R116",
+   "R117",
+   "R118",
+   "R131",
+   "R135",
+   "R139",
+   "R147",
+   "R148",
+   "R160",
+   "R168",
+   "R176",
+   "R258",
+   "R259",
+   "R260",
+   "R262",
+   "R270",
+   "R273",
+   "R275",
+   "R276",
+   "R277",
+   "R281",
+   "R282"
+  ],
+  "RD2-202": [
+   "R95",
+   "R55",
+   "R58",
+   "R59",
+   "R67",
+   "R68",
+   "R69",
+   "R111",
+   "R112",
+   "R117",
+   "R119",
+   "R131",
+   "R138",
+   "R139",
+   "R140",
+   "R176",
+   "R258",
+   "R260",
+   "R264",
+   "R280"
+  ],
+  "RD2-203": [
+   "R23",
+   "R29",
+   "R30",
+   "R31",
+   "R52",
+   "R67",
+   "R70",
+   "R74",
+   "R111",
+   "R139"
+  ],
+  "RD2-301": [
+   "R62",
+   "R71",
+   "R73"
+  ],
+  "RD2-302": [
+   "R55",
+   "R61",
+   "R71",
+   "R76",
+   "R260"
+  ],
+  "RD2-303": [
+   "R71",
+   "R77"
+  ],
+  "RD2-401": [
+   "R98",
+   "R103",
+   "R108",
+   "R23",
+   "R50",
+   "R56",
+   "R59",
+   "R142",
+   "R181",
+   "R187",
+   "R188",
+   "R200",
+   "R210",
+   "R211",
+   "R258",
+   "R263",
+   "R290",
+   "R291"
+  ],
+  "RD2-402": [
+   "R104",
+   "R55",
+   "R56",
+   "R75",
+   "R258",
+   "R263"
+  ],
+  "RD2-403": [
+   "R95",
+   "R101",
+   "R103",
+   "R104",
+   "R6",
+   "R20",
+   "R21",
+   "R44",
+   "R51",
+   "R77",
+   "R124",
+   "R126",
+   "R128",
+   "R148",
+   "R174",
+   "R179",
+   "R180",
+   "R194",
+   "R198",
+   "R202",
+   "R216",
+   "R225",
+   "R254",
+   "R258",
+   "R270",
+   "R276",
+   "R290"
+  ],
+  "RD2-404": [
+   "R80",
+   "R90",
+   "R91",
+   "R95",
+   "R148",
+   "R156",
+   "R158",
+   "R161",
+   "R174",
+   "R179",
+   "R253",
+   "R258",
+   "R262",
+   "R273"
+  ],
+  "RD2-405": [
+   "R95"
+  ],
+  "RD2-406": [
+   "R102",
+   "R127",
+   "R151",
+   "R180",
+   "R202",
+   "R216",
+   "R287"
+  ],
+  "RD2-407": [
+   "R103",
+   "R142"
+  ],
+  "RD2-501": [
+   "R55",
+   "R59",
+   "R75",
+   "R77",
+   "R258"
+  ],
+  "RD2-502": [
+   "R56",
+   "R75",
+   "R76",
+   "R258",
+   "R266"
+  ],
+  "RD2-503": [
+   "R51",
+   "R55",
+   "R59",
+   "R60",
+   "R77"
+  ],
+  "RD2-504": [
+   "R219",
+   "R225"
+  ],
+  "RD2-601": [
+   "R95",
+   "R72",
+   "R136",
+   "R164",
+   "R169",
+   "R181",
+   "R182",
+   "R183",
+   "R184",
+   "R187",
+   "R205",
+   "R210",
+   "R212",
+   "R216",
+   "R218",
+   "R219",
+   "R226",
+   "R258",
+   "R280",
+   "R283",
+   "R284"
+  ],
+  "RD2-602": [
+   "R181"
+  ],
+  "RD2-603": [
+   "R181"
+  ],
+  "RD2-604": [
+   "R98",
+   "R20",
+   "R23",
+   "R48",
+   "R219"
+  ],
+  "RD2-701": [
+   "R2",
+   "R47",
+   "R49",
+   "R50",
+   "R52",
+   "R72",
+   "R204",
+   "R219",
+   "R222",
+   "R223",
+   "R224",
+   "R225",
+   "R226",
+   "R251",
+   "R256"
+  ]
+ },
+ "subs": [
+  {
+   "pn": "RD2-401",
+   "new": "H743 flight controller (two IMUs, ArduPilot)",
+   "rs": 8000,
+   "g": 30.0,
+   "why": "ASSUMED price; check its IMUs against R103",
+   "reqs": [
+    "R98",
+    "R103",
+    "R108",
+    "R23",
+    "R50",
+    "R56",
+    "R59",
+    "R142",
+    "R181",
+    "R187",
+    "R188",
+    "R200",
+    "R210",
+    "R211",
+    "R258",
+    "R263",
+    "R290",
+    "R291"
+   ]
+  },
+  {
+   "pn": "RD2-402",
+   "new": "Current sensor on the PDB",
+   "rs": 0,
+   "g": 0.0,
+   "why": "the H743 board's PDB senses current; recalibrate (R75)",
+   "reqs": [
+    "R104",
+    "R55",
+    "R56",
+    "R75",
+    "R258",
+    "R263"
+   ]
+  },
+  {
+   "pn": "RD2-201",
+   "new": "2212 KV780-class motor, generic",
+   "rs": 1800,
+   "g": 58.0,
+   "why": "new motor: R111 says rerun the model and Chapter 14's checks",
+   "reqs": [
+    "R79",
+    "R91",
+    "R11",
+    "R22",
+    "R35",
+    "R40",
+    "R48",
+    "R66",
+    "R69",
+    "R70",
+    "R74",
+    "R111",
+    "R112",
+    "R116",
+    "R117",
+    "R118",
+    "R131",
+    "R135",
+    "R139",
+    "R147",
+    "R148",
+    "R160",
+    "R168",
+    "R176",
+    "R258",
+    "R259",
+    "R260",
+    "R262",
+    "R270",
+    "R273",
+    "R275",
+    "R276",
+    "R277",
+    "R281",
+    "R282"
+   ]
+  },
+  {
+   "pn": "RD2-403",
+   "new": "u-blox M10 module, generic",
+   "rs": 2500,
+   "g": 30.0,
+   "why": "check C/N0 and the compass (R51)",
+   "reqs": [
+    "R95",
+    "R101",
+    "R103",
+    "R104",
+    "R6",
+    "R20",
+    "R21",
+    "R44",
+    "R51",
+    "R77",
+    "R124",
+    "R126",
+    "R128",
+    "R148",
+    "R174",
+    "R179",
+    "R180",
+    "R194",
+    "R198",
+    "R202",
+    "R216",
+    "R225",
+    "R254",
+    "R258",
+    "R270",
+    "R276",
+    "R290"
+   ]
+  },
+  {
+   "pn": "RD2-405",
+   "new": "None: MAVLink over the ExpressLRS link",
+   "rs": 0,
+   "g": 0.0,
+   "why": "ASSUMED feasible; less bandwidth than R95's radio",
+   "reqs": [
+    "R95"
+   ]
+  },
+  {
+   "pn": "RD2-406",
+   "new": "None: barometer and GNSS only for landing",
+   "rs": 0,
+   "g": 0.0,
+   "why": "drops R102; slower, gentler landings",
+   "reqs": [
+    "R102",
+    "R127",
+    "R151",
+    "R180",
+    "R202",
+    "R216",
+    "R287"
+   ]
+  }
+ ],
+ "learning": {
+  "1": [
+   16.0,
+   16.0
+  ],
+  "2": [
+   13.6,
+   14.8
+  ],
+  "4": [
+   11.56,
+   13.38
+  ],
+  "10": [
+   9.33,
+   11.39
+  ],
+  "100": [
+   5.43,
+   7.0
+  ],
+  "500": [
+   3.73,
+   4.85
+  ],
+  "1000": [
+   3.17,
+   4.13
+  ]
+ },
+ "unit_cost": {
+  "1": {
+   "material": 322228,
+   "hours": 16.0,
+   "labour": 5600,
+   "unit": 405196
+  },
+  "100": {
+   "material": 282299,
+   "hours": 5.43,
+   "labour": 1902,
+   "unit": 351272
+  },
+  "1000": {
+   "material": 260256,
+   "hours": 3.17,
+   "labour": 1109,
+   "unit": 323046
+  }
+ },
+ "unit_cost_nopay": {
+  "1": {
+   "material": 102928,
+   "hours": 16.0,
+   "labour": 5600,
+   "unit": 134141
+  },
+  "100": {
+   "material": 84929,
+   "hours": 5.43,
+   "labour": 1902,
+   "unit": 107323
+  },
+  "1000": {
+   "material": 73851,
+   "hours": 3.17,
+   "labour": 1109,
+   "unit": 92650
+  }
+ },
+ "business": {
+  "price": 540000.0,
+  "var": 351272,
+  "vols": [
+   20,
+   60,
+   120,
+   150,
+   150
+  ],
+  "fixed_sell": 6000000.0,
+  "sell": [
+   -3500000,
+   -2225440,
+   5323680,
+   16647360,
+   22309200,
+   22309200
+  ],
+  "service": [
+   -2107632,
+   1750000,
+   1750000,
+   485421,
+   1750000,
+   1750000
+  ],
+  "npv_sell": 37443006,
+  "npv_service": 3300624,
+  "npv_sell_half": 6157175,
+  "crews": 3,
+  "days": 120,
+  "mw_day": 10,
+  "rate_mw": 2500,
+  "rev": 9000000,
+  "opex": 7250000.0,
+  "capex": 2107632,
+  "be_vol": 32
+ },
+ "breakeven_units": 19,
+ "nre": {
+  "design": 1500000.0,
+  "tooling_and_jigs": 500000.0,
+  "eol_rig": 300000.0,
+  "type_certificate": 1000000.0,
+  "documents": 200000.0
+ },
+ "bom": {
+  "RD2-100 Airframe": [
+   {
+    "pn": "RD2-101",
+    "name": "Carbon plates, top and bottom (CNC cut)",
+    "qty": 1,
+    "g": 120.0,
+    "rs": 2800,
+    "src": "ASSUMED",
+    "origin": "India (sheet imported)",
+    "lead": 2,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-102",
+    "name": "Carbon arm tube 16 mm",
+    "qty": 4,
+    "g": 25.0,
+    "rs": 250,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 3,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-103",
+    "name": "Motor mount rev B, PA-CF printed",
+    "qty": 4,
+    "g": 8.0,
+    "rs": 150,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 1,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-104",
+    "name": "Landing legs 220 mm, TPU feet",
+    "qty": 1,
+    "g": 62.0,
+    "rs": 900,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 1,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-105",
+    "name": "GNSS mast 115 mm",
+    "qty": 1,
+    "g": 12.0,
+    "rs": 300,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 1,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-106",
+    "name": "Fasteners, heat-set inserts, grommets",
+    "qty": 1,
+    "g": 25.6,
+    "rs": 500,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 1,
+    "cls": "custom"
+   }
+  ],
+  "RD2-200 Propulsion": [
+   {
+    "pn": "RD2-201",
+    "name": "Motor MN2212 V2.0 KV780",
+    "qty": 4,
+    "g": 55.0,
+    "rs": 5000,
+    "src": "listed USD 46.90 + import, ASSUMED",
+    "origin": "China",
+    "lead": 4,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-202",
+    "name": "ESC 35 A, AM32, bidirectional DShot",
+    "qty": 4,
+    "g": 25.0,
+    "rs": 1800,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 3,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-203",
+    "name": "Propeller 10 x 4.5, pair",
+    "qty": 2,
+    "g": 26.0,
+    "rs": 400,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   }
+  ],
+  "RD2-300 Battery": [
+   {
+    "pn": "RD2-301",
+    "name": "Cell Molicel P45B 21700 (welded, wrapped)",
+    "qty": 8,
+    "g": 77.0,
+    "rs": 500,
+    "src": "Ch 12: Rs 450-550",
+    "origin": "Taiwan",
+    "lead": 3,
+    "cls": "cells"
+   },
+   {
+    "pn": "RD2-302",
+    "name": "Nickel strip, XT60s, balance leads, wrap",
+    "qty": 1,
+    "g": 0.0,
+    "rs": 600,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 1,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-303",
+    "name": "Parallel lead, 12 AWG",
+    "qty": 1,
+    "g": 25.0,
+    "rs": 200,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 1,
+    "cls": "custom"
+   }
+  ],
+  "RD2-400 Avionics": [
+   {
+    "pn": "RD2-401",
+    "name": "Flight controller Pixhawk 6C",
+    "qty": 1,
+    "g": 59.3,
+    "rs": 28000,
+    "src": "listed Rs 33,560 with PM02",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-402",
+    "name": "Power module PM02 V3",
+    "qty": 1,
+    "g": 20.0,
+    "rs": 5560,
+    "src": "listed (with the 6C)",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-403",
+    "name": "GNSS u-blox M10 with compass",
+    "qty": 1,
+    "g": 32.0,
+    "rs": 6000,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-404",
+    "name": "RC receiver ExpressLRS 2.4 GHz",
+    "qty": 1,
+    "g": 4.0,
+    "rs": 1500,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-405",
+    "name": "Telemetry radio, air side",
+    "qty": 1,
+    "g": 25.0,
+    "rs": 3500,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-406",
+    "name": "Rangefinder TFmini-S",
+    "qty": 1,
+    "g": 5.0,
+    "rs": 3800,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 3,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-407",
+    "name": "FC isolator and avionics cables",
+    "qty": 1,
+    "g": 4.7,
+    "rs": 300,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 1,
+    "cls": "bought"
+   }
+  ],
+  "RD2-500 Wiring": [
+   {
+    "pn": "RD2-501",
+    "name": "PDB (star point)",
+    "qty": 1,
+    "g": 15.0,
+    "rs": 600,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 2,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-502",
+    "name": "BEC 2 board, 5 V 2 A",
+    "qty": 1,
+    "g": 5.0,
+    "rs": 400,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 2,
+    "cls": "custom"
+   },
+   {
+    "pn": "RD2-503",
+    "name": "Leads, XT30s, heat-shrink, ties",
+    "qty": 1,
+    "g": 70.0,
+    "rs": 1500,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 1,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-504",
+    "name": "Pod cables (power, serial, Ethernet)",
+    "qty": 1,
+    "g": 15.0,
+    "rs": 800,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 1,
+    "cls": "bought"
+   }
+  ],
+  "RD2-600 Companion": [
+   {
+    "pn": "RD2-601",
+    "name": "Raspberry Pi 5, 8 GB",
+    "qty": 1,
+    "g": 46.0,
+    "rs": 8250,
+    "src": "listed Rs 6,955-8,530",
+    "origin": "UK",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-602",
+    "name": "Active cooler",
+    "qty": 1,
+    "g": 14.0,
+    "rs": 500,
+    "src": "ASSUMED",
+    "origin": "UK",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-603",
+    "name": "5 V 5 A converter",
+    "qty": 1,
+    "g": 15.0,
+    "rs": 900,
+    "src": "ASSUMED",
+    "origin": "China",
+    "lead": 2,
+    "cls": "bought"
+   },
+   {
+    "pn": "RD2-604",
+    "name": "Companion mount and cables",
+    "qty": 1,
+    "g": 10.0,
+    "rs": 400,
+    "src": "ASSUMED",
+    "origin": "India",
+    "lead": 1,
+    "cls": "custom"
+   }
+  ],
+  "RD2-700 Payload": [
+   {
+    "pn": "RD2-701",
+    "name": "Gimbal pod SIYI ZT6 (thermal + 4K)",
+    "qty": 1,
+    "g": 197.0,
+    "rs": 215000,
+    "src": "listed Rs 2,14,999 + GST",
+    "origin": "China",
+    "lead": 6,
+    "cls": "payload"
+   }
+  ]
+ }
+}

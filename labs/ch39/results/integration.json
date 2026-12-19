@@ -1,0 +1,138 @@
+[
+ {
+  "n": 1,
+  "stage": "Frame, arms, landing gear",
+  "needs": [],
+  "test": "torque marks; weigh; CG by plumb line; drop, sun soak, spray, pull, tilt and timed arm swap",
+  "closes": "R41 R43 R45 R47 R48 R49 R53 R72 R224",
+  "level": 1
+ },
+ {
+  "n": 2,
+  "stage": "Power harness, nothing plugged in",
+  "needs": [
+   1
+  ],
+  "test": "continuity, isolation, 4-wire mOhm of every joint",
+  "closes": "R55 R59 R60 R76",
+  "level": 2
+ },
+ {
+  "n": 3,
+  "stage": "Power module, PDB, BEC 2",
+  "needs": [
+   2
+  ],
+  "test": "smoke stopper; 5 V rails under a load step; BEC 2 thermocouple",
+  "closes": "R56 R75",
+  "level": 3
+ },
+ {
+  "n": 4,
+  "stage": "Flight controller on USB only",
+  "needs": [
+   1
+  ],
+  "test": "flash; read-back 0 absent 0 different; IMUs; orientation; level",
+  "closes": "R142 R143",
+  "level": 2
+ },
+ {
+  "n": 5,
+  "stage": "Flight controller on the power module",
+  "needs": [
+   3,
+   4
+  ],
+  "test": "voltage and current calibration against meters",
+  "closes": "R57",
+  "level": 4
+ },
+ {
+  "n": 6,
+  "stage": "GNSS and compass",
+  "needs": [
+   5
+  ],
+  "test": "satellites, HDOP; compass direction; field",
+  "closes": "R77 R101",
+  "level": 5
+ },
+ {
+  "n": 7,
+  "stage": "RC receiver",
+  "needs": [
+   5
+  ],
+  "test": "channel map and ranges; failsafe on link loss",
+  "closes": "R90 R160",
+  "level": 5
+ },
+ {
+  "n": 8,
+  "stage": "Telemetry radio",
+  "needs": [
+   5
+  ],
+  "test": "stream rates and delay at the ground station",
+  "closes": "R95 R138",
+  "level": 5
+ },
+ {
+  "n": 9,
+  "stage": "ESCs and motors, props off",
+  "needs": [
+   3,
+   5
+  ],
+  "test": "DShot set-up; motor order and direction; rpm against a tachometer",
+  "closes": "R67 R68 R70",
+  "level": 5
+ },
+ {
+  "n": 10,
+  "stage": "Companion computer and payload",
+  "needs": [
+   3,
+   5
+  ],
+  "test": "boots on its own 5 V 5 A converter; camera trigger; link load",
+  "closes": "R181 R205 R219 R222",
+  "level": 5
+ },
+ {
+  "n": 11,
+  "stage": "One motor and propeller on the thrust stand",
+  "needs": [
+   9
+  ],
+  "test": "thrust and current map; ESC temperature; motor steps; ESC input on the scope at full throttle",
+  "closes": "R58 R66 R67 R74 R112",
+  "level": 6
+ },
+ {
+  "n": 12,
+  "stage": "Props on, drone tied down",
+  "needs": [
+   6,
+   7,
+   9,
+   11
+  ],
+  "test": "vibration spectrum; current at hover throttle",
+  "closes": "R147",
+  "level": 7
+ },
+ {
+  "n": 13,
+  "stage": "Tethered hovers",
+  "needs": [
+   8,
+   10,
+   12
+  ],
+  "test": "hover throttle; VIBE; notch; failsafe by switching the transmitter off",
+  "closes": "R148",
+  "level": 8
+ }
+]

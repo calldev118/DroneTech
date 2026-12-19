@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RD-2 Ground Station</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">RD-2 Ground Station <span class="sub">Lab 28.6 · MAVLink over WebSocket</span></div>
+  <div id="fleet" class="fleet"></div>
+  <div id="conn" class="chip bad">server: connecting</div>
+</header>
+<main>
+  <section class="mapbox">
+    <canvas id="map" width="900" height="760"></canvas>
+    <div class="maplegend" id="legend">map: metres from home · grid 50 m · tracks of the last 5 min</div>
+  </section>
+  <section class="side">
+    <canvas id="hud" width="560" height="330"></canvas>
+    <div id="status" class="status"></div>
+    <div class="buttons">
+      <button data-cmd="mode" data-mode="GUIDED">Guided</button>
+      <button data-cmd="arm" class="warn">Arm</button>
+      <button data-cmd="takeoff" class="warn">Take off 30 m</button>
+      <button data-cmd="upload">Upload survey</button>
+      <button data-cmd="mode" data-mode="AUTO" class="warn">Auto</button>
+      <button data-cmd="mode" data-mode="RTL">RTL</button>
+      <button data-cmd="mode" data-mode="LAND">Land</button>
+    </div>
+    <div class="msgs"><div class="title">Messages</div><div id="msgs"></div></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

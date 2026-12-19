@@ -1,0 +1,52 @@
+#separator:Comma
+#html:false
+#tags column:3
+"Which way do x, y and z point in the body axes used by ArduPilot and PX4?","x forward through the nose, y to the right, z down through the belly (forward-right-down, right-handed; lines up with north-east-down when level and facing north).",DroneTech::ch08
+"Name the attitude angles, body rates and moments about x, y and z.","Roll φ, pitch θ, yaw ψ; rates p, q, r; moments L (roll), M (pitch), N (yaw). Positive: right side down, nose up, nose right.",DroneTech::ch08
+"What are a fixed wing's four control effectors and what does each do?","Ailerons: roll. Elevator: pitch, and so angle of attack and speed. Rudder: yaw. Throttle: thrust, and so energy.",DroneTech::ch08
+"How does a quad X mixer make roll, pitch and yaw?","Roll: left pair faster, right pair slower. Pitch nose-up: front pair faster. Yaw: one diagonal (same spin direction) pair faster, the other slower; total thrust unchanged.",DroneTech::ch08
+"Why is a multirotor underactuated?","It has four inputs (motor speeds) and six degrees of freedom; it cannot push forwards or sideways directly, only by tilting its thrust.",DroneTech::ch08
+"Why is RD-2's yaw so much weaker than its roll?","Yaw comes from reaction torque with an effective arm c = 0.0163 m, roll from thrust on a 0.159 m arm; and Izz is the largest inertia. A 10 % step: 70 °/s² of yaw against 1,128 °/s² of roll.",DroneTech::ch08
+"What acceleration does a multirotor get from a tilt θ at constant height?","a = g tan θ; thrust must rise to W / cos θ.",DroneTech::ch08
+"What is the tilt of a multirotor in steady flight at speed V?","tan θ = D / W = ρ V² f / (2 W), with f the drag area. RD-2: 10.1° at 10 m/s.",DroneTech::ch08
+"What sets a multirotor's top speed at a lean limit?","V = sqrt(2 W tan θmax / (ρ f)). RD-2: 18.0 m/s at ArduCopter's 30° (ATC_ANGLE_MAX).",DroneTech::ch08
+"How does a multirotor hold position in wind?","By flying at the wind speed through the air, leaning into the wind. RD-2 leans 6.5° in 8 m/s and needs less power than hovering in still air.",DroneTech::ch08
+"Name three effects of forward flight on a multirotor's rotors.","Translational lift (less induced power); rear rotors in the front rotors' wake; blade flapping (disk tilts back, nose-up moment).",DroneTech::ch08
+"What does RD-2 do with one motor 1 % strong and no controller?","Constant moment, no restoring moment: angles grow as t². 14° in 1 s, more than 50° in 2 s, sliding away.",DroneTech::ch08
+"Myth: drones stay level because their propellers act as gyroscopes. Fact?","Two rotors spin each way, so the net angular momentum is zero. A single rotor would only precess. The flight controller keeps the drone level.",DroneTech::ch08
+"Why does a low CG not make a multirotor pendulum-stable?","The thrust is fixed to the body and tilts with it, along the same line through the CG, so it makes no restoring moment (the pendulum rocket fallacy).",DroneTech::ch08
+"What lift coefficient does a fixed wing need in level flight?","CL = 2 W / (ρ V² S). Each speed has its own angle of attack.",DroneTech::ch08
+"What does 'pitch for speed, power for height' mean?","On a fixed wing the elevator sets angle of attack and so speed; the throttle sets total energy and so climb or descent. TECS in ArduPlane works this way.",DroneTech::ch08
+"Rate of climb of a fixed wing?","Vc = (T − D) V / W = (P_avail − P_req) / W: excess power over weight.",DroneTech::ch08
+"Glide distance from height h?","h × L/D. Best at maximum L/D, 1 / (2 sqrt(CD0 K)). RD-3: 14.1, 1.7 km from 120 m.",DroneTech::ch08
+"Load factor, radius and rate of a level turn at bank φ?","n = 1 / cos φ; R = V² / (g tan φ); ω = g tan φ / V.",DroneTech::ch08
+"How does the stall speed change in a turn?","It rises by sqrt(n): at 60° of bank (n = 2) by 1.41 times. RD-3: 13.6 m/s.",DroneTech::ch08
+"What is adverse yaw and how is it cancelled?","The wing with its aileron down makes more drag and yaws the nose away from the turn; rudder into the turn cancels it (coordinated turn).",DroneTech::ch08
+"Endurance and range in terms of battery energy E and power P?","t = E / P; range = E / (P / V). Best endurance at least P; best range at least P / V.",DroneTech::ch08
+"Where is the best-range speed on a power curve?","Where a line from the origin touches the curve (tangent): least power per unit of speed.",DroneTech::ch08
+"Four parts of a multirotor's power in forward flight?","Induced κ T vi (falls with speed), profile P0 (1 + 4.65 μ²) (rises slowly), parasite D V (as V³), climb W Vc.",DroneTech::ch08
+"RD-2's best endurance and best range?","23.0 min at 8 m/s (154.5 W) and 14.2 km at 12.5 m/s; hover 19.3 min.",DroneTech::ch08
+"Why does a multirotor fly longer at moderate speed than in hover?","Translational lift cuts induced power more than the parasite and profile power add, up to about 8 m/s for RD-2.",DroneTech::ch08
+"How is a multirotor's drag area measured in flight?","From the tilt in steady level flight: f = 2 W tan θ / (ρ V²), averaging legs flown both ways.",DroneTech::ch08
+"Fixed wing: power required against speed?","P = ½ ρ V³ S CD0 + 2 K W² / (ρ V S): parasite grows as V³, induced falls as 1/V.",DroneTech::ch08
+"Lift coefficients for least drag and least power (parabolic polar)?","Least drag: CL = sqrt(CD0 / K) (best range, best glide). Least power: CL = sqrt(3 CD0 / K) (best endurance), at 0.76 times the speed.",DroneTech::ch08
+"Why are RD-3's best endurance and range both at 12.5 m/s?","Its least-power speed (9.2 m/s) is below the stall and its least-drag speed (12.15 m/s) is below R26's 1.3 Vs floor, so the slowest allowed speed is best for both: 144 min, 108 km.",DroneTech::ch08
+"What is the speed to fly into a headwind w?","The speed that minimises P / (V − w): tangent from (w, 0). Rule of thumb: add about half the headwind.",DroneTech::ch08
+"Out-and-back radius in a wind w along the track?","Falls by the factor 1 − (w / V)². RD-3 at 16 m/s in 8 m/s: 0.75.",DroneTech::ch08
+"Crab angle and ground speed in a crosswind?","Crab arcsin(w / V); ground speed sqrt(V² − w²). RD-3 at 16 m/s in 8 m/s: 30°, 13.9 m/s.",DroneTech::ch08
+"Static stability versus dynamic stability?","Static: the first tendency after a disturbance (back, away, none). Dynamic: the motion over time (dies away, stays, grows; directly or oscillating).",DroneTech::ch08
+"Condition for static pitch stability and for trim?","Cm_α < 0 (nose-up disturbance gives nose-down moment) and Cm > 0 at zero lift, so it can trim at positive lift. The tail provides both.",DroneTech::ch08
+"Why does a shuttlecock fly cork first?","Its CG (heavy cork) is at the front and its drag (feathers) far behind: if it turns, the feather drag turns it back, like a tail.",DroneTech::ch08
+"Name the five natural modes of a conventional aircraft.","Longitudinal: short period, phugoid. Lateral-directional: roll subsidence, Dutch roll, spiral.",DroneTech::ch08
+"What is the short period mode?","A fast, usually well-damped pitch oscillation with angle of attack changing and speed nearly constant. RD-3: 1.34 s, ζ 0.85.",DroneTech::ch08
+"What is the phugoid?","A slow, lightly damped exchange of speed and height at nearly constant angle of attack. RD-3: 10.7 s, ζ 0.071. Lanchester: ωn ≈ √2 g / u0.",DroneTech::ch08
+"Eigenvalue of a mode in terms of ωn and ζ?","λ = −ζ ωn ± j ωn sqrt(1 − ζ²); period 2π / Im λ; a positive real part means unstable.",DroneTech::ch08
+"What is the neutral point?","The CG position at which the aircraft is neutral in pitch (dCm/dα = 0): the aerodynamic centre of the whole aircraft.",DroneTech::ch08
+"Formula for the neutral point?","h_n = h_ac,wb + η V_H (a_t / a)(1 − dε/dα), with V_H = S_t l_t / (S c).",DroneTech::ch08
+"What is the static margin, and typical values for small UAVs?","K_n = h_n − h_CG = −dCm/dCL, in chords. Small UAVs 5 to 15 %; RD-3 10 %.",DroneTech::ch08
+"RD-3's neutral point, CG and battery position?","NP 101 mm behind the leading edge; CG 76 mm (10 %); battery centre 64 mm. 10 mm of battery shifts the margin by 1 %.",DroneTech::ch08
+"How does elevator to trim vary with speed for a stable aircraft?","Slower needs more up elevator; the more stable, the more travel. At the neutral point it no longer changes with speed (flight-test method for the NP).",DroneTech::ch08
+"What happens when the CG moves behind the neutral point?","A real eigenvalue goes positive: RD-3 at −5 % doubles a disturbance every 1.27 s. It needs active control all the time (relaxed stability, as on the Tejas).",DroneTech::ch08
+"What is the manoeuvring speed V_A?","V_s sqrt(n_max): below it the wing stalls before reaching the limit load, so no gust or control input can overload the structure. RD-3: 19.3 m/s.",DroneTech::ch08
+"Pratt–Walker gust load?","Δn = ρ0 U V a K_g / (2 W/S), K_g = 0.88 μ / (5.3 + μ). Light wing loading means big Δn: slow down in turbulence.",DroneTech::ch08
+"What limits RD-2's climb and top speed at full power?","Its low-pitch propellers' thrust falls as air flows through them: 10.0 m/s climb and 18.8 m/s, not the 13.4 and 21.9 m/s that power alone would allow.",DroneTech::ch08

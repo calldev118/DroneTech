@@ -1,0 +1,81 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to G-TEKV on 29 Dec 2020?,"A Tekever AR5 Evolution Mk 2 lost both engines in an orbit at 600 ft over Lydd Airport; the external pilot glided it to a dead-stick landing on the runway. No injuries, no damage (AAIB Bulletin 11/2021).",DroneTech::ch27
+Cause of the AR5's double engine stop?,"Noise from the generator power unit (GPU) flipped bits on the multiplexer's serial bus to the autopilot; 'Ignition OFF' was any value above a threshold, and one such value out of 50 a second was enough.",DroneTech::ch27
+Why could the AR5's logs not show the fault?,"The autopilot received the channel values at 50 Hz but logged only 10 Hz, one value in five.",DroneTech::ch27
+Tekever's fixes after G-TEKV?,Firmware needing 10 consecutive valid commands on all aircraft; multiplexer bypassed; ignition off only within 500 m of the external pilot; quieter GPU (CISPR 25 / STANAG 4703); better GCS alerts; EMC in documentation.,DroneTech::ch27
+"Wavelength at 866 MHz, 2.44 GHz, 5.8 GHz?","34.6 cm, 12.3 cm, 5.2 cm (lambda = c / f).",DroneTech::ch27
+What is polarisation?,"The direction of a wave's electric field. Linear: fixed plane (vertical/horizontal). Circular: the field turns once per wavelength, right- or left-handed.",DroneTech::ch27
+Decibel definition?,"10 log10(P2/P1). x2 = 3 dB, x10 = 10 dB, x100 = 20 dB, half = -3 dB. Gains and losses in dB add.",DroneTech::ch27
+dBm and dBi?,"dBm: power relative to 1 mW (0 dBm = 1 mW, 20 dBm = 100 mW, 30 dBm = 1 W). dBi: antenna gain relative to an isotropic antenna; dBd = dBi - 2.15.",DroneTech::ch27
+Free-space path loss formula?,FSPL = 20 log10(4 pi d / lambda) = 32.45 + 20 log f_MHz + 20 log d_km dB. +6 dB per doubling of distance or frequency.,DroneTech::ch27
+"FSPL at 1 km: 866 MHz, 2.44 GHz, 5.8 GHz?","91.2 dB, 100.2 dB, 107.7 dB.",DroneTech::ch27
+Why does 5.8 GHz lose more than 2.4 GHz in free space?,"Not air absorption (well under 0.1 dB/km): a receiving antenna of the same gain has an area proportional to lambda^2, so it catches less. A bigger (higher-gain) antenna gets it back.",DroneTech::ch27
+First Fresnel zone radius?,r1 = sqrt(lambda d1 d2 / (d1 + d2)); widest at mid-path. Keep 60 % clear. 1 km at 2.44 GHz: 5.54 m at mid-path (60 %: 3.3 m).,DroneTech::ch27
+Earth bulge and radio horizon?,"Bulge d1 d2 / (2 k R), k = 4/3: 1.5 cm at 1 km, 1.47 m at 10 km. Horizon sqrt(2kRh1) + sqrt(2kRh2): 1.5 m to 120 m = 50.2 km.",DroneTech::ch27
+What is the two-ray model?,Direct wave plus ground-reflected wave (reflection close to -1 at grazing angles). They add (up to +6 dB) and cancel (nulls) as the path difference changes.,DroneTech::ch27
+Two-ray break point?,"d_b = 4 h1 h2 / lambda. Beyond it loss = 40 log d - 20 log(h1 h2): 40 dB per decade; doubling either height wins 6 dB. 1.5 m and 30 m at 2.44 GHz: 1,465 m.",DroneTech::ch27
+What the ground does to RD-2's RC link (Lab 27.2)?,At 30 m: -2.5 dB at 1 km but a null 10.6 dB worse than free space at 735 m. Landing at 2 m height 1 km away: +10.4 dB.,DroneTech::ch27
+Knife-edge diffraction?,v = h sqrt(2(d1+d2)/(lambda d1 d2)); loss J(v) = 6.9 + 20 log(sqrt((v-0.1)^2+1) + v - 0.1) dB (ITU-R P.526); 6 dB when the edge touches the line of sight.,DroneTech::ch27
+"12 m tree line at 300 m, RD-2 at 30 m and 1 km?",Tree tops 1.95 m above the line of sight: 8.8 / 10.6 / 12.8 dB at 866 MHz / 2.44 / 5.8 GHz. 60 % clearance needs RD-2 at 53.6 / 46.7 / 43.1 m.,DroneTech::ch27
+Why do low frequencies go round obstacles better?,Diffraction depends on obstacle size in wavelengths: a longer wavelength gives a smaller v and less knife-edge loss (like hearing the bass drum of a procession round the corner).,DroneTech::ch27
+Rayleigh outage below a margin M?,P = 1 - exp(-10^(-M/10)). 10 dB: 9.5 %; 20 dB: 1.0 %. Two independent antennas: squared (10 dB: 0.9 %).,DroneTech::ch27
+Rician fading?,Fading with a strong direct wave plus scattered ones (K = direct/scattered power); fades far less than Rayleigh. Lab 27.7 used K = 10 dB.,DroneTech::ch27
+Thermal noise?,"N = kTB: -174 dBm/Hz at 290 K, + 10 log B. 812.5 kHz: -114.9 dBm; 20 MHz: -101 dBm; 125 kHz: -123 dBm.",DroneTech::ch27
+Receiver sensitivity formula?,S = -174 + 10 log B + NF + SNR_required (dBm). Narrower bandwidth or lower NF or lower SNR: better sensitivity.,DroneTech::ch27
+SX1276 implied noise figure?,-123 dBm at SF7/125 kHz with SNR -7.5 dB gives NF 7.5 dB (7.0 dB at SF12).,DroneTech::ch27
+EIRP and ERP?,"EIRP = P_tx - cable loss + G (dBi); ERP = EIRP - 2.15 dB. RD-2's RC: 21.5 dBm EIRP, 19.4 dBm ERP.",DroneTech::ch27
+Link budget equation?,P_rx = P_tx + G_tx - L_tx - FSPL + G_rx - L_rx - other losses; margin = P_rx - sensitivity. RD-2 keeps >= 10 dB at 1 km (R157).,DroneTech::ch27
+RD-2's RC link budget at 1 km?,20 dBm + 2 - 0.5 - 100.2 + 2 - 0.5 - 3 (polarisation) - 3 (body) - 3 (frame) = -86.2 dBm; sensitivity -108: 21.8 dB margin; 3.9 km in free space with 10 dB kept.,DroneTech::ch27
+RD-2's first video link and the fix?,"200 mW, 20 MHz, 8 dBi patch: 2.7 dB margin (fails). 500 mW (+4), 10 MHz (+3), 11 dBi helix (+3): 12.8 dB at 1 km.",DroneTech::ch27
+"Antenna gain, pattern, efficiency, impedance?","Gain: how much more than isotropic in the best direction. Pattern: gain against direction. Efficiency: share radiated, not heated. Impedance must match 50 ohm or power is reflected (mismatch loss).",DroneTech::ch27
+NEC-2?,"The Numerical Electromagnetics Code (Lawrence Livermore, 1981): wires as segments, solves currents, gives pattern, gain, impedance. Lab 27.3 uses nec2c with GW, GN, EX, FR, RP cards.",DroneTech::ch27
+Half-wave dipole at 2.44 GHz (Lab 27.3)?,"Resonant at 56.7 mm (0.462 lambda, 1 mm wire), 72.2 ohm, 2.13 dBi; textbook 73 ohm, 2.15 dBi.",DroneTech::ch27
+Where is a dipole's null?,"Along its own axis. A vertical whip loses a drone directly overhead: 28.3 dB for two dipoles at 75.8 deg elevation. Point the side, not the tip, at the drone.",DroneTech::ch27
+Patch antenna?,"A copper square over a ground plane on a PCB; radiates forwards, about 6-8 dBi for one patch, more for arrays; must be pointed.",DroneTech::ch27
+Axial-mode helix?,"A coil of one-wavelength circumference over a ground plane; circular polarisation of its winding hand along its axis. 8 turns at 5.8 GHz: 10.9 dBi, 48 deg beam, AR 0.25 dB (NEC).",DroneTech::ch27
+Kraus's helix gain rule and its problem?,"G = 15 N (C/lambda)^2 S/lambda: 13.5 dBi for 6 turns, but NEC gives 10.1 dBi: the rule is optimistic by several dB.",DroneTech::ch27
+Polarisation loss factor?,Linear to linear at angle a: cos^2 a (45 deg: 3 dB; 90 deg: nothing). Linear to circular: 3 dB. Same-hand circular: 0 dB. Opposite hand: 30.4 dB (Lab 27.3).,DroneTech::ch27
+Why circular polarisation for video?,"Roll does not matter, reflections (which reverse hand) are rejected. But a wrong-handed antenna costs about 30 dB: check the hand.",DroneTech::ch27
+Dipole beside a carbon plate (Lab 27.3)?,"30 mm away: +7.6 dBi in front, -11.0 dBi behind (18.6 dB shadow), 89 % efficient. 15 mm: 19.7 dB shadow, 77 % efficient.",DroneTech::ch27
+Diversity?,"Two antennas that fade independently (space, polarisation, pattern); the receiver uses the better. RD-2: two RC antennas at 90 deg, below the arms.",DroneTech::ch27
+ExpressLRS?,"Open-source RC link (SX1280 at 2.4 GHz, SX127x at 868/915 MHz); FLRC and LoRa packet rates; 80 hop channels 2400.4-2479.4 MHz; not encrypted.",DroneTech::ch27
+ExpressLRS 2.4 GHz rates and sensitivities (4.1.0)?,"F1000 -104, 500 Hz -105, 333 Full -105, 250 Hz -108, 150 Hz -112, 100 Full -112, 50 Hz -115 dBm.",DroneTech::ch27
+RD-2's packet rate and why?,"250 Hz (SF6, 812.5 kHz, -108 dBm): 21.8 dB margin at 1 km, 3-4 dB more than racing rates, update every 4 ms. 150 Hz is the fallback.",DroneTech::ch27
+ExpressLRS 250 Hz air time and telemetry?,"3,300 us on air of each 4,000 us slot (82.5 %); telemetry ratio 1:64 = 3.9 packets/s back.",DroneTech::ch27
+Frequency hopping (FHSS)?,Both ends hop across many channels in a known order; an interferer or a fade on one channel costs only the packets sent there.,DroneTech::ch27
+LoRa modulation?,Chirp spread spectrum: a symbol is an up-chirp starting at one of 2^SF frequencies; SF bits per symbol; symbol time 2^SF / B.,DroneTech::ch27
+How does LoRa decode below the noise?,"Multiply by a down-chirp, take a 2^SF-point FFT: the symbol's energy falls in one bin, the noise in all. Processing gain 10 log 2^SF (SF7: 21.1 dB).",DroneTech::ch27
+LoRa SNR for SER 1e-3 (Lab 27.4) vs Semtech?,SF6 -5.0 / -5; SF7 -7.8 / -7.5; SF8 -10.4 / -10; SF9 -13.4 / -12.5 dB.,DroneTech::ch27
+LoRa bit rate?,"R = SF x B / 2^SF x CR. SF7, 500 kHz, CR 4/5: 21,875 bit/s. SF7, 125 kHz: 5,469 bit/s. SF12, 125 kHz: 293 bit/s.",DroneTech::ch27
+RSSI vs LQ?,"RSSI: received power (dBm). LQ: % of expected packets received. Strong RSSI with poor LQ means interference, not range. ArduPilot logs RXRSSI, RXLQ.",DroneTech::ch27
+RD-2's MAVLink demand?,"HEARTBEAT only 61 B/s; R95 target 1,920 B/s (a third of 57,600 baud); every stream at 4 Hz 3,404 B/s (Chapter 17).",DroneTech::ch27
+SiK radios?,"Open firmware for Si1000 radios; transparent serial link, TDM, FHSS, optional Golay ECC. Defaults: 57,600 baud, 64 kbit/s air, 20 dBm, ECC off, MAVLink on. About 3,000 B/s one way (1,500 with ECC).",DroneTech::ch27
+Which SiK bands are a problem in India?,"915 MHz (902-928) is not licence-exempt; stock 868 MHz uses 868-870 MHz, outside India's 865-868 MHz; 433 MHz only indoors or very low power.",DroneTech::ch27
+G.S.R. 853(E) (865-868 MHz) tables?,"I: 25 mW e.r.p., 1 % duty. II: 500 mW e.r.p., APC, 2.5 %, <= 200 kHz. III: 25 mW e.r.p., 2.8 %, 600 kHz-1 MHz. IV RFID: 2 W e.r.p. on 4 channels. Type approval.",DroneTech::ch27
+Best telemetry in 865-868 MHz under the duty cycles?,"64 kbit/s: 80 / 200 B/s (Tables I, II); SiK's 250 kbit/s at 2.8 %: 875 B/s; LoRa SF7/125 kHz at 2.5 %: 17 B/s. All far below 1,920 B/s.",DroneTech::ch27
+mLRS?,"Open-source LoRa link for RC plus MAVLink; 2.4 GHz 50 Hz mode: 4,100 B/s down, 3,200 up, -105 dBm.",DroneTech::ch27
+Cellular and satellite links for drones?,"4G/5G: range with coverage, tens-hundreds of ms delay (3GPP TR 36.777 studied LTE for aerial vehicles). Iridium SBD: anywhere, at most 340 bytes per message from the drone.",DroneTech::ch27
+Analogue FPV video?,"PAL/NTSC frequency-modulated at 5.8 GHz: no delay, graceful fade into snow, low resolution, no encryption, about 20 MHz wide.",DroneTech::ch27
+Analogue video channels inside India's 5.725-5.875 GHz?,"27 of Betaflight's 40 (23 with a 10 MHz guard): A 8, B 8, F 7, Raceband 4 (5732, 5769, 5806, 5843), E none.",DroneTech::ch27
+Digital video's failure mode?,"Sharp picture until the margin runs out, then freezes or blocks suddenly: watch the signal numbers, not the picture.",DroneTech::ch27
+WFB-ng?,"Raw Wi-Fi in monitor mode, broadcast with no ACKs or retries; FEC 8 data + 4 parity per block (any 4 of 12 lost); RTP 1:1; libsodium encryption; MAVLink both ways.",DroneTech::ch27
+RD-2's radio architecture?,"RC: ExpressLRS 2.4 GHz 250 Hz. Video + MAVLink: one encrypted 5.8 GHz IP radio, 10 MHz, 500 mW, RHCP, 8-turn helix on the ground. Two bands, two radios.",DroneTech::ch27
+External vs internal interference?,"External: Wi-Fi, other pilots, city noise; a strong one can block the receiver. Internal: ESC and regulator harmonics, cameras, USB 3, the drone's own transmitters.",DroneTech::ch27
+RD-2's VTX at the RC antenna?,"27 dBm at 0.3 m, 37.3 dB coupling loss: about -6 dBm, some 80 dB above the -86 dBm wanted signal; filters must reject it; test LQ with the VTX on.",DroneTech::ch27
+Lab 27.6: kills per hour with one value?,"180,000 x BER: 1.8 at 1e-5 (simulated 1.75), 18 at 1e-4, 183 at 1e-3. Only bit 10 takes 1,000 above 1,500.",DroneTech::ch27
+Two fixes for one-value commands?,"Persistence (10 in a row: none in 20 h) and a CRC-8 0xD5 on every frame (none in 20 h). RD-2 uses both (R93, R160).",DroneTech::ch27
+ArduPilot's switch debounce?,"SWITCH_DEBOUNCE_TIME_MS 200: an aux switch (e.g. RCx_OPTION 31 motor emergency stop, 81 disarm) must hold its new position 200 ms: 50 packets at 250 Hz.",DroneTech::ch27
+Persistence does not protect against?,"A wrong but steady value: a stuck switch, a mis-mapped channel, a receiver holding last values. Needs failsafes, range checks and switch tests.",DroneTech::ch27
+Three threats to a radio link?,"Eavesdropping (encryption), spoofing (authentication/signing), jamming (no protocol fix; failsafes).",DroneTech::ch27
+ExpressLRS binding phrase?,"Hashed to a 6-byte UID (first 6 bytes of MD5 of the -DMY_BINDING_PHRASE flag). For anti-collision, not security; ExpressLRS is not encrypted by design.",DroneTech::ch27
+MAVLink 2 signing?,"13-byte trailer: link ID 1, timestamp 6, signature 6 (first 6 bytes of SHA-256 over key + frame); 32-byte key set by cable; timestamps must increase, so replays fail.",DroneTech::ch27
+Lab 27.6 signing tests?,"Genuine accepted; one bit changed: CRC fails; changed with CRC recomputed: invalid signature; replayed, wrong key, unsigned: rejected. Disarm 44 bytes, 57 signed.",DroneTech::ch27
+Who manages India's spectrum?,"The WPC wing of the Department of Telecommunications. Delicensed use is non-interference, non-protection, shared, with type-approved equipment.",DroneTech::ch27
+India 2.4 GHz rule (G.S.R. 45(E) 2005)?,2.4-2.4835 GHz: 1 W (30 dBm) transmitter in a spread of 10 MHz or more; 4 W (36 dBm) ERP including antenna gain; type approved.,DroneTech::ch27
+India 5.725-5.875 GHz rule (G.S.R. 1048(E) 2018)?,Up to 30 dBm conducted with up to 6 dBi antenna; more gain reduces the allowed power by the excess. RD-2's ground uplink with an 11 dBi helix: 25 dBm.,DroneTech::ch27
+"Telecommunications Act, 2023 and the old rules?",Repeals the Telegraph Act 1885 and Wireless Telegraphy Act 1933 (s. 60); s. 61 (in force 26 June 2024) keeps existing rules and exemptions until replaced.,DroneTech::ch27
+What is an SDR?,"A receiver (sometimes transmitter) that digitises a band and does filtering, demodulation and decoding in software. HackRF One: 1 MHz to 6 GHz. Use receive only.",DroneTech::ch27
+Why range test at 10 mW?,"Everything is 10 dB lower, so the margin runs out close to the pilot, safely; in free space 10 dB less power divides the distance by 3.16.",DroneTech::ch27
+Lab 27.7 lesson?,"A log-distance fit (n = 1.47) promised 8.7 km at 100 mW; the truth was 4.06 km. Judge by the worst 1 s RSSI inside the needed distance: -106.9 dBm at 718 m, 11.1 dB at full power.",DroneTech::ch27

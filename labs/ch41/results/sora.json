@@ -1,0 +1,279 @@
+{
+ "rd2": {
+  "dim_m": 0.704,
+  "v_max": 23.8,
+  "mass": 1.9016
+ },
+ "hazards": [
+  {
+   "id": "H1",
+   "hazard": "Drone falls on a person",
+   "cause": "motor, ESC or propeller failure (quad)",
+   "S": 5,
+   "L": 3,
+   "risk": "high",
+   "mitigation": "R116/R139 no overflight of people; R140 hexa for over-people work; parachute (Ch 41)",
+   "S_after": 4,
+   "L_after": 2,
+   "risk_after": "medium"
+  },
+  {
+   "id": "H2",
+   "hazard": "Fly-away beyond the area",
+   "cause": "GNSS spoof, compass error, EKF fault",
+   "S": 4,
+   "L": 3,
+   "risk": "high",
+   "mitigation": "R174 two receivers, R179 alarms, R146 fence, R145 position loss lands",
+   "S_after": 4,
+   "L_after": 2,
+   "risk_after": "medium"
+  },
+  {
+   "id": "H3",
+   "hazard": "Battery fire",
+   "cause": "damaged or over-discharged cell, charging",
+   "S": 4,
+   "L": 2,
+   "risk": "medium",
+   "mitigation": "R62 cut-offs, LiPo bag charging, R276 pack health and retirement",
+   "S_after": 4,
+   "L_after": 1,
+   "risk_after": "low"
+  },
+  {
+   "id": "H4",
+   "hazard": "Mid-air collision with a manned aircraft",
+   "cause": "low-flying helicopter",
+   "S": 5,
+   "L": 2,
+   "risk": "high",
+   "mitigation": "R9 green zones, 120 m; ADS-B receiver alarm; visual observer",
+   "S_after": 5,
+   "L_after": 1,
+   "risk_after": "medium"
+  },
+  {
+   "id": "H5",
+   "hazard": "Loss of the radio link",
+   "cause": "range, interference, failure",
+   "S": 3,
+   "L": 4,
+   "risk": "high",
+   "mitigation": "R91/R145 failsafe to return; R262 bench tests; FS_OPTIONS 26 (Ch 41)",
+   "S_after": 2,
+   "L_after": 2,
+   "risk_after": "low"
+  },
+  {
+   "id": "H6",
+   "hazard": "Propeller strike to the crew",
+   "cause": "arming in the hand, unexpected start",
+   "S": 3,
+   "L": 3,
+   "risk": "medium",
+   "mitigation": "R11 deliberate arming, R273 motor e-stop, props off on the bench",
+   "S_after": 3,
+   "L_after": 1,
+   "risk_after": "low"
+  },
+  {
+   "id": "H7",
+   "hazard": "Entry into a red or yellow zone",
+   "cause": "planning error, wind drift",
+   "S": 4,
+   "L": 3,
+   "risk": "high",
+   "mitigation": "Digital Sky permission (Ch 42), R146 fence, mission check before take-off",
+   "S_after": 4,
+   "L_after": 1,
+   "risk_after": "low"
+  },
+  {
+   "id": "H8",
+   "hazard": "Payload or part falls off",
+   "cause": "loose camera, vibration",
+   "S": 3,
+   "L": 2,
+   "risk": "medium",
+   "mitigation": "R276 inspection, thread-locker, safety lanyard on the gimbal",
+   "S_after": 3,
+   "L_after": 1,
+   "risk_after": "low"
+  },
+  {
+   "id": "H9",
+   "hazard": "Arm or frame breaks in flight",
+   "cause": "fatigue crack, hard landing",
+   "S": 5,
+   "L": 2,
+   "risk": "high",
+   "mitigation": "R276 inspection after every hard landing, tap test",
+   "S_after": 5,
+   "L_after": 1,
+   "risk_after": "medium"
+  },
+  {
+   "id": "H10",
+   "hazard": "Someone takes control of the drone",
+   "cause": "unsigned MAVLink, open Wi-Fi",
+   "S": 5,
+   "L": 2,
+   "risk": "high",
+   "mitigation": "R161 MAVLink signing; signed firmware (Ch 41)",
+   "S_after": 5,
+   "L_after": 1,
+   "risk_after": "medium"
+  }
+ ],
+ "sora": {
+  "A crop survey": {
+   "note": "farmland with small hamlets, VLOS, 60 m, uncontrolled airspace, rural",
+   "igrc": 3,
+   "column": [
+    1,
+    25
+   ],
+   "arc": "b",
+   "rows": {
+    "no credit": {
+     "final_grc": 3,
+     "sail": "II",
+     "osos": {
+      "NR": 6,
+      "L": 10,
+      "M": 1,
+      "H": 0
+     }
+    },
+    "parachute M2 medium": {
+     "final_grc": 2,
+     "sail": "II",
+     "osos": {
+      "NR": 6,
+      "L": 10,
+      "M": 1,
+      "H": 0
+     }
+    },
+    "+ M1(B) medium": {
+     "final_grc": 1,
+     "sail": "II",
+     "osos": {
+      "NR": 6,
+      "L": 10,
+      "M": 1,
+      "H": 0
+     }
+    }
+   },
+   "rd1_igrc": 1,
+   "rd1_sail": "II"
+  },
+  "B solar-plant inspection": {
+   "note": "inside the plant's fence, only the crew on site",
+   "igrc": 1,
+   "column": [
+    1,
+    25
+   ],
+   "arc": "b",
+   "rows": {
+    "no credit": {
+     "final_grc": 1,
+     "sail": "II",
+     "osos": {
+      "NR": 6,
+      "L": 10,
+      "M": 1,
+      "H": 0
+     }
+    },
+    "parachute M2 medium": {
+     "final_grc": 1,
+     "sail": "II",
+     "osos": {
+      "NR": 6,
+      "L": 10,
+      "M": 1,
+      "H": 0
+     }
+    },
+    "+ M1(B) medium": {
+     "final_grc": 1,
+     "sail": "II",
+     "osos": {
+      "NR": 6,
+      "L": 10,
+      "M": 1,
+      "H": 0
+     }
+    }
+   },
+   "rd1_igrc": 1,
+   "rd1_sail": "II"
+  },
+  "C building inspection": {
+   "note": "suburb, VLOS, 40 m, uncontrolled airspace over a town",
+   "igrc": 5,
+   "column": [
+    1,
+    25
+   ],
+   "arc": "c",
+   "rows": {
+    "no credit": {
+     "final_grc": 5,
+     "sail": "IV",
+     "osos": {
+      "NR": 0,
+      "L": 1,
+      "M": 12,
+      "H": 4
+     },
+     "sail_if_arc_b": "IV"
+    },
+    "parachute M2 medium": {
+     "final_grc": 4,
+     "sail": "IV",
+     "osos": {
+      "NR": 0,
+      "L": 1,
+      "M": 12,
+      "H": 4
+     },
+     "sail_if_arc_b": "III"
+    },
+    "+ M1(B) medium": {
+     "final_grc": 3,
+     "sail": "IV",
+     "osos": {
+      "NR": 0,
+      "L": 1,
+      "M": 12,
+      "H": 4
+     },
+     "sail_if_arc_b": "II"
+    }
+   },
+   "rd1_igrc": 1,
+   "rd1_sail": "IV"
+  }
+ },
+ "energy": {
+  "limit_J": 14.91,
+  "v_limit": 3.96,
+  "at_5ms": 23.8,
+  "at_18ms": 308.0,
+  "rd1_at_19ms": 44.9
+ },
+ "adjacent_km": 5.0,
+ "containment": {
+  "SAIL II, assembly 500000": "High",
+  "SAIL II, assembly 100000": "Medium",
+  "SAIL II, assembly 10000": "Low",
+  "SAIL IV, assembly 500000": "Low",
+  "SAIL IV, assembly 100000": "Low",
+  "SAIL IV, assembly 10000": "Low"
+ }
+}

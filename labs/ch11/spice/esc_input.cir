@@ -1,0 +1,41 @@
+* Why an ESC needs a big low-ESR capacitor at its input (Chapter 11, Section 11.5)
+* The battery and its leads feed one half-bridge of an ESC that chops a motor winding's
+* current at the PWM frequency. Without a capacitor at the ESC, every edge must change the
+* current in the leads' inductance, and V = L di/dt appears as spikes on the supply.
+* CBULK and CCER are switched in and out by the Python program (1e-12 = left out).
+*
+.param LLEAD=0.35u
+.param CBULK=470u
+.param ESRB=30m
+.param CCER=10u
+.param DUTY=0.49
+.param IPH=6.3
+*
+* battery: 15.5 V, 20 milliohm, and its leads (0.35 uH, 6 milliohm out and back)
+Vbat  b0 0 15.5
+Rbat  b0 b1 26m
+Lw    b1 esc {LLEAD}
+*
+* ESC input capacitors: an electrolytic (ESR and ESL) and a ceramic
+Cb    esc cb1 {CBULK}
+Rb    cb1 cb2 {ESRB}
+Lb    cb2 0 10n
+Cc    esc cc1 {CCER}
+Rc    cc1 0 3m
+*
+* one half-bridge: high side switches the winding current IPH on and off at 24 kHz;
+* when it is off the current flows round through the low side (here a diode)
+Vg    gh sw PULSE(0 10 2u 30n 30n {DUTY/24k-30n} {1/24k})
+Rgh   gh ghx 4.7
+M1    esc ghx sw sw NMOS40
+Dlow  0 sw DLOW
+.model DLOW D(Is=1e-9 N=1.2 Rs=5m Cjo=1n Tt=8n)
+.model NMOS40 VDMOS(Rd=0.7m Rs=0.3m Rg=1.2 Vto=2.2 Kp=120 Lambda=0.002
++ Cgdmax=3n Cgdmin=0.12n A=0.4 Cgs=3.2n Cjo=1.6n Is=5p Rb=2m Tt=20n mtriode=1.2)
+* the winding: its inductance keeps the current nearly steady over one PWM period
+Lph   sw ph 200u IC={IPH}
+Vemf  ph 0 7.3
+*
+.options method=gear
+.tran 5n 1.2m 1m 5n UIC
+.end

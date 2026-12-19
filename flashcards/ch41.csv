@@ -1,0 +1,107 @@
+#separator:Comma
+#html:false
+#tags column:3
+What did MCAS do on the 737 MAX?,"In manual flight with flaps up, if the angle of attack (from either sensor) passed a threshold, it trimmed the nose down; if still high, again after 5 s.",DroneTech::ch41
+What went wrong on Lion Air 610 (29 Oct 2018)?,The left AOA sensor read about 20 deg high. MCAS trimmed nose-down more than 20 times in 6 minutes; the last inputs were not countered. 189 died.,DroneTech::ch41
+Why was MCAS's hazard classed 'major'?,Boeing assumed the pilot would take immediate action against an uncommanded trim. The NTSB found the pilots' responses did not match the assumptions.,DroneTech::ch41
+"How was MCAS fixed (FAA, Nov 2020)?","It compares both AOA sensors, acts only once, and an AOA DISAGREE alert warns the pilots.",DroneTech::ch41
+"Hazard, cause, harm, risk?",Hazard: a situation that could lead to harm (drone falling). Cause: what leads to it (seized bearing). Harm: injury or damage. Risk: severity and likelihood of the harm.,DroneTech::ch41
+Three ways to reduce a risk?,"Lower the likelihood (better parts, checks), lower the severity (fly where nobody is, parachute), or remove the hazard.",DroneTech::ch41
+Prompts for finding hazards?,"Energy (kinetic, potential, electrical, chemical, rotating), functions (lost, acting when it should not, acting wrongly), phases of the operation, history (accidents).",DroneTech::ch41
+What is a functional hazard assessment?,"For each function, ask what happens if it is lost, acts when it should not, or acts wrongly. MCAS was 'acts when it should not'.",DroneTech::ch41
+What is a hazard log?,"One row per hazard: causes, severity and likelihood before mitigation, mitigations, and the risk left. A living document.",DroneTech::ch41
+RD-2's risk-matrix rule?,"High if S x L >= 10, or catastrophic at remote or worse; medium 5 to 9; low below 5.",DroneTech::ch41
+RD-2's likelihood scale per flight hour?,"Frequent > 1 in 100 h; occasional 1 in 100-1,000; remote 1 in 1,000-10,000; improbable 1 in 10^4-10^5; extremely improbable rarer.",DroneTech::ch41
+RD-2's hazard log result?,"10 hazards: 7 high before mitigation, none after (4 medium, 6 low). The four left medium have severity 4 or 5.",DroneTech::ch41
+"Scoring H1, RD-2 falls on a person?","S5 (456 J from 40 m), L3 (1 loss of control in ~2,900 h): high. No overflight: L2; parachute: S4. After: 8, medium.",DroneTech::ch41
+What is ALARP?,As low as reasonably practicable: in the tolerable band a risk is accepted only if further reduction would cost far more than its benefit.,DroneTech::ch41
+Reason's two kinds of holes?,"Active failures (acts at the sharp end: a skipped check) and latent conditions ('resident pathogens' built in earlier: rushed schedules, design assumptions).",DroneTech::ch41
+When do layer probabilities multiply?,Only if the layers fail independently. A common latent condition (time pressure) can make several fail together: 5e-5 became 1e-3 in the worked example.,DroneTech::ch41
+What is a safety case?,"Claims (the operation is acceptably safe), arguments (why), evidence (tests, logs, records). Drawn in GSN; a claim without evidence is an open issue.",DroneTech::ch41
+What is an FMEA?,"Failure Mode and Effects Analysis: for each part, each way it fails, its effect, and scores S, O, D from 1 to 10.",DroneTech::ch41
+What is D in an FMEA?,Detection: how likely the failure is NOT caught before its effect. Low is good: a crack seen pre-flight is 2; no warning at all is 10.,DroneTech::ch41
+RPN?,"S x O x D, 1 to 1,000. RD-2's top: ESC 240 (10 x 3 x 8), GNSS 224, motor 180.",DroneTech::ch41
+What does the RPN hide?,"Severity: RD-2's arm crack (10,1,6) and radio loss (5,6,2) both score 60. Read severity first; AIAG-VDA 2019 uses action priority instead.",DroneTech::ch41
+Indian wedding as FMEA?,"What if the caterer or generator fails? Severity, how often, whether you would see it coming; actions: advance and backup caterer, standby generator, shamiana.",DroneTech::ch41
+What is a fault tree?,From one top event down through AND/OR gates to basic events with probabilities: the combinations that cause the accident.,DroneTech::ch41
+Probability of a basic event in one flight?,"q = 1 - exp(-lambda T), about lambda T. Motor+ESC+prop at 7e-5/h for 0.5 h: 3.50e-5.",DroneTech::ch41
+AND and OR gates?,"AND: product of the inputs. OR: 1 - product(1 - q_i), about the sum when small.",DroneTech::ch41
+RD-2's loss-of-control probability (Lab 41.2)?,"1.73e-4 per 30-min flight, 1 in 5,781 flights, with ASSUMED rates; propulsion 81 %.",DroneTech::ch41
+What is a minimal cut set?,"A set of basic events that together cause the top event, from which none can be removed. Single-event cut sets are single points of failure.",DroneTech::ch41
+RD-2's quad tree in numbers?,"27 basic events, 23 minimal cut sets: 19 single, 4 pairs (5 V supplies, IMUs, position+pilot, radio+failsafe set wrong).",DroneTech::ch41
+What is MOCUS?,"An algorithm for minimal cut sets: expand from the top; an OR gate splits a row into rows, an AND gate adds its inputs to the row.",DroneTech::ch41
+Rare-event approximation?,P ~ sum over cut sets of the product of their q. For RD-2 within 0.01 % of exact.,DroneTech::ch41
+What is common-cause failure?,"One cause that fails redundant units together (vibration, heat, the same bug, a bad batch): the fault tree's latent condition.",DroneTech::ch41
+Beta-factor model?,A fraction beta of each unit's failures hits both: q_pair ~ (q(1-beta))^2 + beta q.,DroneTech::ch41
+What are two IMUs worth with beta 0.1?,"q 1.5e-5: independent 2.3e-10, with common cause 1.5e-6: only 10 times better than one IMU, not 67,000. Hence different makes (R142).",DroneTech::ch41
+Fussell-Vesely importance?,"The share of the top-event probability that passes through an event: where today's risk comes from. Quad: ESCs 35 %, motors 23 %, props 23 %.",DroneTech::ch41
+"Birnbaum, RAW, RRW?",Birnbaum: P(top|event) - P(top|no event). RAW: P(top|event)/P(top). RRW: P(top)/P(top|no event).,DroneTech::ch41
+How were Lab 41.2's numbers checked?,"Exact, rare-event and min-cut bound agree within 0.1 %; Monte Carlo of 400,000 flights at rates x100: 0.028195 vs 0.028346 exact.",DroneTech::ch41
+What is SORA?,"JARUS's Specific Operations Risk Assessment (edition 2.5, 13 May 2024): ground risk, air risk, SAIL, OSOs, containment.",DroneTech::ch41
+SORA's characteristic dimension for a multicopter?,Maximum distance between blade tips. RD-2: 0.318 x sqrt 2 + 0.254 = 0.704 m.,DroneTech::ch41
+Which speed does SORA use?,"The designer's maximum possible commanded airspeed, not a parameter setting: RD-2 23.8 m/s (45 deg), not 18 (30 deg).",DroneTech::ch41
+The 250 g rule in SORA 2.5?,A UA of 250 g or less and 25 m/s or less has iGRC 1 regardless of population density.,DroneTech::ch41
+RD-2's iGRC for its three missions?,"Crop survey (< 50 /km2): 3. Solar plant (controlled ground area): 1. Building in a suburb (< 5,000 /km2): 5.",DroneTech::ch41
+SORA ground mitigations?,"M1(A) sheltering, M1(B) operational restrictions, M1(C) ground observation, M2 impact dynamics (parachute): -1 or -2 by robustness.",DroneTech::ch41
+Limits on SORA's M1 mitigations?,The final GRC cannot go below the column's controlled-ground-area value; a final GRC above 7 is for the certified category.,DroneTech::ch41
+What is a SAIL?,"Specific Assurance and Integrity Level I-VI from final GRC and residual ARC; it sets the robustness (NR, L, M, H) of each OSO.",DroneTech::ch41
+RD-2's SAILs?,"Crop survey II, solar plant II, building in a suburb IV (ARC-c sets it; the parachute does not change it).",DroneTech::ch41
+What does the parachute buy on the crop survey?,"GRC 3 to 2 but still SAIL II: at ARC-b every GRC up to 3 is SAIL II. Lower harm, same paperwork.",DroneTech::ch41
+SORA's adjacent area?,"The distance flown in 3 minutes at maximum speed, at least 5 km. RD-2: 4.3 km, so 5 km.",DroneTech::ch41
+14 CFR 107.120's energy limit?,11 ft-lb = 14.91 J. RD-2 (1.9016 kg) must hit at 3.96 m/s or less; 23.8 J at 5 m/s; 456 J in free fall at 21.9 m/s.,DroneTech::ch41
+Fail-safe?,Failures put the system into a safe state by themselves: a railway signal falls to red.,DroneTech::ch41
+Why can't a drone be fail-safe like a signal?,"Its energy-free state is falling. Its safe state (on the ground, disarmed) must be reached with working motors, attitude and usually position.",DroneTech::ch41
+Fail-operational vs fail-passive?,Fail-operational: keeps working after a failure (hexa landing on five motors). Fail-passive: detects and degrades safely (radio loss: return home).,DroneTech::ch41
+Lab 41.3's four failsafe properties?,P1 a landing is not turned into a climb-away; P2 no position mode without a position; P3 a critical battery keeps landing; P4 no pilot mode after radio loss.,DroneTech::ch41
+How many event orders did Lab 41.3 check?,"8 modes x 238 orders of up to 4 of 6 events = 1,904, each property checked after every step.",DroneTech::ch41
+What broke with FS_OPTIONS 18?,"P1: in Land, a radio loss or GCS loss turned it to RTL, a low battery to SmartRTL (164 orders). SITL: climbed 12 to 30 m, 66.8 s instead of 24.7.",DroneTech::ch41
+FS_OPTIONS bit 3?,"Value 8, continue if landing. RD-2 moves from 18 to 26 (R278): 'Radio Failsafe - Continuing Landing'.",DroneTech::ch41
+What still breaks P3?,"A fence breach during a critical-battery landing sends RD-2 to RTL, up to 30 m. No FS_OPTIONS bit stops it; draw the fence with 25 m margin (R279).",DroneTech::ch41
+Air France 447 lesson?,Iced pitot probes made speeds inconsistent; the autopilot disconnected and handed the crew alternate law; they did not diagnose the stall. A failsafe that hands over is only as good as the human's understanding.,DroneTech::ch41
+Two sensors vs three?,Two detect a disagreement but cannot tell which is right (give up the function: fail-passive). Three can vote and continue (fail-operational).,DroneTech::ch41
+2-out-of-3 vote failure probability?,"3q^2 - 2q^3: q = 1e-3 gives 3.0e-6, 333 times better than one sensor (if independent).",DroneTech::ch41
+Pressure cooker analogy?,Whistle (weight on the vent) plus a safety valve that works by a different principle through a different hole: dissimilar redundancy.,DroneTech::ch41
+What is coverage?,"The fraction of unit failures that are detected, isolated and handled. Measured by fault injection.",DroneTech::ch41
+Hexa vs quad by coverage (Lab 41.2)?,"c 0.95: 4.35e-5 (1 in 22,980, 4x better). c 0.5: 1.38e-4. c 0: 2.43e-4, worse than the quad's 1.73e-4. c 1: 3.30e-5.",DroneTech::ch41
+Parts of a drone parachute system?,"Canopy and lines, deployment (spring, gas, rocket, servo hatch), trigger, and motor cut so the props do not wind up the lines.",DroneTech::ch41
+ArduPilot's parachute release sequence?,"Disarm the motors, wait CHUTE_DELAY_MS (500 ms), then move the release servo. Refuses below CHUTE_ALT_MIN (10 m).",DroneTech::ch41
+Canopy area for a descent speed?,"A = 2 m g / (rho Cd v^2). RD-2, Cd 1.5: 0.812 m2 (1.02 m) for 5 m/s; 1.294 m2 (1.28 m) for 3.96 m/s.",DroneTech::ch41
+ArduCopter's automatic parachute conditions?,"For a full 1 s: armed, not landed, crash-check mode (not Acro/Flip), above CHUTE_ALT_MIN, attitude error over 30 deg, and descending by the barometer.",DroneTech::ch41
+Lab 41.4's parachute finding?,"Motor 1 out at 40 m, 6 identical runs at 400 Hz: the automatic trigger fired in 3 (release 1.3 s); the other 3 hit at 21.9 m/s. 250 Hz: 3 of 3.",DroneTech::ch41
+Why does the automatic check miss at 400 Hz?,"It records the 10 Hz baro at count 1 and resets if baro >= start at count 2. Between readings baro is unchanged, so it resets unless a reading lands between passes 1 and 2. 40 loops per reading keeps the phase: always or never.",DroneTech::ch41
+Why does it always fire at 250 Hz?,"25 loops per baro reading is odd, so the count's rhythm shifts at each reading and soon a reading lands on a count-2 pass.",DroneTech::ch41
+Replica results?,400 Hz: fires for 20 of 40 phases (1.00-1.10 s); 250 Hz: 25 of 25 (1.00-1.20 s).,DroneTech::ch41
+Lowest safe failure height (1 s opening)?,Fast companion trigger 9.2 m; automatic (when it fires) 22.3 m; automatic at 250 Hz 24.9 m; sink rate 28.9 m.,DroneTech::ch41
+RD-2's parachute decision (R280)?,"Companion trigger from ESC rpm/attitude within 0.1 s, CHUTE_CRT_SINK 4 as backup, 1.3 m canopy, fly at least 20 m up until drop tests; not relying on the automatic check at 400 Hz.",DroneTech::ch41
+What can SITL not show about a parachute?,The canopy: SIM_PARA only prints 'BANG! Parachute deployed' when the servo moves; descent under the canopy must be modelled and drop-tested.,DroneTech::ch41
+MTBF?,Mean time between failures = 1/lambda for a constant rate. Only 37 % of parts survive to their MTBF; it is not a lifetime.,DroneTech::ch41
+MTBF lower confidence bound?,"2T / chi2(C, 2n+2). 1,200 h with 3 failures: point 400 h, 90 % lower 179.6 h.",DroneTech::ch41
+Failure-free hours to demonstrate an MTBF?,"T = MTBF ln(1/(1-C)): 2.303 x MTBF at 90 %. 10,000 h needs 23,026 h.",DroneTech::ch41
+Bathtub curve?,"Infant mortality (falling rate), useful life (constant), wear-out (rising).",DroneTech::ch41
+Weibull shape beta?,"Below 1 infant mortality, 1 random (exponential), above 1 wear-out. eta: 63.2 % failed.",DroneTech::ch41
+B10 life?,"Time by which 10 % have failed: eta (ln(1/0.9))^(1/beta). Lab 41.5: beta 3.76, eta 744 h, B10 409 h (true 366).",DroneTech::ch41
+Why include suspensions in a Weibull fit?,Units still running are information: leaving them out makes the part look far worse.,DroneTech::ch41
+Crow-AMSAA model?,N(t) = lambda t^beta; beta < 1 means improving. beta = n / sum ln(T/t_i); instantaneous MTBF = T/(n beta).,DroneTech::ch41
+Lab 41.5's growth result?,"20 failures in 600 h: beta 0.562; cumulative MTBF 30.0 h, now 53.4 h.",DroneTech::ch41
+FRACAS?,"Failure Reporting, Analysis and Corrective Action System: report, analyse to root cause, correct, verify, then close.",DroneTech::ch41
+Why can't software have a failure rate?,Its failures are design errors that recur whenever the conditions arrive; it does not wear out. So aviation asks for process assurance.,DroneTech::ch41
+DO-178C levels?,"A catastrophic, B hazardous, C major, D minor, E no effect; 71, 69, 62, 26, 0 objectives (Annex A, via secondary sources).",DroneTech::ch41
+Structural coverage by level?,"Statement (C), decision (B), MC/DC (A only).",DroneTech::ch41
+What is MC/DC?,Each condition in a decision shown to independently affect its outcome; at least n+1 tests for n conditions.,DroneTech::ch41
+MC/DC for !mode_ok || landed?,"Three tests: (1,0) false; (0,0) true shows mode_ok; (1,1) true shows landed.",DroneTech::ch41
+Lab 41.5's MC/DC result?,5 requirement tests covered 21 of 30 condition outcomes; 15 tests 30 of 30 (GCC 14 -fcondition-coverage). The timing bug was still missed.,DroneTech::ch41
+Why did 100 % MC/DC miss the parachute bug?,"The bug is between two sampling rates (400 Hz loop, 10 Hz baro), not in any decision. The missing piece was a timing requirement.",DroneTech::ch41
+What did cppcheck find?,Nothing in the C copy or in crash_check.cpp itself; 46 style/initialisation notes in its headers; nothing about the parachute.,DroneTech::ch41
+Run-time assurance?,"A small, well-verified safety function (fence, parachute trigger, termination) beside a complex autopilot, able to override it.",DroneTech::ch41
+How does an attacker change safety's arithmetic?,"He chooses: probabilities become effort or cost, and independence disappears.",DroneTech::ch41
+STRIDE?,"Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",DroneTech::ch41
+Attack tree gates?,OR: the attacker picks the cheapest input. AND: costs add. The root is the cheapest complete attack.,DroneTech::ch41
+RD-2's cheapest attack before and after?,Before: Rs 0 (Wi-Fi in range plus default password). After: Rs 1.015 lakh (ELRS receiver plus the binding phrase).,DroneTech::ch41
+What does MAVLink signing give and not give?,"Authenticity, integrity, replay protection. Not confidentiality: frames stay readable.",DroneTech::ch41
+Guessing a 48-bit MAVLink signature?,"About 1.4e14 tries on average: 4,500 years at 1,000 forged frames a second. The weak point is where the key is stored.",DroneTech::ch41
+ArduPilot's firmware signature?,"EdDSA on Curve25519 with BLAKE2b (Monocypher 3.1.2), 64 bytes; checked by the secure bootloader against its public keys.",DroneTech::ch41
+Sealed medicine bottle analogy?,"The seal proves who made it and that it was not opened, not that it is in date. Signing proves the builder, not freshness.",DroneTech::ch41
+Lab 41.6's seven signing cases?,"Signed OK; bit flipped, board id changed, other key: BAD verification; signature removed: BAD signature length 0; git hash changed: OK; older signed image: OK.",DroneTech::ch41
+Why was a changed git hash accepted?,"The 92-byte app descriptor (CRCs, size, git hash, signature) is outside the signed range. Identify firmware by its image hash.",DroneTech::ch41
+Rollback attack and defences?,"Reloading an older, validly signed, vulnerable image. Sign each release line with its own key and remove retired keys; or a protected version counter.",DroneTech::ch41
+What protects against bench attacks on the bootloader?,Signing protects only the upload path; with a debugger the bootloader can be replaced unless the MCU's read-out protection locks the debug port.,DroneTech::ch41

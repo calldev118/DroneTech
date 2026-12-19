@@ -1,0 +1,35 @@
+* One MOSFET switching a motor winding's current (Chapter 11, Section 11.2)
+* The classic "clamped inductive load": a winding carries ILOAD; when the MOSFET is off the
+* current flows round through the diode back to the supply, when it is on it flows through
+* the MOSFET. The model is a generic 40 V, about 1.5 milliohm MOSFET of the size used in
+* drone ESCs (not a particular part); 5 nH of wiring sits in the loop.
+*
+.param VDD=16
+.param ILOAD=10
+.param RG=4.7
+*
+Vdd   vdd 0 {VDD}
+Lpar  vdd lp 3n
+Rpar  lp vdd2 30m
+* the winding: a current source, steady over one switching edge
+Iload vdd2 d {ILOAD}
+* the freewheeling path (in an ESC, the other MOSFET's body diode)
+Dfw   d vdd2 DFW
+Rsn2  d sn2 1.5
+Csn2  sn2 vdd2 4.7n
+.model DFW D(Is=1e-9 N=1.2 Rs=5m Cjo=1n Tt=8n)
+*
+* gate driver: 0 to 10 V, gate resistor RG; on at 200 ns, off at 1.2 us
+Vdrv  drv 0 PULSE(0 10 200n 2n 2n 1u 4u)
+Rg    drv g {RG}
+Vid   d dm 0
+M1    dm g 0 0 NMOS40
+* RC snubber across the MOSFET: damps the ringing of the loop inductance
+Rsn   d sn 1.5
+Csn   sn 0 4.7n
+.model NMOS40 VDMOS(Rd=0.7m Rs=0.3m Rg=1.2 Vto=2.2 Kp=120 Lambda=0.002
++ Cgdmax=3n Cgdmin=0.12n A=0.4 Cgs=3.2n Cjo=1.6n Is=5p Rb=2m Tt=20n mtriode=1.2)
+*
+.options method=gear
+.tran 0.1n 2.2u 0 0.1n
+.end

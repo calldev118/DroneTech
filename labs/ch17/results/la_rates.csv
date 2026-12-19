@@ -1,0 +1,6 @@
+MSps,samples_per_bit,chars,bytes_right,framing_errors,rc_frames_ok,crc_errors,wrong_values
+0.5,1.19,432,260,0,0,0,0
+1.0,2.38,432,431,0,14,1,0
+2.0,4.76,432,431,0,14,1,0
+4.0,9.52,432,431,0,14,1,0
+24.0,57.14,432,431,0,14,1,0

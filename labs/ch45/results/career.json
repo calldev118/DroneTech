@@ -1,0 +1,1022 @@
+{
+ "n_skills": 37,
+ "chapters": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44
+ ],
+ "lifts": {
+  "P1": 8,
+  "P2": 13,
+  "P3": 12,
+  "P4": 9,
+  "P5": 4,
+  "P6": 5,
+  "P7": 9,
+  "P8": 6,
+  "P9": 5
+ },
+ "missing": [],
+ "roles": [
+  "Flight-control firmware engineer",
+  "GNC / controls engineer",
+  "Avionics and electronics engineer",
+  "Airframe and propulsion engineer",
+  "Autonomy and robotics software engineer",
+  "Ground-station and fleet software engineer",
+  "Payload and geospatial data engineer",
+  "Integration and flight-test engineer",
+  "Drone pilot and operations lead",
+  "Safety, reliability and certification engineer",
+  "Product, manufacturing and quality engineer"
+ ],
+ "skills_unused": [],
+ "table": {
+  "book": {
+   "Flight-control firmware engineer": 0.75,
+   "GNC / controls engineer": 0.795,
+   "Avionics and electronics engineer": 0.595,
+   "Airframe and propulsion engineer": 0.711,
+   "Autonomy and robotics software engineer": 0.81,
+   "Ground-station and fleet software engineer": 0.8,
+   "Payload and geospatial data engineer": 0.8,
+   "Integration and flight-test engineer": 0.654,
+   "Drone pilot and operations lead": 0.697,
+   "Safety, reliability and certification engineer": 0.65,
+   "Product, manufacturing and quality engineer": 0.633
+  },
+  "book + firmware": {
+   "Flight-control firmware engineer": 1.0,
+   "GNC / controls engineer": 1.0,
+   "Avionics and electronics engineer": 0.821,
+   "Airframe and propulsion engineer": 0.878,
+   "Autonomy and robotics software engineer": 0.81,
+   "Ground-station and fleet software engineer": 0.8,
+   "Payload and geospatial data engineer": 0.8,
+   "Integration and flight-test engineer": 0.744,
+   "Drone pilot and operations lead": 0.818,
+   "Safety, reliability and certification engineer": 0.7,
+   "Product, manufacturing and quality engineer": 0.75
+  },
+  "book + autonomy": {
+   "Flight-control firmware engineer": 0.787,
+   "GNC / controls engineer": 0.897,
+   "Avionics and electronics engineer": 0.81,
+   "Airframe and propulsion engineer": 0.922,
+   "Autonomy and robotics software engineer": 1.0,
+   "Ground-station and fleet software engineer": 1.0,
+   "Payload and geospatial data engineer": 1.0,
+   "Integration and flight-test engineer": 1.0,
+   "Drone pilot and operations lead": 1.0,
+   "Safety, reliability and certification engineer": 1.0,
+   "Product, manufacturing and quality engineer": 1.0
+  },
+  "book + aircraft": {
+   "Flight-control firmware engineer": 0.787,
+   "GNC / controls engineer": 0.846,
+   "Avionics and electronics engineer": 0.81,
+   "Airframe and propulsion engineer": 0.967,
+   "Autonomy and robotics software engineer": 0.857,
+   "Ground-station and fleet software engineer": 0.8,
+   "Payload and geospatial data engineer": 0.933,
+   "Integration and flight-test engineer": 1.0,
+   "Drone pilot and operations lead": 1.0,
+   "Safety, reliability and certification engineer": 1.0,
+   "Product, manufacturing and quality engineer": 1.0
+  },
+  "book + fleet": {
+   "Flight-control firmware engineer": 0.787,
+   "GNC / controls engineer": 0.846,
+   "Avionics and electronics engineer": 0.81,
+   "Airframe and propulsion engineer": 0.922,
+   "Autonomy and robotics software engineer": 0.905,
+   "Ground-station and fleet software engineer": 1.0,
+   "Payload and geospatial data engineer": 0.867,
+   "Integration and flight-test engineer": 1.0,
+   "Drone pilot and operations lead": 1.0,
+   "Safety, reliability and certification engineer": 1.0,
+   "Product, manufacturing and quality engineer": 1.0
+  },
+  "book + electronics": {
+   "Flight-control firmware engineer": 1.0,
+   "GNC / controls engineer": 1.0,
+   "Avionics and electronics engineer": 1.0,
+   "Airframe and propulsion engineer": 0.956,
+   "Autonomy and robotics software engineer": 0.81,
+   "Ground-station and fleet software engineer": 0.8,
+   "Payload and geospatial data engineer": 0.8,
+   "Integration and flight-test engineer": 1.0,
+   "Drone pilot and operations lead": 0.939,
+   "Safety, reliability and certification engineer": 0.867,
+   "Product, manufacturing and quality engineer": 1.0
+  },
+  "book + all": {
+   "Flight-control firmware engineer": 1.0,
+   "GNC / controls engineer": 1.0,
+   "Avionics and electronics engineer": 1.0,
+   "Airframe and propulsion engineer": 1.0,
+   "Autonomy and robotics software engineer": 1.0,
+   "Ground-station and fleet software engineer": 1.0,
+   "Payload and geospatial data engineer": 1.0,
+   "Integration and flight-test engineer": 1.0,
+   "Drone pilot and operations lead": 1.0,
+   "Safety, reliability and certification engineer": 1.0,
+   "Product, manufacturing and quality engineer": 1.0
+  }
+ },
+ "best": {
+  "book": "Autonomy and robotics software engineer",
+  "book + firmware": "Flight-control firmware engineer",
+  "book + autonomy": "Autonomy and robotics software engineer",
+  "book + aircraft": "Integration and flight-test engineer",
+  "book + fleet": "Ground-station and fleet software engineer",
+  "book + electronics": "Flight-control firmware engineer",
+  "book + all": "Flight-control firmware engineer"
+ },
+ "gaps_book": {
+  "Flight-control firmware engineer": [
+   25,
+   20,
+   18
+  ],
+  "GNC / controls engineer": [
+   21,
+   20,
+   19
+  ],
+  "Avionics and electronics engineer": [
+   13,
+   11,
+   17
+  ],
+  "Airframe and propulsion engineer": [
+   10,
+   9,
+   7
+  ],
+  "Autonomy and robotics software engineer": [
+   33,
+   31,
+   30
+  ],
+  "Ground-station and fleet software engineer": [
+   33,
+   27,
+   26
+  ],
+  "Payload and geospatial data engineer": [
+   34,
+   31,
+   28
+  ],
+  "Integration and flight-test engineer": [
+   36,
+   35,
+   24
+  ],
+  "Drone pilot and operations lead": [
+   36,
+   1,
+   2
+  ],
+  "Safety, reliability and certification engineer": [
+   37,
+   23,
+   2
+  ],
+  "Product, manufacturing and quality engineer": [
+   35,
+   37,
+   9
+  ]
+ },
+ "own_path": {
+  "Flight-control firmware engineer": 1.0,
+  "GNC / controls engineer": 1.0,
+  "Avionics and electronics engineer": 1.0,
+  "Airframe and propulsion engineer": 0.967,
+  "Autonomy and robotics software engineer": 1.0,
+  "Ground-station and fleet software engineer": 1.0,
+  "Payload and geospatial data engineer": 0.933,
+  "Integration and flight-test engineer": 1.0,
+  "Drone pilot and operations lead": 1.0,
+  "Safety, reliability and certification engineer": 1.0,
+  "Product, manufacturing and quality engineer": 1.0
+ },
+ "mean_level": {
+  "book": 1.86,
+  "book + firmware": 2.38,
+  "book + autonomy": 2.68,
+  "book + aircraft": 2.51,
+  "book + fleet": 2.54,
+  "book + electronics": 2.65,
+  "book + all": 3.0
+ },
+ "skills": [
+  {
+   "id": 1,
+   "name": "Work safely at the bench and in the field",
+   "chapters": [
+    2,
+    39,
+    40
+   ],
+   "capstones": [
+    "P1",
+    "P2"
+   ],
+   "roles": [
+    "Avionics and electronics engineer",
+    "Integration and flight-test engineer",
+    "Drone pilot and operations lead",
+    "Safety, reliability and certification engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Apply India's drone rules, airspace and paperwork",
+   "chapters": [
+    2,
+    42
+   ],
+   "capstones": [
+    "P4",
+    "P7",
+    "P9"
+   ],
+   "roles": [
+    "Ground-station and fleet software engineer",
+    "Payload and geospatial data engineer",
+    "Integration and flight-test engineer",
+    "Drone pilot and operations lead",
+    "Safety, reliability and certification engineer"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Use the engineer's toolkit: Python, Git, Linux, C/C++",
+   "chapters": [
+    3
+   ],
+   "capstones": [
+    "P3",
+    "P5"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "GNC / controls engineer",
+    "Autonomy and robotics software engineer",
+    "Ground-station and fleet software engineer",
+    "Payload and geospatial data engineer"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Use the mathematics: vectors, rotations, quaternions, transforms, statistics",
+   "chapters": [
+    4
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "GNC / controls engineer",
+    "Autonomy and robotics software engineer"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Apply mechanics: forces, moments, inertia, vibration, heat",
+   "chapters": [
+    5
+   ],
+   "capstones": [
+    "P1",
+    "P2"
+   ],
+   "roles": [
+    "Airframe and propulsion engineer"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Explain the aerodynamics of wings and rotors",
+   "chapters": [
+    6,
+    7
+   ],
+   "capstones": [
+    "P7",
+    "P8"
+   ],
+   "roles": [
+    "Airframe and propulsion engineer"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Size propellers and motors and predict thrust and hover power",
+   "chapters": [
+    7,
+    13,
+    14
+   ],
+   "capstones": [
+    "P1",
+    "P2",
+    "P8"
+   ],
+   "roles": [
+    "Airframe and propulsion engineer"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Analyse fixed-wing and VTOL performance and stability",
+   "chapters": [
+    8,
+    36,
+    37
+   ],
+   "capstones": [
+    "P7",
+    "P8"
+   ],
+   "roles": [
+    "Airframe and propulsion engineer",
+    "Payload and geospatial data engineer"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Design and build an airframe in CAD with the right materials",
+   "chapters": [
+    9,
+    10
+   ],
+   "capstones": [
+    "P1",
+    "P2",
+    "P7"
+   ],
+   "roles": [
+    "Airframe and propulsion engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Turn a mission into requirements and size a whole drone",
+   "chapters": [
+    1,
+    14
+   ],
+   "capstones": [
+    "P2",
+    "P7"
+   ],
+   "roles": [
+    "Airframe and propulsion engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Design power distribution, wiring and protection",
+   "chapters": [
+    11
+   ],
+   "capstones": [
+    "P2"
+   ],
+   "roles": [
+    "Avionics and electronics engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Select, test and manage lithium batteries",
+   "chapters": [
+    12
+   ],
+   "capstones": [
+    "P2",
+    "P7"
+   ],
+   "roles": [
+    "Avionics and electronics engineer",
+    "Airframe and propulsion engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Drive brushless motors: ESCs, DShot, telemetry",
+   "chapters": [
+    13
+   ],
+   "capstones": [
+    "P1",
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "Avionics and electronics engineer",
+    "Airframe and propulsion engineer"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Design a flight-controller PCB",
+   "chapters": [
+    19
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Avionics and electronics engineer"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Program a microcontroller bare-metal (timers, DMA, interrupts)",
+   "chapters": [
+    15
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Use an RTOS and prove deadlines",
+   "chapters": [
+    16
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Implement serial interfaces: UART, SPI, I2C, CAN, CRSF",
+   "chapters": [
+    17
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "Avionics and electronics engineer"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Interface and calibrate IMU, barometer, magnetometer",
+   "chapters": [
+    18
+   ],
+   "capstones": [
+    "P1",
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "Avionics and electronics engineer"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Model a drone's dynamics",
+   "chapters": [
+    20
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "GNC / controls engineer"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Design and tune PID loops with stability margins",
+   "chapters": [
+    21,
+    23
+   ],
+   "capstones": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "GNC / controls engineer",
+    "Integration and flight-test engineer"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Build state estimators (complementary filter, EKF)",
+   "chapters": [
+    22
+   ],
+   "capstones": [
+    "P3",
+    "P6"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "GNC / controls engineer",
+    "Autonomy and robotics software engineer"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Read logs and fix vibration and noise",
+   "chapters": [
+    18,
+    23,
+    40
+   ],
+   "capstones": [
+    "P1",
+    "P2"
+   ],
+   "roles": [
+    "Flight-control firmware engineer",
+    "GNC / controls engineer",
+    "Airframe and propulsion engineer",
+    "Integration and flight-test engineer"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Engineer for failures: redundancy, failsafes, fault tolerance",
+   "chapters": [
+    24,
+    41
+   ],
+   "capstones": [
+    "P4",
+    "P8"
+   ],
+   "roles": [
+    "GNC / controls engineer",
+    "Integration and flight-test engineer",
+    "Drone pilot and operations lead",
+    "Safety, reliability and certification engineer"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Configure ArduPilot and PX4 from a decision table",
+   "chapters": [
+    25
+   ],
+   "capstones": [
+    "P2",
+    "P4"
+   ],
+   "roles": [
+    "Autonomy and robotics software engineer",
+    "Integration and flight-test engineer",
+    "Drone pilot and operations lead"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Build and change autopilot firmware",
+   "chapters": [
+    26
+   ],
+   "capstones": [
+    "P3"
+   ],
+   "roles": [
+    "Flight-control firmware engineer"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Design radio links and their budgets",
+   "chapters": [
+    27
+   ],
+   "capstones": [
+    "P5",
+    "P9"
+   ],
+   "roles": [
+    "Avionics and electronics engineer",
+    "Ground-station and fleet software engineer"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Use MAVLink, ground stations and scripts",
+   "chapters": [
+    28
+   ],
+   "capstones": [
+    "P4",
+    "P5",
+    "P9"
+   ],
+   "roles": [
+    "Autonomy and robotics software engineer",
+    "Ground-station and fleet software engineer",
+    "Drone pilot and operations lead"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Use GNSS, RTK and PPK",
+   "chapters": [
+    29
+   ],
+   "capstones": [
+    "P4",
+    "P7"
+   ],
+   "roles": [
+    "GNC / controls engineer",
+    "Payload and geospatial data engineer",
+    "Drone pilot and operations lead"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Integrate a companion computer with ROS 2",
+   "chapters": [
+    30
+   ],
+   "capstones": [
+    "P6"
+   ],
+   "roles": [
+    "Autonomy and robotics software engineer",
+    "Ground-station and fleet software engineer"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Simulate: SITL, HITL, Gazebo, Monte Carlo",
+   "chapters": [
+    31
+   ],
+   "capstones": [
+    "P4",
+    "P5",
+    "P8",
+    "P9"
+   ],
+   "roles": [
+    "GNC / controls engineer",
+    "Autonomy and robotics software engineer",
+    "Ground-station and fleet software engineer",
+    "Integration and flight-test engineer",
+    "Safety, reliability and certification engineer"
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Apply computer vision: calibration, markers, odometry, stereo",
+   "chapters": [
+    32
+   ],
+   "capstones": [
+    "P6"
+   ],
+   "roles": [
+    "Autonomy and robotics software engineer",
+    "Payload and geospatial data engineer"
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Train and deploy machine learning on board",
+   "chapters": [
+    33
+   ],
+   "capstones": [
+    "P6"
+   ],
+   "roles": [
+    "Autonomy and robotics software engineer",
+    "Payload and geospatial data engineer"
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Plan paths, missions and multi-drone behaviour",
+   "chapters": [
+    34
+   ],
+   "capstones": [
+    "P4",
+    "P9"
+   ],
+   "roles": [
+    "Autonomy and robotics software engineer",
+    "Ground-station and fleet software engineer"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Integrate payloads and make data products (maps, thermal)",
+   "chapters": [
+    35,
+    38
+   ],
+   "capstones": [
+    "P6",
+    "P7"
+   ],
+   "roles": [
+    "Payload and geospatial data engineer",
+    "Drone pilot and operations lead"
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Integrate a drone in stages and bench-test it",
+   "chapters": [
+    39
+   ],
+   "capstones": [
+    "P2",
+    "P7"
+   ],
+   "roles": [
+    "Avionics and electronics engineer",
+    "Airframe and propulsion engineer",
+    "Integration and flight-test engineer",
+    "Safety, reliability and certification engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Plan and fly a test campaign with predictions",
+   "chapters": [
+    40
+   ],
+   "capstones": [
+    "P2",
+    "P4",
+    "P8"
+   ],
+   "roles": [
+    "Integration and flight-test engineer",
+    "Drone pilot and operations lead",
+    "Safety, reliability and certification engineer"
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Take a design to a product: systems engineering, quality, projects",
+   "chapters": [
+    41,
+    43,
+    44
+   ],
+   "capstones": [
+    "P2",
+    "P4"
+   ],
+   "roles": [
+    "Safety, reliability and certification engineer",
+    "Product, manufacturing and quality engineer"
+   ]
+  }
+ ],
+ "role_def": {
+  "Flight-control firmware engineer": {
+   "core": [
+    15,
+    16,
+    17,
+    18,
+    20,
+    25
+   ],
+   "support": [
+    3,
+    4,
+    13,
+    19,
+    21,
+    22
+   ],
+   "path": "firmware"
+  },
+  "GNC / controls engineer": {
+   "core": [
+    4,
+    19,
+    20,
+    21
+   ],
+   "support": [
+    22,
+    23,
+    28,
+    30,
+    3
+   ],
+   "path": "firmware"
+  },
+  "Avionics and electronics engineer": {
+   "core": [
+    11,
+    12,
+    13,
+    14,
+    17
+   ],
+   "support": [
+    1,
+    18,
+    26,
+    35
+   ],
+   "path": "electronics"
+  },
+  "Airframe and propulsion engineer": {
+   "core": [
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "support": [
+    8,
+    12,
+    13,
+    22,
+    35
+   ],
+   "path": "aircraft"
+  },
+  "Autonomy and robotics software engineer": {
+   "core": [
+    29,
+    30,
+    31,
+    33
+   ],
+   "support": [
+    3,
+    4,
+    21,
+    27,
+    32,
+    24
+   ],
+   "path": "autonomy"
+  },
+  "Ground-station and fleet software engineer": {
+   "core": [
+    27,
+    26,
+    33
+   ],
+   "support": [
+    3,
+    29,
+    30,
+    2
+   ],
+   "path": "fleet"
+  },
+  "Payload and geospatial data engineer": {
+   "core": [
+    34,
+    31,
+    28
+   ],
+   "support": [
+    32,
+    8,
+    3,
+    2
+   ],
+   "path": "aircraft"
+  },
+  "Integration and flight-test engineer": {
+   "core": [
+    35,
+    36,
+    22,
+    24
+   ],
+   "support": [
+    1,
+    2,
+    23,
+    30,
+    20
+   ],
+   "path": "all"
+  },
+  "Drone pilot and operations lead": {
+   "core": [
+    1,
+    2,
+    36
+   ],
+   "support": [
+    24,
+    28,
+    34,
+    23,
+    27
+   ],
+   "path": "fleet"
+  },
+  "Safety, reliability and certification engineer": {
+   "core": [
+    37,
+    23,
+    2
+   ],
+   "support": [
+    1,
+    35,
+    36,
+    30
+   ],
+   "path": "all"
+  },
+  "Product, manufacturing and quality engineer": {
+   "core": [
+    37,
+    9,
+    35
+   ],
+   "support": [
+    10,
+    11,
+    12,
+    1
+   ],
+   "path": "all"
+  }
+ }
+}

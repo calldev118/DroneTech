@@ -1,0 +1,78 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What does real-time mean, if not fast?","Predictable: a result is correct only if it is right and on time. A loop that always takes 900 of its 1,000 µs is real-time; one that is usually fast but sometimes very late is not.",DroneTech::ch16
+"Hard, firm and soft deadline?",Hard: a late result can cause harm (the rate loop). Firm: a late result is worthless (a missed telemetry slot). Soft: a late result is worth less (a late log record).,DroneTech::ch16
+"Define release, start latency and response time.",Release: the job becomes ready (TIM2 fires). Start latency: release to the job's first instruction. Response time R: release to its last instruction.,DroneTech::ch16
+What is jitter?,"How much a job's start (or end) moves from one period to the next. RD-1's rate loop period varied from 998.6 to 1,001.4 µs.",DroneTech::ch16
+What phase lag does a delay τ add at frequency f?,"φ = 360° × f × τ, with no change in size. 0.655 ms at 80 Hz costs 19°.",DroneTech::ch16
+Where does a control loop's delay come from?,"Half a loop period of sample age on average, the computation, the motor command's transfer, and filters.",DroneTech::ch16
+Why do inner loops run faster than outer loops?,"Body rates change within milliseconds; attitude, position and mission change more slowly. Each loop runs several times faster than what it must follow, and no faster.",DroneTech::ch16
+What is the rate-monotonic rule?,"For periodic tasks with deadline = period, give the shorter period the higher priority: the best fixed-priority assignment (Liu and Layland, 1973).",DroneTech::ch16
+"What is a task's utilisation, and the total U?","C/T, the share of the CPU it uses; U is the sum over all tasks (plus interrupts and kernel). RD-1: U = 0.306.",DroneTech::ch16
+State the Liu–Layland bound.,"U ≤ n(2^(1/n) − 1) guarantees every deadline under rate-monotonic priorities: 0.828 for 2 tasks, 0.729 for 7, tending to ln 2 = 0.693.",DroneTech::ch16
+Write the response-time equation.,"R_i = C_i + B_i + Σ over higher-priority j of ceil(R_i/T_j)·C_j, solved by repetition from R_i = C_i + B_i until it stops changing.",DroneTech::ch16
+What is B_i in response-time analysis?,Blocking: the longest time task i can wait for a less urgent task holding a lock it needs. RD-1's nav: 205 µs (one log-flash page on SPI2).,DroneTech::ch16
+Why must an RTA result exceed the measured response?,The analysis assumes the worst phase of all tasks and full blocking. A measurement above it means a wrong C or a missing task.,DroneTech::ch16
+"What does a super-loop do, and its weakness?","Waits for the tick, then calls each due job to the end in a fixed order. The longest job delays everything after it, including the next rate loop (3.77 ms in WE 16.4).",DroneTech::ch16
+How does a cooperative scheduler work?,"Runs fast jobs first each tick, then other due tasks only if their time budget fits before the next tick. Tasks are never stopped part-way, so long jobs must be sliced.",DroneTech::ch16
+What does a preemptive RTOS add?,"The kernel stops a running task the moment a more urgent one is ready, saves its registers and runs the urgent one; long jobs need no slicing.",DroneTech::ch16
+Does an RTOS make firmware real-time?,"No. It provides preemption and priorities; real-time comes from correct priorities, bounded waits and short critical sections, proven by analysis and measurement.",DroneTech::ch16
+Which flight stacks use which scheduling?,"Betaflight, INAV: no RTOS, cooperative round the gyro. ArduPilot: ChibiOS threads plus a cooperative AP_Scheduler. PX4: NuttX work queues. RD-1: FreeRTOS tasks.",DroneTech::ch16
+Which FreeRTOS files does RD-1 compile?,"tasks.c, queue.c, list.c and the ARM_CM4F port.c: about 16 KB of flash with the lab code. Licence MIT.",DroneTech::ch16
+What is a FreeRTOS task?,"A C function that never returns, with its own stack and a task control block (TCB), at a priority (larger number = more urgent).",DroneTech::ch16
+What are the four task states?,"Running (has the CPU), Ready (could run), Blocked (waiting for time or an event), Suspended (put aside by vTaskSuspend).",DroneTech::ch16
+"Why create every task, queue and mutex statically?","No heap: nothing can fail to allocate or fragment in flight, and the map file shows all the RAM the firmware uses.",DroneTech::ch16
+"vTaskDelay(4) versus xTaskDelayUntil(&last, 4)?","vTaskDelay waits 4 ms from now, so the job's length adds to each period and the task drifts; xTaskDelayUntil wakes at exact multiples of the period.",DroneTech::ch16
+What does the FreeRTOS idle task do?,Runs at priority 0 when no other task is ready; the share of time it runs gives the CPU load.,DroneTech::ch16
+How does FreeRTOS pick the next task on a Cortex-M?,With one clz instruction on a word holding one bit per priority: constant time however many tasks there are.,DroneTech::ch16
+Why does FreeRTOS switch tasks in PendSV?,"PendSV has the lowest priority (0xF0), so the switch happens only after every interrupt has finished; several events cause one switch.",DroneTech::ch16
+What does a context switch save on a Cortex-M4F?,"Hardware: R0–R3, R12, LR, PC, xPSR (plus S0–S15, FPSCR). PendSV: R4–R11 and EXC_RETURN (plus S16–S31): 17 words, or 51 with the FPU.",DroneTech::ch16
+How long did a switch take in Lab 16.1?,"1.8–2.1 µs from TIM2's interrupt to the rate task's first line in Renode: about 0.6 % of the CPU at 1 kHz, 3.2 % at 8 kHz.",DroneTech::ch16
+PSP and MSP?,"Tasks run on the process stack pointer, each on its own stack; interrupt handlers share the main stack pointer.",DroneTech::ch16
+How does FreeRTOS measure stack use?,It fills each new stack with 0xA5; the high-water mark is the deepest byte that changed. configCHECK_FOR_STACK_OVERFLOW 2 checks the last 16 bytes at each switch.,DroneTech::ch16
+How is a task stack sized?,"Measured peak + FPU frame (136 extra bytes) + call chain + locals, with a margin (50 %); re-measure after code changes, alarm above 75 %.",DroneTech::ch16
+What is a task notification for?,"The lightest way to wake a task: an interrupt 'gives', the task waits. RD-1's TIM2 wakes the rate task this way.",DroneTech::ch16
+What does a FreeRTOS queue do?,"Holds a fixed number of fixed-size items, first in first out, copying them in and out; either side may wait with a time-out.",DroneTech::ch16
+"What is a mailbox, and why for setpoints?",A queue of length one used with xQueueOverwrite and xQueuePeek: the reader always gets the newest value. Nobody wants an old setpoint.,DroneTech::ch16
+Why does the rate task send log records with zero wait?,"The rate loop must never block on logging: if the queue is full, drop the record and count it.",DroneTech::ch16
+Why never pass a setpoint through a global variable?,"A preemption in mid-write gives the reader a torn value: parts of two setpoints, a command nobody gave.",DroneTech::ch16
+What is a mutex?,"A lock that one task at a time can hold: take it, use the shared resource (e.g. SPI2), give it back. A task that cannot take it blocks.",DroneTech::ch16
+What is a deadlock?,"Two tasks each hold a lock the other needs and wait for ever. Prevent it: one lock at a time, or always take locks in the same order, with time-outs.",DroneTech::ch16
+Rules for locks in RD-1?,"Hold briefly (≤ 250 µs); never wait for anything else while holding; same order if two are needed; every wait has a time-out; mutexes, never binary semaphores.",DroneTech::ch16
+What is priority inversion?,"A high-priority task waits for a lock held by a low-priority task, which medium-priority tasks keep from running: the high task effectively waits for unrelated work.",DroneTech::ch16
+What happened on Mars Pathfinder in 1997?,"ASI/MET held a pipe mutex; bc_dist waited for it; medium tasks ran; bc_dist missed its 8 Hz cycle and bc_sched reset the computer, again and again.",DroneTech::ch16
+How was Pathfinder fixed?,A global setting was changed so the select() mutex was created with priority inheritance; the differences were uploaded and checked on board.,DroneTech::ch16
+What does priority inheritance do?,"While a task holds a mutex a more urgent task waits for, it runs at the waiter's priority, so medium tasks cannot preempt it. Blocking is bounded by the longest critical section.",DroneTech::ch16
+FreeRTOS mutex or binary semaphore as a lock?,Mutex: it has priority inheritance. A binary semaphore does not: Pathfinder's bug in Lab 16.1.,DroneTech::ch16
+What is the priority ceiling protocol?,"A task taking a lock is raised at once to a fixed high priority (the ceiling of all its users), which also prevents deadlock between locks.",DroneTech::ch16
+Which interrupts may call FreeRTOS?,"Only those at configMAX_SYSCALL_INTERRUPT_PRIORITY (0x50 on RD-1) or less urgent, and only FromISR functions. More urgent ones are never masked by the kernel and must never call it.",DroneTech::ch16
+How does PX4 organise its tasks?,"Work items on a few work queues (threads at fixed priorities): wq:rate_ctrl highest, one per SPI and I2C bus, nav_and_controllers, INS, and lower ones.",DroneTech::ch16
+What starts PX4's rate controller?,A uORB callback: each new angular-velocity sample published schedules it. The data is the tick.,DroneTech::ch16
+How does ArduPilot run its flight code?,"One ChibiOS thread runs AP_Scheduler: FAST_TASKs every loop (400 Hz default), then SCHED_TASK entries whose expected time fits in the loop.",DroneTech::ch16
+What does ArduPilot's monitor thread do?,Every 100 ms saves key state to backup registers; at 200 ms without a watchdog pat logs the running task; at 500 ms declares an internal error and tries to break a lock deadlock.,DroneTech::ch16
+How does Betaflight's scheduler avoid starving tasks?,A waiting task's dynamic priority grows with the periods it has waited; it runs only if its learned execution time fits before the next gyro cycle.,DroneTech::ch16
+Name the four firmware layers.,"HAL and RTOS; drivers; middleware (estimator, controllers, logging, parameters, messaging); application (modes, mission, failsafes).",DroneTech::ch16
+What is publish–subscribe?,Producers publish values on named topics without knowing the readers; any part subscribes to the topics it needs. PX4's version is uORB.,DroneTech::ch16
+What is a watchdog?,A hardware timer that resets the processor unless the firmware feeds it before it runs out.,DroneTech::ch16
+Why does the IWDG have its own oscillator?,"The LSI (about 32 kHz) is independent of the crystal and PLL, so the watchdog still works when the main clock fails; once started only a reset stops it.",DroneTech::ch16
+Why freeze the watchdog under the debugger?,"Otherwise every breakpoint halts the code but not the watchdog, and the board resets 100 ms later.",DroneTech::ch16
+Who should feed the watchdog?,"One low-priority health task, only when every task's heartbeat is within its limit. Never a timer interrupt, which proves only that interrupts run.",DroneTech::ch16
+Why is RD-1's health task low priority?,"If any task hogs the CPU, health starves and cannot feed the dog, so the hog is caught.",DroneTech::ch16
+What is RD-1's real watchdog timeout?,"Prescaler 8, reload 399: 100 ms at 32 kHz, but 68–188 ms over the LSI's 17–47 kHz. Fed every 50 ms, with 53.4 ms worst gap.",DroneTech::ch16
+What does RD-1's HardFault handler do?,"Picks MSP or PSP from EXC_RETURN bit 2, saves stacked PC and LR, CFSR, HFSR and the task name in the black box, then resets at once.",DroneTech::ch16
+Where does the black box live?,"In a .noinit RAM section the start-up code does not clear; RAM survives a reset, and a magic number marks valid contents.",DroneTech::ch16
+"CFSR 0x02000000, HFSR 0x40000000?",CFSR bit 25 DIVBYZERO (usage fault); HFSR bit 30 FORCED: escalated to HardFault. Find the line with addr2line on the stacked PC.,DroneTech::ch16
+What is the safe state for a drone after a reset?,"On the ground: disarmed. In the air none exists: restart fast and resume (ArduPilot restores armed state, attitude and home from backup registers). RD-1 boots disarmed.",DroneTech::ch16
+What are the three rules of NOR flash?,"Erase sets a whole sector to 0xFF; programming only clears bits; each sector survives a limited number of erases (10,000 on the F405).",DroneTech::ch16
+Why does RD-1 never write flash while armed?,The single-bank F405 cannot fetch code during an erase or program: a 16 KB erase stalls the CPU 0.25–0.5 s.,DroneTech::ch16
+How does the log-structured parameter store work?,"Appends 8-byte records (key, CRC-16, value); newest per key wins; when full, copy newest values to the other sector: RECEIVING, copy, ACTIVE, then old OLD.",DroneTech::ch16
+"Why are the state words 0xFFFFFF00, 0xFFFF0000, 0?","Each later state only clears bits, so it can be programmed over the earlier one without an erase.",DroneTech::ch16
+Two sectors ACTIVE at boot?,"Power failed after the new copy was marked ACTIVE, before the old was marked OLD: use the higher sequence number and mark the other OLD.",DroneTech::ch16
+How many saves does the store give?,"2 sectors × 10,000 erases × (2,046 − parameters) saves: 39.9 million for 50 parameters, against 10,000 for erase-and-rewrite.",DroneTech::ch16
+"How fast is RD-1's log, and where should it go?",About 113 kB/s: 16 MB of SPI flash fills in 2.5 min; a 32 GB microSD lasts 79 h but needs a ~32 KB RAM buffer for its pauses.,DroneTech::ch16
+How is a power cut tested on the PC?,"A simulated flash that obeys NOR rules cuts after any chosen operation (even part-way) by longjmp; the test reboots with ps_init() and checks every value: 1,300 cuts, 0 lost.",DroneTech::ch16
+What do ASan and UBSan catch?,"AddressSanitizer: out-of-bounds and use-after-free accesses. UBSan: signed overflow, bad shifts, misaligned pointers and other undefined behaviour.",DroneTech::ch16
+What is MISRA C?,"Rules for C in safety-related systems (Motor Industry Software Reliability Association, 1998; 2004; 2012). Mandatory, required and advisory rules; breaking a required rule needs a written deviation.",DroneTech::ch16
+What does MISRA rule 15.6 require?,"The body of every if, for and while is a compound statement in braces, so a later line cannot fall outside it.",DroneTech::ch16
+What is RD-1's MISRA deviation?,Rule 21.15: memcpy from flash bytes into a header or record structure. A cast would break 11.3 and risk unaligned access; size and CRC are checked before use.,DroneTech::ch16

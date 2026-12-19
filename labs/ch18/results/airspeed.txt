@@ -1,0 +1,11 @@
+MS4525DO-001PD: span 13790 Pa over 13108 counts = 1.052 Pa per count; total error band +-138 Pa
+   3.00 m/s: q    5.5 Pa =     5 counts; one count = 0.286 m/s
+   5.00 m/s: q   15.3 Pa =    15 counts; one count = 0.172 m/s
+   9.64 m/s: q   56.9 Pa =    54 counts; one count = 0.089 m/s
+  16.00 m/s: q  156.8 Pa =   149 counts; one count = 0.054 m/s
+  25.00 m/s: q  382.8 Pa =   364 counts; one count = 0.034 m/s
+  16 m/s with an offset of +137.9 Pa reads 21.93 m/s
+  16 m/s with an offset of -137.9 Pa reads  5.56 m/s
+  16 m/s with an offset of   +5.0 Pa reads 16.25 m/s
+  16 m/s with an offset of   -5.0 Pa reads 15.74 m/s
+  ideal ratio 2/rho0 = 1.6327; with ARSPD_RATIO 2 the reading is 10.7 % higher for the same pressure

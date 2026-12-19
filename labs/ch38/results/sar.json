@@ -1,0 +1,188 @@
+{
+ "height": 60.0,
+ "speed": 8.0,
+ "gsd_cm": 5.54,
+ "footprint_m": 35.4,
+ "person_px": 9.0,
+ "smear_px": 1.44,
+ "sweep_width": 28.7,
+ "sweep_rate_km2_h": 0.827,
+ "spacing": [
+  {
+   "S": 10,
+   "C": 2.871,
+   "pod_mc": 0.999,
+   "pod_random": 0.943,
+   "pod_ideal": 1,
+   "hours": 3.75,
+   "packs": 13,
+   "pos": 0.699
+  },
+  {
+   "S": 15,
+   "C": 1.914,
+   "pod_mc": 0.991,
+   "pod_random": 0.853,
+   "pod_ideal": 1,
+   "hours": 2.51,
+   "packs": 9,
+   "pos": 0.694
+  },
+  {
+   "S": 20,
+   "C": 1.436,
+   "pod_mc": 0.954,
+   "pod_random": 0.762,
+   "pod_ideal": 1,
+   "hours": 1.87,
+   "packs": 7,
+   "pos": 0.668
+  },
+  {
+   "S": 25,
+   "C": 1.148,
+   "pod_mc": 0.925,
+   "pod_random": 0.683,
+   "pod_ideal": 1,
+   "hours": 1.5,
+   "packs": 5,
+   "pos": 0.647
+  },
+  {
+   "S": 30,
+   "C": 0.957,
+   "pod_mc": 0.904,
+   "pod_random": 0.616,
+   "pod_ideal": 0.957,
+   "hours": 1.27,
+   "packs": 5,
+   "pos": 0.633
+  },
+  {
+   "S": 35,
+   "C": 0.82,
+   "pod_mc": 0.82,
+   "pod_random": 0.56,
+   "pod_ideal": 0.82,
+   "hours": 1.08,
+   "packs": 4,
+   "pos": 0.574
+  },
+  {
+   "S": 40,
+   "C": 0.718,
+   "pod_mc": 0.718,
+   "pod_random": 0.512,
+   "pod_ideal": 0.718,
+   "hours": 0.93,
+   "packs": 4,
+   "pos": 0.503
+  },
+  {
+   "S": 50,
+   "C": 0.574,
+   "pod_mc": 0.574,
+   "pod_random": 0.437,
+   "pod_ideal": 0.574,
+   "hours": 0.75,
+   "packs": 3,
+   "pos": 0.402
+  },
+  {
+   "S": 60,
+   "C": 0.479,
+   "pod_mc": 0.478,
+   "pod_random": 0.38,
+   "pod_ideal": 0.479,
+   "hours": 0.63,
+   "packs": 3,
+   "pos": 0.335
+  },
+  {
+   "S": 80,
+   "C": 0.359,
+   "pod_mc": 0.358,
+   "pod_random": 0.302,
+   "pod_ideal": 0.359,
+   "hours": 0.48,
+   "packs": 2,
+   "pos": 0.251
+  }
+ ],
+ "regions": [
+  {
+   "name": "footpath strip",
+   "area": 200000.0,
+   "poa": 0.6
+  },
+  {
+   "name": "rest of the area",
+   "area": 800000.0,
+   "poa": 0.4
+  }
+ ],
+ "allocate": {
+  "0.5 h": {
+   "times_min": [
+    26.8,
+    3.2
+   ],
+   "pod": [
+    0.842,
+    0.054
+   ],
+   "pos": 0.369
+  },
+  "1 h": {
+   "times_min": [
+    32.8,
+    27.2
+   ],
+   "pod": [
+    0.896,
+    0.374
+   ],
+   "pos": 0.481
+  },
+  "2 h": {
+   "times_min": [
+    44.8,
+    75.2
+   ],
+   "pod": [
+    0.954,
+    0.726
+   ],
+   "pos": 0.604
+  },
+  "4 h": {
+   "times_min": [
+    68.8,
+    171.2
+   ],
+   "pod": [
+    0.991,
+    0.948
+   ],
+   "pos": 0.682
+  }
+ },
+ "even": {
+  "0.5 h": {
+   "pod": 0.339,
+   "pos": 0.237
+  },
+  "1 h": {
+   "pod": 0.563,
+   "pos": 0.394
+  },
+  "2 h": {
+   "pod": 0.809,
+   "pos": 0.566
+  },
+  "4 h": {
+   "pod": 0.963,
+   "pos": 0.674
+  }
+ }
+}

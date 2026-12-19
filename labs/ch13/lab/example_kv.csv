@@ -1,0 +1,22 @@
+"# SIMULATED example for Lab 13.1, made by kv_lab.py make_example(); not a real measurement"
+kind,a,b,c
+drill,1511,1.424,150.3
+drill,2501,2.426,250.2
+drill,3526,3.375,349.6
+drill,4510,4.348,449.7
+spin,6.00,0.300,4553
+spin,8.00,0.366,6061
+spin,10.00,0.405,7559
+spin,12.00,0.480,9120
+rpair,AB,1.000,0.1769
+rpair,BC,1.000,0.1781
+rpair,CA,1.000,0.1756
+lpair,AB,0,43.9
+lpair,AB,15,36.9
+lpair,AB,30,43.8
+lpair,BC,0,42.8
+lpair,BC,15,37.3
+lpair,BC,30,42.6
+lpair,CA,0,43.3
+lpair,CA,15,37.2
+lpair,CA,30,43.3

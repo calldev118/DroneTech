@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.35 "DejaVu Sans", Arial, sans-serif; color: #1d2733;
+       background: #eef2f6; }
+header { display: flex; align-items: center; gap: 14px; padding: 8px 14px;
+         background: #17324d; color: #fff; }
+.brand { font-weight: bold; font-size: 17px; white-space: nowrap; }
+.brand .sub { font-weight: normal; font-size: 12px; opacity: 0.75; margin-left: 8px; }
+.fleet { display: flex; gap: 8px; flex: 1; }
+.veh { padding: 4px 10px; border-radius: 14px; background: #24486b; cursor: pointer;
+       font-size: 13px; border: 2px solid transparent; }
+.veh.sel { border-color: #fff; }
+.veh .dot { display: inline-block; width: 10px; height: 10px; border-radius: 5px;
+            margin-right: 6px; vertical-align: -1px; }
+.veh.lost { background: #8a1c1c; }
+.chip { padding: 4px 10px; border-radius: 12px; font-size: 12px; white-space: nowrap; }
+.chip.ok { background: #1f7a4d; } .chip.bad { background: #a32020; }
+main { display: flex; gap: 12px; padding: 12px; }
+.mapbox { background: #fff; border-radius: 8px; padding: 8px; box-shadow: 0 1px 3px #0002; }
+.maplegend { font-size: 12px; color: #5b6b7c; padding: 4px 2px 0; }
+.side { width: 576px; display: flex; flex-direction: column; gap: 10px; }
+#hud { background: #000; border-radius: 8px; }
+.status { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cell { background: #fff; border-radius: 6px; padding: 5px 8px; box-shadow: 0 1px 2px #0002; }
+.cell .k { font-size: 11px; color: #5b6b7c; text-transform: uppercase; }
+.cell .v { font-size: 16px; font-weight: bold; white-space: nowrap; }
+.cell.alarm { background: #ffe1e1; }
+.buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+button { font: inherit; padding: 7px 12px; border-radius: 6px; border: 1px solid #9fb0c2;
+         background: #fff; cursor: pointer; }
+button.warn { border-color: #c77700; background: #fff6e8; }
+.msgs { background: #fff; border-radius: 8px; padding: 6px 10px; flex: 1;
+        box-shadow: 0 1px 3px #0002; font-size: 12.5px; min-height: 150px; }
+.msgs .title { font-weight: bold; margin-bottom: 4px; }
+.msgs .line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msgs .t { color: #7a8a9b; margin-right: 6px; }
+.msgs .ev { color: #17324d; }

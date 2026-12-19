@@ -1,0 +1,35 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What is WSL2?","Windows Subsystem for Linux 2: a real Linux kernel running in a lightweight utility virtual machine managed by Windows; Linux and Windows programs run side by side.",DroneTech::ch03
+"WSL2's default memory limit and swap?","Memory: 50 % of Windows RAM (8 GB on a 16 GB laptop). Swap: 25 % of Windows RAM, rounded up to whole GB (4 GB).",DroneTech::ch03
+"Where is the WSL2 settings file and what does this book put in it for a 16 GB laptop?","%UserProfile%\.wslconfig with [wsl2] memory=10GB and swap=8GB.",DroneTech::ch03
+"How do you apply a change to .wslconfig?","In PowerShell: wsl --shutdown, wait about 8 seconds (the 8-second rule), then start Ubuntu again.",DroneTech::ch03
+"Peak extra RAM of the PX4 SITL (SIH) build we measured?","About 8.1 GB for about half a minute (ArduCopter SITL: about 0.9 GB).",DroneTech::ch03
+"Why keep projects in ~/ and not in /mnt/c?","Crossing between the Windows and Linux file systems is much slower; builds touch thousands of files.",DroneTech::ch03
+"What does WSLg do?","Shows Linux GUI programs (MAVProxy map, Gazebo) as normal windows on the Windows desktop.",DroneTech::ch03
+"The four usbipd steps?","usbipd list (admin) → usbipd bind --busid X (admin, once) → usbipd attach --wsl --busid X (each time) → usbipd detach --busid X.",DroneTech::ch03
+"Why use a Python virtual environment?","Each project gets its own packages and versions; Ubuntu 24.04 refuses pip install into the system Python (externally-managed-environment).",DroneTech::ch03
+"Why is NumPy faster than a Python loop?","It runs one compiled loop over numbers stored side by side in memory, instead of running the interpreter once per value (about 50× in our test).",DroneTech::ch03
+"Least-squares k for the model y = kx?","k = Σ x·y / Σ x² (minimises the sum of squared errors).",DroneTech::ch03
+"RD-2's hover speed from the thrust fit?","k = 1.193 × 10⁻⁷ N/RPM²; 4.32 N per motor → about 6,000 RPM.",DroneTech::ch03
+"Git's three local areas?","Working folder → (git add) → staging area (index) → (git commit) → repository (.git). git push sends commits to GitHub.",DroneTech::ch03
+"What makes a good commit message?","Imperative mood, says why, one idea per commit, names the requirement (e.g. 'Raise MOT_SPIN_ARM so motors visibly spin when armed (R11)').",DroneTech::ch03
+"Why does editing an old commit change all later hashes?","Each commit's hash includes its parent's hash, so the change ripples down the chain.",DroneTech::ch03
+"The four steps from C++ source to program?","Preprocessor (#include, #define) → compiler (C++ → assembly) → assembler (→ object file .o) → linker (+ libraries → executable).",DroneTech::ch03
+"What does arm-none-eabi-gcc mean?","A cross compiler for Arm targets with no operating system (none) using the embedded ABI (eabi): builds flight-controller firmware on a laptop.",DroneTech::ch03
+"Firmware file types for PX4 and ArduPilot?","PX4: .px4; ArduPilot: .apj.",DroneTech::ch03
+"First-order low-pass filter step?","y_k = y_(k−1) + α (x_k − y_(k−1)), with α = Δt / (RC + Δt) and RC = 1 / (2π f_c).",DroneTech::ch03
+"Gain of a first-order low-pass filter at frequency f?","|H| = 1 / √(1 + (f/f_c)²); at f = 5 f_c it is about 0.2.",DroneTech::ch03
+"Delay of a first-order low-pass filter at low frequencies?","About RC = 1/(2π f_c): 8 ms for f_c = 20 Hz.",DroneTech::ch03
+"ArduPilot's default copter gyro filter?","20 Hz (INS_GYRO_FILTER).",DroneTech::ch03
+"What is SITL?","Software-in-the-loop: the real autopilot code compiled for the PC, flying against a simulated drone, sensors and world.",DroneTech::ch03
+"The test ladder?","Unit tests → SITL → HITL → bench (props off) → tethered hover → field flight.",DroneTech::ch03
+"ArduPilot SITL ports?","TCP 5760 (MAVProxy), TCP 5762 (free for scripts), UDP 14550 (ground station on Windows).",DroneTech::ch03
+"PX4 SITL ports?","UDP 18570→14550 (ground station), UDP 14580→14540 (scripts, MAVSDK). From Windows, connect QGC to WSL's IP, port 18570.",DroneTech::ch03
+"Leg time with acceleration a and top speed v?","t = d/v + v/a, if d ≥ v²/a; otherwise t = 2√(d/a).",DroneTech::ch03
+"Mission protocol message order for an upload?","MISSION_COUNT → MISSION_REQUEST_INT (per item) → MISSION_ITEM_INT (per item) → MISSION_ACK (0 = accepted).",DroneTech::ch03
+"Datasheet reading order?","Part number/revision → pinout → electrical characteristics → thermal information → application circuit; then the rest.",DroneTech::ch03
+"Junction temperature of a regulator?","T_J = T_A + P·θ_JA, with P = (V_in − V_out)·I for a linear regulator.",DroneTech::ch03
+"Why was Mars Climate Orbiter lost?","Ground software gave thruster impulse in pound-force seconds; navigation expected newton-seconds (×4.45). It arrived about 170 km too low (1999).",DroneTech::ch03
+"Why did Ariane 501 fail?","Reused Ariane 4 code converted a 64-bit float to a 16-bit integer, which overflowed on Ariane 5's faster trajectory; both inertial units failed the same way (1996).",DroneTech::ch03

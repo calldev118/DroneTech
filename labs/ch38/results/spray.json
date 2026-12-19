@@ -1,0 +1,164 @@
+{
+ "field": {
+  "area_ha": 0.793,
+  "perimeter_m": 362.5,
+  "flow_l_min": 3.0,
+  "ha_per_min": 0.12
+ },
+ "headings": {
+  "best": 175,
+  "best_passes": 17,
+  "best_min": 7.94,
+  "worst": 65,
+  "worst_passes": 32,
+  "worst_min": 9.9
+ },
+ "buffers": {
+  "standalone GNSS": {
+   "0.2 ha": 25.0,
+   "0.4 ha": 18.1,
+   "1.0 ha": 11.6,
+   "2.0 ha": 8.3,
+   "field": 13.3,
+   "buffer_m": 3.0
+  },
+  "SBAS (GAGAN)": {
+   "0.2 ha": 17.1,
+   "0.4 ha": 12.2,
+   "1.0 ha": 7.8,
+   "2.0 ha": 5.6,
+   "field": 9.0,
+   "buffer_m": 2.0
+  },
+  "RTK": {
+   "0.2 ha": 4.9,
+   "0.4 ha": 3.4,
+   "1.0 ha": 2.2,
+   "2.0 ha": 1.5,
+   "field": 2.5,
+   "buffer_m": 0.55
+  }
+ },
+ "sprayed": {
+  "standalone_ha": 0.688,
+  "rtk_ha": 0.773,
+  "standalone_l": 17.2,
+  "rtk_l": 19.3
+ },
+ "power": {
+  "full_w": 3503,
+  "empty_w": 1628,
+  "ratio": 2.15,
+  "e_batt_wh": 568.3
+ },
+ "legs": [
+  {
+   "time_s": 285.44,
+   "wh": 206.9
+  },
+  {
+   "time_s": 191.69,
+   "wh": 149.71,
+   "litres": 7.17
+  }
+ ],
+ "legs_rtk": [
+  {
+   "time_s": 288.88,
+   "wh": 208.35
+  },
+  {
+   "time_s": 252.85,
+   "wh": 182.37,
+   "litres": 9.35
+  }
+ ],
+ "cuts": [
+  [
+   17.1,
+   29.7
+  ]
+ ],
+ "day": {
+  "fly_min": 8.0,
+  "job_min": 10.0,
+  "wh": 356.6,
+  "packs_used": 0.63,
+  "p_avg_w": 2691,
+  "pack_flight_min": 12.7,
+  "ha_per_h_field": 4.15,
+  "ha_per_day": 8.3,
+  "acres_per_day": 20.4,
+  "fields_per_day": 12.0,
+  "packs_per_h": 1.26,
+  "chargers": 1,
+  "packs_in_rotation": 3
+ },
+ "day_rtk": {
+  "fly_min": 9.0,
+  "job_min": 11.0,
+  "wh": 390.7,
+  "packs_used": 0.69,
+  "p_avg_w": 2596,
+  "pack_flight_min": 13.1,
+  "ha_per_h_field": 4.21,
+  "ha_per_day": 9.0,
+  "acres_per_day": 22.2,
+  "fields_per_day": 11.6,
+  "packs_per_h": 1.33,
+  "chargers": 1,
+  "packs_in_rotation": 3
+ },
+ "money": {
+  "300": {
+   "cost_per_acre": 2593,
+   "fixed_per_year": 760000,
+   "breakeven_acres": 2235,
+   "fee": 400.0
+  },
+  "600": {
+   "cost_per_acre": 1327,
+   "fixed_per_year": 760000,
+   "breakeven_acres": 2235,
+   "fee": 400.0
+  },
+  "1000": {
+   "cost_per_acre": 820,
+   "fixed_per_year": 760000,
+   "breakeven_acres": 2235,
+   "fee": 400.0
+  },
+  "1500": {
+   "cost_per_acre": 567,
+   "fixed_per_year": 760000,
+   "breakeven_acres": 2235,
+   "fee": 400.0
+  },
+  "2000": {
+   "cost_per_acre": 440,
+   "fixed_per_year": 760000,
+   "breakeven_acres": 2235,
+   "fee": 400.0
+  }
+ },
+ "money_didi": {
+  "300": {
+   "cost_per_acre": 2060,
+   "fixed_per_year": 600000,
+   "breakeven_acres": 1765,
+   "fee": 400.0
+  },
+  "600": {
+   "cost_per_acre": 1060,
+   "fixed_per_year": 600000,
+   "breakeven_acres": 1765,
+   "fee": 400.0
+  },
+  "1000": {
+   "cost_per_acre": 660,
+   "fixed_per_year": 600000,
+   "breakeven_acres": 1765,
+   "fee": 400.0
+  }
+ }
+}

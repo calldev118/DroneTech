@@ -1,0 +1,6 @@
+connected: system 1, PX4
+home: 47.397743, 8.545594
+mission uploaded
+armed, mission started
+landed and disarmed after 136.6 s
+log written: flight_log.csv

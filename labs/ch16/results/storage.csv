@@ -1,0 +1,7 @@
+item,value,saves_per_erase,total_saves
+params,50,1996,39920000
+params,300,1746,34920000
+params,1000,1046,20920000
+log_rate_Bps,112830,,
+spi_flash_minutes,2.5,,
+spi_flash_busy_pct,31,,

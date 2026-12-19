@@ -1,0 +1,129 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is a frontier in engineering?,"The edge of what engineers can do reliably today: ideas that work in a laboratory, a demonstration or one prototype, but not yet every day, at a price, with a certificate.",DroneTech::ch45
+What three questions judge any frontier headline?,"The physics (what do momentum theory, energy and control allow?), the evidence (flown? certified? customers?), and the failure (what happens outside its conditions?).",DroneTech::ch45
+What was Swift?,"A drone flown by a neural network trained with reinforcement learning, built at the University of Zurich with Intel Labs; it raced three champion pilots in June 2022.",DroneTech::ch45
+How did Swift do against the champions?,"Won 15 of 25 races (5 of 9 v Vanover, 4 of 7 v Bitmatta, 6 of 9 v Schaepper) and set the fastest lap, about half a second ahead of the best human lap.",DroneTech::ch45
+Where was Swift weaker than the humans?,"Recovering when something went wrong, and robustness when conditions differed from those it was trained for.",DroneTech::ch45
+What happened at A2RL in April 2025?,"TU Delft's MAVLab won the AI race in Abu Dhabi and then beat three former Drone Champions League world champions, with one forward camera, up to 95.8 km/h.",DroneTech::ch45
+At which three levels does AI enter a drone?,"Perception (already in products), decision and planning, and control (the frontier).",DroneTech::ch45
+What is behaviour cloning?,"Supervised learning of an expert's command for each state, from recorded flights. Simple, but never better than the expert and only good where the expert flew.",DroneTech::ch45
+What is reinforcement learning?,"Learning by trial and error from a reward, usually in a simulator; it can find behaviour no expert showed, but needs millions of episodes and crossing the sim-to-real gap.",DroneTech::ch45
+"What is the sim-to-real gap, and two ways to cross it?","The difference between the simulator and the real drone. Learn corrections from real flight data, or randomise the simulated drones (domain randomisation).",DroneTech::ch45
+What does Lab 45.2 train?,"A 4-32-32-1 tanh network (1,249 weights) to copy Chapter 21's roll PID from 320,000 samples of 400 flights with steps, gusts and nudges.",DroneTech::ch45
+What are the clone's four inputs in Lab 45.2?,"Angle error, rate, filtered rate derivative and the integral: the same features the PID uses.",DroneTech::ch45
+Lab 45.2: how does the clone compare with the PID on a 20 degree step?,"Practically identical: 0.2 % overshoot, settling 0.438 s against 0.430 s, torque within 0.0023 N m.",DroneTech::ch45
+Lab 45.2: what happens on the rig's truth model?,"Both degrade alike: PID 4.4 %, clone 4.5 % overshoot.",DroneTech::ch45
+Lab 45.2: what happens at a 60 degree step?,The clone overshoots 7.2 % (PID 0.2 %) and gives only 0.689 N m of peak torque where the PID gives 1.417.,DroneTech::ch45
+Lab 45.2: what happens in a 1.5 N m gust?,The clone tips to 73 degrees; the PID stops at 39.,DroneTech::ch45
+What is distribution shift?,Meeting states outside the training data; the network extrapolates and nothing guarantees the answer is right.,DroneTech::ch45
+Why did the clone give too little torque at 60 degrees?,"Its training never had errors above 20 degrees or torques above 0.943 N m, so it never learned that large errors need large torque.",DroneTech::ch45
+Why does Lab 45.2 add nudges to the expert's commands?,"So the data covers states a little off the expert's path; without them the clone never learns to recover, and a gust flipped it past 120 degrees.",DroneTech::ch45
+What is runtime assurance (simplex architecture)?,A learned controller flies only inside a tested envelope; a monitor checks every cycle and hands control to a proven controller outside it.,DroneTech::ch45
+What is Lab 45.2's clone's envelope?,"Angle error within 20 degrees, rate within 120 deg/s, torque within 0.94 N m: the span of its training data.",DroneTech::ch45
+"With an envelope monitor, how does the clone handle the gust?","Peak 40 degrees, next to the PID's 39; the 60 degree step overshoots 1 %.",DroneTech::ch45
+How long does the 4-32-32-1 clone take per step on a 480 MHz H7?,"About 1,184 multiply-adds and 64 tanh: roughly 5,600 cycles, 12 microseconds, 0.5 % of the 2.5 ms loop.",DroneTech::ch45
+Why is a control network so much cheaper than a detector?,"Its input is a handful of numbers, not a picture: 1,184 multiply-adds against 0.61 billion for Chapter 33's detector.",DroneTech::ch45
+What is the hard part of learned control?,"Trust: knowing where the network is right, and proving it for certification. Speed is easy.",DroneTech::ch45
+How many weights does a 4-32-32-1 network have?,"(4+1)32 + (32+1)32 + (32+1)1 = 160 + 1,056 + 33 = 1,249.",DroneTech::ch45
+What are the three things called swarms?,"A light show (pre-planned choreography), a fleet (separate missions under one plan), and a research swarm (each drone decides on board from local rules).",DroneTech::ch45
+How does a drone light show work?,A ground computer plans every path before the show; each drone flies its path by RTK GNSS and decides nothing; a failed drone leaves and lands.,DroneTech::ch45
+What was India's first big drone show?,"Beating Retreat, 29 January 2022: about 1,000 drones by Botlab Dynamics, incubated at IIT Delhi.",DroneTech::ch45
+What are the Guinness drone-show records (2026)?,"33,615 drones airborne together (Chengdu, 20 May 2026); 22,580 from a single computer (Hefei, 3 February 2026).",DroneTech::ch45
+What did Zhejiang University's swarm do in 2022?,"Ten small drones flew in formation through a dense bamboo forest without GPS, each mapping, planning and avoiding on board (Science Robotics).",DroneTech::ch45
+"How wide is a 33,615-drone square picture at 2 m spacing?","About 184 drones a side, about 366 m.",DroneTech::ch45
+What three problems do swarms add?,"Communication grows with the number of drones, collisions must be prevented, and one drone's failure must not spread.",DroneTech::ch45
+Why don't shows stream every drone's position?,"1,000 drones at 10 Hz and 20 bytes need 200 kB/s, 35 times RD-2's 5,760 B/s telemetry radio.",DroneTech::ch45
+What is distributed electric propulsion (DEP)?,"Many small electric motors spread over the aircraft, possible because electric motors scale down well and need only wires.",DroneTech::ch45
+What are DEP's four advantages?,"Blown lift, redundancy, control by differential thrust, and lower, spread-out noise.",DroneTech::ch45
+What are DEP's costs?,"More motors, controllers and wiring to fail, more failure combinations to analyse, and certification rules not written for it.",DroneTech::ch45
+What was NASA's X-57 Maxwell?,A DEP test aircraft with 12 high-lift motors on the leading edge and two wingtip cruise motors; the programme ended in 2023 without a first flight.,DroneTech::ch45
+What happened to Lilium?,"Its jet had 30 electric ducted fans; it filed for insolvency on 28 October 2024 and again on 21 February 2025, and closed.",DroneTech::ch45
+What happened to Volocopter?,Filed for insolvency on 26 December 2024; Diamond Aircraft (Wanfeng) bought its assets in March 2025 for about 10 million euros.,DroneTech::ch45
+What is an eVTOL?,"An electric vertical take-off and landing aircraft; as an air taxi, it carries one to six people from vertiports.",DroneTech::ch45
+What are the four main eVTOL designs?,"Multicopter (EHang, Volocopter), lift plus cruise (Archer Midnight), tilt-rotor or vectored thrust (Joby), ducted vectored thrust (Lilium).",DroneTech::ch45
+What is disk loading?,"Weight divided by total rotor area, N/m^2.",DroneTech::ch45
+How does hover power depend on disk loading?,P/W = sqrt(DL / 2 rho) / FM: power per newton grows as the square root of the disk loading.,DroneTech::ch45
+RD-2's disk loading and hover power per newton?,About 92 N/m^2 and 9.4 W/N (FM 0.65).,DroneTech::ch45
+Hover power of a 600 kg multirotor air taxi at 400 N/m^2?,"About 75.2 kW ideal, 115.7 kW with FM 0.65: 19.7 W/N, twice RD-2's.",DroneTech::ch45
+How much energy do 4 minutes of air-taxi hover use?,"About 9.07 kWh (116 kW, 85 % drive): 45 kg of battery at 200 Wh/kg, for the hover alone.",DroneTech::ch45
+Why do most air taxis have wings?,"Hovering on small rotors is expensive; wings make cruise efficient, so the rotors work only at take-off and landing.",DroneTech::ch45
+Which hovering aircraft that carries people is most efficient?,"The helicopter, with one huge rotor and a low disk loading (about 140 N/m^2 for an R44-class).",DroneTech::ch45
+What three certificates does a passenger air taxi need?,"Type certificate (design), production certificate (factory), operator's certificate (operations).",DroneTech::ch45
+Which eVTOL first held all three certificates?,"EHang's EH216-S in China: TC 13 Oct 2023, PC 7 Apr 2024, operator certificates 31 Mar 2025.",DroneTech::ch45
+Where was Joby in December 2026?,In the FAA's type inspection authorization phase; first conforming aircraft flew March 2026; FAA pilots to train in early 2027; no Dubai passenger service yet.,DroneTech::ch45
+What did Archer and InterGlobe agree in November 2023?,"An MoU to launch an air-taxi service in India, financing up to 200 Midnight aircraft.",DroneTech::ch45
+Which Indian air-taxi start-ups are in this chapter?,"Sarla Aviation (Bengaluru), Shunya unveiled January 2025; The ePlane Company (Chennai, IIT Madras), e200X prototype July 2026, pilot plus 2, 110 km.",DroneTech::ch45
+What is the main lesson of Volocopter and Lilium?,The money runs out before the physics: flying prototypes are not enough to reach certification.,DroneTech::ch45
+Why is EHang's aircraft close to this book's drones?,"It is a pilotless multicopter: many rotors, a flight computer, geofences and planned routes, a large redundant RD-2.",DroneTech::ch45
+What is RD-2's pack energy density?,129.6 Wh in 641 g with leads: 202 Wh/kg.,DroneTech::ch45
+Why are silicon anodes attractive?,"Silicon holds far more lithium per gram than graphite, raising cell energy (Amprius SiCore rated up to 450 Wh/kg, third-party 500).",DroneTech::ch45
+What is silicon's problem in an anode?,It swells to several times its volume when it takes up lithium and cracks over many cycles.,DroneTech::ch45
+What do solid-state cells change?,"A solid electrolyte instead of a liquid, promising safety and, with lithium metal anodes, more energy; mostly aimed at cars so far.",DroneTech::ch45
+How does a hydrogen fuel cell drone store its energy?,As gas in carbon-fibre cylinders at about 300 bar; the full cylinder is only about 5 % hydrogen by mass (ASSUMED).,DroneTech::ch45
+What are the parts of a fuel-cell power system?,"The stack (sets power, mass grows with power), the tank (sets energy) and a small buffer battery for peaks.",DroneTech::ch45
+Energy of hydrogen per kilogram?,33.3 kWh/kg (lower heating value); a stack turns about half into electricity (ASSUMED).,DroneTech::ch45
+Lab 45.1: RD-2's hover power at 2 kg?,"237.1 W (219.8 W at the study build's 1,901.6 g, close to Lab 31's 216 W).",DroneTech::ch45
+Lab 45.1: hover times at 2 kg with 739 g of energy store?,"LiPo 22.5 min, Li-ion 30.3, hydrogen 42.9 (ASSUMED tank), silicon-anode 57.3.",DroneTech::ch45
+What is the hydrogen system's fixed mass in Lab 45.1?,485 g: a 385 g stack for 1.3 x 237 W at 800 W/kg plus a 100 g buffer battery.,DroneTech::ch45
+When is hydrogen lighter than RD-2's Li-ion?,"For hovers longer than about 26 minutes; against a silicon-anode pack, beyond about 70 minutes.",DroneTech::ch45
+Formula for the hydrogen crossover time?,"t = F u e_b e_h / (P (e_h - e_b)), with F the fixed mass, u the usable fraction, e_b and e_h the energy densities.",DroneTech::ch45
+At what tank fraction does hydrogen only equal Li-ion at 2 kg?,3.53 % hydrogen by mass.,DroneTech::ch45
+Mass of energy system for 60 min at 237 W?,"Hydrogen 841 g, Li-ion 1,466 g.",DroneTech::ch45
+Does the hydrogen crossover depend on drone size?,"Hardly: the fixed mass grows with power, so what matters is fixed mass per watt (a 2 kW drone: about 24 min).",DroneTech::ch45
+Which energy upgrade suits RD-2 best?,"A silicon-anode pack, once sold with enough power at a fair price and bench-tested (R314); hydrogen is not used on RD-2.",DroneTech::ch45
+Why does BVLOS matter?,"Most of the money in drones (delivery, long inspection, large surveys) needs flights beyond visual line of sight.",DroneTech::ch45
+What three things make BVLOS safe?,"A reliable command-and-control link, detect and avoid, and traffic management.",DroneTech::ch45
+Status of the FAA's Part 108 (BVLOS)?,Proposed 7 August 2025; the 7 December 2026 deadline for a final rule was missed.,DroneTech::ch45
+When did the EU's U-space regulation start to apply?,26 January 2023.,DroneTech::ch45
+What did India's National UTM Policy Framework (24 Oct 2021) set out?,"Traffic management by private UTM service providers linked to Digital Sky, with remote identification.",DroneTech::ch45
+What is strategic deconfliction?,"Before take-off: operators file 4D operational intents; the UTM service checks overlaps and the later flight must change time, path or height.",DroneTech::ch45
+What is tactical deconfliction?,"In flight: tracking, conformance monitoring of each drone's volume, and detect and avoid for surprises.",DroneTech::ch45
+What is an operational intent?,"The 4D volume a flight will use: the area, a height band and a time window.",DroneTech::ch45
+Why do airspace conflicts grow as N^2?,"Every pair of flights is a possible conflict, and there are N(N-1)/2 pairs.",DroneTech::ch45
+"Lab 45.1: conflicts at one hub for 100, 200 and 400 flights an hour?","10.2, 36.6 and 160; at 400, 51.5 % of flights delayed, mean 24.9 s.",DroneTech::ch45
+Lab 45.1: where were all the hub's conflicts?,"Between departures less than 30 s apart: the hub, like a runway, is the bottleneck.",DroneTech::ch45
+Lab 45.1: conflicts between random points at 400 flights an hour?,"62, with 14.4 % of flights delayed.",DroneTech::ch45
+How long must two departures be apart to clear 50 m at 15 m/s?,About 3.3 s (50 / 15); R316 uses 30 s within a sector.,DroneTech::ch45
+How to handle many departures from one hub?,"Departure slots, several sectors or headings, several height bands, or several hubs.",DroneTech::ch45
+What does Remote ID broadcast?,"Identity, position, height, speed and the pilot's or take-off position, over Bluetooth or Wi-Fi, readable by a phone app nearby.",DroneTech::ch45
+When did US Remote ID become required?,"16 September 2023, with enforcement relaxed until 16 March 2024.",DroneTech::ch45
+What does India's rule 12 allow about tracking?,The government may in future require a real-time tracking beacon (and No Permission-No Takeoff).,DroneTech::ch45
+What are the four steps of a counter-drone system?,"Detect, track, identify, respond.",DroneTech::ch45
+Which sensors detect drones?,"Radar, RF receivers for the control link, daylight and thermal cameras, and microphones.",DroneTech::ch45
+Who may jam or take down drones in India?,Only authorised government agencies; doing it yourself is illegal.,DroneTech::ch45
+What did DRDO and BEL build?,A counter-drone system that detects drones and can jam their links (soft kill) or destroy them by laser (hard kill); deployed near the Red Fort for Independence Day 2020.,DroneTech::ch45
+How does radar range scale with radar cross-section?,"R is proportional to sigma^(1/4), because the echo falls as 1/R^4.",DroneTech::ch45
+At what range is a 0.01 m^2 drone seen if 1 m^2 is seen at 10 km?,"3.16 km, the same as a large bird.",DroneTech::ch45
+Why does cooperative identification matter?,Reading a drone's broadcast is far easier than finding it on radar; RD-2 never relies on being seen (R317).,DroneTech::ch45
+What policy steps shaped India's drone industry 2021-2023?,"Drone Rules 2021, PLI scheme (Rs 120 crore), UTM framework, Drone Shakti (Budget 2022), import ban (Feb 2022), Drone Didi (Nov 2023).",DroneTech::ch45
+What is the drone PLI scheme?,"Rs 120 crore over 2021-22 to 2023-24 for drone and component makers, paid on value added in India; 23 beneficiaries by July 2022 (12 drone, 11 component).",DroneTech::ch45
+What did the import ban of 9 Feb 2022 do?,"Banned importing foreign drones, except for R&D, defence and security; components stayed free to import.",DroneTech::ch45
+What is Drone Didi?,"Rs 1,261 crore (approved 29 Nov 2023) for drones for 15,000 women's self-help groups, 80 % of cost up to Rs 8 lakh; 500 drones given out in 2023-24.",DroneTech::ch45
+What job numbers did the government predict?,"Over 5 lakh jobs in drone services and over 10,000 in manufacturing in three years (2021); close to a lakh drone pilots (2022). Targets, not counts.",DroneTech::ch45
+Name five Indian drone makers from the chapter.,"ideaForge (Mumbai), IoTechWorld (Gurugram), Garuda Aerospace (Chennai), Asteria Aerospace (Bengaluru), Throttle Aerospace Systems (Bengaluru).",DroneTech::ch45
+Which company got the first type certificate under the Drone Rules?,"IoTechWorld Avigation, 14 June 2022.",DroneTech::ch45
+What is the Drone Federation of India?,"The industry body, not-for-profit; over 550 drone companies and 5,500 pilots (2025).",DroneTech::ch45
+In which six kinds of places do drone engineers work?,"Drone makers, component makers, service companies, software companies, defence and government, research.",DroneTech::ch45
+What are the five role families?,"Hardware and vehicle, embedded and control, software and autonomy, test-safety-product, operations.",DroneTech::ch45
+Name the eleven roles of Lab 45.3.,"Airframe and propulsion, avionics and electronics, flight-control firmware, GNC, autonomy, ground station and fleet, payload and geospatial, integration and flight test, safety and certification, product and quality, pilot and operations.",DroneTech::ch45
+What moves you up the career ladder?,"Evidence of work: projects that worked, problems found and solved, documents others could build from.",DroneTech::ch45
+What are the four levels of the checklist?,"0 not yet; 1 can explain; 2 can do in simulation; 3 done on real hardware, with evidence.",DroneTech::ch45
+What counts as evidence for level 3?,"A log, test report, repository, photo or video from real hardware, usually a capstone's acceptance test.",DroneTech::ch45
+How does Lab 45.3 compute role fit?,"Core skills weight 2 (need level 3), supporting weight 1 (need level 2); fit = sum(w min(level/need, 1)) / sum(w).",DroneTech::ch45
+Lab 45.3: profile after the book?,Mean level 1.86; best fit autonomy 0.81; weakest avionics 0.60.,DroneTech::ch45
+Which five skills stay at level 1 after the book?,"Skills 1 (safety), 11 (power distribution), 13 (ESCs), 35 (staged integration) and 36 (flight tests): only hardware shows them.",DroneTech::ch45
+Which capstone proves the most skills?,"P2, building RD-2 from the design log: 13 of 37 (P3 12, P4 and P7 9).",DroneTech::ch45
+"What does the electronics path (P1, P2, P3) give?","267 h, Rs 1,07,150, 22.3 weeks; firmware, GNC, avionics, integration and product roles at 1.00.",DroneTech::ch45
+What should a project repository contain?,"README with photo or video, project sheet, design log, code, parameter files and plans, real flight logs, the test report.",DroneTech::ch45
+What do interviewers read first in a project report?,"The failure: what went wrong, how you found it and what you changed.",DroneTech::ch45
+In what order should you start contributing to open source?,"Build it, use it and read the forum, fix documentation, reproduce a bug, make a small pull request with a test, then grow.",DroneTech::ch45
+ArduPilot's and PX4's licences?,"ArduPilot GPLv3 (ship changes, share them); PX4 BSD (permissive, closed products allowed).",DroneTech::ch45
+What is the competence rule R318?,"Each task names its skills; the person needs level 3 with evidence in each, or a second person who has it checks the work.",DroneTech::ch45
+What is R320?,The baseline: the design log closes the book's development at R320; later changes go through an ECO and add rows from R321.,DroneTech::ch45
+What does R315 require?,"Any learned control element runs inside its tested envelope with a monitor, and the Chapter 21 controller takes over outside within one cycle.",DroneTech::ch45
+What does R316 require?,Every mission can be exported as an operational intent; departures from one site at least 30 s apart unless in separate sectors or heights.,DroneTech::ch45
+What does R317 require?,"Cooperative identification: UIN shown, Remote ID where required (R290), no flights near protected sites without written permission carried.",DroneTech::ch45
+What does R314 decide?,"RD-2 keeps Li-ion 21700; a silicon-anode pack only at 300 Wh/kg or more at RD-2's current, bench-tested; no hydrogen.",DroneTech::ch45
+What is the book's final habit?,"Write down what you decided, why, and how you will know if you were wrong: build, measure, write it down, fly safely.",DroneTech::ch45

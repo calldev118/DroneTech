@@ -1,0 +1,214 @@
+{
+ "sitl": {
+  "t_fault": 68.8,
+  "timeline": [
+   [
+    "fault injected (motor 1 stops)",
+    0.0
+   ],
+   [
+    "output 1 at full (>= 1,950 us)",
+    0.17
+   ],
+   [
+    "attitude error over 10 deg",
+    0.17
+   ],
+   [
+    "attitude error over 30 deg",
+    0.37
+   ],
+   [
+    "sinking faster than 3 m/s",
+    0.67
+   ],
+   [
+    "impact (simulator: hit the ground)",
+    2.47
+   ],
+   [
+    "IMU over 3 g (impact)",
+    2.47
+   ],
+   [
+    "ERR EKF primary: occurred",
+    6.02
+   ],
+   [
+    "pilot: emergency stop",
+    8.0
+   ],
+   [
+    "ERR EKF primary: resolved",
+    8.02
+   ],
+   [
+    "disarmed",
+    8.02
+   ],
+   [
+    "ERR GPS: glitch",
+    8.07
+   ]
+  ],
+  "alt_before": 20.0,
+  "hit_speed": [
+   "SIM Hit ground at 16.52630 m/s"
+  ],
+  "texts": [
+   [
+    2.47,
+    "SIM Hit ground at 16.52630 m/s"
+   ],
+   [
+    4.34,
+    "SIM Hit ground at 1.562729 m/s"
+   ],
+   [
+    6.02,
+    "EKF3 lane switch 1"
+   ],
+   [
+    6.02,
+    "EKF primary changed:1"
+   ],
+   [
+    7.2,
+    "SIM Hit ground at 1.492150 m/s"
+   ],
+   [
+    8.02,
+    "Disarming motors"
+   ],
+   [
+    8.02,
+    "EKF primary changed:0"
+   ],
+   [
+    8.07,
+    "GPS Glitch or Compass error"
+   ]
+  ],
+  "marks": [
+   [
+    58.7,
+    "hover 20 m"
+   ],
+   [
+    68.8,
+    "motor 1 fails"
+   ],
+   [
+    76.8,
+    "pilot: emergency stop"
+   ],
+   [
+    77.05,
+    "disarmed"
+   ]
+  ]
+ },
+ "model": {
+  "results": {
+   "right": {
+    "osc_hz": 0.8,
+    "tilt_std_hold": 0.87,
+    "tilt_max_hold": 2.6,
+    "tilt_std_end": 0.75,
+    "pos_err_end": 0.01
+   },
+   "wrong": {
+    "osc_hz": 0.3,
+    "tilt_std_hold": 3.62,
+    "tilt_max_hold": 5.8,
+    "tilt_std_end": 2.47,
+    "pos_err_end": 0.04
+   },
+   "wrong_then_off": {
+    "osc_hz": 0.3,
+    "tilt_std_hold": 3.62,
+    "tilt_max_hold": 5.8,
+    "tilt_std_end": 0.0,
+    "pos_err_end": 0.88
+   },
+   "soft_gains_wrong": {
+    "tilt_std_hold": 0.23,
+    "tilt_max_hold": 0.8
+   }
+  },
+  "sweep": [
+   {
+    "h": 5.0,
+    "frames_off": 0,
+    "ms_off": 0.0,
+    "tilt_std": 0.87,
+    "tilt_max": 2.6
+   },
+   {
+    "h": 5.0,
+    "frames_off": 1,
+    "ms_off": 33.3,
+    "tilt_std": 0.6,
+    "tilt_max": 1.8
+   },
+   {
+    "h": 5.0,
+    "frames_off": 2,
+    "ms_off": 66.7,
+    "tilt_std": 4.02,
+    "tilt_max": 7.0
+   },
+   {
+    "h": 10.0,
+    "frames_off": 0,
+    "ms_off": 0.0,
+    "tilt_std": 0.87,
+    "tilt_max": 2.6
+   },
+   {
+    "h": 10.0,
+    "frames_off": 1,
+    "ms_off": 33.3,
+    "tilt_std": 3.62,
+    "tilt_max": 5.8
+   },
+   {
+    "h": 10.0,
+    "frames_off": 2,
+    "ms_off": 66.7,
+    "tilt_std": 14.99,
+    "tilt_max": 20.0
+   },
+   {
+    "h": 20.0,
+    "frames_off": 0,
+    "ms_off": 0.0,
+    "tilt_std": 0.87,
+    "tilt_max": 2.6
+   },
+   {
+    "h": 20.0,
+    "frames_off": 1,
+    "ms_off": 33.3,
+    "tilt_std": 14.99,
+    "tilt_max": 20.0
+   },
+   {
+    "h": 20.0,
+    "frames_off": 2,
+    "ms_off": 66.7,
+    "tilt_std": 15.28,
+    "tilt_max": 20.0
+   }
+  ],
+  "fps": 30,
+  "g": 3.71,
+  "gains": {
+   "kp": 0.8,
+   "kv": 2.5,
+   "l1": 0.25,
+   "l2": 0.6,
+   "tau": 0.12
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "crack": {
+  "0.2 mm": {
+   "ZT6 visible": {
+    "detect_m": 1.69,
+    "measure_m": 0.21
+   },
+   "30x zoom": {
+    "detect_m": 50.73,
+    "measure_m": 6.34
+   }
+  },
+  "0.3 mm": {
+   "ZT6 visible": {
+    "detect_m": 2.54,
+    "measure_m": 0.32
+   },
+   "30x zoom": {
+    "detect_m": 76.1,
+    "measure_m": 9.51
+   }
+  },
+  "1.0 mm": {
+   "ZT6 visible": {
+    "detect_m": 8.46,
+    "measure_m": 1.06
+   },
+   "30x zoom": {
+    "detect_m": 253.65,
+    "measure_m": 31.71
+   }
+  }
+ },
+ "tower": {
+  "vfov_deg": 54.1,
+  "h_cover": 15.3,
+  "ring_step": 4.6,
+  "rings": 10,
+  "per_ring": 45,
+  "photos": 450,
+  "minutes": 9.5,
+  "gsd_mm": 7.1
+ },
+ "tower_close": {
+  "vfov_deg": 54.1,
+  "h_cover": 8.2,
+  "ring_step": 2.5,
+  "rings": 18,
+  "per_ring": 45,
+  "photos": 810,
+  "minutes": 9.2,
+  "gsd_mm": 3.8
+ },
+ "solar": {
+  "screening at 5 m/s": {
+   "hours": 6.18,
+   "flights": 21,
+   "smear_px": 2.17
+  },
+  "measuring at 2 m/s": {
+   "hours": 0.46,
+   "flights": 2,
+   "smear_px": 0.87
+  },
+  "days": 1.3,
+  "area_ha": 100.0,
+  "spacing_m": 10.3,
+  "rd3q_smear_px": 5.9,
+  "rd3q_smear_px_at_32m": 4.5
+ },
+ "standoff": {
+  "standalone GNSS": [
+   5.67,
+   {
+    "drift": 1.5,
+    "stop": 0.67
+   }
+  ],
+  "SBAS": [
+   4.67,
+   {
+    "drift": 1.5,
+    "stop": 0.67
+   }
+  ],
+  "RTK": [
+   3.22,
+   {
+    "drift": 1.5,
+    "stop": 0.67
+   }
+  ]
+ }
+}

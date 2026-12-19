@@ -1,0 +1,189 @@
+{
+ "route": {
+  "session": {
+   "interval": [
+    "MAV_RESULT_ACCEPTED",
+    "MAV_RESULT_ACCEPTED"
+   ],
+   "upload": "MAV_MISSION_ACCEPTED",
+   "params": 1370,
+   "to_companion": "MAV_RESULT_UNSUPPORTED",
+   "to_system_7": "NO ACK"
+  },
+  "seconds": 10.5,
+  "observer": {
+   "frames": 1471,
+   "not_for_me": {},
+   "PARAM_VALUE": 1402,
+   "MISSION": 0,
+   "HEARTBEAT": 23,
+   "COMMAND": 0
+  },
+  "companion": {
+   "frames": 1472,
+   "not_for_me": {},
+   "PARAM_VALUE": 1402,
+   "MISSION": 0,
+   "HEARTBEAT": 23,
+   "COMMAND": 1
+  },
+  "router": {
+   "rd2": {
+    "rx": 1475,
+    "tx": 35,
+    "tx_bytes": 1077
+   },
+   "pilot": {
+    "rx": 19,
+    "tx": 1494,
+    "tx_bytes": 54628
+   },
+   "observer": {
+    "rx": 9,
+    "tx": 1472,
+    "tx_bytes": 54225
+   },
+   "companion": {
+    "rx": 10,
+    "tx": 1473,
+    "tx_bytes": 54269
+   }
+  },
+  "dropped_unknown": {
+   "COMMAND_LONG": 1
+  },
+  "table": {
+   "rd2": [
+    "1/1"
+   ],
+   "pilot": [
+    "255/190"
+   ],
+   "observer": [
+    "254/190"
+   ],
+   "companion": [
+    "1/191"
+   ]
+  }
+ },
+ "hub": {
+  "session": {
+   "interval": [
+    "MAV_RESULT_ACCEPTED",
+    "MAV_RESULT_ACCEPTED"
+   ],
+   "upload": "MAV_MISSION_ACCEPTED",
+   "params": 1370,
+   "to_companion": "MAV_RESULT_UNSUPPORTED",
+   "to_system_7": "NO ACK"
+  },
+  "seconds": 10.0,
+  "observer": {
+   "frames": 1496,
+   "not_for_me": {
+    "COMMAND_LONG": 4,
+    "COMMAND_ACK": 4,
+    "MISSION_COUNT": 1,
+    "MISSION_REQUEST": 11,
+    "MISSION_ITEM_INT": 11,
+    "MISSION_ACK": 1,
+    "PARAM_REQUEST_LIST": 1
+   },
+   "PARAM_VALUE": 1372,
+   "MISSION": 24,
+   "HEARTBEAT": 22,
+   "COMMAND": 8
+  },
+  "companion": {
+   "frames": 1495,
+   "not_for_me": {
+    "COMMAND_LONG": 3,
+    "COMMAND_ACK": 3,
+    "MISSION_COUNT": 1,
+    "MISSION_REQUEST": 11,
+    "MISSION_ITEM_INT": 11,
+    "MISSION_ACK": 1,
+    "PARAM_REQUEST_LIST": 1
+   },
+   "PARAM_VALUE": 1372,
+   "MISSION": 24,
+   "HEARTBEAT": 22,
+   "COMMAND": 7
+  },
+  "router": {
+   "rd2": {
+    "rx": 1468,
+    "tx": 38,
+    "tx_bytes": 1187
+   },
+   "pilot": {
+    "rx": 19,
+    "tx": 1487,
+    "tx_bytes": 54397
+   },
+   "observer": {
+    "rx": 9,
+    "tx": 1497,
+    "tx_bytes": 54995
+   },
+   "companion": {
+    "rx": 10,
+    "tx": 1496,
+    "tx_bytes": 54973
+   }
+  },
+  "dropped_unknown": {},
+  "table": {
+   "rd2": [
+    "1/1"
+   ],
+   "pilot": [
+    "255/190"
+   ],
+   "observer": [
+    "254/190"
+   ],
+   "companion": [
+    "1/191"
+   ]
+  }
+ },
+ "mavproxy": {
+  "session": {
+   "interval": [
+    "MAV_RESULT_ACCEPTED",
+    "MAV_RESULT_ACCEPTED"
+   ],
+   "upload": "MAV_MISSION_ACCEPTED",
+   "params": 1370,
+   "to_companion": "MAV_RESULT_ACCEPTED",
+   "to_system_7": "NO ACK"
+  },
+  "seconds": 10.0,
+  "observer": {
+   "frames": 1463,
+   "not_for_me": {
+    "COMMAND_ACK": 3,
+    "MISSION_REQUEST": 11,
+    "MISSION_ACK": 1
+   },
+   "PARAM_VALUE": 1371,
+   "MISSION": 12,
+   "HEARTBEAT": 11,
+   "COMMAND": 3
+  },
+  "companion": {
+   "frames": 1463,
+   "not_for_me": {
+    "COMMAND_ACK": 3,
+    "MISSION_REQUEST": 11,
+    "MISSION_ACK": 1
+   },
+   "PARAM_VALUE": 1371,
+   "MISSION": 12,
+   "HEARTBEAT": 11,
+   "COMMAND": 3
+  }
+ }
+}

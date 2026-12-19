@@ -1,0 +1,77 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is the difference between kinematics and dynamics?,"Kinematics describes motion (position, velocity, attitude, rates) without its causes; dynamics adds the forces and moments that cause it.",DroneTech::ch20
+Which frames does a drone model use?,"World NED (x north, y east, z down) fixed to the take-off point; body FRD (x forward, y right, z down) fixed to the drone at its CG.",DroneTech::ch20
+"How many numbers are in RD-2's state, and what are they?","17: position (3, NED), velocity (3, NED), quaternion (4), body rates p, q, r (3, FRD), four rotor speeds.",DroneTech::ch20
+Why are rotor speeds states but motor currents not (in quadsim)?,"Rotor speed changes only through the rotor's inertia, so it carries memory; current is computed from duty, speed and bus voltage (winding inductance ignored).",DroneTech::ch20
+What is the quaternion kinematic equation?,"q_dot = 1/2 q (x) (0, omega): no sines, no division, no gimbal lock.",DroneTech::ch20
+Why must the quaternion be normalised after each integration step?,Numerical errors let |q| drift from 1; then R(q) is no longer a rotation and scales forces and moments.,DroneTech::ch20
+How do you get the world-frame thrust from body thrust?,"Multiply by R(q): world thrust = R (0, 0, -T); its vertical part is -T cos(roll) cos(pitch).",DroneTech::ch20
+Write Newton's equation for a multirotor.,"m v_dot = m g + R F_b, with g = (0, 0, 9.807) in NED and F_b the body-frame sum of thrusts and drags.",DroneTech::ch20
+What does an accelerometer read in hover?,"The specific force F_b/m = (0, 0, -9.81) m/s^2: 1 g upwards, although the drone is not accelerating. In free fall it reads zero.",DroneTech::ch20
+Write Euler's rotation equation with the rotors' angular momentum.,"I omega_dot + omega x (I omega + h_r) = M, in the body frame.",DroneTech::ch20
+"What is a product of inertia, and what does RD-2's Ixz do?",An off-diagonal term of the inertia tensor that couples axes; RD-2's Ixz = -0.00121 kg m^2 makes a roll moment also start a small yaw (0.99 rad/s^2 per 21.4 of roll).,DroneTech::ch20
+RD-2's inertia tensor diagonal?,"Ixx 0.0149, Iyy 0.0205, Izz 0.0263 kg m^2 (CAD with the Li-ion packs).",DroneTech::ch20
+What is the parallel-axis theorem in matrix form?,I = sum of (I_i + m_i(|r_i|^2 I3 - r_i r_i^T)) for parts at r_i from the CG.,DroneTech::ch20
+Why do RD-2's battery packs add little roll inertia?,"They are close to the CG (26.5 mm below, 48 mm behind): 34 % of the mass but 6 % of Ixx and 11 % of Iyy.",DroneTech::ch20
+What is the Dzhanibekov (tennis-racket) effect?,Free spin about the axis of middle inertia is unstable and flips repeatedly; spin about the largest or smallest axis is stable.,DroneTech::ch20
+When are a quad's gyroscopic rotor moments not zero?,"When the rotors' net angular momentum changes: a yaw command (CW and CCW pairs at different speeds), a motor failure, or all rotors spinning the same way.",DroneTech::ch20
+How big is one RD-2 rotor's angular momentum at hover?,"J Omega = 7.58e-5 x 539.6 = 0.041 N m s; pitching at 3 rad/s, 0.12 N m, but the pairs cancel.",DroneTech::ch20
+What are RD-2's rotor coefficients at hover?,"k_T = 1.598e-5 N/(rad/s)^2, k_Q = 2.611e-7 N m/(rad/s)^2, c = k_Q/k_T = 16.3 mm.",DroneTech::ch20
+Why does thrust fall when a drone climbs at constant rotor speed?,"The air arrives from above, lowering each blade's angle of attack; descending raises it. T = k_T Omega^2 + c_z Omega v_z.",DroneTech::ch20
+What is RD-2's heave damping?,Z_w = -4 (dT/dV)/m = -4 x 0.221/1.898 = -0.466 per second: vertical speed halves in 1.5 s.,DroneTech::ch20
+Write the motor and rotor equations used in quadsim.,"i = (u V_bus - Omega/K_v)/r; J Omega_dot = K_t (i - i0) - k_Q Omega^2, with K_t = 1/K_v in SI.",DroneTech::ch20
+Why is the battery current at hover less than the sum of the motor currents?,The ESC acts like a buck converter: it draws duty x motor current from the pack (4 x 0.567 x 6.61 = 15.0 A).,DroneTech::ch20
+How does the battery couple the four motors?,"They share one bus that sags with the total current, so one motor speeding up lowers every motor's voltage a little.",DroneTech::ch20
+RD-2's hover point?,"5,152 rpm (539.6 rad/s), 6.61 A per motor, duty 0.567, bus 14.56 V, 15.0 A from the pack.",DroneTech::ch20
+What is the motor time constant formula?,tau_m = J/(K_t^2/r + 2 k_Q Omega0): rotor inertia over electrical plus aerodynamic damping.,DroneTech::ch20
+RD-2's motor time constant and why it matters?,"86 ms (model), 108 ms measured on the hidden drone: the slowest link in attitude control.",DroneTech::ch20
+What does active braking in an ESC do?,Reverses the current to slow the rotor as a generator; RD-2's model cuts from 0.65 to 0.10 duty half-way in 81 ms instead of 275 ms.,DroneTech::ch20
+What shape is a drone's duty-to-thrust map?,"Between linear and square (RD-2 expo about 0.47): motor resistance and battery sag flatten the top. ArduPilot MOT_THST_EXPO, PX4 THR_MDL_FAC.",DroneTech::ch20
+What are the columns of a multirotor's effectiveness matrix B?,"(1, -y_i, x_i, s_i c) per rotor: thrust, roll, pitch and yaw per newton of that rotor's thrust (FRD, s = +1 CCW).",DroneTech::ch20
+What is the mixer?,The control allocation B+ (pseudo-inverse): from wanted thrust and moments to each rotor's thrust; for a quad B+ = B^-1.,DroneTech::ch20
+RD-2's mixer numbers?,Each rotor: T/4 +/- 1.571 L +/- 1.571 M +/- 15.30 N.,DroneTech::ch20
+Why is yaw authority about ten times weaker than roll?,"Yaw comes from the rotors' drag torques, lever 'arm' c = 16 mm; roll from thrust on 159 mm arms. RD-2 at hover: 2.64 vs 0.272 N m.",DroneTech::ch20
+What goes wrong when a mixer simply clips saturated rotors?,"The thrust differences change, so the airframe gets less of the wanted moment and sometimes moments on axes nobody asked for.",DroneTech::ch20
+What does PX4's sequential desaturation do (MC_AIRMODE 0)?,"Reduces thrust to fit (never raises it), then reduces roll, then pitch; adds yaw last with a 15 % margin and reduces it to fit.",DroneTech::ch20
+What does airmode change?,"MC_AIRMODE 1 lets the mixer raise thrust too, keeping full roll and pitch at zero throttle (acro); 2 does the same for yaw.",DroneTech::ch20
+Hard climb + hard roll on RD-2: clip vs PX4?,Clip keeps 34.4 N thrust but only 71 % of the roll; PX4 keeps all 1.2 N m of roll and gives up 12 % of thrust.,DroneTech::ch20
+Which PX4 parameters define a multirotor's geometry for control allocation?,"CA_ROTOR_COUNT and, per rotor, CA_ROTORn_PX, _PY, _CT and _KM (moment ratio, positive for CCW).",DroneTech::ch20
+What is the attainable moment set?,"All moments the rotors can make within their thrust limits at a given total thrust; if it excludes zero, no controller can hover.",DroneTech::ch20
+What is the control margin?,The smallest distance from zero moment to the edge of the attainable set: moment left to fight disturbances.,DroneTech::ch20
+Can a hexacopter survive a motor failure?,"Not with alternating spins (PNPNPN): no hover point after any failure (Du, Quan, Cai 2015). PPNNPN survives 4 of 6 failures; an octocopter all 8.",DroneTech::ch20
+What does PX4's CA_FAILURE_MODE = 1 do?,Removes the first failed motor from the effectiveness matrix so the mixer stops using it.,DroneTech::ch20
+Name three causes of rotor drag.,"Unequal drag of advancing and retreating blades (H-force), blade flapping tilting the disk back, and momentum drag from stopping the incoming air.",DroneTech::ch20
+"How does rotor drag scale, and body drag?","Rotor drag ~ rotor speed x airspeed (linear in speed, -mu m v for the drone); body drag ~ 1/2 rho C_D A v^2.",DroneTech::ch20
+RD-2's assumed drag split at 8 m/s?,Rotor 1.06 N (mu 0.07/s) + body 0.90 N (C_D A 0.0229 m^2) = Chapter 8's 1.96 N.,DroneTech::ch20
+Why does rotor drag pitch a drone nose-up in forward flight?,"It acts at the hubs, above the CG; RD-2: M_u = 0.488 rad/s^2 per m/s.",DroneTech::ch20
+Why can an accelerometer estimate wind on a multirotor?,"In steady flight it reads the drag, about -mu v_air; with GNSS ground speed the difference is the wind (EKF2_MCOEF, EK3_DRAG_MCOEF).",DroneTech::ch20
+What are EKF2_BCOEF_X and EK3_DRAG_BCOEF_X?,The ballistic coefficient m/(C_D A) in kg/m^2 for body drag fusion (PX4 default 100).,DroneTech::ch20
+What does the Dryden model do?,Shapes white noise with filters of corner V/L to give gusts with standard deviations and length scales set by height (MIL-F-8785C).,DroneTech::ch20
+Dryden at 20 m in 8 m/s?,"sigma_u 1.44 m/s, L_u 116 m (corner 0.011 Hz); sigma_w 0.8 m/s, L_w 20 m (0.064 Hz).",DroneTech::ch20
+Name three things quadsim's air model leaves out.,"Ground effect, vortex ring state, rotor-wake interaction, translational lift, wind varying across the drone.",DroneTech::ch20
+What is linearisation?,"Approximating a nonlinear model near an operating point by delta_x_dot = A delta_x + B delta_u, with Jacobians A and B.",DroneTech::ch20
+How does quadsim compute A and B?,"Central differences: each column (f(x0 + e) - f(x0 - e))/(2 eps), eps 1e-6, at the hover trim.",DroneTech::ch20
+"Why does the linear model use 16 states, not 17?",Attitude is written as a 3-number small rotation vector: the quaternion's four numbers have only three degrees of freedom.,DroneTech::ch20
+What are RD-2's hover modes?,"Motors -12.15 (x3), -11.08; roll/pitch damping -2.58, -2.18; heave -0.466; yaw -0.256; four zeros; unstable 0.488 +/- 1.401j and 0.475 +/- 1.527j.",DroneTech::ch20
+What do the four zero eigenvalues mean?,"North, east, down and heading are neutral: nothing returns the drone to a position or heading.",DroneTech::ch20
+What causes the hovering oscillation?,"Rotor drag above the CG (M_u > 0) pitches the drifting drone back a quarter-cycle late, so each swing grows: period 4.5 s, doubling every 1.4 s for RD-2.",DroneTech::ch20
+Write the three-state hover sway polynomial.,s^3 - (X_u + M_q) s^2 + X_u M_q s + g M_u = 0; RD-2: s^3 + 1.201 s^2 + 0.079 s + 4.786.,DroneTech::ch20
+What happens if the rotors are below the CG?,M_u < 0: a real root becomes positive and the drone topples without oscillating. Only at the CG is it neutral.,DroneTech::ch20
+Why is a low CG not a pendulum for a quadcopter?,"Thrust is fixed to the body and tilts with it, so there is no restoring moment; a low CG only changes M_u.",DroneTech::ch20
+How far is the hover linear model valid for RD-2?,"Attitude to about 20 degrees of tilt, height to about 10 degrees: the cos(roll) thrust loss is second order and missing.",DroneTech::ch20
+Why RK4 rather than Euler for the simulator?,RK4's error per step ~ h^5 (global h^4) and it does not create energy on rotating bodies; Euler's error ~ h and it gains energy.,DroneTech::ch20
+How was quadsim's time step chosen?,"2 ms RK4: equal to the 500 Hz controller period, far inside RK4's stability limit (|lambda h| < 2.79), error about 1e-12.",DroneTech::ch20
+What are quadsim's seven checks?,"Hover balance, free fall, torque-free energy and momentum, Dzhanibekov flips, motor lag, mixer inverse, heave and roll damping.",DroneTech::ch20
+What is a zero-order hold in the simulator?,"The controller's output is held constant until its next run, as an ESC holds its duty.",DroneTech::ch20
+How does PX4 SIH differ from quadsim?,"SIH: thrust linear in command (quad), first-order motor filter T_TAU, linear drag KDV, Euler integration, runs on the flight controller. quadsim: k Omega^2 with inflow, motor + battery, rotor + body drag, RK4.",DroneTech::ch20
+What are the four identification tests for a drone?,"Thrust stand (k_T, k_Q), motor steps with ESC telemetry (tau, delay, braking), a chirp in flight (frequency response), steady level legs (drag).",DroneTech::ch20
+Why correct thrust-stand data for air density?,Thrust ~ rho: Bengaluru air (1.05 kg/m^3) is 14 % thinner than sea level.,DroneTech::ch20
+Which ArduCopter mode runs system-identification chirps?,"SystemID, mode 25; SID_AXIS chooses the injection point (10-13: mixer roll, pitch, yaw, thrust); results in SIDD log messages.",DroneTech::ch20
+How does ArduPilot's chirp sweep frequency?,"Exponentially, f(t) = f0 (f1/f0)^(t/T), with cosine fade-in and fade-out: equal time per octave.",DroneTech::ch20
+How is a frequency response estimated from a chirp?,H(f) = G_uy(f)/G_uu(f) from Welch-averaged cross- and auto-spectra of input u and output y.,DroneTech::ch20
+"What is coherence, and what value do we trust?",gamma^2 = |G_uy|^2/(G_uu G_yy): 1 if the output is fully explained by the input; trust H only where gamma^2 > 0.7.,DroneTech::ch20
+Why use the total mixer command as the chirp's input?,"It includes the controller's corrections, so the ratio of gyro output to total command is the airframe's response even in closed loop.",DroneTech::ch20
+What roll model is fitted to the chirp?,"G(s) = K e^(-s td)/((s - L_p)(tau s + 1)); hidden RD-2: K 62.1 (truth 62.6, CAD 67.3), tau 102 ms.",DroneTech::ch20
+How are drag coefficients identified?,Steady level legs at several speeds; least squares on -a_x = mu v + beta v^2; C_D A = 2 m beta/rho; BCOEF = m/(C_D A).,DroneTech::ch20

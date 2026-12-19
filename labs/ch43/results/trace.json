@@ -1,0 +1,285 @@
+{
+ "n": 295,
+ "by_drone": {
+  "RD-1": 33,
+  "RD-2": 227,
+  "RD-3": 35
+ },
+ "by_level": {
+  "component": 52,
+  "mission": 41,
+  "system": 78,
+  "subsystem": 124
+ },
+ "by_method": {
+  "analysis": 157,
+  "test": 175,
+  "inspection": 90,
+  "demonstration": 3
+ },
+ "n_methods": {
+  "1": 174,
+  "2": 112,
+  "3": 9
+ },
+ "by_status": {
+  "in book": 107,
+  "hardware": 179,
+  "in service": 9
+ },
+ "status_by_drone": {
+  "RD-1": {
+   "in book": 17,
+   "hardware": 15,
+   "in service": 1
+  },
+  "RD-2": {
+   "hardware": 132,
+   "in book": 87,
+   "in service": 8
+  },
+  "RD-3": {
+   "hardware": 32,
+   "in book": 3
+  }
+ },
+ "per_chapter": {
+  "1": 10,
+  "2": 6,
+  "3": 2,
+  "4": 2,
+  "5": 4,
+  "6": 4,
+  "7": 5,
+  "8": 6,
+  "9": 7,
+  "10": 8,
+  "11": 6,
+  "12": 5,
+  "13": 5,
+  "14": 7,
+  "15": 5,
+  "16": 7,
+  "17": 6,
+  "18": 8,
+  "19": 7,
+  "20": 6,
+  "21": 6,
+  "22": 6,
+  "23": 7,
+  "24": 6,
+  "25": 7,
+  "26": 7,
+  "27": 8,
+  "28": 9,
+  "29": 8,
+  "30": 8,
+  "31": 7,
+  "32": 8,
+  "33": 6,
+  "34": 9,
+  "35": 8,
+  "36": 12,
+  "37": 12,
+  "38": 7,
+  "39": 10,
+  "40": 10,
+  "41": 8,
+  "42": 10
+ },
+ "cumulative": [
+  10,
+  16,
+  18,
+  20,
+  24,
+  28,
+  33,
+  39,
+  46,
+  54,
+  60,
+  65,
+  70,
+  77,
+  82,
+  89,
+  95,
+  103,
+  110,
+  116,
+  122,
+  128,
+  135,
+  141,
+  148,
+  155,
+  163,
+  172,
+  180,
+  188,
+  195,
+  203,
+  209,
+  218,
+  226,
+  238,
+  250,
+  257,
+  267,
+  277,
+  285,
+  295,
+  295
+ ],
+ "links": 22,
+ "link_kinds": {
+  "replaces": 11,
+  "refines": 6,
+  "updates": 1,
+  "closes": 1,
+  "extends": 3
+ },
+ "superseded": [
+  2,
+  13,
+  14,
+  21,
+  22,
+  52,
+  58,
+  75,
+  80,
+  82,
+  203
+ ],
+ "most_cited": [
+  [
+   68,
+   4
+  ],
+  [
+   51,
+   4
+  ],
+  [
+   36,
+   4
+  ],
+  [
+   23,
+   3
+  ],
+  [
+   224,
+   3
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   117,
+   3
+  ],
+  [
+   144,
+   3
+  ]
+ ],
+ "uncited_and_citing_none": 131,
+ "assumed": [
+  157,
+  176,
+  180,
+  196,
+  201,
+  202,
+  204,
+  225,
+  276,
+  282
+ ],
+ "impact_R1": [
+  71,
+  181,
+  205,
+  287
+ ],
+ "impact_R72": [
+  47,
+  49,
+  72,
+  111,
+  224
+ ],
+ "impact_R35": [
+  47,
+  49,
+  71,
+  72,
+  111,
+  224
+ ],
+ "examples": {
+  "R1": {
+   "ver": "Ch 14 mass budget; Ch 39 weighing",
+   "methods": [
+    "inspection"
+   ],
+   "status": "hardware"
+  },
+  "R10": {
+   "ver": "Ch 14, Appendix F",
+   "methods": [
+    "analysis"
+   ],
+   "status": "in book"
+  },
+  "R23": {
+   "ver": "Bench spectrum (Ch 39); flight logs (Ch 39, 40)",
+   "methods": [
+    "test"
+   ],
+   "status": "hardware"
+  },
+  "R72": {
+   "ver": "Weighing (Ch 39)",
+   "methods": [
+    "inspection"
+   ],
+   "status": "hardware"
+  },
+  "R74": {
+   "ver": "Lab 14.1 (Ch 39); ESC temperatures in logs (Ch 40)",
+   "methods": [
+    "analysis"
+   ],
+   "status": "hardware"
+  },
+  "R139": {
+   "ver": "Ch 41 safety case; pre-flight checklist (Ch 40)",
+   "methods": [
+    "test",
+    "inspection"
+   ],
+   "status": "hardware"
+  },
+  "R286": {
+   "ver": "Registration record; Lab 42.1",
+   "methods": [
+    "analysis",
+    "inspection"
+   ],
+   "status": "in book"
+  },
+  "R290": {
+   "ver": "Lab 42.3 (46 of 46); a phone receiver test",
+   "methods": [
+    "test",
+    "analysis"
+   ],
+   "status": "in book"
+  }
+ }
+}

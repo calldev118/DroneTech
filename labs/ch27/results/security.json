@@ -1,0 +1,54 @@
+{
+ "elrs": {
+  "rd2 survey team": [
+   116,
+   196,
+   66,
+   185,
+   75,
+   1
+  ],
+  "rd2 survey team.": [
+   119,
+   88,
+   97,
+   110,
+   160,
+   25
+  ]
+ },
+ "mavlink": {
+  "len_signed": 57,
+  "len_unsigned": 44,
+  "tests": [
+   [
+    "genuine, signed",
+    "accepted"
+   ],
+   [
+    "one payload bit changed",
+    "rejected (invalid MAVLink CRC in msgID 76 0x6c8b should be 0x95ba)"
+   ],
+   [
+    "changed, CRC recomputed",
+    "rejected (Invalid signature)"
+   ],
+   [
+    "genuine frame replayed",
+    "rejected (Invalid signature)"
+   ],
+   [
+    "signed with the wrong key",
+    "rejected (Invalid signature)"
+   ],
+   [
+    "unsigned",
+    "rejected (Invalid signature)"
+   ],
+   [
+    "next genuine frame",
+    "accepted"
+   ]
+  ]
+ }
+}

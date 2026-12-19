@@ -1,0 +1,4 @@
+p = 1e-03 per flight: one IMU lost 1e-03; two IMUs: both lost 1e-06, one lost (which?) 2.0e-03; three IMUs: two or more lost 3.0e-06
+p = 1e-04 per flight: one IMU lost 1e-04; two IMUs: both lost 1e-08, one lost (which?) 2.0e-04; three IMUs: two or more lost 3.0e-08
+Bias step of 0.5 deg/s on gyro 3 at 20 s: mean of three off by 0.167 deg/s, median off by 0.0163 deg/s; flagged at 20.02 s
+Gyro 3 stuck from 40 s: worst error of the mean 3.51 deg/s, of the median 0.099 deg/s

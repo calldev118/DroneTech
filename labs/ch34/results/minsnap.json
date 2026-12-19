@@ -1,0 +1,162 @@
+{
+ "route": {
+  "length_m": 615.4,
+  "legs_m": [
+   126.5,
+   140.0,
+   128.1,
+   113.1,
+   107.7
+  ],
+  "turns_deg": [
+   71.6,
+   51.3,
+   96.3,
+   66.8
+  ],
+  "cruise_only_s": 61.5
+ },
+ "stop_and_go_s": 81.5,
+ "snap_plain": {
+  "duration_s": 122.0,
+  "pieces": 5,
+  "v_peak": 10.0,
+  "a_peak": 0.97,
+  "jerk_peak": 0.15,
+  "tilt_deg": 5.7,
+  "corner_miss_m": [
+   0.2,
+   0.0,
+   0.0,
+   0.2
+  ]
+ },
+ "snap_timed": {
+  "duration_s": 82.4,
+  "pieces": 28,
+  "v_peak": 9.99,
+  "a_peak": 2.5,
+  "jerk_peak": 1.35,
+  "tilt_deg": 14.3,
+  "corner_miss_m": [
+   0.1,
+   0.1,
+   0.0,
+   0.0
+  ]
+ },
+ "snap_rounded": {
+  "duration_s": 76.2,
+  "pieces": 27,
+  "v_peak": 9.92,
+  "a_peak": 2.5,
+  "jerk_peak": 1.8,
+  "tilt_deg": 14.3,
+  "corner_miss_m": [
+   4.6,
+   3.3,
+   5.5,
+   3.9
+  ]
+ },
+ "k_compare": {
+  "acceleration": {
+   "duration_s": 122.0,
+   "pieces": 5,
+   "v_peak": 6.79,
+   "a_peak": 0.9,
+   "jerk_peak": 0.06,
+   "tilt_deg": 5.2,
+   "corner_miss_m": [
+    0.1,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "jerk_jump_max": 0.089
+  },
+  "jerk": {
+   "duration_s": 122.0,
+   "pieces": 5,
+   "v_peak": 8.29,
+   "a_peak": 0.73,
+   "jerk_peak": 0.22,
+   "tilt_deg": 4.2,
+   "corner_miss_m": [
+    0.1,
+    0.0,
+    0.0,
+    0.2
+   ],
+   "jerk_jump_max": 0.001
+  },
+  "snap": {
+   "duration_s": 122.0,
+   "pieces": 5,
+   "v_peak": 10.0,
+   "a_peak": 0.97,
+   "jerk_peak": 0.15,
+   "tilt_deg": 5.7,
+   "corner_miss_m": [
+    0.2,
+    0.0,
+    0.0,
+    0.2
+   ],
+   "jerk_jump_max": 0.001
+  }
+ },
+ "paper_seconds": 61.2,
+ "sitl": {
+  "auto_wp": {
+   "ok": true,
+   "route_s": 72.5,
+   "corner_miss_m": [
+    1.8,
+    1.8,
+    1.6,
+    1.8
+   ],
+   "max_lean_deg": 18.9,
+   "max_speed": 10.08,
+   "mah": 273.0,
+   "alarms": [
+    "PreArm: Fence enabled, need position estimate"
+   ]
+  },
+  "auto_spline": {
+   "ok": true,
+   "route_s": 75.6,
+   "corner_miss_m": [
+    0.2,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "max_lean_deg": 18.4,
+   "max_speed": 10.57,
+   "mah": 286.0,
+   "alarms": [
+    "PreArm: Fence enabled, need position estimate"
+   ]
+  },
+  "guided_snap": {
+   "ok": true,
+   "route_s": 71.5,
+   "corner_miss_m": [
+    4.3,
+    3.0,
+    5.3,
+    3.7
+   ],
+   "max_lean_deg": 21.3,
+   "max_speed": 10.37,
+   "mah": 270.0,
+   "alarms": [
+    "PreArm: Fence enabled, need position estimate"
+   ],
+   "track_err_mean_m": 0.59,
+   "track_err_max_m": 0.9
+  }
+ }
+}

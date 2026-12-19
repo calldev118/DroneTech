@@ -1,0 +1,79 @@
+#separator:Comma
+#html:false
+#tags column:3
+What went wrong on Starliner's first flight (20 Dec 2019)?,"Its mission elapsed timer took the time from the Atlas V too early and was about 11 hours off, so it missed the orbit-insertion burn and could not reach the ISS; a second error in the service module's disposal burn was fixed from the ground.",DroneTech::ch26
+Starliner's lesson for firmware tests?,"The software was tested in pieces, never end to end with the real rocket interface; the fault lay at the hand-over. Among 80 review recommendations: a full end-to-end test before every flight.",DroneTech::ch26
+Three rules for code inside an autopilot?,Never block; never trust one value forever (check age and range); never fly what has not passed the test rung below.,DroneTech::ch26
+How is the PX4 source tree organised?,"By function: src/drivers, src/modules, src/lib, msg (260 message files in v1.18), boards (one folder per flight controller), platforms (NuttX vs POSIX).",DroneTech::ch26
+What is NuttX and why does PX4 use it?,"A small POSIX real-time OS (Apache). Because it offers the same calls as Linux (open, read, pthread_create, clock_gettime), PX4's modules run unchanged in SITL.",DroneTech::ch26
+What is a PX4 module?,"A program with its own main, started and stopped from the shell (start, stop, status), a ModuleBase class, run as its own task or as a work item.",DroneTech::ch26
+What is a PX4 work queue?,"One thread that runs short jobs (work items) one after another; grouped by urgency (rate_ctrl, INS0, nav_and_controllers, hp_default, lp_default, one per serial port or bus).",DroneTech::ch26
+Why work queues instead of one task each?,One stack per queue instead of per module (about 25 KB for 7 queues against about 85 KB for 34 tasks) and fewer context switches. Price: a slow job delays the rest of its queue.,DroneTech::ch26
+Two ways a work item is scheduled?,At a fixed interval (ScheduleOnInterval) or whenever a subscribed topic is published (SubscriptionCallbackWorkItem).,DroneTech::ch26
+What is uORB?,"PX4's publish-subscribe bus: small fixed-format topics in shared memory, defined in .msg files; publishers and subscribers never call each other.",DroneTech::ch26
+uORB: what does a slow subscriber see?,Only the newest message each time it looks; older ones are overwritten unless the topic has a queue (vehicle_command and raw IMU topics keep 8).,DroneTech::ch26
+What are uORB topic instances?,"Separate copies of one topic for several publishers (distance_sensor 0 = SIH, 1 = RD-2's driver); the subscriber must choose which to trust.",DroneTech::ch26
+RD-2's SITL uorb top?,"135 topics, 7,914 messages/s, 677.2 kB/s; vehicle_local_position 43 subscriptions at 125 Hz, vehicle_status 61, rd2_watch 48 B at 20 Hz.",DroneTech::ch26
+Where are a PX4 module's parameters declared?,"In module.yaml (name, type, default, unit, range, help); the build collects them into parameters.json for QGroundControl. The module calls updateParams() when parameter_update changes.",DroneTech::ch26
+Useful PX4 console commands?,"listener <topic>, uorb top, work_queue status, <module> status, perf, top (NuttX only), ver.",DroneTech::ch26
+How is ArduPilot organised?,"By vehicle (ArduCopter, ArduPlane, Rover, ArduSub, Blimp, AntennaTracker), 154 shared libraries with front ends and back ends, and AP_HAL underneath.",DroneTech::ch26
+What is AP_HAL?,"ArduPilot's hardware abstraction layer: interfaces for UART, SPI, I2C, scheduler, RC out, analogue, storage, GPIO; implementations ChibiOS, Linux, SITL, ESP32, QURT, Empty.",DroneTech::ch26
+ArduCopter's main loop?,"400 Hz (SCHED_LOOP_RATE): wait for the IMU sample, run 13 FAST_TASKs, then due tasks in priority order whose time budget fits in what is left of 2.5 ms.",DroneTech::ch26
+What are scheduler overruns and slips?,Overrun: a task took longer than its budget. Slip: a task waited more than twice its period. Both counted in the PM log message.,DroneTech::ch26
+Some ArduCopter task rates and budgets?,"rc_loop 250 Hz/130 us, GPS 50/200, throttle_loop 50/75, fence_check 25/100, read_rangefinder 20/100, ekf_check 10/75, one_hz_loop 1/100.",DroneTech::ch26
+ArduCopter scheduler load?,"Sum of rate x budget over 51 tasks = 733,925 us/s = 73.4 % (biggest: GCS update_send 400 Hz x 550 us).",DroneTech::ch26
+ArduPilot's extra ChibiOS threads?,"Timer (1 kHz), RC-out, RC-in, I/O (logging), storage (FRAM), monitor, one per busy UART, and scripting.",DroneTech::ch26
+PX4 module style vs ArduPilot style?,"PX4: event-triggered modules joined by topics, easy to add. ArduPilot: a time-triggered table and direct library calls, easy to reason about timing.",DroneTech::ch26
+What is a cross-compiler?,A compiler that runs on one computer and makes code for another processor: arm-none-eabi-gcc for Pixhawk's Cortex-M7.,DroneTech::ch26
+How does PX4 build?,"CMake writes the plan, Ninja runs it: make px4_fmu-v6c_default (board file default.px4board, Kconfig) or px4_sitl_sih.",DroneTech::ch26
+What does EXTERNAL_MODULES_LOCATION do?,Points the PX4 build at a folder outside the tree with src/CMakeLists.txt and msg/CMakeLists.txt: extra modules and messages without changing PX4.,DroneTech::ch26
+Why link libraries after px4_add_module in an external module?,"External modules are added before PX4's libraries exist, so DEPENDS on a library fails ('non-existent target'); target_link_libraries afterwards works.",DroneTech::ch26
+Lab 26.1 build numbers?,"Configure 3.5 s; 793 steps, 217 s on 2 cores, 439 MB; after a one-file change 11 steps, 12-14 s (logger and MAVLink rebuild because of the generated events file).",DroneTech::ch26
+What is in a .px4 or .apj file?,"JSON: board_id (56 for FMUv6C), image_maxsize (1,966,080), git version, and the image compressed with zlib and coded in base64.",DroneTech::ch26
+Pixhawk 6C flash map?,"2 MB; bootloader in the first 128 KB from 0x08000000; firmware from 0x08020000, 1,920 KB.",DroneTech::ch26
+The PX4 bootloader upload protocol?,"GET_SYNC/INSYNC, board ID check, CHIP_ERASE (firmware area only), PROG_MULTI up to 252 bytes each, GET_CRC compare, REBOOT.",DroneTech::ch26
+Why does a failed upload not brick a Pixhawk?,"The bootloader is never erased by an upload; the board boots into it and waits for another try. Bricking needs a failed bootloader update, fixable with SWD.",DroneTech::ch26
+What does an SWD debug probe do?,"Through two wires (SWDIO, SWCLK): halts the CPU, reads and writes memory, sets breakpoints and writes flash, bootloader included (J-Link, ST-LINK).",DroneTech::ch26
+The TFmini-S frame?,"9 bytes at 115,200 baud, 100 Hz: 0x59 0x59, distance (cm, low byte first), strength, temperature, checksum = low 8 bits of the sum of the first 8 bytes.",DroneTech::ch26
+Check the frame 59 59 9A 01 2C 01 00 00 7A?,"Distance 0x019A = 410 cm, strength 0x012C = 300; sum 0x17A -> 0x7A matches.",DroneTech::ch26
+When is a TFmini-S reading usable?,Strength >= 100 and < 65535 (65535 = saturated); distance codes like 65535 mean no reading (ArduPilot's Benewake driver).,DroneTech::ch26
+Sliding-window parser?,"Keep up to 9 bytes; if the window does not start 59 59 or fails the checksum, drop ONE byte and look again, so a stray byte costs at most one frame.",DroneTech::ch26
+Chance a random window passes an 8-bit checksum?,"1 in 256; 197 stray windows in Lab 26.2 gave 1 wrong reading (0.77 expected). A CRC-16 lets 1 in 65,536 through.",DroneTech::ch26
+Is plain char signed?,"Platform's choice: unsigned on Arm (Pixhawk), signed on x86 PCs. Bytes >= 0x80 become negative on a PC.",DroneTech::ch26
+PX4 v1.18 TFmini parser on a PC?,"Signed char: checksums >= 0x80 fail and distances sign-extend: 4.10 m (9A 01) read as 1.54 m; only 5,312 of 20,000 clean frames right. Fine on Arm. Fix: uint8_t.",DroneTech::ch26
+Which warning flag finds the char bug?,-Wsign-conversion ('conversion to unsigned int from char may change the sign'); -Wall -Wextra stay silent.,DroneTech::ch26
+Why publish an invalid reading instead of nothing?,"Silence looks like a dead sensor; 'beyond range (13 m), quality 0' says the sensor is healthy but sees nothing in range.",DroneTech::ch26
+PX4 device ID layout?,"bus type (3 bits) | bus (5) | address (8) | device type (8): SERIAL 5, bus 7, 0, TFMINI 0x97 = 9,895,997.",DroneTech::ch26
+RD-2 driver timing?,"Run every 5 ms on the serial port's work queue, read non-blocking, about 4.5 bytes per run; 17 us per run on the server, 32 ns per frame of parsing.",DroneTech::ch26
+Which LiDAR fault can no driver detect?,A stuck reading: every frame is valid. Only a comparison with another source (the EKF height) shows it.,DroneTech::ch26
+What does rd2_watch do?,20 Hz: predicts the stop point against the 500 m limit and checks the tilt-corrected LiDAR against the EKF height below 10 m; warns once per event; publishes rd2_watch.,DroneTech::ch26
+The stop-point formula?,"d + v tau + v^2/(2a), with v the outward speed (dx vx + dy vy)/d; RD-2: tau 0.5 s, a 2.5 m/s^2.",DroneTech::ch26
+Tilt correction of a downward LiDAR?,h = r cos(roll) cos(pitch) = r (1 - 2(q1^2 + q2^2)) from the attitude quaternion.,DroneTech::ch26
+Why does rd2_watch wait 20 cycles?,"Honest disagreements (a car, a bush, a person below) last a fraction of a second; 20 x 50 ms = 1 s filters them. Lab 26.3 flagged the stuck LiDAR after 1.0 s.",DroneTech::ch26
+Why 48 bytes for rd2_watch?,"41 bytes of fields, sorted largest first; an 8-byte timestamp makes the size a multiple of 8, so _padding0[7] is added.",DroneTech::ch26
+Why does a watch module warn rather than act?,"Acting needs the commander's failsafe path and much more testing; the log of its warnings proves it right first (the lorry's cleaner warns, the driver steers).",DroneTech::ch26
+Lab 26.4 stop results?,"Overshoot past the 470 m fence at 4.7/8.1/10.0/11.8 m/s: 7.4/16.2/23.8/32.7 m, predicted 6.7/17.0/25.2/33.7; fit tau 0.61 s, a 2.78 m/s^2.",DroneTech::ch26
+What happened at 12 m/s in Lab 26.4?,"RD-2 stopped at 502.7 m, 2.7 m past the 500 m limit; the watch warned 0.5 s before the geofence triggered.",DroneTech::ch26
+How do you start your module on a real Pixhawk?,Put the start lines in the SD card's etc/extras.txt; add 'rd2_watch 0' to etc/logging/logger_topics.txt to log it.,DroneTech::ch26
+Why are perf times 0 in PX4 SITL?,"Lockstep: PX4's clock is simulated time and does not move while a module runs. Measure with the thread CPU clock, and again on the target.",DroneTech::ch26
+What is ArduPilot Lua scripting?,"Lua 5.3.6 inside AP_Scripting (since Copter 4.0); scripts in APM/scripts, SCR_ENABLE 1; each update() returns itself and the delay to the next run.",DroneTech::ch26
+What are Lua bindings?,"Lua objects (ahrs, vehicle, serial, rangefinder, param, gcs, logger...) wrapping C++ libraries, generated from bindings.desc; documented in docs/docs.lua.",DroneTech::ch26
+SCR_VM_I_COUNT?,"Instruction limit per script run, default 10,000; exceeded -> 'Exceeded CPU time' and the script is removed until scripts restart.",DroneTech::ch26
+SCR_HEAP_SIZE default?,"200 KB on boards with >= 1 MB RAM (and SITL, Linux), 100 KB with 500 KB-1 MB, 43 KB below. Shared by all scripts.",DroneTech::ch26
+ChibiOS UART receive buffer?,"max(512, baud/400) bytes, doubled on boards with >= 500 KB RAM: 1,024 bytes at 115,200 on a Pixhawk 6C.",DroneTech::ch26
+Why did the first Lua driver fail the host test?,"It parsed every waiting byte (31.6 instructions per byte), so above about 316 bytes (0.35 s of stall) it exceeded 10,000 and would be removed in flight.",DroneTech::ch26
+How was the Lua driver fixed?,"Drop all but the newest 64 bytes before parsing: at most 2,135 instructions per run whatever the backlog.",DroneTech::ch26
+How is a Lua flight mode made in ArduCopter 4.7?,"vehicle:register_custom_mode(101, 'Quick survey', 'QSRV'); state:allow_entry(...) when armed and flying; it runs as a second copy of Guided.",DroneTech::ch26
+Why does QSRV steer with velocity in 4.7.3?,"set_target_pos_NED goes to the ordinary Guided copy, not the scripted one; RD-2 moved 0.037 m in 606.7 s. Velocity targets reach the flying copy.",DroneTech::ch26
+Lab 26.5 results?,"Lua vs C++ driver: all 1,480 pairs within 1 cm; QSRV 4 lanes in 47.7 s; scripts used 47,094 bytes of heap; fence breached at 470.5 m, stopped at 491 m.",DroneTech::ch26
+How were Lua scripts tested on the host?,"rd2lua: ArduPilot's own Lua built for the PC with a heap limit, an instruction-count hook raising 'Exceeded CPU time', and mock serial/rangefinder/gcs objects.",DroneTech::ch26
+When not to use Lua?,"For fast inner loops (400 Hz control, 1 kHz filters). Good for sensors, checks, modes, payloads and logging at tens of hertz.",DroneTech::ch26
+PX4's route for new flight modes?,"The ROS 2 interface library (px4-ros2-interface-lib): a mode on a companion computer registers with PX4, appears in the GCS and joins the failsafes (Ch 30).",DroneTech::ch26
+The test ladder?,Host tests -> build -> build checks -> SITL -> HITL and bench -> flight; each slower and catching what the last cannot; a change starts again at the bottom.,DroneTech::ch26
+What is HITL?,"Hardware in the loop: the real flight controller and firmware with simulated sensors and vehicle; first rung that tests the real CPU timing, stack and memory.",DroneTech::ch26
+What is a smoke test?,"A short run that starts the whole system and checks its parts run and talk (Lab 26.6: driver reads > 100 frames, no checksum failures, watch publishes).",DroneTech::ch26
+RD-2's CI times after a one-file change?,"host 3.8 s, build 14.1 s, checks 0.04 s, SITL smoke 19.1 s: about 37 s, stopping at the first failure.",DroneTech::ch26
+What CI do PX4 and ArduPilot run?,"PX4 31 workflows, ArduPilot 27: all board builds, unit tests, format and clang-tidy, fuzzing, flash size, SITL test suites (MAVSDK tests; ArduPilot autotest).",DroneTech::ch26
+How do you contribute to PX4 or ArduPilot?,"Fork, branch, change with tests, pull request, CI, review, merge. PX4: conventional commits 'fix(drivers): ...'. ArduPilot: 'AP_RangeFinder: ...', one library per commit.",DroneTech::ch26
+PX4's licence?,"BSD 3-Clause (permissive): use, change and sell, keep the copyright notice and disclaimer, no endorsement; changes may stay closed. NuttX: Apache 2.0.",DroneTech::ch26
+ArduPilot's licence?,"GPL v3 (copyleft): shipping the firmware means giving its complete source, with changes, under GPL v3, and install information for consumer products. In-house use creates no obligation.",DroneTech::ch26

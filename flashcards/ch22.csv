@@ -1,0 +1,86 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is state estimation?,"Finding the most likely values of quantities you cannot measure directly (attitude, velocity, position, biases) from noisy, late sensors and a model; sensor fusion is the engineer's name for the same thing.",DroneTech::ch22
+Why does a controller depend on the estimator?,"It steers by what the estimator believes, not by the truth; every estimation error becomes a flight error.",DroneTech::ch22
+What happened on Ingenuity's sixth flight (22 May 2021)?,"About 54 s in, one navcam picture was lost and every later picture carried a wrong timestamp; the filter corrected 'phantom errors', and roll and pitch swung by more than 20 degrees.",DroneTech::ch22
+What saved Ingenuity on flight 6?,"A large stability margin designed to tolerate errors including timing errors, and not using the camera in the final descent; it landed within about 5 m of target.",DroneTech::ch22
+Which states does ArduPilot's EKF3 estimate?,"24: quaternion (4), velocity, position, gyro bias, accel bias, Earth magnetic field, body magnetic field (3 each), wind (2).",DroneTech::ch22
+Give RD-2's sensor rates and the GNSS delay.,"IMU 400 Hz, barometer and compass 50 Hz, LiDAR 20 Hz, GNSS 10 Hz arriving about 120 ms late.",DroneTech::ch22
+What does an accelerometer measure?,"Specific force f = a - g in body axes: everything except gravity. On a table it reads 9.81 m/s^2 upwards, in free fall zero.",DroneTech::ch22
+Why is an accelerometer not a tilt sensor in flight?,"During acceleration the acceleration adds to the support force; on a multirotor thrust and drag act along body axes, so it reads 'level' while the drone leans.",DroneTech::ch22
+False tilt from a 2.5 m/s^2 acceleration?,arctan(2.5/9.81) = 14.3 degrees.,DroneTech::ch22
+What does a 0.4 deg/s gyro bias do in one minute?,Integrates to 24 degrees of attitude error.,DroneTech::ch22
+Why are the IMU and the aiding sensors complementary?,"The IMU is fast, smooth and complete but drifts; GNSS, barometer, compass, LiDAR are slow, noisy or patchy but do not drift.",DroneTech::ch22
+What does a Gaussian error's sigma mean?,"68 % within 1 sigma, 95 % within 2 sigma, 99.7 % within 3 sigma.",DroneTech::ch22
+What is a consistent (honest) filter?,One whose reported covariance matches its real errors: about 95 % of errors inside its own 2 sigma band.,DroneTech::ch22
+Fuse two measurements by inverse variance.,"x = (z1/s1^2 + z2/s2^2)/(1/s1^2 + 1/s2^2), 1/s^2 = 1/s1^2 + 1/s2^2; or x = z1 + K (z2 - z1), K = s1^2/(s1^2 + s2^2).",DroneTech::ch22
+Fuse baro 10.30 +/- 0.15 m with LiDAR 10.12 +/- 0.06 m.,10.145 +/- 0.056 m; the barometer gets 13.8 % of the weight.,DroneTech::ch22
+Give accelerometer roll and pitch in FRD axes.,"roll = atan2(-fy, -fz), pitch = atan2(fx, sqrt(fy^2 + fz^2)).",DroneTech::ch22
+What is magnetic declination at Delhi?,"About 1.27 degrees east (field 0.487 G, dip 45.2 degrees), from ArduPilot's AP_Declination tables.",DroneTech::ch22
+Write the complementary filter.,"theta_k = alpha (theta_k-1 + omega dt) + (1 - alpha) theta_acc, alpha = tau/(tau + dt).",DroneTech::ch22
+Why is it called 'complementary'?,"Its high-pass (gyro) and low-pass (accelerometer) paths add to exactly 1, so the true angle passes unchanged; only each sensor's errors are filtered.",DroneTech::ch22
+"Complementary filter: alpha for tau = 1 s at 400 Hz, and the crossover?",0.997506; 1/(2 pi tau) = 0.159 Hz.,DroneTech::ch22
+Steady error of a complementary filter from a gyro bias b?,b tau: 0.4 deg/s with tau = 1 s gives 0.4 degrees.,DroneTech::ch22
+What is the trade-off in choosing tau?,Long tau resists accelerations but lets the gyro bias through; short tau the reverse. Best on Lab 22.1's flight: 5 s (3.6 deg rms).,DroneTech::ch22
+How does the Mahony filter work?,Error e = measured gravity direction x predicted direction; gyro corrected by kp e plus an integral that learns the bias; quaternion integrated with the corrected rate.,DroneTech::ch22
+Mahony as a second-order loop?,"s^2 + kp s + ki = 0; kp 0.5, ki 0.05 give wn 0.224 rad/s, zeta 1.12, time constants 7.2 and 2.8 s.",DroneTech::ch22
+Why is the Mahony filter like a PLL?,A PLL with a PI loop filter tracks phase and its integrator learns the frequency offset; Mahony tracks attitude and its integrator learns the gyro bias.,DroneTech::ch22
+Why should a compass correct only the heading?,"Magnetic disturbances are common and large; if the compass could tilt the estimate, a steel roof or motor current would tilt the drone.",DroneTech::ch22
+What is ArduPilot's DCM estimator?,"AP_AHRS_DCM, a Mahony-type complementary filter (Premerlani and Bizard); still run alongside EKF3 as a fallback.",DroneTech::ch22
+How does the Madgwick filter correct the attitude?,One normalised gradient-descent step per sample on the gravity/field mismatch: q_dot = 1/2 q x omega - beta grad/|grad|; beta is about the gyro error in rad/s.,DroneTech::ch22
+Why do all IMU-only attitude filters fail during accelerations?,"They assume the accelerometer measures gravity; Lab 22.1: 6.8-8.0 deg rms in hard accelerations, while the EKF with GNSS velocity holds 0.52 deg.",DroneTech::ch22
+"Who invented the Kalman filter, and where did it fly first?","Rudolf Kalman, 1960; Stanley Schmidt's group at NASA Ames adapted it, and the Apollo guidance computer carried one.",DroneTech::ch22
+Write the scalar Kalman filter.,"Predict: x- = x, P- = P + Q. Update: K = P-/(P- + R), x = x- + K (z - x-), P = (1 - K) P-.",DroneTech::ch22
+What is the innovation?,y = z - h(x-): the part of a measurement the filter did not expect; S = H P- H^T + R is its predicted covariance.,DroneTech::ch22
+Kalman gains when measuring a constant?,"About 1/k for the k-th reading (0.978, 0.494, 0.331, ...): the running average; sigma falls as 1/sqrt(k).",DroneTech::ch22
+What decides the steady-state Kalman gain?,"Only the ratio Q/R (Riccati equation): P- = (Q + sqrt(Q^2 + 4QR))/2, K = P-/(P- + R); Q/R = 1/9 gives 0.282.",DroneTech::ch22
+Write the matrix Kalman filter.,"x- = F x + B u, P- = F P F^T + Q; y = z - H x-, S = H P- H^T + R, K = P- H^T S^-1; x = x- + K y, P = (I - K H) P-.",DroneTech::ch22
+What do the off-diagonal entries of P do?,"They link errors, so one measurement corrects several states: a barometer reading also corrects vertical velocity and accelerometer bias.",DroneTech::ch22
+Why can a Kalman filter's accuracy be predicted before flight?,"K and P depend only on F, H, Q and R, never on the measured values (covariance analysis).",DroneTech::ch22
+What is the Joseph form?,"P = (I - KH) P- (I - KH)^T + K R K^T: same result, but stays symmetric and positive in floating point.",DroneTech::ch22
+RD-2's height filter states and input?,"h, v (up) and the vertical-acceleration error b; input the IMU's vertical acceleration rotated to NED; baro H = (1, 0, 0), R = 0.15^2.",DroneTech::ch22
+Why was Lab 22.2's first height filter overconfident?,"It modelled the barometer as white noise; the slow drift was followed into the height, so the filter claimed 0.05 m while 0.37 m off (9 % in 2 sigma).",DroneTech::ch22
+Why can't innovations reveal a slow sensor drift?,The filter absorbs an error it shares with its only sensor; only an independent sensor or the truth can show it.,DroneTech::ch22
+What did the drift state and the LiDAR do to the height filter?,Drift state: same 0.37 m error but honest sigma 0.30 m (98 % in 2 sigma). LiDAR: 0.10 m error.,DroneTech::ch22
+Why was the LiDAR height filter still overconfident?,"Slant range was turned into height with Madgwick's tilt, several degrees wrong in accelerations: 7 deg too small at 14 deg tilt makes a 10 m range 22 cm wrong.",DroneTech::ch22
+How is a steady Kalman filter related to a complementary filter?,"With constant noise its gains settle, and a fixed-gain filter is a complementary filter whose crossover the Riccati equation chose.",DroneTech::ch22
+What does an EKF do differently?,"Predicts with the nonlinear model and measurement functions, and uses their Jacobians (F = df/dx, H = dh/dx at the estimate) only for P and K.",DroneTech::ch22
+What is an error-state EKF?,"A nominal state integrated with the nonlinear strapdown equations, and a filter on its small error (15 states: dtheta, dv, dp, gyro and accel bias errors), injected and reset after each update.",DroneTech::ch22
+Why estimate a 3-number attitude error?,A rotation has 3 degrees of freedom; 4 quaternion numbers with a unit-norm constraint give a singular covariance.,DroneTech::ch22
+Which autopilot uses an error-state EKF?,PX4's EKF2 (derived from Sola's 'Quaternion kinematics for the error-state Kalman filter'); ArduPilot's EKF3 keeps the quaternion in its 24 states.,DroneTech::ch22
+Write the velocity error dynamics.,dv_dot = -[R f]x dtheta - R dba: a 1 degree tilt error gives 0.17 m/s^2 of false horizontal acceleration.,DroneTech::ch22
+Why can GNSS velocity correct tilt but not heading in a hover?,"In hover R f is vertical: tilt errors make horizontal velocity errors, the heading error is multiplied by zero; it shows only when the drone accelerates sideways.",DroneTech::ch22
+What is ArduPilot's GSF yaw estimator?,"A Gaussian sum filter: a bank of 5 small filters with different starting headings, weighted by how well they match GNSS velocity (EK3_SRC1_YAW 8).",DroneTech::ch22
+GNSS antenna lever-arm model?,"Position p + R r, velocity v + R (omega x r); RD-2's r = (-0.030, 0, -0.165) m.",DroneTech::ch22
+How fast does RD-2's antenna move when it rolls at 3 rad/s?,"omega x r = 0.495 m/s sideways, six times the GNSS velocity noise.",DroneTech::ch22
+Where do you enter the GNSS antenna offset?,ArduPilot GPS1_POS_X/Y/Z; PX4 SENS_GPS0_OFFX/Y/Z.,DroneTech::ch22
+What is the unscented transform?,"Push 2n+1 sigma points with the Gaussian's mean and covariance through the true nonlinear function and take their weighted mean and covariance (Julier and Uhlmann, 1997).",DroneTech::ch22
+"Range 100 m +/- 1 m, bearing 30 +/- 15 deg: mean distance?",True 96.63 m (100 e^(-sigma^2/2)); unscented 96.63 m; linearised 100 m.,DroneTech::ch22
+"Why do PX4 and ArduPilot use EKFs, not UKFs?","Once aligned, attitude errors are small and the EKF is accurate; a UKF runs the model 2n+1 times (49 for 24 states).",DroneTech::ch22
+Gimballed versus strapdown INS?,"Gimballed: sensors on a platform held fixed in space (Apollo). Strapdown: sensors fixed to the body, rotation done in software; every drone is strapdown.",DroneTech::ch22
+Write the strapdown equations.,"q_dot = 1/2 q x (0, omega - bg); v_dot = R(q)(f - ba) + g; p_dot = v.",DroneTech::ch22
+How fast does dead reckoning drift?,"dp = 1/2 ba t^2 + 1/2 g d0 t^2 + 1/6 g bg t^3: a gyro bias tilts the frame and leaks gravity, so position grows as t^3.",DroneTech::ch22
+RD-2's raw IMU dead reckoning after 10 s and 60 s?,"About 15 m and 3 km (law 15.1 and 3,086 m; integration 15.0 and 3,027 m); with 90 % of biases learned 1.5 and 0.3 km.",DroneTech::ch22
+Dead-reckoning drift in 10 minutes by IMU grade?,Consumer MEMS with biases learned 63 km; tactical (FOG) 1.9 km; navigation (RLG) 61 m.,DroneTech::ch22
+How long can RD-2 hold 5 m without GNSS?,About 15-20 s; PX4 declares the position invalid after EKF2_NOAID_TOUT = 5 s without aiding.,DroneTech::ch22
+Why is GNSS velocity more useful than position for tilt?,Doppler velocity is accurate (0.08 m/s) and its error does not wander; position wanders over a metre.,DroneTech::ch22
+Why is barometer noise set to metres in EKFs?,"Its error is mostly slow drift (weather, temperature, prop wash, ground effect), not white noise: EK3_ALT_M_NSE 2.0 m, EKF2_BARO_NOISE 3.5 m.",DroneTech::ch22
+What does EK3_MAG_CAL = 3 do?,"Heading fusion on the ground, three-axis fusion (learning Earth and body fields) after the first climb and in-air yaw reset; copter default.",DroneTech::ch22
+Write the optical-flow model.,flow = v/h - omega: needs height from a rangefinder and the gyro to remove the drone's own rotation.,DroneTech::ch22
+Why must EKFs know sensor delays?,A late measurement compared with the present state is an error: 120 ms at 2.5 m/s^2 is 0.30 m/s; ignoring it tripled Lab 22.3's velocity error.,DroneTech::ch22
+What are the fusion time horizon and the output predictor?,"The EKF runs in the past (now minus the longest delay) and fuses each measurement at its own time; the output predictor integrates the newest IMU samples to the present, pulled to the EKF with tau 0.25 s.",DroneTech::ch22
+GNSS delay defaults in ArduPilot and PX4?,"ArduPilot GPS1_DELAY_MS 0 = driver value (u-blox M8-F9 0.12 s, older 0.22 s); PX4 SENS_GPS0_DELAY 110 ms (was EKF2_GPS_DELAY).",DroneTech::ch22
+What did the delay sweep of Lab 22.3 show?,Errors are lowest at the true 120 ms delay; assuming 250 ms is as bad as 0 (velocity 0.20 m/s against 0.059).,DroneTech::ch22
+Why are timestamp faults hard to detect?,The filter absorbs much of the error into its states: a 0.1 s slip doubled velocity error but raised velocity innovations only from 0.119 to 0.137 m/s.,DroneTech::ch22
+Write the innovation test ratio.,T = y^2/(gamma^2 S); fuse if T <= 1; gamma is the gate in standard deviations.,DroneTech::ch22
+EKF3 and EKF2 gate sizes?,"GNSS and barometer 5 sigma (EK3_*_I_GATE 500), compass 3 sigma; PX4 heading 2.6 sigma; EKF3 resets to GNSS beyond EK3_GLITCH_RAD 25 m.",DroneTech::ch22
+How often does a 3-sigma gate refuse good data?,0.27 % of readings: once every 7.4 s for a 50 Hz compass; a 5 sigma gate 5.7e-7.,DroneTech::ch22
+How did Lab 22.3 handle a 15 m GNSS glitch?,"Test ratio about 20: 50 positions refused, all in the glitch, velocities still fused, 0.67 m rms; without the gate 2.82 m rms, 9.7 m max.",DroneTech::ch22
+Why gate GNSS position and velocity separately?,A glitch in position leaves Doppler velocity good; gating them together throws away good velocities and the filter drifts.,DroneTech::ch22
+What are EKF3 lanes?,A complete EKF3 copy per IMU (EK3_IMU_MASK); the autopilot flies the healthiest and switches on error score (EK3_ERR_THRESH).,DroneTech::ch22
+"What do EKF3's XKF4 SV, SP, SH, SM contain?","Square roots of the velocity, position, height and compass test ratios (above 1: refused), though the log text calls them variances.",DroneTech::ch22
+How does ArduCopter's EKF failsafe decide?,"At 10 Hz: compass ratio >= FS_EKF_THRESH (0.8) counts 1, velocity counts 1 (2 above 1.6), position only with another; 2 counts for 1 s trigger FS_EKF_ACTION (1 = land).",DroneTech::ch22
+What did EKF3 log during the SITL GPS glitch?,"SP up to 4.11 (20.6 sigma), SV 0.01: positions refused, velocity fused, no failsafe; 'GPS Glitch or Compass error', then 'Glitch cleared'.",DroneTech::ch22
+Book's EKF against EKF3 on the SITL flight?,"Position 4.2 cm rms (max 11 cm) against 5.6 cm (max 16 cm); both refused the jump; no gate 2.6 m rms, 12 m max.",DroneTech::ch22
+Why does beating EKF3 on SITL mean little?,SITL GPS has no horizontal noise and simple sensors; EKF3's defaults and checks are made for real drones in all conditions.,DroneTech::ch22

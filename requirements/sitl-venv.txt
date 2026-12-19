@@ -1,0 +1,21 @@
+# tools/sitl/venv: every lab that flies ArduPilot or PX4 in simulation (Chapters 17 to 44).
+# setup_envs.sh also adds PX4's own build requirements when tools/sitl/PX4-Autopilot exists
+# (Chapter 26 builds PX4 with this environment's Python).
+pymavlink==2.4.50
+MAVProxy==1.8.75           # Ch 28
+mavsdk==4.5.0              # Ch 28
+pyulog==1.4.0              # Ch 25, 26
+websockets==17.4           # Ch 28
+numpy==2.5.5
+scipy==1.18.1              # Ch 31
+matplotlib==3.11.2
+pandas==3.1.2
+opencv-python==5.1.0.95    # Ch 32
+shapely==2.2.0             # Ch 34
+cyclonedds==11.1.1         # Ch 30
+mcap==1.7.0                # Ch 30
+dronecan==1.0.27
+pyubx2==1.4.2
+pynmeagps==1.2.1
+pyserial==3.5
+requests==2.34.2

@@ -1,0 +1,1016 @@
+{
+ "as_found": {
+  "frame_type": 0.0,
+  "motor_test": [
+   {
+    "letter": "A",
+    "seq": 1,
+    "outputs": [
+     3
+    ],
+    "ack": 0,
+    "peak": {
+     "1": 1000,
+     "2": 1000,
+     "3": 1100,
+     "4": 1000
+    }
+   },
+   {
+    "letter": "B",
+    "seq": 2,
+    "outputs": [
+     1
+    ],
+    "ack": 0,
+    "peak": {
+     "1": 1100,
+     "2": 1000,
+     "3": 1000,
+     "4": 1000
+    }
+   },
+   {
+    "letter": "C",
+    "seq": 3,
+    "outputs": [
+     4
+    ],
+    "ack": 0,
+    "peak": {
+     "1": 1000,
+     "2": 1000,
+     "3": 1000,
+     "4": 1100
+    }
+   },
+   {
+    "letter": "D",
+    "seq": 4,
+    "outputs": [
+     2
+    ],
+    "ack": 0,
+    "peak": {
+     "1": 1000,
+     "2": 1100,
+     "3": 1000,
+     "4": 1000
+    }
+   }
+  ]
+ },
+ "param_count": 1378,
+ "readback": {
+  "asked": 58,
+  "absent": [],
+  "different": []
+ },
+ "old_file": {
+  "loaded": {
+   "ATC_ANGLE_MAX": 45,
+   "FS_THR_ENABLE": 0,
+   "INS_HNTCH_ENABLE": 0,
+   "WP_SPD": 15
+  },
+  "different": [
+   "ATC_ANGLE_MAX",
+   "FS_THR_ENABLE",
+   "INS_HNTCH_ENABLE",
+   "WP_SPD"
+  ]
+ },
+ "after_fix": {
+  "absent": [],
+  "different": []
+ },
+ "power_module": {
+  "sim_mult": 10.100000381469727,
+  "sim_amp": 17.0,
+  "v_before": 16.8,
+  "v_wrong": 30.243,
+  "new_mult": 10.100109116159112,
+  "v_fixed": 16.8,
+  "v_true": 16.8
+ },
+ "motor_test": [
+  {
+   "letter": "A",
+   "seq": 1,
+   "outputs": [
+    1
+   ],
+   "ack": 0,
+   "peak": {
+    "1": 1100,
+    "2": 1000,
+    "3": 1000,
+    "4": 1000
+   }
+  },
+  {
+   "letter": "B",
+   "seq": 2,
+   "outputs": [
+    4
+   ],
+   "ack": 0,
+   "peak": {
+    "1": 1000,
+    "2": 1000,
+    "3": 1000,
+    "4": 1100
+   }
+  },
+  {
+   "letter": "C",
+   "seq": 3,
+   "outputs": [
+    2
+   ],
+   "ack": 0,
+   "peak": {
+    "1": 1000,
+    "2": 1100,
+    "3": 1000,
+    "4": 1000
+   }
+  },
+  {
+   "letter": "D",
+   "seq": 4,
+   "outputs": [
+    3
+   ],
+   "ack": 0,
+   "peak": {
+    "1": 1000,
+    "2": 1000,
+    "3": 1100,
+    "4": 1000
+   }
+  }
+ ],
+ "rc_failsafe": {
+  "armed_before": true,
+  "armed_after": false,
+  "texts": [
+   "Arming motors",
+   "Disarming motors",
+   "Radio Failsafe - Disarming",
+   "PreArm: Radio failsafe on"
+  ]
+ },
+ "crosscheck": [
+  {
+   "name": "AHRS_EKF_TYPE",
+   "req": "R123",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R123=3"
+   ]
+  },
+  {
+   "name": "ATC_ANGLE_MAX",
+   "req": "R132",
+   "log": 30.0,
+   "table": 30,
+   "state": "table, agrees",
+   "history": [
+    "R132=30"
+   ]
+  },
+  {
+   "name": "ATC_INPUT_TC",
+   "req": "R132",
+   "log": 0.15,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R132=0.15"
+   ]
+  },
+  {
+   "name": "AUTOTUNE_AGGR",
+   "req": "R134",
+   "log": 0.075,
+   "table": null,
+   "state": "excluded: R134: tuning flights only",
+   "history": [
+    "R134=0.075"
+   ]
+  },
+  {
+   "name": "BATT_AMP_PERVLT",
+   "req": "R75",
+   "log": 36.364,
+   "table": null,
+   "state": "calibration: R57, R75, R143: measured on this drone (Lab 39.5)",
+   "history": [
+    "R75=36.364"
+   ]
+  },
+  {
+   "name": "BATT_ARM_VOLT",
+   "req": "R73",
+   "log": 16.4,
+   "table": 16.4,
+   "state": "table, agrees",
+   "history": [
+    "R62=16.3",
+    "R73=16.4"
+   ]
+  },
+  {
+   "name": "BATT_CRT_VOLT",
+   "req": "R73",
+   "log": 13.2,
+   "table": 13.2,
+   "state": "table, agrees",
+   "history": [
+    "R62=14.6",
+    "R73=13.2"
+   ]
+  },
+  {
+   "name": "BATT_FS_CRT_ACT",
+   "req": "R62",
+   "log": 1.0,
+   "table": 1,
+   "state": "table, agrees",
+   "history": [
+    "R62=1"
+   ]
+  },
+  {
+   "name": "BATT_FS_LOW_ACT",
+   "req": "R62",
+   "log": 2.0,
+   "table": 2,
+   "state": "table, agrees",
+   "history": [
+    "R62=2"
+   ]
+  },
+  {
+   "name": "BATT_FS_VOLTSRC",
+   "req": "R73",
+   "log": 1.0,
+   "table": 1,
+   "state": "table, agrees",
+   "history": [
+    "R62=1",
+    "R73=1"
+   ]
+  },
+  {
+   "name": "BATT_LOW_VOLT",
+   "req": "R73",
+   "log": 13.9,
+   "table": 13.9,
+   "state": "table, agrees",
+   "history": [
+    "R62=14.9",
+    "R73=13.9"
+   ]
+  },
+  {
+   "name": "BATT_MONITOR",
+   "req": "R57",
+   "log": 4.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R57=4"
+   ]
+  },
+  {
+   "name": "BATT_VOLT_MULT",
+   "req": "R75",
+   "log": 18.182,
+   "table": null,
+   "state": "calibration: R57, R75, R143: measured on this drone (Lab 39.5)",
+   "history": [
+    "R75=18.182"
+   ]
+  },
+  {
+   "name": "EK3_GLITCH_RAD",
+   "req": "R126",
+   "log": 25.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R126=25"
+   ]
+  },
+  {
+   "name": "EK3_GPS_CHECK",
+   "req": "R128",
+   "log": 31.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R128=31"
+   ]
+  },
+  {
+   "name": "EK3_IMU_MASK",
+   "req": "R123",
+   "log": 3.0,
+   "table": 3,
+   "state": "table, agrees",
+   "history": [
+    "R123=3"
+   ]
+  },
+  {
+   "name": "EK3_RNG_USE_HGT",
+   "req": "R127",
+   "log": 70.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R127=70"
+   ]
+  },
+  {
+   "name": "EK3_SRC1_POSXY",
+   "req": "R123",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R123=3"
+   ]
+  },
+  {
+   "name": "FLTMODE_CH",
+   "req": "R133",
+   "log": 5.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R133=5"
+   ]
+  },
+  {
+   "name": "FS_EKF_ACTION",
+   "req": "R128",
+   "log": 1.0,
+   "table": 1,
+   "state": "table, agrees",
+   "history": [
+    "R128=1"
+   ]
+  },
+  {
+   "name": "FS_EKF_THRESH",
+   "req": "R128",
+   "log": 0.8,
+   "table": 0.8,
+   "state": "table, agrees",
+   "history": [
+    "R128=0.8"
+   ]
+  },
+  {
+   "name": "GND_EFFECT_COMP",
+   "req": "R127",
+   "log": 1.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R127=1"
+   ]
+  },
+  {
+   "name": "GPS1_DELAY_MS",
+   "req": "R124",
+   "log": 0.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R124=0"
+   ]
+  },
+  {
+   "name": "INS_GYRO_FILTER",
+   "req": "R131",
+   "log": 40.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R131=40"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_ENABLE",
+   "req": "R131",
+   "log": 1.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R131=1"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_HMNCS",
+   "req": "R68",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=3"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_MODE",
+   "req": "R119",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=3",
+    "R119=3"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_OPTS",
+   "req": "R68",
+   "log": 2.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=2"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_REF",
+   "req": "R68",
+   "log": 1.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=1"
+   ]
+  },
+  {
+   "name": "MOT_BAT_CURR_MAX",
+   "req": "R69",
+   "log": 40.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R69=40"
+   ]
+  },
+  {
+   "name": "MOT_BAT_VOLT_MAX",
+   "req": "R130",
+   "log": 16.8,
+   "table": 16.8,
+   "state": "table, agrees",
+   "history": [
+    "R130=16.8"
+   ]
+  },
+  {
+   "name": "MOT_HOVER_LEARN",
+   "req": "R130",
+   "log": 2.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R130=2"
+   ]
+  },
+  {
+   "name": "MOT_PWM_TYPE",
+   "req": "R68",
+   "log": 6.0,
+   "table": 6,
+   "state": "table, agrees",
+   "history": [
+    "R68=6"
+   ]
+  },
+  {
+   "name": "MOT_SPIN_MIN",
+   "req": "R130",
+   "log": 0.15,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R130=0.15"
+   ]
+  },
+  {
+   "name": "MOT_THST_EXPO",
+   "req": "R130",
+   "log": 0.07,
+   "table": 0.07,
+   "state": "table, agrees",
+   "history": [
+    "R130=0.07"
+   ]
+  },
+  {
+   "name": "RC7_OPTION",
+   "req": "R133",
+   "log": 4.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R133=4"
+   ]
+  },
+  {
+   "name": "RC8_OPTION",
+   "req": "R133",
+   "log": 18.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R133=18"
+   ]
+  },
+  {
+   "name": "RC9_OPTION",
+   "req": "R133",
+   "log": 17.0,
+   "table": null,
+   "state": "excluded: R133: AutoTune switch for tuning flights only",
+   "history": [
+    "R133=17"
+   ]
+  },
+  {
+   "name": "SERVO_BLH_BDMASK",
+   "req": "R68",
+   "log": 15.0,
+   "table": 15,
+   "state": "table, agrees",
+   "history": [
+    "R68=15"
+   ]
+  },
+  {
+   "name": "SERVO_BLH_POLES",
+   "req": "R68",
+   "log": 12.0,
+   "table": 12,
+   "state": "table, agrees",
+   "history": [
+    "R68=12"
+   ]
+  },
+  {
+   "name": "SID_AXIS",
+   "req": "R115",
+   "log": 10.0,
+   "table": null,
+   "state": "excluded: R115: chirp flights only",
+   "history": [
+    "R115=10"
+   ]
+  }
+ ],
+ "square": {
+  "as found": {
+   "frame_type": 0.0,
+   "t_end": 207.352,
+   "n": 1104,
+   "rms": 0.1329163009979817,
+   "p95": 0.14001699666428635,
+   "max": 1.2379001126717526
+  },
+  "fixed": {
+   "frame_type": 1.0,
+   "t_end": 208.331,
+   "n": 1108,
+   "rms": 0.1315239897521033,
+   "p95": 0.15244444640100596,
+   "max": 1.1629229507181542
+  }
+ },
+ "crosscheck_before": [
+  {
+   "name": "AHRS_EKF_TYPE",
+   "req": "R123",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R123=3"
+   ]
+  },
+  {
+   "name": "ATC_ANGLE_MAX",
+   "req": "R132",
+   "log": 30.0,
+   "table": 30,
+   "state": "table, agrees",
+   "history": [
+    "R132=30"
+   ]
+  },
+  {
+   "name": "ATC_INPUT_TC",
+   "req": "R132",
+   "log": 0.15,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R132=0.15"
+   ]
+  },
+  {
+   "name": "AUTOTUNE_AGGR",
+   "req": "R134",
+   "log": 0.075,
+   "table": null,
+   "state": "excluded: R134: tuning flights only",
+   "history": [
+    "R134=0.075"
+   ]
+  },
+  {
+   "name": "BATT_AMP_PERVLT",
+   "req": "R75",
+   "log": 36.364,
+   "table": null,
+   "state": "calibration: R57, R75, R143: measured on this drone (Lab 39.5)",
+   "history": [
+    "R75=36.364"
+   ]
+  },
+  {
+   "name": "BATT_ARM_VOLT",
+   "req": "R73",
+   "log": 16.4,
+   "table": 16.4,
+   "state": "table, agrees",
+   "history": [
+    "R62=16.3",
+    "R73=16.4"
+   ]
+  },
+  {
+   "name": "BATT_CRT_VOLT",
+   "req": "R73",
+   "log": 13.2,
+   "table": 13.2,
+   "state": "table, agrees",
+   "history": [
+    "R62=14.6",
+    "R73=13.2"
+   ]
+  },
+  {
+   "name": "BATT_FS_CRT_ACT",
+   "req": "R62",
+   "log": 1.0,
+   "table": 1,
+   "state": "table, agrees",
+   "history": [
+    "R62=1"
+   ]
+  },
+  {
+   "name": "BATT_FS_LOW_ACT",
+   "req": "R62",
+   "log": 2.0,
+   "table": 2,
+   "state": "table, agrees",
+   "history": [
+    "R62=2"
+   ]
+  },
+  {
+   "name": "BATT_FS_VOLTSRC",
+   "req": "R73",
+   "log": 1.0,
+   "table": 1,
+   "state": "table, agrees",
+   "history": [
+    "R62=1",
+    "R73=1"
+   ]
+  },
+  {
+   "name": "BATT_LOW_VOLT",
+   "req": "R73",
+   "log": 13.9,
+   "table": 13.9,
+   "state": "table, agrees",
+   "history": [
+    "R62=14.9",
+    "R73=13.9"
+   ]
+  },
+  {
+   "name": "BATT_MONITOR",
+   "req": "R57",
+   "log": 4.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R57=4"
+   ]
+  },
+  {
+   "name": "BATT_VOLT_MULT",
+   "req": "R75",
+   "log": 18.182,
+   "table": null,
+   "state": "calibration: R57, R75, R143: measured on this drone (Lab 39.5)",
+   "history": [
+    "R75=18.182"
+   ]
+  },
+  {
+   "name": "EK3_GLITCH_RAD",
+   "req": "R126",
+   "log": 25.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R126=25"
+   ]
+  },
+  {
+   "name": "EK3_GPS_CHECK",
+   "req": "R128",
+   "log": 31.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R128=31"
+   ]
+  },
+  {
+   "name": "EK3_IMU_MASK",
+   "req": "R123",
+   "log": 3.0,
+   "table": 3,
+   "state": "table, agrees",
+   "history": [
+    "R123=3"
+   ]
+  },
+  {
+   "name": "EK3_RNG_USE_HGT",
+   "req": "R127",
+   "log": 70.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R127=70"
+   ]
+  },
+  {
+   "name": "EK3_SRC1_POSXY",
+   "req": "R123",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R123=3"
+   ]
+  },
+  {
+   "name": "FLTMODE_CH",
+   "req": "R133",
+   "log": 5.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R133=5"
+   ]
+  },
+  {
+   "name": "FS_EKF_ACTION",
+   "req": "R128",
+   "log": 1.0,
+   "table": 1,
+   "state": "table, agrees",
+   "history": [
+    "R128=1"
+   ]
+  },
+  {
+   "name": "FS_EKF_THRESH",
+   "req": "R128",
+   "log": 0.8,
+   "table": 0.8,
+   "state": "table, agrees",
+   "history": [
+    "R128=0.8"
+   ]
+  },
+  {
+   "name": "GND_EFFECT_COMP",
+   "req": "R127",
+   "log": 1.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R127=1"
+   ]
+  },
+  {
+   "name": "GPS1_DELAY_MS",
+   "req": "R124",
+   "log": 0.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R124=0"
+   ]
+  },
+  {
+   "name": "INS_GYRO_FILTER",
+   "req": "R131",
+   "log": 40.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R131=40"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_ENABLE",
+   "req": "R131",
+   "log": 1.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R131=1"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_HMNCS",
+   "req": "R68",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=3"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_MODE",
+   "req": "R119",
+   "log": 3.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=3",
+    "R119=3"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_OPTS",
+   "req": "R68",
+   "log": 2.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=2"
+   ]
+  },
+  {
+   "name": "INS_HNTCH_REF",
+   "req": "R68",
+   "log": 1.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R68=1"
+   ]
+  },
+  {
+   "name": "MOT_BAT_CURR_MAX",
+   "req": "R69",
+   "log": 40.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R69=40"
+   ]
+  },
+  {
+   "name": "MOT_BAT_VOLT_MAX",
+   "req": "R130",
+   "log": 16.8,
+   "table": 16.8,
+   "state": "table, agrees",
+   "history": [
+    "R130=16.8"
+   ]
+  },
+  {
+   "name": "MOT_HOVER_LEARN",
+   "req": "R130",
+   "log": 2.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R130=2"
+   ]
+  },
+  {
+   "name": "MOT_PWM_TYPE",
+   "req": "R68",
+   "log": 6.0,
+   "table": 6,
+   "state": "table, agrees",
+   "history": [
+    "R68=6"
+   ]
+  },
+  {
+   "name": "MOT_SPIN_MIN",
+   "req": "R130",
+   "log": 0.15,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R130=0.15"
+   ]
+  },
+  {
+   "name": "MOT_THST_EXPO",
+   "req": "R130",
+   "log": 0.07,
+   "table": 0.07,
+   "state": "table, agrees",
+   "history": [
+    "R130=0.07"
+   ]
+  },
+  {
+   "name": "RC7_OPTION",
+   "req": "R133",
+   "log": 4.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R133=4"
+   ]
+  },
+  {
+   "name": "RC8_OPTION",
+   "req": "R133",
+   "log": 18.0,
+   "table": null,
+   "state": "bench file",
+   "history": [
+    "R133=18"
+   ]
+  },
+  {
+   "name": "RC9_OPTION",
+   "req": "R133",
+   "log": 17.0,
+   "table": null,
+   "state": "excluded: R133: AutoTune switch for tuning flights only",
+   "history": [
+    "R133=17"
+   ]
+  },
+  {
+   "name": "SERVO_BLH_BDMASK",
+   "req": "R68",
+   "log": 15.0,
+   "table": 15,
+   "state": "table, agrees",
+   "history": [
+    "R68=15"
+   ]
+  },
+  {
+   "name": "SERVO_BLH_POLES",
+   "req": "R68",
+   "log": 12.0,
+   "table": 14,
+   "state": "table, DIFFERS",
+   "history": [
+    "R68=12"
+   ]
+  },
+  {
+   "name": "SID_AXIS",
+   "req": "R115",
+   "log": 10.0,
+   "table": null,
+   "state": "excluded: R115: chirp flights only",
+   "history": [
+    "R115=10"
+   ]
+  }
+ ]
+}

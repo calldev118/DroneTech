@@ -1,0 +1,2472 @@
+{
+ "projects": [
+  {
+   "code": "P1",
+   "name": "Micro quad from scratch on a test rig",
+   "vehicle": "RD-1",
+   "hours": 52,
+   "weeks": 4.3,
+   "critical_hours": 42,
+   "chain": [
+    "M1",
+    "M2",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+   ],
+   "tests": 6,
+   "chapters": [
+    1,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20,
+    21,
+    23,
+    25,
+    39,
+    40,
+    43
+   ],
+   "lead_weeks": 2,
+   "bom_lines": 13,
+   "parts": 19750,
+   "aircraft": 13950,
+   "kit": 5800,
+   "shared": 20800,
+   "total": 40550,
+   "first_shared": [
+    "handset",
+    "charger",
+    "psu",
+    "stand",
+    "smoke"
+   ],
+   "mass_g": 143.4,
+   "assumed_share": 0.924
+  },
+  {
+   "code": "P2",
+   "name": "RD-2 GPS quad: design, build, tune",
+   "vehicle": "RD-2",
+   "hours": 98,
+   "weeks": 8.2,
+   "critical_hours": 80,
+   "chain": [
+    "M1",
+    "M2",
+    "M4",
+    "M6",
+    "M7",
+    "M9",
+    "M10",
+    "M11",
+    "M12",
+    "M13"
+   ],
+   "tests": 8,
+   "chapters": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    27,
+    29,
+    31,
+    39,
+    40,
+    42,
+    43
+   ],
+   "lead_weeks": 4,
+   "bom_lines": 25,
+   "parts": 52300,
+   "aircraft": 45200,
+   "kit": 7100,
+   "shared": 5900,
+   "total": 58200,
+   "first_shared": [
+    "tacho",
+    "clamp",
+    "irtherm"
+   ],
+   "mass_g": 1575.3,
+   "assumed_share": 0.048
+  },
+  {
+   "code": "P3",
+   "name": "Your own STM32 flight-control firmware",
+   "vehicle": "RD-1",
+   "hours": 117,
+   "weeks": 9.8,
+   "critical_hours": 106,
+   "chain": [
+    "M1",
+    "M3",
+    "M4",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "M12"
+   ],
+   "tests": 6,
+   "chapters": [
+    3,
+    4,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    31,
+    39,
+    40,
+    41,
+    43
+   ],
+   "lead_weeks": 1,
+   "bom_lines": 4,
+   "parts": 6800,
+   "aircraft": 0,
+   "kit": 6800,
+   "shared": 1600,
+   "total": 8400,
+   "first_shared": [
+    "stlink",
+    "logic"
+   ],
+   "mass_g": 0.0,
+   "assumed_share": 1.0
+  },
+  {
+   "code": "P4",
+   "name": "Autonomous GPS missions with failsafes",
+   "vehicle": "RD-2",
+   "hours": 48,
+   "weeks": 4.0,
+   "critical_hours": 44,
+   "chain": [
+    "M1",
+    "M3",
+    "M4",
+    "M6",
+    "M7",
+    "M8"
+   ],
+   "tests": 8,
+   "chapters": [
+    2,
+    27,
+    28,
+    29,
+    31,
+    34,
+    35,
+    38,
+    40,
+    41,
+    42,
+    43
+   ],
+   "lead_weeks": 2,
+   "bom_lines": 3,
+   "parts": 5800,
+   "aircraft": 0,
+   "kit": 5800,
+   "shared": 0,
+   "total": 5800,
+   "first_shared": [],
+   "mass_g": 0.0,
+   "assumed_share": 0.259
+  },
+  {
+   "code": "P5",
+   "name": "Web ground control station",
+   "vehicle": "RD-2 (SITL first)",
+   "hours": 74,
+   "weeks": 6.2,
+   "critical_hours": 66,
+   "chain": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M6",
+    "M7",
+    "M8",
+    "M9"
+   ],
+   "tests": 6,
+   "chapters": [
+    3,
+    17,
+    25,
+    27,
+    28,
+    30,
+    31,
+    34,
+    40,
+    41,
+    43
+   ],
+   "lead_weeks": 0,
+   "bom_lines": 1,
+   "parts": 400,
+   "aircraft": 0,
+   "kit": 400,
+   "shared": 0,
+   "total": 400,
+   "first_shared": [],
+   "mass_g": 0.0,
+   "assumed_share": 1.0
+  },
+  {
+   "code": "P6",
+   "name": "Vision precision landing and obstacle-aware navigation",
+   "vehicle": "RD-2 + Pi 5",
+   "hours": 65,
+   "weeks": 5.4,
+   "critical_hours": 35,
+   "chain": [
+    "M1",
+    "M2",
+    "M3",
+    "M5",
+    "M6",
+    "M9"
+   ],
+   "tests": 7,
+   "chapters": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    40,
+    41,
+    43
+   ],
+   "lead_weeks": 2,
+   "bom_lines": 10,
+   "parts": 36250,
+   "aircraft": 35450,
+   "kit": 800,
+   "shared": 0,
+   "total": 36250,
+   "first_shared": [],
+   "mass_g": 184.0,
+   "assumed_share": 0.618
+  },
+  {
+   "code": "P7",
+   "name": "Fixed-wing mapping UAV",
+   "vehicle": "RD-3",
+   "hours": 94,
+   "weeks": 7.8,
+   "critical_hours": 74,
+   "chain": [
+    "M1",
+    "M2",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10"
+   ],
+   "tests": 7,
+   "chapters": [
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    18,
+    23,
+    27,
+    29,
+    31,
+    35,
+    36,
+    38,
+    39,
+    40,
+    43
+   ],
+   "lead_weeks": 3,
+   "bom_lines": 14,
+   "parts": 96900,
+   "aircraft": 93400,
+   "kit": 3500,
+   "shared": 0,
+   "total": 96900,
+   "first_shared": [],
+   "mass_g": 3188.0,
+   "assumed_share": 0.92
+  },
+  {
+   "code": "P8",
+   "name": "Quadplane VTOL",
+   "vehicle": "RD-3Q",
+   "hours": 51,
+   "weeks": 4.2,
+   "critical_hours": 45,
+   "chain": [
+    "M1",
+    "M2",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8"
+   ],
+   "tests": 6,
+   "chapters": [
+    9,
+    10,
+    13,
+    14,
+    19,
+    23,
+    24,
+    31,
+    37,
+    38,
+    40,
+    41,
+    43
+   ],
+   "lead_weeks": 3,
+   "bom_lines": 8,
+   "parts": 34800,
+   "aircraft": 30800,
+   "kit": 4000,
+   "shared": 0,
+   "total": 34800,
+   "first_shared": [],
+   "mass_g": 958.0,
+   "assumed_share": 1.0
+  },
+  {
+   "code": "P9",
+   "name": "Multi-drone fleet: SITL to a small real fleet",
+   "vehicle": "RD-2 + two FQ",
+   "hours": 57,
+   "weeks": 4.8,
+   "critical_hours": 57,
+   "chain": [
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7"
+   ],
+   "tests": 6,
+   "chapters": [
+    9,
+    13,
+    14,
+    25,
+    28,
+    30,
+    31,
+    34,
+    39,
+    40,
+    41,
+    42,
+    43
+   ],
+   "lead_weeks": 3,
+   "bom_lines": 24,
+   "parts": 65700,
+   "aircraft": 44800,
+   "kit": 20900,
+   "shared": 0,
+   "total": 65700,
+   "first_shared": [],
+   "mass_g": 1002.0,
+   "assumed_share": 0.878
+  }
+ ],
+ "hours": 656,
+ "parts": 318700,
+ "shared": 28300,
+ "total": 347000,
+ "shared_items": {
+  "handset": [
+   "ExpressLRS 2.4 GHz handset (radio transmitter)",
+   7000
+  ],
+  "charger": [
+   "Balance charger 100 W, LiPo bag, fire-safe tin",
+   5500
+  ],
+  "psu": [
+   "Bench supply 30 V 5 A with current limit (Ch 3)",
+   6500
+  ],
+  "stand": [
+   "Thrust stand: load cell, HX711, frame (Ch 3, Ch 14)",
+   1500
+  ],
+  "stlink": [
+   "ST-LINK V2 programmer (SWD)",
+   600
+  ],
+  "logic": [
+   "Logic analyser, 8 channels, 24 MHz (Ch 3)",
+   1000
+  ],
+  "smoke": [
+   "Smoke stopper: 12 V 21 W bulb in a holder (R259)",
+   300
+  ],
+  "tacho": [
+   "Optical tachometer (R68)",
+   1200
+  ],
+  "clamp": [
+   "DC clamp meter (R263)",
+   3500
+  ],
+  "irtherm": [
+   "Infrared thermometer (R275)",
+   1200
+  ]
+ },
+ "plan": {
+  "days": 396,
+  "weeks": 56.6,
+  "months": 13.0,
+  "span": {
+   "P1": [
+    0.1,
+    5.3
+   ],
+   "P2": [
+    1.6,
+    12.9
+   ],
+   "P3": [
+    5.4,
+    22.3
+   ],
+   "P4": [
+    22.3,
+    26.6
+   ],
+   "P5": [
+    26.7,
+    32.9
+   ],
+   "P6": [
+    26.7,
+    38.3
+   ],
+   "P7": [
+    24.3,
+    48.4
+   ],
+   "P8": [
+    48.6,
+    55.6
+   ],
+   "P9": [
+    38.7,
+    56.6
+   ]
+  },
+  "idle_days": 11,
+  "ordered": {
+   "P1": 0.6,
+   "P2": 2.1,
+   "P3": 5.4,
+   "P4": 22.7,
+   "P6": 26.7,
+   "P7": 38.6,
+   "P9": 39.6,
+   "P8": 49.1
+  }
+ },
+ "plain": {
+  "days": 491,
+  "weeks": 70.1,
+  "months": 16.1,
+  "span": {
+   "P1": [
+    0.1,
+    5.3
+   ],
+   "P2": [
+    5.4,
+    16.7
+   ],
+   "P3": [
+    16.9,
+    27.4
+   ],
+   "P4": [
+    27.6,
+    31.9
+   ],
+   "P5": [
+    32.1,
+    38.1
+   ],
+   "P6": [
+    38.3,
+    44.6
+   ],
+   "P7": [
+    44.7,
+    55.3
+   ],
+   "P8": [
+    55.4,
+    62.4
+   ],
+   "P9": [
+    62.6,
+    70.1
+   ]
+  },
+  "idle_days": 91,
+  "ordered": {
+   "P1": 0.6,
+   "P2": 5.9,
+   "P3": 17.4,
+   "P4": 28.1,
+   "P6": 38.3,
+   "P7": 45.4,
+   "P8": 55.9,
+   "P9": 63.4
+  }
+ },
+ "saved_weeks": 13.5,
+ "cash": [
+  [
+   0.6,
+   40550,
+   "P1"
+  ],
+  [
+   2.1,
+   98750,
+   "P2"
+  ],
+  [
+   5.4,
+   107150,
+   "P3"
+  ],
+  [
+   22.7,
+   112950,
+   "P4"
+  ],
+  [
+   26.7,
+   113350,
+   "P5"
+  ],
+  [
+   26.7,
+   149600,
+   "P6"
+  ],
+  [
+   38.6,
+   246500,
+   "P7"
+  ],
+  [
+   39.6,
+   312200,
+   "P9"
+  ],
+  [
+   49.1,
+   347000,
+   "P8"
+  ]
+ ],
+ "coverage": {
+  "1": [
+   "P1",
+   "P2"
+  ],
+  "2": [
+   "P1",
+   "P2",
+   "P4"
+  ],
+  "3": [
+   "P2",
+   "P3",
+   "P5"
+  ],
+  "4": [
+   "P1",
+   "P3"
+  ],
+  "5": [
+   "P1",
+   "P2"
+  ],
+  "6": [
+   "P2",
+   "P7"
+  ],
+  "7": [
+   "P1",
+   "P2"
+  ],
+  "8": [
+   "P2",
+   "P7"
+  ],
+  "9": [
+   "P1",
+   "P2",
+   "P7",
+   "P8",
+   "P9"
+  ],
+  "10": [
+   "P1",
+   "P2",
+   "P7",
+   "P8"
+  ],
+  "11": [
+   "P1",
+   "P2",
+   "P7"
+  ],
+  "12": [
+   "P1",
+   "P2",
+   "P7"
+  ],
+  "13": [
+   "P1",
+   "P2",
+   "P3",
+   "P8",
+   "P9"
+  ],
+  "14": [
+   "P1",
+   "P2",
+   "P8",
+   "P9"
+  ],
+  "15": [
+   "P1",
+   "P3"
+  ],
+  "16": [
+   "P3"
+  ],
+  "17": [
+   "P1",
+   "P2",
+   "P3",
+   "P5"
+  ],
+  "18": [
+   "P1",
+   "P2",
+   "P3",
+   "P7"
+  ],
+  "19": [
+   "P2",
+   "P3",
+   "P8"
+  ],
+  "20": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "21": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "22": [
+   "P2",
+   "P3"
+  ],
+  "23": [
+   "P1",
+   "P2",
+   "P3",
+   "P7",
+   "P8"
+  ],
+  "24": [
+   "P2",
+   "P8"
+  ],
+  "25": [
+   "P1",
+   "P2",
+   "P5",
+   "P9"
+  ],
+  "26": [
+   "P3"
+  ],
+  "27": [
+   "P2",
+   "P4",
+   "P5",
+   "P7"
+  ],
+  "28": [
+   "P4",
+   "P5",
+   "P9"
+  ],
+  "29": [
+   "P2",
+   "P4",
+   "P7"
+  ],
+  "30": [
+   "P5",
+   "P6",
+   "P9"
+  ],
+  "31": [
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8",
+   "P9"
+  ],
+  "32": [
+   "P6"
+  ],
+  "33": [
+   "P6"
+  ],
+  "34": [
+   "P4",
+   "P5",
+   "P6",
+   "P9"
+  ],
+  "35": [
+   "P4",
+   "P6",
+   "P7"
+  ],
+  "36": [
+   "P7"
+  ],
+  "37": [
+   "P8"
+  ],
+  "38": [
+   "P4",
+   "P7",
+   "P8"
+  ],
+  "39": [
+   "P1",
+   "P2",
+   "P3",
+   "P7",
+   "P9"
+  ],
+  "40": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8",
+   "P9"
+  ],
+  "41": [
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P8",
+   "P9"
+  ],
+  "42": [
+   "P2",
+   "P4",
+   "P9"
+  ],
+  "43": [
+   "P1",
+   "P2",
+   "P3",
+   "P4",
+   "P5",
+   "P6",
+   "P7",
+   "P8",
+   "P9"
+  ]
+ },
+ "missing_chapters": [],
+ "tests": [
+  {
+   "project": "P1",
+   "id": "1.1",
+   "what": "Mass on a scale",
+   "crit": "<= 250 g",
+   "method": "I",
+   "refs": [
+    "R286"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P1",
+   "id": "1.2",
+   "what": "Motor order and direction, props off",
+   "crit": "A, B, C, D correct",
+   "method": "T",
+   "refs": [
+    "R11"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P1",
+   "id": "1.3",
+   "what": "Handset off on the rig",
+   "crit": "motors stop within 0.3 s",
+   "method": "T",
+   "refs": [
+    "R91"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P1",
+   "id": "1.4",
+   "what": "Roll step of 20 deg on the 1-DOF rig",
+   "crit": "overshoot <= 10 %, settled in 0.5 s",
+   "method": "T",
+   "refs": [],
+   "drones": []
+  },
+  {
+   "project": "P1",
+   "id": "1.5",
+   "what": "Gyro log in hover on the rig",
+   "crit": "no clipping, notch set",
+   "method": "T",
+   "refs": [
+    "R98"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P1",
+   "id": "1.6",
+   "what": "Free hover indoors for 60 s",
+   "crit": "stays in a 1 m box",
+   "method": "D",
+   "refs": [],
+   "drones": []
+  },
+  {
+   "project": "P2",
+   "id": "2.1",
+   "what": "Weigh the drone ready to fly",
+   "crit": "<= 2,000 g",
+   "method": "I",
+   "refs": [
+    "R1"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.2",
+   "what": "Sum the bought parts",
+   "crit": "<= Rs 50,000",
+   "method": "A",
+   "refs": [
+    "R10"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.3",
+   "what": "Parameter read-back after loading",
+   "crit": "0 absent, 0 different",
+   "method": "T",
+   "refs": [
+    "R143",
+    "R261"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.4",
+   "what": "Thrust stand, worst moment",
+   "crit": "T/W >= 1.68",
+   "method": "T",
+   "refs": [
+    "R74",
+    "R264"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.5",
+   "what": "Hover until BATT_LOW",
+   "crit": ">= 18 min",
+   "method": "T",
+   "refs": [
+    "R3",
+    "R272"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.6",
+   "what": "Loiter for 2 min",
+   "crit": "within +-1 m",
+   "method": "T",
+   "refs": [
+    "R6"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.7",
+   "what": "Log review of every test flight",
+   "crit": "VIBE < 30, no clips",
+   "method": "I",
+   "refs": [
+    "R98",
+    "R147",
+    "R270"
+   ],
+   "drones": [
+    "RD-1",
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P2",
+   "id": "2.8",
+   "what": "Hold in steady wind",
+   "crit": "8 m/s held",
+   "method": "D",
+   "refs": [
+    "R5"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P3",
+   "id": "3.1",
+   "what": "Loop on a logic analyser, 10 min",
+   "crit": "0 overruns, tick-to-motors <= 25 us",
+   "method": "T",
+   "refs": [
+    "R79"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P3",
+   "id": "3.2",
+   "what": "CPU load and response times",
+   "crit": "<= 50 %, all deadlines met",
+   "method": "T",
+   "refs": [
+    "R84"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P3",
+   "id": "3.3",
+   "what": "Handset off on the rig",
+   "crit": "failsafe at 300 ms",
+   "method": "T",
+   "refs": [
+    "R91"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P3",
+   "id": "3.4",
+   "what": "Hang one task on purpose",
+   "crit": "watchdog reset, black box written",
+   "method": "T",
+   "refs": [
+    "R86"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P3",
+   "id": "3.5",
+   "what": "Build and static checks",
+   "crit": "-Werror clean, MISRA deviations written",
+   "method": "I",
+   "refs": [
+    "R89"
+   ],
+   "drones": [
+    "RD-1"
+   ]
+  },
+  {
+   "project": "P3",
+   "id": "3.6",
+   "what": "Roll step on the rig against P1",
+   "crit": "within 20 % of P1's overshoot and settling",
+   "method": "T",
+   "refs": [],
+   "drones": []
+  },
+  {
+   "project": "P4",
+   "id": "4.1",
+   "what": "Parameter audit against the design log",
+   "crit": "every failsafe value as the log says",
+   "method": "I",
+   "refs": [
+    "R143",
+    "R211",
+    "R278"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.2",
+   "what": "Pre-flight check of the plan",
+   "crit": "PASS",
+   "method": "A",
+   "refs": [
+    "R213"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.3",
+   "what": "Survey flown in Auto",
+   "crit": "every waypoint within 3 m, lands within 3 m of home",
+   "method": "T",
+   "refs": [
+    "R6",
+    "R8"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.4",
+   "what": "GCS lost for 10 s in Auto",
+   "crit": "mission continues",
+   "method": "T",
+   "refs": [
+    "R144",
+    "R278"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.5",
+   "what": "Radio lost in Auto",
+   "crit": "RTL within 1 s, lands at home",
+   "method": "T",
+   "refs": [
+    "R8",
+    "R145"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.6",
+   "what": "Battery low in Auto",
+   "crit": "SmartRTL, lands at home",
+   "method": "T",
+   "refs": [
+    "R8",
+    "R211"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.7",
+   "what": "Plan that crosses a 150 m fence",
+   "crit": "RTL; overshoot <= 25 m",
+   "method": "T",
+   "refs": [
+    "R146",
+    "R279"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P4",
+   "id": "4.8",
+   "what": "GNSS lost in Auto",
+   "crit": "lands; no climb",
+   "method": "T",
+   "refs": [
+    "R145",
+    "R180"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P5",
+   "id": "5.1",
+   "what": "Attitude shown against the vehicle",
+   "crit": "<= 250 ms behind, >= 4 Hz",
+   "method": "T",
+   "refs": [],
+   "drones": []
+  },
+  {
+   "project": "P5",
+   "id": "5.2",
+   "what": "Link cut",
+   "crit": "marked lost at 3 s, commands refused",
+   "method": "T",
+   "refs": [
+    "R165",
+    "R171"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P5",
+   "id": "5.3",
+   "what": "Mission upload over a lossy link",
+   "crit": "upload verified by download",
+   "method": "T",
+   "refs": [
+    "R167"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P5",
+   "id": "5.4",
+   "what": "Arm and Auto buttons",
+   "crit": "need confirmation, wait for the ACK",
+   "method": "T",
+   "refs": [
+    "R168"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P5",
+   "id": "5.5",
+   "what": "Unsigned command from another computer",
+   "crit": "refused",
+   "method": "T",
+   "refs": [
+    "R161"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P5",
+   "id": "5.6",
+   "what": "Telemetry bandwidth",
+   "crit": "<= 846 B/s",
+   "method": "T",
+   "refs": [
+    "R166"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.1",
+   "what": "Held-out calibration views",
+   "crit": "reprojection <= 0.5 px",
+   "method": "T",
+   "refs": [
+    "R197"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.2",
+   "what": "Pad found from 10 m to 1 m",
+   "crit": ">= 97.5 % of frames",
+   "method": "T",
+   "refs": [
+    "R198"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.3",
+   "what": "Ten precision landings",
+   "crit": "all within 0.10 m of the pad centre in wind up to 6 m/s",
+   "method": "T",
+   "refs": [
+    "R199"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.4",
+   "what": "Camera unplugged in Guided",
+   "crit": "companion sends zero velocity, then asks for Loiter",
+   "method": "T",
+   "refs": [
+    "R187"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.5",
+   "what": "Pole ahead at 3 m/s",
+   "crit": ">= 2 m clear, never above 3 m/s",
+   "method": "T",
+   "refs": [
+    "R215"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.6",
+   "what": "Clock offset companion-FC",
+   "crit": "<= 50 ms, alarmed above",
+   "method": "T",
+   "refs": [
+    "R184"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P6",
+   "id": "6.7",
+   "what": "Mass with the companion",
+   "crit": "<= 2,000 g",
+   "method": "I",
+   "refs": [
+    "R1"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.1",
+   "what": "Weigh and balance",
+   "crit": "<= 3.5 kg; CG 64-89 mm",
+   "method": "I",
+   "refs": [
+    "R36",
+    "R227"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.2",
+   "what": "Control throws on a protractor",
+   "crit": "as R231 +-1 deg",
+   "method": "I",
+   "refs": [
+    "R231"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.3",
+   "what": "Bungee launch",
+   "crit": "climbs away at >= 14 m/s, <= 3 g",
+   "method": "T",
+   "refs": [
+    "R236"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.4",
+   "what": "Speed held in a 40 m climb",
+   "crit": "14.9-16.8 m/s",
+   "method": "T",
+   "refs": [
+    "R233"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.5",
+   "what": "Automatic landing",
+   "crit": "touchdown <= 1 m/s, nose up",
+   "method": "T",
+   "refs": [
+    "R234"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.6",
+   "what": "Endurance at 16 m/s, extrapolated in Wh",
+   "crit": ">= 60 min",
+   "method": "T",
+   "refs": [
+    "R65",
+    "R272"
+   ],
+   "drones": [
+    "RD-2",
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P7",
+   "id": "7.7",
+   "what": "Map against check points",
+   "crit": "horizontal RMSE <= 2 x GSD, vertical <= 3 x GSD",
+   "method": "T",
+   "refs": [
+    "R177",
+    "R252"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P8",
+   "id": "8.1",
+   "what": "Thrust stand at 100/50/20 % charge",
+   "crit": "T/W >= 1.8 at 20 %",
+   "method": "T",
+   "refs": [
+    "R240"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P8",
+   "id": "8.2",
+   "what": "Tap test of each boom",
+   "crit": "mode outside +-10 % of hover rpm, or strut",
+   "method": "T",
+   "refs": [
+    "R241"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P8",
+   "id": "8.3",
+   "what": "Weigh and balance",
+   "crit": "<= 4.2 kg; rotor share 0.48-0.52",
+   "method": "I",
+   "refs": [
+    "R242"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P8",
+   "id": "8.4",
+   "what": "Forward transition at height",
+   "crit": "<= 12 s and <= 100 m",
+   "method": "T",
+   "refs": [
+    "R244"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P8",
+   "id": "8.5",
+   "what": "Vertical descent",
+   "crit": "never faster than 1.5 m/s",
+   "method": "T",
+   "refs": [
+    "R245"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P8",
+   "id": "8.6",
+   "what": "Cruise motor cut in cruise",
+   "crit": "returns on VTOL with the 20 % reserve",
+   "method": "D",
+   "refs": [
+    "R248"
+   ],
+   "drones": [
+    "RD-3"
+   ]
+  },
+  {
+   "project": "P9",
+   "id": "9.1",
+   "what": "Ten drones in SITL, CAPT goals",
+   "crit": "no pair closer than the safe distance",
+   "method": "A",
+   "refs": [
+    "R217"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P9",
+   "id": "9.2",
+   "what": "Two drones, same SYSID",
+   "crit": "alarm raised",
+   "method": "T",
+   "refs": [
+    "R172"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P9",
+   "id": "9.3",
+   "what": "Command to the selected drone",
+   "crit": "only that drone acts",
+   "method": "T",
+   "refs": [
+    "R172"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P9",
+   "id": "9.4",
+   "what": "Router filtering",
+   "crit": "each link carries its own drone",
+   "method": "T",
+   "refs": [
+    "R169"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P9",
+   "id": "9.5",
+   "what": "Each pilot's RTL switch",
+   "crit": "takes its drone home at once",
+   "method": "T",
+   "refs": [
+    "R218"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  },
+  {
+   "project": "P9",
+   "id": "9.6",
+   "what": "Registration of every drone",
+   "crit": "UIN on each airframe",
+   "method": "I",
+   "refs": [
+    "R286"
+   ],
+   "drones": [
+    "RD-2"
+   ]
+  }
+ ],
+ "bad_refs": [],
+ "new_tests": [
+  "P1 1.4",
+  "P1 1.6",
+  "P3 3.6",
+  "P5 5.1"
+ ],
+ "methods": {
+  "I": 10,
+  "T": 44,
+  "D": 3,
+  "A": 3
+ },
+ "hover_p1": {
+  "mass_kg": 0.1434,
+  "thrust_n": 0.352,
+  "disc_m2": 0.00456,
+  "p_ideal_w": 1.97,
+  "p_shaft_w": 15.8,
+  "p_elec_w": 21.0,
+  "wh": 4.0,
+  "minutes": 11.4,
+  "amps": 1.9
+ },
+ "p2_vs_r10": {
+  "parts": 52300,
+  "aircraft": 45200,
+  "rd2s": 41700,
+  "radio": 3500
+ },
+ "p6_mass": 1759.3,
+ "paths": {
+  "firmware": {
+   "projects": [
+    "P1",
+    "P3"
+   ],
+   "hours": 169,
+   "total": 48950,
+   "weeks": 15.4,
+   "months": 3.5,
+   "idle_days": 8
+  },
+  "autonomy": {
+   "projects": [
+    "P2",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "hours": 285,
+   "total": 121450,
+   "weeks": 27.6,
+   "months": 6.3,
+   "idle_days": 23
+  },
+  "aircraft": {
+   "projects": [
+    "P2",
+    "P7",
+    "P8"
+   ],
+   "hours": 243,
+   "total": 210700,
+   "weeks": 29.3,
+   "months": 6.7,
+   "idle_days": 54
+  },
+  "fleet": {
+   "projects": [
+    "P2",
+    "P4",
+    "P5",
+    "P9"
+   ],
+   "hours": 277,
+   "total": 150900,
+   "weeks": 29.7,
+   "months": 6.8,
+   "idle_days": 40
+  }
+ },
+ "boms": {
+  "P1": [
+   [
+    "Frame 3-inch, 130 mm, carbon",
+    1,
+    1200,
+    28.0,
+    "ASSUMED"
+   ],
+   [
+    "Motor 1404 class, 3,800 KV",
+    4,
+    1000,
+    8.5,
+    "ASSUMED"
+   ],
+   [
+    "Propellers 3-inch, set of 4 (flown)",
+    1,
+    250,
+    4.4,
+    "ASSUMED"
+   ],
+   [
+    "Propellers, spare sets",
+    2,
+    250,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "FC 20 x 20 STM32F405, ICM-42688-P, SWD pads (R78)",
+    1,
+    3000,
+    7.0,
+    "ASSUMED"
+   ],
+   [
+    "4-in-1 ESC 20 A, Bluejay, DShot",
+    1,
+    2500,
+    6.0,
+    "ASSUMED"
+   ],
+   [
+    "ExpressLRS receiver",
+    1,
+    1500,
+    2.0,
+    "Ch 43"
+   ],
+   [
+    "Prop guards, printed TPU",
+    1,
+    200,
+    14.0,
+    "ASSUMED"
+   ],
+   [
+    "XT30 lead, strap, wire, standoffs",
+    1,
+    400,
+    10.0,
+    "ASSUMED"
+   ],
+   [
+    "LiPo 3S 450 mAh (flown)",
+    1,
+    900,
+    38.0,
+    "ASSUMED"
+   ],
+   [
+    "LiPo 3S 450 mAh (spares)",
+    2,
+    900,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Test rig: base, gimbal rings, bearings, pivot axle",
+    1,
+    2000,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Indoor net cage, PVC frame",
+    1,
+    1500,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P2": [
+   [
+    "RD2-101 Carbon plates, top and bottom (CNC cut)",
+    1,
+    2800,
+    120.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-102 Carbon arm tube 16 mm",
+    4,
+    250,
+    25.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-103 Motor mount rev B, PA-CF printed",
+    4,
+    150,
+    8.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-104 Landing legs 220 mm, TPU feet",
+    1,
+    900,
+    62.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-105 GNSS mast 115 mm",
+    1,
+    300,
+    12.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-106 Fasteners, heat-set inserts, grommets",
+    1,
+    500,
+    25.6,
+    "Ch 43"
+   ],
+   [
+    "RD2-201 2212 KV780-class motor, generic",
+    4,
+    1800,
+    58.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "RD2-202 ESC 35 A, AM32, bidirectional DShot",
+    4,
+    1800,
+    25.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-203 Propeller 10 x 4.5, pair",
+    2,
+    400,
+    26.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-301 Cell Molicel P45B 21700 (welded, wrapped)",
+    8,
+    500,
+    77.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-302 Nickel strip, XT60s, balance leads, wrap",
+    1,
+    600,
+    0.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-303 Parallel lead, 12 AWG",
+    1,
+    200,
+    25.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-401 H743 flight controller (two IMUs, ArduPilot)",
+    1,
+    8000,
+    30.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "RD2-402 Current sensor on the PDB",
+    1,
+    0,
+    0.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "RD2-403 u-blox M10 module, generic",
+    1,
+    2500,
+    30.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "RD2-404 RC receiver ExpressLRS 2.4 GHz",
+    1,
+    1500,
+    4.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-405 Telemetry radio, air side",
+    1,
+    3500,
+    25.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-406 None: barometer and GNSS only for landing",
+    1,
+    0,
+    0.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "RD2-407 FC isolator and avionics cables",
+    1,
+    300,
+    4.7,
+    "Ch 43"
+   ],
+   [
+    "RD2-501 PDB (star point)",
+    1,
+    600,
+    15.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-502 BEC 2 board, 5 V 2 A",
+    1,
+    400,
+    5.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-503 Leads, XT30s, heat-shrink, ties",
+    1,
+    1500,
+    70.0,
+    "Ch 43"
+   ],
+   [
+    "RD2-504 Pod cables (power, serial, Ethernet)",
+    1,
+    800,
+    15.0,
+    "Ch 43"
+   ],
+   [
+    "Second pair of packs (rotation, R63)",
+    1,
+    4600,
+    0.0,
+    "Ch 43 cell price; kit"
+   ],
+   [
+    "Field kit: landing mat, spare props, tool roll",
+    1,
+    2500,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P3": [
+   [
+    "NUCLEO-F446RE board",
+    1,
+    2000,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "ICM-42688-P breakout",
+    1,
+    1200,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Spare RD-1 flight controller",
+    1,
+    3000,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "microSD breakout and card (logs, R88)",
+    1,
+    600,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P4": [
+   [
+    "Telemetry radio, ground side",
+    1,
+    3500,
+    0.0,
+    "Ch 43; kit"
+   ],
+   [
+    "Hand anemometer",
+    1,
+    1500,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Spare propellers, two pairs",
+    2,
+    400,
+    0.0,
+    "Ch 43; kit"
+   ]
+  ],
+  "P5": [
+   [
+    "USB-serial adapter for a second link",
+    1,
+    400,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P6": [
+   [
+    "Raspberry Pi 5, 8 GB",
+    1,
+    8250,
+    46.0,
+    "Ch 43 listed"
+   ],
+   [
+    "Active cooler",
+    1,
+    500,
+    14.0,
+    "Ch 43"
+   ],
+   [
+    "5 V 5 A converter",
+    1,
+    900,
+    15.0,
+    "Ch 43"
+   ],
+   [
+    "Companion mount and cables",
+    1,
+    400,
+    10.0,
+    "Ch 43"
+   ],
+   [
+    "Global-shutter camera, IMX296",
+    1,
+    4800,
+    25.0,
+    "ASSUMED"
+   ],
+   [
+    "M12 lens 3.2 mm",
+    1,
+    800,
+    8.0,
+    "ASSUMED"
+   ],
+   [
+    "Stereo depth camera, OAK-D Lite class",
+    1,
+    16000,
+    61.0,
+    "ASSUMED"
+   ],
+   [
+    "Rangefinder TFmini-S (back in, R102)",
+    1,
+    3800,
+    5.0,
+    "Ch 43"
+   ],
+   [
+    "Landing pad, printed 0.67 m",
+    1,
+    300,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Soft obstacles: foam poles, balloons",
+    1,
+    500,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P7": [
+   [
+    "cruise motor, APC 12 x 8 (two spare), mount",
+    1,
+    6500,
+    200.0,
+    "ASSUMED"
+   ],
+   [
+    "ESC 40 A",
+    1,
+    2500,
+    50.0,
+    "ASSUMED"
+   ],
+   [
+    "H743 autopilot, M10 GNSS, ELRS receiver, telemetry radio",
+    1,
+    15500,
+    120.0,
+    "ASSUMED"
+   ],
+   [
+    "24 MP APS-C camera (used) with 20 mm lens",
+    1,
+    40000,
+    270.0,
+    "ASSUMED"
+   ],
+   [
+    "pod in ASA, heat-set inserts, hatch, skid",
+    1,
+    3500,
+    550.0,
+    "ASSUMED"
+   ],
+   [
+    "wing: XPS, carbon caps, balsa, ply, joiner, glass",
+    1,
+    6500,
+    564.0,
+    "ASSUMED"
+   ],
+   [
+    "two 17 g metal-geared aileron servos",
+    1,
+    2400,
+    40.0,
+    "ASSUMED"
+   ],
+   [
+    "carbon tail boom",
+    1,
+    1500,
+    100.0,
+    "ASSUMED"
+   ],
+   [
+    "horizontal tail with 9 g servo",
+    1,
+    1200,
+    120.0,
+    "ASSUMED"
+   ],
+   [
+    "fin and rudder with 9 g servo",
+    1,
+    1000,
+    80.0,
+    "ASSUMED"
+   ],
+   [
+    "wiring, pitot, MS4525DO airspeed sensor",
+    1,
+    5000,
+    170.0,
+    "ASSUMED"
+   ],
+   [
+    "Battery: three 4S1P Molicel P45B packs (R65)",
+    1,
+    7800,
+    924.0,
+    "Ch 43 cell price"
+   ],
+   [
+    "Bungee and 5 m launch rail (R236)",
+    1,
+    3000,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Five ground control point targets (R252)",
+    1,
+    500,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P8": [
+   [
+    "Lift motor, 800 KV class (R240)",
+    4,
+    3500,
+    100.0,
+    "ASSUMED"
+   ],
+   [
+    "Propeller APC 13 x 6.5 E (R240)",
+    4,
+    1000,
+    25.0,
+    "ASSUMED"
+   ],
+   [
+    "ESC 35 A (R240)",
+    4,
+    1800,
+    20.0,
+    "ASSUMED"
+   ],
+   [
+    "Landing leg",
+    4,
+    150,
+    15.0,
+    "ASSUMED"
+   ],
+   [
+    "Carbon boom 20 x 18 mm, 0.8 m (R241)",
+    2,
+    1500,
+    74.01592291857558,
+    "ASSUMED"
+   ],
+   [
+    "Boom clamp to the wing",
+    2,
+    400,
+    30.0,
+    "ASSUMED"
+   ],
+   [
+    "Lift wiring, 12 AWG",
+    2,
+    600,
+    55.0,
+    "ASSUMED"
+   ],
+   [
+    "Spare lift propellers",
+    4,
+    1000,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ],
+  "P9": [
+   [
+    "Frame 5-inch, carbon",
+    1,
+    2500,
+    110.0,
+    "ASSUMED"
+   ],
+   [
+    "Motor 2207 class",
+    4,
+    1300,
+    32.0,
+    "ASSUMED"
+   ],
+   [
+    "4-in-1 ESC 45 A, DShot",
+    1,
+    3500,
+    12.0,
+    "ASSUMED"
+   ],
+   [
+    "Flight controller F405, ArduPilot",
+    1,
+    3500,
+    8.0,
+    "ASSUMED"
+   ],
+   [
+    "GNSS u-blox M10 with compass",
+    1,
+    2500,
+    20.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "ExpressLRS receiver",
+    1,
+    1500,
+    2.0,
+    "Ch 43"
+   ],
+   [
+    "ESP32 MAVLink Wi-Fi bridge",
+    1,
+    600,
+    5.0,
+    "ASSUMED"
+   ],
+   [
+    "Propellers, set of 4",
+    1,
+    400,
+    16.0,
+    "ASSUMED"
+   ],
+   [
+    "LiPo 4S 1,500 mAh (flown)",
+    1,
+    2200,
+    180.0,
+    "ASSUMED"
+   ],
+   [
+    "LiPo 4S 1,500 mAh (spare)",
+    1,
+    2200,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Wiring, XT60, straps",
+    1,
+    500,
+    20.0,
+    "ASSUMED"
+   ],
+   [
+    "Frame 5-inch, carbon",
+    1,
+    2500,
+    110.0,
+    "ASSUMED"
+   ],
+   [
+    "Motor 2207 class",
+    4,
+    1300,
+    32.0,
+    "ASSUMED"
+   ],
+   [
+    "4-in-1 ESC 45 A, DShot",
+    1,
+    3500,
+    12.0,
+    "ASSUMED"
+   ],
+   [
+    "Flight controller F405, ArduPilot",
+    1,
+    3500,
+    8.0,
+    "ASSUMED"
+   ],
+   [
+    "GNSS u-blox M10 with compass",
+    1,
+    2500,
+    20.0,
+    "Ch 43 substitute"
+   ],
+   [
+    "ExpressLRS receiver",
+    1,
+    1500,
+    2.0,
+    "Ch 43"
+   ],
+   [
+    "ESP32 MAVLink Wi-Fi bridge",
+    1,
+    600,
+    5.0,
+    "ASSUMED"
+   ],
+   [
+    "Propellers, set of 4",
+    1,
+    400,
+    16.0,
+    "ASSUMED"
+   ],
+   [
+    "LiPo 4S 1,500 mAh (flown)",
+    1,
+    2200,
+    180.0,
+    "ASSUMED"
+   ],
+   [
+    "LiPo 4S 1,500 mAh (spare)",
+    1,
+    2200,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Wiring, XT60, straps",
+    1,
+    500,
+    20.0,
+    "ASSUMED"
+   ],
+   [
+    "Wi-Fi access point for the fleet network",
+    1,
+    2500,
+    0.0,
+    "ASSUMED; kit"
+   ],
+   [
+    "Handsets for the second and third safety pilots",
+    2,
+    7000,
+    0.0,
+    "ASSUMED; kit"
+   ]
+  ]
+ }
+}

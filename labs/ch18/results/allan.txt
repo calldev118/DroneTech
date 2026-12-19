@@ -1,0 +1,25 @@
+Lab 18.1: 3 h at 100 Hz, 1,080,000 samples per axis (simulated ICM-42688-P-class IMU; B and K ASSUMED)
+
+Gyro (deg/s):          truth        x        y        z
+  ARW N, deg/sqrt(h)    0.1680   0.1691   0.1689   0.1694
+  bias instab B, deg/h   4.000    5.114    4.438    4.738
+  RRW K, deg/s/sqrt(s) 1.0e-04  1.1e-04  7.8e-05  1.6e-04
+  minimum at tau, s                   44       53       53
+  whole-curve fit: N              0.1652   0.1670   0.1668
+                   B               4.378    3.835    4.222
+                   K             7.7e-05  7.2e-05  8.4e-05
+
+Accel (m/s^2):        truth        x        y        z
+  VRW, ug/sqrt(Hz)        70.0     71.2     71.2     71.1
+  bias instab, ug         40.0     49.2     48.0     47.5
+  ARW-like K, m/s^2/sqrt(s) 4.0e-05 6.1e-05  2.8e-05  3.3e-05
+  minimum at tau, s                   20       44       65
+  whole-curve fit: VRW              70.6     69.0     69.6
+                   bias instab      36.5     45.3     41.9
+                   K             5.6e-05  2.4e-05  2.8e-05
+
+Own oadev() vs allantools.oadev: largest relative difference 1.8e-09
+  angle random walk after    1 s: 0.0028 deg (1 sigma)
+  angle random walk after   10 s: 0.0089 deg (1 sigma)
+  angle random walk after   60 s: 0.0217 deg (1 sigma)
+  angle random walk after  600 s: 0.0686 deg (1 sigma)

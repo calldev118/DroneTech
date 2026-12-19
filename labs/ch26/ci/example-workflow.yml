@@ -1,0 +1,32 @@
+# example-workflow.yml: what labs/ch26/ci/ci.sh would look like on GitHub Actions.
+# NOT active: GitHub runs only files in .github/workflows/. A team that keeps RD-2's
+# firmware in its own repository would copy this there (Section 26.7).
+name: rd2-firmware
+on: [push, pull_request]
+
+jobs:
+  host:                                   # 1 minute, no autopilot build needed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: PX4 source, only for its TFmini parser
+        run: git clone --depth 1 --branch v1.18.0 https://github.com/PX4/PX4-Autopilot tools/sitl/PX4-Autopilot
+      - name: ArduPilot source, only for its Lua
+        run: git clone --depth 1 --branch Copter-4.7.3 https://github.com/ArduPilot/ardupilot tools/sitl/ardupilot
+      - run: python3 labs/ch26/tests/run_tests.py
+
+  sitl:                                   # build with RD-2's modules, then fly on the ground
+    needs: host                           # no point building if the parser is wrong
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: git clone --depth 1 --branch v1.18.0 --recursive https://github.com/PX4/PX4-Autopilot tools/sitl/PX4-Autopilot
+      - run: bash tools/sitl/PX4-Autopilot/Tools/setup/ubuntu.sh --no-nuttx --no-sim-tools
+      - run: python3 -m venv tools/sitl/venv && tools/sitl/venv/bin/pip install pymavlink pyulog
+      - run: JOBS=4 labs/ch26/build/build_px4.sh
+      - run: labs/ch26/ci/ci.sh
+      - uses: actions/upload-artifact@v4   # keep the log when something fails
+        if: failure()
+        with:
+          name: ci-log
+          path: tools/sitl/run-ch26/ci.log

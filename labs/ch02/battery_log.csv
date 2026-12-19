@@ -1,0 +1,6 @@
+pack,cells,capacity_mAh,cycles,ir_new_mohm,ir_now_mohm,rest_volts,puffed,notes
+RD2-A,4,5000,42,3.8,4.1,3.84 3.85 3.84 3.85,no,stored after flight day
+RD2-B,4,5000,188,3.9,5.2,3.81 3.83 3.78 3.82,no,
+RD2-C,4,5000,251,3.7,6.4,3.86 3.85 3.71 3.84,no,cell 3 lags after every charge
+RD2-D,4,5000,96,3.8,4.0,3.85 3.85 3.86 3.85,yes,hard landing on 12 Dec
+WHOOP-1,1,450,60,45,52,3.80,no,

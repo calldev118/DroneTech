@@ -1,0 +1,100 @@
+{
+ "ailerons": {
+  "12 m/s, 10 deg": {
+   "pb2v": 0.088,
+   "p_deg_s": 61,
+   "t30_s": 0.58
+  },
+  "12 m/s, 15 deg": {
+   "pb2v": 0.132,
+   "p_deg_s": 91,
+   "t30_s": 0.42
+  },
+  "12 m/s, 20 deg": {
+   "pb2v": 0.176,
+   "p_deg_s": 121,
+   "t30_s": 0.33
+  },
+  "16 m/s, 10 deg": {
+   "pb2v": 0.088,
+   "p_deg_s": 81,
+   "t30_s": 0.46
+  },
+  "16 m/s, 15 deg": {
+   "pb2v": 0.132,
+   "p_deg_s": 121,
+   "t30_s": 0.33
+  },
+  "16 m/s, 20 deg": {
+   "pb2v": 0.176,
+   "p_deg_s": 162,
+   "t30_s": 0.27
+  }
+ },
+ "elevator": {
+  "forward 64 mm": {
+   "sm": 0.177,
+   "elev_deg": {
+    "9.2": -12.0,
+    "12.0": -5.8,
+    "16.0": -1.8,
+    "22.0": 0.6
+   }
+  },
+  "nominal 76 mm": {
+   "sm": 0.13,
+   "elev_deg": {
+    "9.2": -7.7,
+    "12.0": -3.3,
+    "16.0": -0.4,
+    "22.0": 1.3
+   }
+  },
+  "aft 89 mm": {
+   "sm": 0.078,
+   "elev_deg": {
+    "9.2": -3.3,
+    "12.0": -0.6,
+    "16.0": 1.1,
+    "22.0": 2.1
+   }
+  }
+ },
+ "rudder": {
+  "beta_full_rudder_deg": 14.6,
+  "crosswind_at_12": 3.0
+ },
+ "hinge": {
+  "ail": {
+   "ch_alpha": -0.345,
+   "ch_delta": -0.749,
+   "area_m2": 0.0289,
+   "chord_m": 0.0625
+  },
+  "elev": {
+   "ch_alpha": -0.212,
+   "ch_delta": -0.802,
+   "area_m2": 0.0105,
+   "chord_m": 0.0422
+  }
+ },
+ "servos": {
+  "ail": {
+   "hinge_Nm": 0.14,
+   "servo_kgcm": 1.07,
+   "need_kgcm": 2.13,
+   "servo": "17 g digital",
+   "throw_deg": 15.0,
+   "servo_throw_deg": 20.0
+  },
+  "elev": {
+   "hinge_Nm": 0.028,
+   "servo_kgcm": 0.22,
+   "need_kgcm": 0.43,
+   "servo": "9 g analogue",
+   "throw_deg": 12.0,
+   "servo_throw_deg": 16.0
+  }
+ },
+ "eff": 0.758
+}

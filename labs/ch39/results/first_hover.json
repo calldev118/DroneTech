@@ -1,0 +1,74 @@
+[
+ {
+  "case": "ok",
+  "label": "all correct",
+  "t_lift": 0.7500000000000006,
+  "max_tilt": 1.550332099524049,
+  "max_yaw_rate": 0.5209843491971821,
+  "t_crash": null,
+  "after_lift": null,
+  "alt_at_crash": null,
+  "alt_end": 1.0215519893090146,
+  "max_alt": 1.082458745045549
+ },
+ {
+  "case": "plus",
+  "label": "+ mixer on X frame",
+  "t_lift": 0.7500000000000006,
+  "max_tilt": 38.65202902283442,
+  "max_yaw_rate": 70.06362082141429,
+  "t_crash": 8.289999999999438,
+  "after_lift": 7.539999999999437,
+  "alt_at_crash": 0.01702846146224881,
+  "alt_end": -0.0,
+  "max_alt": 1.0290303978117568
+ },
+ {
+  "case": "swap13",
+  "label": "motors 1 and 3 swapped",
+  "t_lift": 0.7500000000000006,
+  "max_tilt": 83.40569051793794,
+  "max_yaw_rate": 88.59343866157067,
+  "t_crash": 0.9300000000000007,
+  "after_lift": 0.18000000000000016,
+  "alt_at_crash": 0.03669228222934366,
+  "alt_end": -0.0,
+  "max_alt": 0.038664416580083225
+ },
+ {
+  "case": "spin1",
+  "label": "motor 1 spins backwards",
+  "t_lift": 0.7500000000000006,
+  "max_tilt": 10.246339395114935,
+  "max_yaw_rate": 200.06761206050584,
+  "t_crash": 3.629999999999822,
+  "after_lift": 2.8799999999998214,
+  "alt_at_crash": 1.2048283993894888,
+  "alt_end": 1.1052012714708868,
+  "max_alt": 1.2960625440054483
+ },
+ {
+  "case": "board90",
+  "label": "board turned 90 deg",
+  "t_lift": 0.7600000000000006,
+  "max_tilt": 105.37717770154667,
+  "max_yaw_rate": 197.55273589912375,
+  "t_crash": 1.5700000000000012,
+  "after_lift": 0.8100000000000006,
+  "alt_at_crash": 0.1617583757044446,
+  "alt_end": -0.0,
+  "max_alt": 0.18997902953793086
+ },
+ {
+  "case": "board180",
+  "label": "board turned 180 deg",
+  "t_lift": 0.7600000000000006,
+  "max_tilt": 92.28523378158663,
+  "max_yaw_rate": 41.342471882318364,
+  "t_crash": 1.0400000000000007,
+  "after_lift": 0.28000000000000014,
+  "alt_at_crash": 0.052239911491824664,
+  "alt_end": -0.0,
+  "max_alt": 0.056546209871180676
+ }
+]

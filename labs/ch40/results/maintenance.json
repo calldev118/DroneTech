@@ -1,0 +1,107 @@
+{
+ "pack": {
+  "worn pack": {
+   "r_mohm": 114.1,
+   "ratio": 4.06,
+   "retire": true,
+   "ardupilot_estimate": 66.2
+  },
+  "healthy": {
+   "r_mohm": 28.1,
+   "ratio": 1.0,
+   "retire": false,
+   "ardupilot_estimate": 18.8
+  },
+  "limit_mohm": 42.2
+ },
+ "monte_carlo": {
+  "shewhart": {
+   "false_alarm": 0.072,
+   "median_flight": 78.0,
+   "p90_flight": 87.0
+  },
+  "cusum": {
+   "false_alarm": 0.064,
+   "median_flight": 73.0,
+   "p90_flight": 78.0
+  }
+ },
+ "detect": {
+  "vibe": {
+   "shewhart": 75,
+   "cusum": 79,
+   "mean": 4.11,
+   "sigma": 0.695
+  },
+  "spread": {
+   "shewhart": 72,
+   "cusum": 35,
+   "mean": 1.34,
+   "sigma": 0.465
+  },
+  "power": {
+   "shewhart": 85,
+   "cusum": 83,
+   "mean": 217.37,
+   "sigma": 3.104
+  }
+ },
+ "pack_retire_flight": 112,
+ "plan": [
+  [
+   "Pre- and post-flight checks",
+   "every flight",
+   "props, arms, connectors (R60), pack voltage and temperature, motor bells by hand (R69)"
+  ],
+  [
+   "Log review",
+   "every flight",
+   "VIBE, motor outputs, ERR, pack resistance (R147)"
+  ],
+  [
+   "Propellers",
+   "every flight; replace at 50 h",
+   "nicks, cracks, balance; any damage: replace in pairs"
+  ],
+  [
+   "Pack capacity test",
+   "every 50 cycles (R64)",
+   "full discharge at 1C on the bench; retire under 80 % or over 1.5 x new resistance"
+  ],
+  [
+   "Motors",
+   "every 25 h",
+   "bearing feel and noise, play, phase resistance within 5 % (R70), magnet check"
+  ],
+  [
+   "Frame and fasteners",
+   "every 25 h",
+   "arm cracks, thread-locker, landing gear, vibration mounts"
+  ],
+  [
+   "Compass, accelerometer",
+   "every 50 h, after a crash or a big hardware change",
+   "calibrations, compass-motor check"
+  ],
+  [
+   "Firmware and parameters",
+   "every release, read the notes first",
+   "update on the bench, read back all parameters (Ch 39), re-fly T1 and T2"
+  ],
+  [
+   "Annual overhaul",
+   "every 12 months or 300 h",
+   "all of the above, plus new motor bearings, connectors and wiring inspection"
+  ]
+ ],
+ "year": {
+  "flights": 1000,
+  "hours": 416.7,
+  "prop_sets": 9,
+  "motor_checks": 16,
+  "capacity_tests_per_pack": 6,
+  "cycles_per_pack": 333.0,
+  "compass_checks": 8
+ },
+ "assumed": "fleet numbers and intervals are illustrative, not measured"
+}

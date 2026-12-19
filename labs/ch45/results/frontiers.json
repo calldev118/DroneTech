@@ -1,0 +1,232 @@
+{
+ "energy": {
+  "p_study_w": 219.8,
+  "p_r193_w": 215.9,
+  "p_2kg_w": 237.1,
+  "pack_wh_kg": 202.2,
+  "stores": {
+   "Li-ion 21700 (RD-2 today)": {
+    "wh_kg": 202.2,
+    "minutes": 30.3,
+    "fixed_g": 0,
+    "store_g": 739,
+    "src": "RD-2's packs: 129.6 Wh, 641 g"
+   },
+   "LiPo 4S": {
+    "wh_kg": 150.0,
+    "minutes": 22.5,
+    "fixed_g": 0,
+    "store_g": 739,
+    "src": "ASSUMED typical pack"
+   },
+   "Silicon-anode Li-ion": {
+    "wh_kg": 382.5,
+    "minutes": 57.3,
+    "fixed_g": 0,
+    "store_g": 739,
+    "src": "cell 450 Wh/kg (Amprius SiCore, rated); pack 85 % of cell (ASSUMED)"
+   },
+   "Hydrogen fuel cell": {
+    "wh_kg": 833.2,
+    "minutes": 42.9,
+    "fixed_g": 485,
+    "store_g": 254,
+    "src": "H2 33.3 kWh/kg; tank 5 % H2 by mass, stack 50 % efficient, 800 W/kg stack, 100 g buffer battery (all ASSUMED)"
+   }
+  },
+  "h2_fixed_g": 485,
+  "crossover_min": {
+   "Li-ion 21700 (RD-2 today)": 26.2,
+   "Silicon-anode Li-ion": 69.5
+  },
+  "h2_tank_parity_pct": 3.53,
+  "mass_g_for_minutes": {
+   "10": {
+    "Li-ion 21700 (RD-2 today)": 244,
+    "LiPo 4S": 329,
+    "Silicon-anode Li-ion": 129,
+    "Hydrogen fuel cell": 544
+   },
+   "20": {
+    "Li-ion 21700 (RD-2 today)": 489,
+    "LiPo 4S": 658,
+    "Silicon-anode Li-ion": 258,
+    "Hydrogen fuel cell": 604
+   },
+   "30": {
+    "Li-ion 21700 (RD-2 today)": 733,
+    "LiPo 4S": 988,
+    "Silicon-anode Li-ion": 387,
+    "Hydrogen fuel cell": 663
+   },
+   "45": {
+    "Li-ion 21700 (RD-2 today)": 1099,
+    "LiPo 4S": 1482,
+    "Silicon-anode Li-ion": 581,
+    "Hydrogen fuel cell": 752
+   },
+   "60": {
+    "Li-ion 21700 (RD-2 today)": 1466,
+    "LiPo 4S": 1975,
+    "Silicon-anode Li-ion": 775,
+    "Hydrogen fuel cell": 841
+   },
+   "90": {
+    "Li-ion 21700 (RD-2 today)": 2198,
+    "LiPo 4S": 2963,
+    "Silicon-anode Li-ion": 1162,
+    "Hydrogen fuel cell": 1019
+   },
+   "120": {
+    "Li-ion 21700 (RD-2 today)": 2931,
+    "LiPo 4S": 3951,
+    "Silicon-anode Li-ion": 1549,
+    "Hydrogen fuel cell": 1196
+   }
+  }
+ },
+ "disc": {
+  "classes": {
+   "RD-2": {
+    "mass_kg": 1.9016,
+    "dl_n_m2": 92.0,
+    "w_per_n": 9.43,
+    "hover_kw": 0.18
+   },
+   "Helicopter (R44 class)": {
+    "mass_kg": 1134.0,
+    "dl_n_m2": 139.9,
+    "w_per_n": 10.8,
+    "hover_kw": 120.06
+   },
+   "Multirotor air taxi": {
+    "mass_kg": 600.0,
+    "dl_n_m2": 400.0,
+    "w_per_n": 19.66,
+    "hover_kw": 115.67
+   },
+   "Tilt-rotor air taxi": {
+    "mass_kg": 2400.0,
+    "dl_n_m2": 1000.0,
+    "w_per_n": 28.86,
+    "hover_kw": 679.31
+   },
+   "Ducted-fan jet": {
+    "mass_kg": 3000.0,
+    "dl_n_m2": 3000.0,
+    "w_per_n": 46.66,
+    "hover_kw": 1372.69
+   }
+  },
+  "taxi_hover_kwh_4min": 9.07
+ },
+ "utm": {
+  "hub": {
+   "10": {
+    "conflicts": 0.0,
+    "per_pair": 0.0,
+    "departing_30s_pct": 0.0,
+    "delayed_pct": 0.0,
+    "mean_delay_s": 0.0,
+    "max_delay_s": 0.0
+   },
+   "25": {
+    "conflicts": 0.6,
+    "per_pair": 0.002,
+    "departing_30s_pct": 100.0,
+    "delayed_pct": 2.4,
+    "mean_delay_s": 0.7,
+    "max_delay_s": 30.0
+   },
+   "50": {
+    "conflicts": 3.8,
+    "per_pair": 0.0031,
+    "departing_30s_pct": 100.0,
+    "delayed_pct": 7.2,
+    "mean_delay_s": 2.2,
+    "max_delay_s": 30.0
+   },
+   "100": {
+    "conflicts": 10.2,
+    "per_pair": 0.00206,
+    "departing_30s_pct": 100.0,
+    "delayed_pct": 12.4,
+    "mean_delay_s": 3.9,
+    "max_delay_s": 60.0
+   },
+   "200": {
+    "conflicts": 36.6,
+    "per_pair": 0.00184,
+    "departing_30s_pct": 100.0,
+    "delayed_pct": 22.0,
+    "mean_delay_s": 7.9,
+    "max_delay_s": 120.0
+   },
+   "400": {
+    "conflicts": 160.0,
+    "per_pair": 0.00201,
+    "departing_30s_pct": 100.0,
+    "delayed_pct": 51.5,
+    "mean_delay_s": 24.9,
+    "max_delay_s": 270.0
+   }
+  },
+  "p2p": {
+   "10": {
+    "conflicts": 0.0,
+    "per_pair": 0.0,
+    "departing_30s_pct": 0.0,
+    "delayed_pct": 0.0,
+    "mean_delay_s": 0.0,
+    "max_delay_s": 0.0
+   },
+   "25": {
+    "conflicts": 0.4,
+    "per_pair": 0.00133,
+    "departing_30s_pct": 0.0,
+    "delayed_pct": 1.6,
+    "mean_delay_s": 1.9,
+    "max_delay_s": 210.0
+   },
+   "50": {
+    "conflicts": 0.6,
+    "per_pair": 0.00049,
+    "departing_30s_pct": 0.0,
+    "delayed_pct": 1.2,
+    "mean_delay_s": 0.4,
+    "max_delay_s": 30.0
+   },
+   "100": {
+    "conflicts": 4.8,
+    "per_pair": 0.00097,
+    "departing_30s_pct": 4.2,
+    "delayed_pct": 4.6,
+    "mean_delay_s": 1.6,
+    "max_delay_s": 60.0
+   },
+   "200": {
+    "conflicts": 11.4,
+    "per_pair": 0.00057,
+    "departing_30s_pct": 17.5,
+    "delayed_pct": 5.8,
+    "mean_delay_s": 2.3,
+    "max_delay_s": 240.0
+   },
+   "400": {
+    "conflicts": 62.0,
+    "per_pair": 0.00078,
+    "departing_30s_pct": 15.2,
+    "delayed_pct": 14.4,
+    "mean_delay_s": 6.4,
+    "max_delay_s": 450.0
+   }
+  }
+ },
+ "radar": {
+  "light aircraft": 11.89,
+  "car": 17.78,
+  "RD-2 class drone": 3.16,
+  "micro drone": 1.78,
+  "large bird": 3.16
+ }
+}

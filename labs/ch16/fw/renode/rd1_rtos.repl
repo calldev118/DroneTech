@@ -1,0 +1,30 @@
+// rd1_rtos.repl: Renode platform for Chapter 16's FreeRTOS bench: Renode's own
+// STM32F4 description (which already has the independent watchdog, IWDG, at
+// 0x40003000 clocked at 32 kHz), with the clocks the firmware sets (Renode's
+// timers do not follow the RCC settings), the Discovery board's green LED, and
+// flash also seen at address 0, as on the chip when BOOT0 is low: after a
+// watchdog or software reset the core reads its stack pointer and reset
+// vector from address 0.
+using "platforms/cpus/stm32f4.repl"
+
+flash: @ {
+        sysbus 0x08000000;
+        sysbus 0x00000000
+    }
+
+cpu:
+    PerformanceInMips: 168
+
+nvic:
+    systickFrequency: 168000000
+
+timer2:
+    frequency: 84000000
+
+timer5:
+    frequency: 84000000
+
+UserLED: Miscellaneous.LED @ gpioPortD
+
+gpioPortD:
+    12 -> UserLED@0

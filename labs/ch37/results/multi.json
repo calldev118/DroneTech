@@ -1,0 +1,98 @@
+{
+ "coaxial": {
+  "thrust_each": 10.0,
+  "vh": 6.904,
+  "p_upper": 69.04,
+  "p_lower": 117.86,
+  "kappa_int": 1.3536,
+  "lower_over_upper": 1.707,
+  "coplanar": 1.4142
+ },
+ "tricopter": {
+  "trim_tilt_deg": 3.11,
+  "yaw_tilt_nm": 0.83,
+  "yaw_quad_nm": 0.091,
+  "ratio": 9.1
+ },
+ "redundancy": {
+  "quad X": {
+   "n": 4,
+   "acai_all": 1.59,
+   "acai_one_failed_min": -1.589,
+   "tw_needed_one_failed": null
+  },
+  "hexa PNPNPN": {
+   "n": 6,
+   "acai_all": 1.59,
+   "acai_one_failed_min": -0.0,
+   "tw_needed_one_failed": null
+  },
+  "hexa PPNNPN": {
+   "n": 6,
+   "acai_all": 1.06,
+   "acai_one_failed_min": -0.529,
+   "tw_needed_one_failed": null
+  },
+  "octo": {
+   "n": 8,
+   "acai_all": 1.6,
+   "acai_one_failed_min": 0.661,
+   "tw_needed_one_failed": 1.45
+  },
+  "coaxial X8": {
+   "n": 8,
+   "acai_all": 1.12,
+   "acai_one_failed_min": 0.08,
+   "tw_needed_one_failed": 1.95
+  },
+  "Y6": {
+   "n": 6,
+   "acai_all": 0.64,
+   "acai_one_failed_min": -4.363,
+   "tw_needed_one_failed": 2.9
+  }
+ },
+ "tether": {
+  "p_load": 1200.0,
+  "length": 110.00000000000001,
+  "loss": 0.1,
+  "rows": [
+   {
+    "volts": 48.0,
+    "amps": 25.0,
+    "r_ohm": 0.192,
+    "mm2": 19.708,
+    "awg": 4.3,
+    "copper_kg": 38.849,
+    "tether_kg": 40.499
+   },
+   {
+    "volts": 200.0,
+    "amps": 6.0,
+    "r_ohm": 3.333,
+    "mm2": 1.135,
+    "awg": 16.6,
+    "copper_kg": 2.238,
+    "tether_kg": 3.888
+   },
+   {
+    "volts": 400.0,
+    "amps": 3.0,
+    "r_ohm": 13.333,
+    "mm2": 0.284,
+    "awg": 22.6,
+    "copper_kg": 0.559,
+    "tether_kg": 2.209
+   },
+   {
+    "volts": 800.0,
+    "amps": 1.5,
+    "r_ohm": 53.333,
+    "mm2": 0.071,
+    "awg": 28.6,
+    "copper_kg": 0.14,
+    "tether_kg": 1.79
+   }
+  ]
+ }
+}

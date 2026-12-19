@@ -1,0 +1,78 @@
+{
+ "setup": {
+  "field_m2": 4000.0,
+  "swath": 4.0,
+  "v": 5.0,
+  "q_max": 4.0,
+  "target_lha": 25.0,
+  "q_target_lmin": 3.0,
+  "litres_needed": 10.0
+ },
+ "constant": {
+  "litres": 12.258,
+  "litres_outside": 0.97,
+  "mean_lha": 28.22,
+  "cv_pct": 50.4,
+  "pct_within_20": 85.7,
+  "pct_over_150": 8.32,
+  "pct_under_50": 2.6,
+  "max_lha": 170.3,
+  "upload": true,
+  "reached": true,
+  "pump_update_s": 0.3
+ },
+ "scaled": {
+  "litres": 10.243,
+  "litres_outside": 0.267,
+  "mean_lha": 24.94,
+  "cv_pct": 23.3,
+  "pct_within_20": 92.4,
+  "pct_over_150": 2.91,
+  "pct_under_50": 2.82,
+  "max_lha": 63.2,
+  "upload": true,
+  "reached": true,
+  "pump_update_s": 0.35
+ },
+ "per_line": {
+  "litres": 9.859,
+  "litres_outside": 0.076,
+  "mean_lha": 24.46,
+  "cv_pct": 23.8,
+  "pct_within_20": 91.5,
+  "pct_over_150": 2.34,
+  "pct_under_50": 3.61,
+  "max_lha": 51.7,
+  "upload": true,
+  "reached": true,
+  "pump_update_s": 0.35
+ },
+ "runout": {
+  "litres": 10.859,
+  "litres_outside": 0.912,
+  "mean_lha": 24.87,
+  "cv_pct": 22.6,
+  "pct_within_20": 94.6,
+  "pct_over_150": 2.53,
+  "pct_under_50": 2.64,
+  "max_lha": 51.4,
+  "upload": true,
+  "reached": true,
+  "pump_update_s": 0.35
+ },
+ "drop": {
+  "free": {
+   "time_s": 2.81,
+   "ahead_m": 10.44,
+   "impact_ms": 17.54,
+   "energy_J": 153.8
+  },
+  "chute": {
+   "time_s": 5.5,
+   "ahead_m": 3.71,
+   "impact_ms": 5.97,
+   "energy_J": 17.8
+  },
+  "winch_s": 30.0
+ }
+}

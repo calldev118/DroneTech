@@ -1,0 +1,26 @@
+* The spark when a battery is plugged in (Chapter 11, Section 11.6)
+* A full 4S pack meets RD-2's four ESCs, whose input capacitors are empty. The only things
+* that limit the current are resistances and the inductance of the leads. RPRE is the
+* pre-charge resistor of an anti-spark plug (set to 1e-6 for a plain XT60).
+*
+.param RPRE=1e-6
+.param CTOT=1.88m
+.param ESRT=7.5m
+*
+Vbat  b0 0 16.8
+Rbat  b0 b1 20m
+* closing contact at t = 0: plain plug, or through the pre-charge resistor
+Sw    b1 b2 ctl 0 CONTACT
+Vctl  ctl 0 PULSE(0 1 10u 10n 10n 1 2)
+.model CONTACT SW(Vt=0.5 Vh=0 Ron={RPRE} Roff=100Meg)
+Rlead b2 b3 6m
+Lw    b3 bus 0.35u
+* four ESCs: 4 x 470 uF electrolytic, about 30 milliohm ESR each
+Cesc  bus c1 {CTOT} IC=0
+Resr  c1 0 {ESRT}
+* the ESCs' own bleed and standby current
+Rstby bus 0 400
+*
+.options method=gear
+.tran 10n 200u 0 10n UIC
+.end

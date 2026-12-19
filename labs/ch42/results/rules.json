@@ -1,0 +1,453 @@
+{
+ "cases": [
+  {
+   "case": "nano, recreation",
+   "category": "nano",
+   "model": true,
+   "needed": [
+    "UIN"
+   ],
+   "expected": [
+    "UIN"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(b)",
+    "UIN": "14",
+    "RPC": "36(a)",
+    "insurance": "44(1) proviso",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "nano, paid photos",
+   "category": "nano",
+   "model": false,
+   "needed": [
+    "UIN"
+   ],
+   "expected": [
+    "UIN"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(b)",
+    "UIN": "14",
+    "RPC": "36(a)",
+    "insurance": "44(1) proviso",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "micro model RPAS",
+   "category": "micro",
+   "model": true,
+   "needed": [
+    "UIN",
+    "insurance"
+   ],
+   "expected": [
+    "UIN",
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "36(b)",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "micro, paid survey, no TC",
+   "category": "micro",
+   "model": false,
+   "needed": [
+    "RPC",
+    "TC",
+    "UIN",
+    "insurance"
+   ],
+   "expected": [
+    "RPC",
+    "TC",
+    "UIN",
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "6",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "micro, paid survey, TC",
+   "category": "micro",
+   "model": false,
+   "needed": [
+    "RPC",
+    "UIN",
+    "insurance"
+   ],
+   "expected": [
+    "RPC",
+    "UIN",
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "6",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "small model RPAS",
+   "category": "small",
+   "model": true,
+   "needed": [
+    "RPC",
+    "UIN",
+    "insurance"
+   ],
+   "expected": [
+    "RPC",
+    "UIN",
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "micro hobby in yellow zone",
+   "category": "micro",
+   "model": true,
+   "needed": [
+    "UIN",
+    "insurance",
+    "permission"
+   ],
+   "expected": [
+    "UIN",
+    "insurance",
+    "permission"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "36(b)",
+    "insurance": "44(1)",
+    "permission": "22(1)"
+   },
+   "notes": []
+  },
+  {
+   "case": "college test on campus",
+   "category": "micro",
+   "model": true,
+   "needed": [
+    "insurance"
+   ],
+   "expected": [
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "42",
+    "UIN": "42",
+    "RPC": "42",
+    "insurance": "44(1)",
+    "permission": "42"
+   },
+   "notes": []
+  },
+  {
+   "case": "college test off campus",
+   "category": "micro",
+   "model": true,
+   "needed": [
+    "UIN",
+    "insurance"
+   ],
+   "expected": [
+    "UIN",
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "36(b)",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "case": "startup R&D in red zone",
+   "category": "small",
+   "model": true,
+   "needed": [
+    "RPC",
+    "UIN",
+    "insurance",
+    "permission"
+   ],
+   "expected": [
+    "RPC",
+    "UIN",
+    "insurance",
+    "permission"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(1)"
+   },
+   "notes": []
+  },
+  {
+   "case": "micro BVLOS hobby",
+   "category": "micro",
+   "model": false,
+   "needed": [
+    "TC",
+    "UIN",
+    "insurance"
+   ],
+   "expected": [
+    "TC",
+    "UIN",
+    "insurance"
+   ],
+   "ok": true,
+   "rules": {
+    "TC": "6",
+    "UIN": "14",
+    "RPC": "36(b)",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": [
+    "BVLOS: no framework notified; needs a specific exemption (DGCA public notice, 4 Jul 2026, as reported)"
+   ]
+  }
+ ],
+ "cases_ok": 11,
+ "fleet": [
+  {
+   "job": "RD-1 bench and indoor (Part V)",
+   "mass_kg": 0.25,
+   "category": "nano",
+   "model": true,
+   "needed": [
+    "UIN"
+   ],
+   "fees_rs": 100,
+   "rules": {
+    "TC": "13(2)(b)",
+    "UIN": "14",
+    "RPC": "36(a)",
+    "insurance": "44(1) proviso",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "job": "RD-2 study flights (whole book)",
+   "mass_kg": 1.9016,
+   "category": "micro",
+   "model": true,
+   "needed": [
+    "UIN",
+    "insurance"
+   ],
+   "fees_rs": 100,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "36(b)",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "job": "RD-2 paid solar-plant survey",
+   "mass_kg": 1.9016,
+   "category": "micro",
+   "model": false,
+   "needed": [
+    "TC",
+    "UIN",
+    "RPC",
+    "insurance"
+   ],
+   "fees_rs": 300,
+   "rules": {
+    "TC": "6",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "job": "RD-3 mapping, VLOS (Ch 36)",
+   "mass_kg": 3.188,
+   "category": "small",
+   "model": true,
+   "needed": [
+    "UIN",
+    "RPC",
+    "insurance"
+   ],
+   "fees_rs": 200,
+   "rules": {
+    "TC": "13(2)(a)",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  },
+  {
+   "job": "RD-3Q survey beyond sight (Ch 37)",
+   "mass_kg": 4.146,
+   "category": "small",
+   "model": false,
+   "needed": [
+    "TC",
+    "UIN",
+    "RPC",
+    "insurance"
+   ],
+   "fees_rs": 300,
+   "rules": {
+    "TC": "6",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": [
+    "BVLOS: no framework notified; needs a specific exemption (DGCA public notice, 4 Jul 2026, as reported)"
+   ]
+  },
+  {
+   "job": "10 L sprayer for hire (Ch 35, 38)",
+   "mass_kg": 25.0,
+   "category": "small",
+   "model": false,
+   "needed": [
+    "UIN",
+    "RPC",
+    "insurance"
+   ],
+   "fees_rs": 200,
+   "rules": {
+    "TC": "6",
+    "UIN": "14",
+    "RPC": "31",
+    "insurance": "44(1)",
+    "permission": "22(2)"
+   },
+   "notes": []
+  }
+ ],
+ "mass": {
+  "rows": [
+   {
+    "step": "RD-2 as flown in Ch 41",
+    "mass_g": 1901.6,
+    "category": "micro",
+    "margin_g": 98.4
+   },
+   {
+    "step": "+ parachute system (1.3 m canopy, hatch, servo)",
+    "mass_g": 2051.6,
+    "category": "small",
+    "margin_g": -51.6
+   },
+   {
+    "step": "+ Remote ID broadcast module",
+    "mass_g": 2066.6,
+    "category": "small",
+    "margin_g": -66.6
+   }
+  ],
+  "over_g": 66.6,
+  "to_save_g": 66.6,
+  "rpc_for_study": true
+ },
+ "draft_bill": {
+  "today": {
+   "RD-1 bench and indoor (Part V)": [
+    "UIN"
+   ],
+   "RD-2 study flights (whole book)": [
+    "UIN",
+    "insurance"
+   ],
+   "RD-2 paid solar-plant survey": [
+    "TC",
+    "UIN",
+    "RPC",
+    "insurance"
+   ]
+  },
+  "draft": {
+   "RD-1 bench and indoor (Part V)": [
+    "UIN (s.6)",
+    "RPC (s.23)",
+    "insurance (s.9, unless exempted)",
+    "TC to sell or operate (s.7, 25, unless exempted)"
+   ],
+   "RD-2 study flights (whole book)": [
+    "UIN (s.6)",
+    "RPC (s.23)",
+    "insurance (s.9, unless exempted)",
+    "TC to sell or operate (s.7, 25, unless exempted)"
+   ],
+   "RD-2 paid solar-plant survey": [
+    "UIN (s.6)",
+    "RPC (s.23)",
+    "insurance (s.9, unless exempted)",
+    "TC to sell or operate (s.7, 25, unless exempted)"
+   ]
+  },
+  "zone_offence_today": "Rule 49(2): cognizable, non-compoundable; penalty up to Rs 1 lakh (rule 50)",
+  "zone_offence_draft": "s.27(8): up to 3 years, or fine up to Rs 1 lakh, or both"
+ },
+ "fees_rs": {
+  "TC": 100,
+  "UIN": 100,
+  "RPC": 100,
+  "RPTO": 1000
+ },
+ "max_penalty_rs": 100000
+}

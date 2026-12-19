@@ -1,0 +1,169 @@
+Excerpts from PX4 v1.18.0, BSD-3-Clause, as checked out in
+tools/sitl/PX4-Autopilot. They support Chapter 32's statements about PX4's precision
+landing and external vision.
+
+--- src/modules/mavlink/mavlink_receiver.cpp (LANDING_TARGET), lines 2815-2852
+ 2815  
+ 2816  void
+ 2817  MavlinkReceiver::handle_message_landing_target(mavlink_message_t *msg)
+ 2818  {
+ 2819  	mavlink_landing_target_t landing_target;
+ 2820  	mavlink_msg_landing_target_decode(msg, &landing_target);
+ 2821  
+ 2822  	if (landing_target.position_valid && landing_target.frame == MAV_FRAME_LOCAL_NED) {
+ 2823  		landing_target_pose_s landing_target_pose{};
+ 2824  
+ 2825  		landing_target_pose.timestamp = _mavlink_timesync.sync_stamp(landing_target.time_usec);
+ 2826  		landing_target_pose.abs_pos_valid = true;
+ 2827  		landing_target_pose.x_abs = landing_target.x;
+ 2828  		landing_target_pose.y_abs = landing_target.y;
+ 2829  		landing_target_pose.z_abs = landing_target.z;
+ 2830  
+ 2831  		_landing_target_pose_pub.publish(landing_target_pose);
+ 2832  
+ 2833  	} else if (landing_target.position_valid) {
+ 2834  		// We only support MAV_FRAME_LOCAL_NED. In this case, the frame was unsupported.
+ 2835  		mavlink_log_critical(&_mavlink_log_pub, "Landing target: coordinate frame %" PRIu8 " unsupported\t",
+ 2836  				     landing_target.frame);
+ 2837  		events::send<uint8_t>(events::ID("mavlink_rcv_lnd_target_unsup_coord"), events::Log::Error,
+ 2838  				      "Landing target: unsupported coordinate frame {1}", landing_target.frame);
+ 2839  
+ 2840  	} else {
+ 2841  		irlock_report_s irlock_report{};
+ 2842  
+ 2843  		irlock_report.timestamp = hrt_absolute_time();
+ 2844  		irlock_report.signature = landing_target.target_num;
+ 2845  		irlock_report.pos_x = landing_target.angle_x;
+ 2846  		irlock_report.pos_y = landing_target.angle_y;
+ 2847  		irlock_report.size_x = landing_target.size_x;
+ 2848  		irlock_report.size_y = landing_target.size_y;
+ 2849  
+ 2850  		_irlock_report_pub.publish(irlock_report);
+ 2851  	}
+ 2852  }
+
+--- src/modules/navigator/precland_params.yaml (PLD_ parameters), lines 1-102
+    1  module_name: navigator
+    2  parameters:
+    3  - group: Precision Land
+    4    definitions:
+    5      PLD_BTOUT:
+    6        description:
+    7          short: Landing Target Timeout
+    8          long: Time after which the landing target is considered lost without any new
+    9            measurements.
+   10        type: float
+   11        default: 5.0
+   12        unit: s
+   13        min: 0.0
+   14        max: 50
+   15        decimal: 1
+   16        increment: 0.5
+   17      PLD_HACC_RAD:
+   18        description:
+   19          short: Horizontal acceptance radius
+   20          long: Start descending if closer above landing target than this.
+   21        type: float
+   22        default: 0.2
+   23        unit: m
+   24        min: 0.0
+   25        max: 10
+   26        decimal: 2
+   27        increment: 0.1
+   28      PLD_MOVING_T_MAX:
+   29        description:
+   30          short: Maximum moving-target prediction time
+   31          long: |-
+   32            When the landing target is moving, precision land aims at the estimated future
+   33            target position after a constrained prediction time. This sets the maximum time.
+   34        type: float
+   35        default: 3.0
+   36        min: 0.1
+   37        max: 60
+   38        unit: s
+   39        decimal: 2
+   40      PLD_MOVING_T_MIN:
+   41        description:
+   42          short: Minimum moving-target prediction time
+   43          long: |-
+   44            When the landing target is moving, precision land aims at the estimated future
+   45            target position after a constrained prediction time. This sets the minimum time.
+   46        type: float
+   47        default: 2.0
+   48        min: 0.1
+   49        max: 30
+   50        unit: s
+   51        decimal: 2
+   52      PLD_FAPPR_ALT:
+   53        description:
+   54          short: Final approach altitude
+   55          long: Allow final approach (without horizontal positioning) if losing landing
+   56            target closer than this to the ground.
+   57        type: float
+   58        default: 0.1
+   59        unit: m
+   60        min: 0.0
+   61        max: 10
+   62        decimal: 2
+   63        increment: 0.1
+   64      PLD_SRCH_ALT:
+   65        description:
+   66          short: Search altitude
+   67          long: Altitude above home to which to climb when searching for the landing
+   68            target.
+   69        type: float
+   70        default: 10.0
+   71        unit: m
+   72        min: 0.0
+   73        max: 100
+   74        decimal: 1
+   75        increment: 0.1
+   76      PLD_SRCH_TOUT:
+   77        description:
+   78          short: Search timeout
+   79          long: Time allowed to search for the landing target before falling back to
+   80            normal landing.
+   81        type: float
+   82        default: 10.0
+   83        unit: s
+   84        min: 0.0
+   85        max: 100
+   86        decimal: 1
+   87        increment: 0.1
+   88      PLD_MAX_SRCH:
+   89        description:
+   90          short: Maximum number of search attempts
+   91          long: Maximum number of times to search for the landing target if it is lost
+   92            during the precision landing.
+   93        type: int32
+   94        default: 3
+   95        min: 0
+   96        max: 100
+   97      PLD_YAW_EN:
+   98        description:
+   99          short: Set to true to control yaw while landing.
+  100          long: Control the orientation when landing. The orientation comes from the topic vte_orientation.
+  101        type: boolean
+  102        default: 0
+
+--- src/modules/ekf2/params_external_vision.yaml (EKF2_EV_CTRL), lines 1-20
+    1  module_name: ekf2
+    2  parameters:
+    3  - group: EKF2
+    4    definitions:
+    5      EKF2_EV_CTRL:
+    6        description:
+    7          short: External vision (EV) sensor aiding
+    8          long: 'Set bits in the following positions to enable: 0 : Horizontal position
+    9            fusion 1 : Vertical position fusion 2 : 3D velocity fusion 3 : Yaw'
+   10        type: bitmask
+   11        bit:
+   12          0: Horizontal position
+   13          1: Vertical position
+   14          2: 3D velocity
+   15          3: Yaw
+   16        default: 0
+   17        min: 0
+   18        max: 15
+   19      EKF2_EV_DELAY:
+   20        description:

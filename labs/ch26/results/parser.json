@@ -1,0 +1,194 @@
+{
+ "plain": [
+  {
+   "char": "signed",
+   "case": "clean",
+   "frames": 20000,
+   "bytes": 180000,
+   "rd2_good": 20000,
+   "rd2_wrong": 0,
+   "px4_good": 5312,
+   "px4_wrong": 3557
+  },
+  {
+   "char": "signed",
+   "case": "bit errors 1e-4",
+   "frames": 20000,
+   "bytes": 180000,
+   "rd2_good": 19852,
+   "rd2_wrong": 0,
+   "px4_good": 5297,
+   "px4_wrong": 3624
+  },
+  {
+   "char": "signed",
+   "case": "bit errors 1e-3",
+   "frames": 20000,
+   "bytes": 180000,
+   "rd2_good": 18609,
+   "rd2_wrong": 1,
+   "px4_good": 4859,
+   "px4_wrong": 3426
+  },
+  {
+   "char": "signed",
+   "case": "random byte inserted, 1 % of frames",
+   "frames": 20000,
+   "bytes": 180184,
+   "rd2_good": 19837,
+   "rd2_wrong": 0,
+   "px4_good": 5265,
+   "px4_wrong": 3598
+  },
+  {
+   "char": "signed",
+   "case": "0x59 inserted, 1 % of frames",
+   "frames": 20000,
+   "bytes": 180155,
+   "rd2_good": 19892,
+   "rd2_wrong": 1,
+   "px4_good": 5223,
+   "px4_wrong": 3562
+  },
+  {
+   "char": "signed",
+   "case": "bytes dropped, 0.1 %",
+   "frames": 20000,
+   "bytes": 179818,
+   "rd2_good": 19819,
+   "rd2_wrong": 0,
+   "px4_good": 5180,
+   "px4_wrong": 3570
+  },
+  {
+   "char": "signed",
+   "unit_tests_failed": 0
+  }
+ ],
+ "unsigned": [
+  {
+   "char": "unsigned",
+   "case": "clean",
+   "frames": 20000,
+   "bytes": 180000,
+   "rd2_good": 20000,
+   "rd2_wrong": 0,
+   "px4_good": 20000,
+   "px4_wrong": 0
+  },
+  {
+   "char": "unsigned",
+   "case": "bit errors 1e-4",
+   "frames": 20000,
+   "bytes": 180000,
+   "rd2_good": 19852,
+   "rd2_wrong": 0,
+   "px4_good": 19852,
+   "px4_wrong": 0
+  },
+  {
+   "char": "unsigned",
+   "case": "bit errors 1e-3",
+   "frames": 20000,
+   "bytes": 180000,
+   "rd2_good": 18609,
+   "rd2_wrong": 1,
+   "px4_good": 18608,
+   "px4_wrong": 1
+  },
+  {
+   "char": "unsigned",
+   "case": "random byte inserted, 1 % of frames",
+   "frames": 20000,
+   "bytes": 180184,
+   "rd2_good": 19837,
+   "rd2_wrong": 0,
+   "px4_good": 19837,
+   "px4_wrong": 0
+  },
+  {
+   "char": "unsigned",
+   "case": "0x59 inserted, 1 % of frames",
+   "frames": 20000,
+   "bytes": 180155,
+   "rd2_good": 19892,
+   "rd2_wrong": 1,
+   "px4_good": 19845,
+   "px4_wrong": 1
+  },
+  {
+   "char": "unsigned",
+   "case": "bytes dropped, 0.1 %",
+   "frames": 20000,
+   "bytes": 179818,
+   "rd2_good": 19819,
+   "rd2_wrong": 0,
+   "px4_good": 19682,
+   "px4_wrong": 0
+  },
+  {
+   "char": "unsigned",
+   "unit_tests_failed": 0
+  }
+ ],
+ "bench_cpp": {
+  "bench": "rd2 C++ -O2",
+  "frames": 4000000,
+  "ns_per_frame": 32.2
+ },
+ "lua": {
+  "failures": 0,
+  "backlog driver": {
+   "instructions": 2135,
+   "survived": true
+  },
+  "noise": {
+   "missing": 0,
+   "wrong": 1,
+   "good": 19999,
+   "frames": 20000,
+   "cpu_us_per_frame": 7.46894715,
+   "strays": 197
+  },
+  "icount_old": {
+   "9": 361,
+   "18": 642,
+   "63": 2047,
+   "126": 4039,
+   "252": 8023,
+   "504": 15991,
+   "1008": 31927
+  },
+  "backlog first version": {
+   "instructions": 10001,
+   "survived": false
+  },
+  "clean": {
+   "missing": 0,
+   "wrong": 0,
+   "good": 20000,
+   "frames": 20000,
+   "cpu_us_per_frame": 6.1123747,
+   "strays": 0
+  },
+  "icount": {
+   "9": 353,
+   "18": 634,
+   "63": 2039,
+   "126": 2107,
+   "252": 2107,
+   "504": 2107,
+   "1008": 2135
+  },
+  "syntax_ok": true,
+  "syntax_checked": 3
+ },
+ "arm": {
+  "compiler": "xpack-arm-none-eabi-gcc-15.2.1-1.1",
+  "rd2_compiles": true,
+  "rd2_text_bytes": 148,
+  "px4_compiles": true,
+  "px4_text_bytes": 220,
+  "host_char_signed": true
+ }
+}

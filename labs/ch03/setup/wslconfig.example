@@ -1,0 +1,15 @@
+# .wslconfig - WSL2 settings for a 16 GB laptop (Chapter 3, section 3.1)
+# Copy this file to C:\Users\<your Windows user name>\.wslconfig
+# then, in PowerShell:  wsl --shutdown   (wait about 8 seconds, then start Ubuntu again)
+# Check inside Ubuntu with:  free -h   and   nproc
+
+[wsl2]
+# Comments go on their own lines, as in Microsoft's own examples of this file.
+# RAM WSL2 may use (default: half of Windows RAM, here 8 GB)
+memory=10GB
+# extra virtual memory on disk, so a big build slows down instead of failing
+swap=8GB
+# leave out to use every logical processor; lower it if Windows feels slow
+# processors=6
+# Windows 11 22H2 or later; see section 3.5 before turning it on
+# networkingMode=mirrored

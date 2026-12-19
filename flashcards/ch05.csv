@@ -1,0 +1,44 @@
+#separator:Comma
+#html:false
+#tags column:3
+"Newton's first law for a drone?","With zero net force the velocity does not change: a hovering or steadily cruising drone has thrust, weight and drag in balance.",DroneTech::ch05
+"Thrust needed to climb with acceleration a?","T = m (g + a). RD-2 at 3 m/s²: 22.6 N, 5.64 N per motor, 6,877 rpm.",DroneTech::ch05
+"Drag equation?","D = ½ ρ C_D A v². RD-2: C_D·A ≈ 0.05 m², 1.96 N at 8 m/s.",DroneTech::ch05
+"Thrust in momentum theory?","T = 2 ρ A v_i²: the momentum given to the air each second. The air leaves at 2 v_i.",DroneTech::ch05
+"Induced velocity?","v_i = √(T / (2 ρ A)). RD-2 in hover: 5.90 m/s per propeller.",DroneTech::ch05
+"Ideal hover power?","P_ideal = T^1.5 / √(2 ρ A). Shaft power = P_ideal / FM. Large, slow propellers need less power.",DroneTech::ch05
+"Where do RD-2's 196 W in hover go?","102 W ideal (kinetic energy of the downwash), 157 W at the shafts (FM 0.65), 196 W from the battery (motor+ESC 80 %).",DroneTech::ch05
+"Rotational power?","P = Q ω, with ω in rad/s (rpm × 2π/60).",DroneTech::ch05
+"Landing deceleration and force?","a = v² / (2d), F = m (g + a). 1 m/s onto legs that give 1 cm: 50 m/s² (5.1 g), 105 N.",DroneTech::ch05
+"Inertia tensor elements?","I_xx = Σ m (y² + z²), I_xz = Σ m x z (off-diagonal entries are −I_xz). Diagonal = resistance to turning about each axis.",DroneTech::ch05
+"Parallel-axis theorem?","I about a parallel axis = I about the CG + m d². For motors on arms the m d² term dominates.",DroneTech::ch05
+"RD-2's inertias?","I_xx 0.0140, I_yy 0.0165, I_zz 0.0231 kg·m², I_xz 0.0015 (27 parts). Motors give about half.",DroneTech::ch05
+"Euler's equation with rotors?","τ = I ω̇ + ω × (I ω + H_r). From rest it reduces to τ = I α.",DroneTech::ch05
+"Bifilar pendulum formula?","I = m g D² T² / (16 π² L): D thread spacing, L thread length, T period. Keep swings below 10°.",DroneTech::ch05
+"Main error in a hand-timed bifilar test?","The period timing: time 20 or more swings or use a phone gyroscope. RD-2 expected T ≈ 1.53 s, I to about ±1.5 %.",DroneTech::ch05
+"Reaction torque?","The motor turns the propeller, the propeller turns the frame the opposite way: Q = c T about the spin axis.",DroneTech::ch05
+"Moment ratio c?","c = Q / T = v_i / (FM ω). RD-2 ≈ 0.0144 m (PX4 default CA_ROTOR_KM 0.05).",DroneTech::ch05
+"Roll vs yaw authority of RD-2?","Each motor ±4.32 N: roll 2.75 N·m, yaw 0.249 N·m (11× weaker). 90° roll ≥ 0.18 s, 90° yaw ≥ 0.76 s.",DroneTech::ch05
+"How does a quad yaw?","Speed up one diagonal pair and slow the other: same total thrust, unbalanced reaction torques.",DroneTech::ch05
+"Why a tail rotor?","It pushes sideways on a long arm to cancel the main rotor's reaction torque. 1,000 kW at 300 rpm, 7.5 m arm: 4.24 kN.",DroneTech::ch05
+"Gyroscopic torque?","τ = ω × H, H = I_p Ω. Acts about the third axis: pitching makes a roll torque. Cancels in a quad.",DroneTech::ch05
+"Spin-up kick?","Speeding a propeller takes I_p dΩ/dt: +1,000 rpm in 50 ms = 0.159 N·m, 2.6× RD-2's hover torque. It helps yaw.",DroneTech::ch05
+"Does gyroscopic effect keep a bicycle up?","No: Kooijman et al. (Science 2011) cancelled it and the bicycle still balanced. Steering into the lean does the work.",DroneTech::ch05
+"Centre of gravity?","r_CG = Σ m_i r_i / Σ m_i. Where the whole weight can be taken to act.",DroneTech::ch05
+"Thrust split with CG x_g forward?","T_front = W/4 (1 + x_g/s), T_rear = W/4 (1 − x_g/s). RD-2 at 40 mm: 5.41 / 3.23 N, +2.4 % power.",DroneTech::ch05
+"Does a low CG self-level a multirotor?","No. Thrust tilts with the frame and its line always passes through the CG: no restoring torque (pendulum rocket fallacy).",DroneTech::ch05
+"ISA sea level?","15 °C (288.15 K), 101,325 Pa, 1.225 kg/m³; temperature falls 6.5 °C per km up to 11 km.",DroneTech::ch05
+"Ideal gas law for air?","p = ρ R T, R = 287.05 J/(kg·K), T in kelvin.",DroneTech::ch05
+"Density altitude?","The ISA height with the same density as the actual air: h_d = 44,331 (1 − σ^0.235) m. Raised by height, heat and humidity.",DroneTech::ch05
+"Is humid air heavier?","No, lighter: H2O (18 g/mol) replaces N2 (28) and O2 (32). 55 % RH at 40 °C: −1.5 % density.",DroneTech::ch05
+"Thin-air scaling for hover?","rpm ∝ 1/√σ, power ∝ 1/√σ, maximum thrust ∝ σ.",DroneTech::ch05
+"RD-2 at R4's corner (1,000 m, 40 °C)?","σ 0.816, density altitude 2,066 m, 6,661 rpm, 217 W, 16.4 min (fails R3), T/W 1.79.",DroneTech::ch05
+"Imbalance force?","F = m_u r Ω². 0.1 g at 10 cm at 6,017 rpm: 3.97 N, rotating at 100 Hz.",DroneTech::ch05
+"RD-2's vibration frequencies in hover?","1× = 100 Hz (imbalance), 2× = 201 Hz (blade pass, two blades).",DroneTech::ch05
+"Natural frequency and damping ratio?","f_n = √(k/m) / 2π, ζ = c / (2√(k m)). Peak amplification at resonance 1/(2ζ) = Q.",DroneTech::ch05
+"Mass–spring–damper and RLC?","m ↔ L, c ↔ R, k ↔ 1/C, F ↔ V, velocity ↔ current. Same equation, Q = 1/(2ζ).",DroneTech::ch05
+"Transmissibility rule for a soft mount?","Isolates only above √2 f_n; put f_n well below 1×. RD-2: 30 Hz, ζ 0.1 → 12 % at 100 Hz, 4 % at 200 Hz.",DroneTech::ch05
+"ArduPilot VIBE limits?","Below 30 m/s² normally fine, above 30 may cause problems, above 60 nearly always. Also watch clipping (15.5 g).",DroneTech::ch05
+"Three heat paths and their formulas?","Conduction k A ΔT/d, convection h A ΔT, radiation ε σ A (T⁴ − T_air⁴), T in kelvin.",DroneTech::ch05
+"Field of a wire and of a wire pair?","B = μ0 I / (2π r); a supply–return pair ≈ μ0 I d / (2π r²). 30 A pair 6 mm apart: 16 cm for a 2° heading error.",DroneTech::ch05
+"Kt, Ke and KV?","Kt = Ke = 60 / (2π KV) in SI. 900 KV: 0.0106 N·m/A. Back-EMF at 6,017 rpm: 6.69 V.",DroneTech::ch05

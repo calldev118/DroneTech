@@ -1,0 +1,13 @@
+Delhi 216 m: ISA pressure 98757 Pa; dP/dh 11.77 Pa/m (ISA), 10.77 Pa/m at 40 C
+  MS5611 OSR  256: 6.5 Pa rms =  60.3 cm, conversion 0.54 ms
+  MS5611 OSR  512: 4.2 Pa rms =  39.0 cm, conversion 1.06 ms
+  MS5611 OSR 1024: 2.7 Pa rms =  25.1 cm, conversion 2.08 ms
+  MS5611 OSR 2048: 1.8 Pa rms =  16.7 cm, conversion 4.13 ms
+  MS5611 OSR 4096: 1.2 Pa rms =  11.1 cm, conversion 8.22 ms
+  absolute accuracy +-1.5 mbar = +-14 m; long-term drift 1.0 mbar/yr = 9.3 m/yr
+  wind of  3.0 m/s straight onto the port:   4.9 Pa =  0.46 m of false altitude
+  wind of  5.0 m/s straight onto the port:  13.7 Pa =  1.27 m of false altitude
+  wind of 10.0 m/s straight onto the port:  54.9 Pa =  5.10 m of false altitude
+  weather change of 1.0 hPa: 9.3 m
+  weather change of 2.5 hPa: 23.2 m
+  100 m true climb at 40 C read with the ISA formula: 91.5 m (-8.5 %)

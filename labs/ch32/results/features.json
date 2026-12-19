@@ -1,0 +1,149 @@
+{
+ "compare": {
+  "ORB": {
+   "kp_a": 1000,
+   "kp_b": 1000,
+   "det_ms": 14.5,
+   "matches": 503,
+   "inliers": 480,
+   "inlier_pct": 95.4,
+   "correct_matches": 477,
+   "map_err_px": 0.39,
+   "ok": true
+  },
+  "SIFT": {
+   "kp_a": 1000,
+   "kp_b": 1000,
+   "det_ms": 122.5,
+   "matches": 442,
+   "inliers": 411,
+   "inlier_pct": 93.0,
+   "correct_matches": 411,
+   "map_err_px": 0.11,
+   "ok": true
+  }
+ },
+ "sweep": {
+  "village": [
+   {
+    "kp_a": 1000,
+    "kp_b": 1000,
+    "det_ms": 11.4,
+    "matches": 422,
+    "inliers": 407,
+    "inlier_pct": 96.4,
+    "correct_matches": 406,
+    "map_err_px": 0.22,
+    "ok": true,
+    "height_m": 20,
+    "gsd_cm": 4.31,
+    "fast": 1686,
+    "laplacian_std": 12.9
+   },
+   {
+    "kp_a": 1000,
+    "kp_b": 1000,
+    "det_ms": 14.1,
+    "matches": 474,
+    "inliers": 452,
+    "inlier_pct": 95.4,
+    "correct_matches": 451,
+    "map_err_px": 0.36,
+    "ok": true,
+    "height_m": 40,
+    "gsd_cm": 8.62,
+    "fast": 4266,
+    "laplacian_std": 25.4
+   },
+   {
+    "kp_a": 1000,
+    "kp_b": 1000,
+    "det_ms": 17.7,
+    "matches": 373,
+    "inliers": 352,
+    "inlier_pct": 94.4,
+    "correct_matches": 353,
+    "map_err_px": 0.42,
+    "ok": true,
+    "height_m": 80,
+    "gsd_cm": 17.25,
+    "fast": 9074,
+    "laplacian_std": 42.7
+   }
+  ],
+  "sand": [
+   {
+    "kp_a": 1000,
+    "kp_b": 991,
+    "det_ms": 10.3,
+    "matches": 408,
+    "inliers": 193,
+    "inlier_pct": 47.3,
+    "correct_matches": 193,
+    "map_err_px": 0.17,
+    "ok": true,
+    "height_m": 2,
+    "gsd_cm": 0.43,
+    "fast": 1322,
+    "laplacian_std": 19.1
+   },
+   {
+    "kp_a": 943,
+    "kp_b": 820,
+    "det_ms": 11.2,
+    "matches": 308,
+    "inliers": 35,
+    "inlier_pct": 11.4,
+    "correct_matches": 35,
+    "map_err_px": 0.33,
+    "ok": true,
+    "height_m": 5,
+    "gsd_cm": 1.08,
+    "fast": 3186,
+    "laplacian_std": 17.7
+   },
+   {
+    "kp_a": 685,
+    "kp_b": 439,
+    "det_ms": 9.3,
+    "matches": 195,
+    "inliers": 11,
+    "inlier_pct": 5.6,
+    "correct_matches": 9,
+    "map_err_px": 271.57,
+    "ok": false,
+    "height_m": 10,
+    "gsd_cm": 2.16,
+    "fast": 4935,
+    "laplacian_std": 19.8
+   },
+   {
+    "kp_a": 353,
+    "kp_b": 5,
+    "det_ms": 6.0,
+    "matches": 156,
+    "inliers": 33,
+    "inlier_pct": 21.2,
+    "correct_matches": 1,
+    "map_err_px": 426.7,
+    "ok": false,
+    "height_m": 20,
+    "gsd_cm": 4.31,
+    "fast": 1545,
+    "laplacian_std": 22.5
+   },
+   {
+    "kp_a": 6,
+    "kp_b": 0,
+    "det_ms": 3.9,
+    "matches": 0,
+    "inliers": 0,
+    "ok": false,
+    "height_m": 40,
+    "gsd_cm": 8.62,
+    "fast": 8,
+    "laplacian_std": 18.4
+   }
+  ]
+ }
+}

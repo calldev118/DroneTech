@@ -1,0 +1,51 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What is a propeller's diameter, chord and blade angle?","Diameter D: the circle swept by the tips. Chord c: width of the blade section at radius r. Blade angle β: angle between the chord line and the plane of rotation.",DroneTech::ch07
+"Why is a propeller blade twisted?","Blade speed Ωr grows with radius while the inflow is about the same everywhere, so the air arrives steeply near the hub and shallowly at the tip. Twist keeps a good angle of attack all along.",DroneTech::ch07
+"Geometric pitch formula?","p = 2π r tan β: how far the section would advance in one turn if it moved like a screw in a solid. Usually quoted at 75 % of the radius.",DroneTech::ch07
+"What does '10 × 4.7' mean on a propeller?","10-inch diameter (254 mm) and 4.7-inch nominal pitch (119 mm). RD-2's measures 4.27 in at 75 % of R.",DroneTech::ch07
+"What is pitch speed, and does a hovering propeller move at it?","p × n (rev/s): 9.9 m/s for RD-2's 10 × 4.7 at 4,983 rpm. No: air is not a solid; in hover the propeller does not advance and the air at the disk moves at about 5.9 m/s.",DroneTech::ch07
+"Solidity of a rotor?","Fraction of the disk area covered by blades: σ = B c / (π R) for constant chord. RD-2's propeller: 0.096.",DroneTech::ch07
+"Three assumptions of the actuator disk?","Steady, incompressible, frictionless flow; thrust spread evenly over a thin disk; no swirl. The air forms one stream tube through the disk.",DroneTech::ch07
+"Why is the far-wake speed twice the induced velocity?","T = ṁ w and P = T v_i = ½ ṁ w² together give w = 2 v_i: half the speed is gained above the disk, half below.",DroneTech::ch07
+"Induced velocity in hover?","v_i = √(T / (2 ρ A)). RD-2: 5.90 m/s.",DroneTech::ch07
+"Ideal hover power of a rotor?","P_ideal = T v_i = T^1.5 / √(2 ρ A). RD-2: 25.5 W per rotor, 102 W in all.",DroneTech::ch07
+"Pressure jump across a hovering rotor?","Δp = T / A, the disk loading. RD-2: 85.3 Pa (−21.3 Pa above, +63.9 Pa below).",DroneTech::ch07
+"How wide is the far wake of a hovering rotor?","Area A/2, radius R/√2 = 71 % of the rotor's radius (90 mm for RD-2).",DroneTech::ch07
+"Ideal power loading and the main design rule it gives?","T / P_ideal = √(2ρ / (T/A)): big, lightly loaded rotors lift more per watt. Halving disk loading gives √2 more thrust per watt.",DroneTech::ch07
+"Where does momentum theory fail in vertical flight?","In descent between 0 and 2 v_h: the air moves both ways through the disk, there is no stream tube. This hides the vortex ring state.",DroneTech::ch07
+"Why does a climb cost less extra power than T × V_c?","The climbing rotor meets air already moving through it, so the induced velocity falls: v = −V_c/2 + √((V_c/2)² + v_h²).",DroneTech::ch07
+"What is the figure of merit?","FM = P_ideal / P_real in hover; = √(2/π) C_T^1.5 / C_P (propeller convention). RD-2: 0.692. Good small props 0.6–0.75; helicopters 0.75–0.8.",DroneTech::ch07
+"Inflow angle and angle of attack of a blade element?","tan φ = u / (Ωr − w_t); α = β − φ. More inflow means a smaller angle of attack for the same blade angle.",DroneTech::ch07
+"Blade element thrust and torque?","dT = B (dL cos φ − dD sin φ); dQ = B r (dL sin φ + dD cos φ), with dL = ½ρW²c C_l dr.",DroneTech::ch07
+"Why does a propeller need power even with a drag-free airfoil?","The inflow tilts each section's lift backwards by φ; the backward component makes torque. It is momentum theory's induced power seen from the blade.",DroneTech::ch07
+"What does BEMT combine?","Blade element forces and momentum theory for each ring of the disk: for each ring find the inflow angle at which both give the same thrust and torque, then add the rings.",DroneTech::ch07
+"Prandtl's tip-loss factor?","F = (2/π) arccos(exp(−B(R−r)/(2r sin φ))). Accounts for air leaking round the tips; lift falls to zero at the tip.",DroneTech::ch07
+"What decides how good a BEMT result is?","Mostly the airfoil data (lift and drag at the right Reynolds number and turbulence). For RD-2 the choice of Ncrit alone changed hover thrust by 7 %.",DroneTech::ch07
+"How well did BEMT match RD-2's measured propeller?","Ncrit 5 E63 tables: within about 10 % in hover. Calibrated (+1.0°, drag × 1.47) exact at 5,000 rpm, a few % off elsewhere; poor at high advance ratio.",DroneTech::ch07
+"Calibration vs validation?","Calibrate: tune a model to one set of data. Validate: test it on data you did not tune on. A model checked only where it was tuned has told you nothing.",DroneTech::ch07
+"Thrust and power coefficients (propeller convention)?","T = C_T ρ n² D⁴, P = C_P ρ n³ D⁵, Q = P / (2πn), n in rev/s.",DroneTech::ch07
+"Rotor (helicopter) convention and conversion?","T = C_t ρ A (ΩR)², P = C_p ρ A (ΩR)³. C_t = 4 C_T / π³, C_p = 4 C_P / π⁴.",DroneTech::ch07
+"Fan laws?","At constant C_T, C_P: thrust ∝ rpm², power ∝ rpm³. +10 % rpm: +21 % thrust, +33 % power; 2× thrust needs 1.41× rpm and 2.83× power.",DroneTech::ch07
+"RD-2's measured hover point?","APC SF 10 × 4.7: 4,983 rpm, C_T 0.1228, C_P 0.0496, 36.8 W and 0.0706 N·m per rotor, FM 0.692; 184 W from the battery, 19.3 min.",DroneTech::ch07
+"Why does a small propeller's C_T rise with rpm?","Higher rpm means a higher blade Reynolds number, where low-Re airfoils lift better and drag less. RD-2's C_T rises 23 % from 2,400 to 6,500 rpm.",DroneTech::ch07
+"Bigger diameter or more pitch for hover?","Diameter. For RD-2's 4.32 N: 13 × 6.5 needs 25.3 W, 10 × 4.7 36.8 W, 10 × 7 39.5 W.",DroneTech::ch07
+"Advance ratio?","J = V / (n D): distance advanced per turn in diameters. C_T falls as J rises, reaching zero a little above the pitch ratio p/D.",DroneTech::ch07
+"Propeller efficiency?","η = T V / P = J C_T / C_P. Zero standing still and at zero thrust; RD-2's prop peaks at 0.64 at J 0.43.",DroneTech::ch07
+"RD-3's cruise propeller?","APC 12 × 8 Thin Electric class: J 0.585, 5,379 rpm, η 0.73, 61.6 W shaft at 2.82 N and 16 m/s.",DroneTech::ch07
+"Effect of more blades at the same diameter?","Lower rpm for the same thrust, each blade at a higher C_l; small gain (about 6 % for 2 → 3 on a 9-inch), flattening after three blades.",DroneTech::ch07
+"Tip Mach number and its limit?","M_tip = π n D / a (a = 340.3 m/s at sea level). Above about 0.7 shocks form and drag and noise rise steeply. RD-2 hovers at 0.195.",DroneTech::ch07
+"What do APC's rpm limits (65,000/D etc.) really limit?","Tip speed (rpm × D is fixed): about 86 m/s for Slow Flyers, 140 m/s for multirotor props, 200 m/s for Thin Electric. They are strength limits.",DroneTech::ch07
+"Blade-passing frequency?","BPF = B n: blades × revolutions per second. RD-2 in hover: 166 Hz; a 3-blade racer at 30,000 rpm: 1,500 Hz.",DroneTech::ch07
+"Main sources of propeller noise?","Thickness and loading noise (tones at BPF and harmonics), broadband noise (turbulence, trailing edge, tip vortex), and interaction noise (blades passing arms or other wakes).",DroneTech::ch07
+"How do sound levels add and fall with distance?","N equal sources: +10 log N dB (4 rotors +6 dB). Free field: −6 dB per doubling of distance (−20 dB at 10×). Noise ∝ about tip speed⁶.",DroneTech::ch07
+"Why do multirotors need CW and CCW propellers?","Each propeller's reaction torque pushes the frame opposite to its spin; two each way cancel in hover, and speeding one pair and slowing the other gives yaw.",DroneTech::ch07
+"Moment ratio c from coefficients?","c = Q / T = (C_P / C_T) D / (2π) = v_i / (FM Ω). RD-2: 0.0163 m, nearly constant with rpm.",DroneTech::ch07
+"RD-2's yaw vs roll authority?","Roll 4 × 4.32 × 0.159 = 2.75 N·m; yaw 4 × 4.32 × 0.0163 = 0.282 N·m: 9.7 times weaker. Mixer yaw column ±15.3.",DroneTech::ch07
+"Ground effect formula (Cheeseman–Bennett)?","T_IGE / T_OGE = 1 / (1 − (R / 4z)²) at the same power. +6.7 % at z = R, +1.6 % at 2R; RD-2 on its legs +4.7 %.",DroneTech::ch07
+"Translational lift?","Moving edgewise, the rotor meets fresh air and needs less induced velocity: v_i⁴ + V² v_i² = v_h⁴. RD-2: 56 % of hover v_i at 10 m/s.",DroneTech::ch07
+"What is the vortex ring state?","Descent at a speed near the rotor's own induced velocity: the wake recirculates round the tips in a ring; thrust falls and fluctuates; more power makes it worse.",DroneTech::ch07
+"Vortex ring limits (Johnson 2005) and RD-2's numbers?","Roughness 0.23–1.25 v_h (RD-2 1.4–7.4 m/s); unstable about 0.5–1.5 v_h (2.9–8.8 m/s); gone above about 1 v_h forward speed (5.9 m/s). Escape by flying forwards.",DroneTech::ch07
+"Ideal ducted rotor?","P_duct / P_open = 1 / √(2σ_d), σ_d = exit area / rotor area; rotor makes 1/(2σ_d) of the thrust, the duct lip the rest. σ_d = 1: −29 % power, half the thrust on the lip.",DroneTech::ch07
+"Imbalance force and its effect on RD-2?","F = m r Ω². 0.05 g at 100 mm at 4,983 rpm: 1.36 N rotating at 83 Hz, 32 % of the rotor's thrust. Balance every propeller; replace damaged ones.",DroneTech::ch07

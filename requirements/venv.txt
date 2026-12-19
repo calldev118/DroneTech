@@ -1,0 +1,24 @@
+# The book's main Python environment: ~/dt-venv, the same as tools/venv (Appendix I).
+# Chapters 1 to 24 call it ~/dt-venv; Chapters 25 to 45 call it tools/venv.
+# Versions are the ones the book's results were made with.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pandas==3.1.2
+pymavlink==2.4.50          # Ch 3, 17
+pyserial==3.5              # Ch 3
+pybamm==26.12.0.0          # Ch 12
+dronecan==1.0.27           # Ch 17
+pyubx2==1.4.2              # Ch 17 (brings pynmeagps)
+pynmeagps==1.2.1
+AllanTools==2024.6         # Ch 18
+control==0.10.2            # Ch 21, 23, 24
+casadi==3.8.1              # Ch 24
+pyproj==3.8.0              # Ch 29
+hatanaka==2.8.1            # Ch 29
+cyclonedds==11.1.1         # Ch 30
+mcap==1.7.0                # Ch 30
+requests==2.34.2           # Ch 7, 35
+rasterio==1.5.2            # Ch 35
+AeroSandbox==4.2.10        # Ch 36
+NeuralFoil==0.3.3          # Ch 36

@@ -1,0 +1,225 @@
+{
+ "today": "2026-12-18",
+ "facts": [
+  {
+   "id": "rules",
+   "text": "Drone Rules, 2021 with amendments of 2022, 2023 and 2024 are in force",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "MoCA SDIT page (updated 15 Dec 2026)",
+   "watch": null,
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "act",
+   "text": "Bharatiya Vayuyan Adhiniyam, 2024 in force since 1 Jan 2025; s.43(2) keeps rules made under the 1934 Act",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "PRS text; India Code",
+   "watch": null,
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "bvn",
+   "text": "Bharatiya Vayuyan Niyam, 2026 replaces the Aircraft Rules, 1937 (rule 2(2) of the Drone Rules names the 1937 rules)",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "PIB factsheet",
+   "watch": "2027-01-01",
+   "age_days": 0,
+   "recheck": true,
+   "why": [
+    "changes on 2027-01-01"
+   ]
+  },
+  {
+   "id": "bill",
+   "text": "Civil Drone (Promotion and Regulation) Bill, 2025 is a draft",
+   "kind": "status",
+   "read": "2026-12-18",
+   "source": "MoCA PDF; secondary status reports",
+   "watch": null,
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "bvlos",
+   "text": "No BVLOS framework notified; RPCs do not cover BVLOS",
+   "kind": "status",
+   "read": "2026-12-18",
+   "source": "DGCA public notice 4 Jul 2026 (as reported)",
+   "watch": null,
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "rpc",
+   "text": "39,890 remote pilot certificates (Feb 2026)",
+   "kind": "count",
+   "read": "2026-02-17",
+   "source": "PIB backgrounder",
+   "watch": null,
+   "age_days": 304,
+   "recheck": true,
+   "why": [
+    "read 304 days ago (limit 90 for count)"
+   ]
+  },
+  {
+   "id": "rpto",
+   "text": "244 RPTOs (Feb 2026)",
+   "kind": "count",
+   "read": "2026-02-17",
+   "source": "PIB backgrounder",
+   "watch": null,
+   "age_days": 304,
+   "recheck": true,
+   "why": [
+    "read 304 days ago (limit 90 for count)"
+   ]
+  },
+  {
+   "id": "uin",
+   "text": "38,575 drones with a UIN (9 Feb 2026)",
+   "kind": "count",
+   "read": "2026-02-09",
+   "source": "PIB backgrounder",
+   "watch": null,
+   "age_days": 312,
+   "recheck": true,
+   "why": [
+    "read 312 days ago (limit 90 for count)"
+   ]
+  },
+  {
+   "id": "tc",
+   "text": "70 UAS models type certified (Jul 2024)",
+   "kind": "count",
+   "read": "2024-07-22",
+   "source": "PIB, Rajya Sabha reply",
+   "watch": null,
+   "age_days": 879,
+   "recheck": true,
+   "why": [
+    "read 879 days ago (limit 90 for count)"
+   ]
+  },
+  {
+   "id": "gst",
+   "text": "GST on drones 5 % since Sep 2025",
+   "kind": "law",
+   "read": "2026-02-17",
+   "source": "PIB backgrounder",
+   "watch": null,
+   "age_days": 304,
+   "recheck": true,
+   "why": [
+    "read 304 days ago (limit 180 for law)"
+   ]
+  },
+  {
+   "id": "dpdp",
+   "text": "DPDP Rules, 2025: notice, consent, security and breach duties apply",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "PIB 14 Nov 2025",
+   "watch": "2027-05-13",
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "import",
+   "text": "Import of drones prohibited except R&D, defence, security; parts free",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "PIB 14 Dec 2023; DGFT 54/2015-2020",
+   "watch": null,
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "cibrc",
+   "text": "Interim approval for drone spraying of registered pesticides",
+   "kind": "status",
+   "read": "2026-12-18",
+   "source": "Business Standard 26 Apr 2024 (to 18 Apr 2025)",
+   "watch": null,
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "part108",
+   "text": "FAA Part 108 (BVLOS) not final",
+   "kind": "status",
+   "read": "2026-12-14",
+   "source": "trade press",
+   "watch": null,
+   "age_days": 4,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "uk-c1",
+   "text": "UK accepts EU C1 drones until 31 Dec 2027",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "UK CAA Drone Code",
+   "watch": "2028-01-01",
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "uk-rid",
+   "text": "UK remote ID for unmarked camera drones of 100 g or more",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "UK CAA",
+   "watch": "2028-01-01",
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  },
+  {
+   "id": "icao",
+   "text": "ICAO Annex 6 Part IV (RPAS, IFR) applicable",
+   "kind": "law",
+   "read": "2026-12-18",
+   "source": "ICAO slides",
+   "watch": "2026-11-26",
+   "age_days": 0,
+   "recheck": false,
+   "why": []
+  }
+ ],
+ "trend": {
+  "per_month": 1265,
+  "days": 575,
+  "at_2026_10_17": 49945,
+  "at_2026_12_18": 52521,
+  "claimed_2026_10_17": 54156,
+  "rpto_per_month": 6.8
+ },
+ "on_2027_06_01": [
+  "bvn",
+  "bill",
+  "bvlos",
+  "rpc",
+  "rpto",
+  "uin",
+  "tc",
+  "gst",
+  "dpdp",
+  "cibrc",
+  "part108"
+ ]
+}

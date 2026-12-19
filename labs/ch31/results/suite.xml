@@ -1,0 +1,34 @@
+<testsuite name="rd2-sitl" tests="15" failures="0">
+  <testcase classname="R11" name="prearm" time="6.6">
+  </testcase>
+  <testcase classname="R17, R32, R34" name="mission" time="26.6">
+  </testcase>
+  <testcase classname="R32" name="pilot_descent" time="11.9">
+  </testcase>
+  <testcase classname="R103" name="imu_dead" time="12.8">
+  </testcase>
+  <testcase classname="R103" name="imu_wrong" time="12.9">
+  </testcase>
+  <testcase classname="R128, R180" name="gnss_loss" time="13.2">
+  </testcase>
+  <testcase classname="R179" name="gps_glitch" time="15.9">
+  </testcase>
+  <testcase classname="R179" name="gps_jam" time="13.6">
+  </testcase>
+  <testcase classname="R116, R140" name="motor_quad" time="9.6">
+    <skipped message="expected failure: three rotors cannot balance roll, pitch and yaw (Ch 20, 24)"/>
+  </testcase>
+  <testcase classname="R140" name="motor_hexa" time="10.0">
+    <skipped message="expected failure: PNPNPN keeps zero authority after a failure (Lab 24.3)"/>
+  </testcase>
+  <testcase classname="R140" name="motor_x8" time="16.2">
+  </testcase>
+  <testcase classname="R8" name="rc_loss" time="16.5">
+  </testcase>
+  <testcase classname="R13, R146" name="fence" time="17.3">
+  </testcase>
+  <testcase classname="R62, R73" name="battery" time="0.0">
+  </testcase>
+  <testcase classname="R5, R35" name="wind" time="0.0">
+  </testcase>
+</testsuite>

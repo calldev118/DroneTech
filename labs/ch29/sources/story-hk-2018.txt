@@ -1,0 +1,16 @@
+Short quotations for checking Chapter 29's opening story only; the articles are the
+sources, not this file.
+
+--- rntfnd.org, 1 Nov 2018, "GPS Signal Jamming Destroys China Drone Show - Again",
+    which reprints SCMP, 29 Oct 2018, "HK$1 million in damage caused by GPS jamming
+    that caused 46 drones to plummet during Hong Kong show"; text lines 3, 11, 13-14
+Blog Editor’s Note: In May a drone show in Xi’an, China was disrupted by GPS jamming . About one third of the 1,300+ drones were affected and unable to keep their positions in the display formation. In the Hong Kong show reported on below, only 100 drones were in use, but 46 of them crashed and were destroyed.
+The GPS jamming that caused 46 drones to plummet during a display over Victoria Harbour during the weekend caused at least HK$1 million (US$127,500) in damage, according to a senior official from the Hong Kong Tourism Board.
+The board’s executive director, Anthony Lau Chun-hon, said on Monday it was “unfortunate” that the event had been disrupted so badly.
+“These are professional drones, which are already built with technologies that would direct them back to the take-off origin,” he said. “But the signals were so strong that many of them just dropped from the air.”
+
+--- Coconuts Hong Kong, "Police investigate after 40 drones plunge into Victoria
+    Harbour during light show"; text lines 4, 7, 10
+That’s the question police are investigating following a drone light show gone wrong over the weekend that saw about 40 of the unmanned aerial vehicles plunge into Victoria Harbour.
+According to Headline Daily , HKTB’s event and product development general manager Mason Hung said that preliminary investigations found that the drone operator — a Singapore-based company that specialise in drone shows — detected a strong radio frequency one minute before the official performance, making the original radio wave obscure or unstable, which suspected the devices had been externally tampered with subsequently made it difficult for the drones to find their locations
+Police have been called in to investigate , reported RTHK.

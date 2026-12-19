@@ -1,0 +1,153 @@
+{
+ "flight": {
+  "height_m": 30,
+  "speed": 5.0,
+  "fps": 30.0,
+  "drag_tilt_deg": 2.91,
+  "frames": 1911,
+  "tracks_median": 295,
+  "tracks_min": 271
+ },
+ "right": {
+  "v_err_rms": 0.148,
+  "v_err_max": 0.696,
+  "drift_m": 0.54,
+  "dist_m": 318.3,
+  "drift_pct": 0.17,
+  "lost_frames": 0,
+  "agree_pct": 99.7,
+  "jitter": 0.145
+ },
+ "level": {
+  "v_err_rms": 10.0,
+  "v_err_max": 30.237,
+  "drift_m": 2.36,
+  "dist_m": 318.3,
+  "drift_pct": 0.74,
+  "lost_frames": 0,
+  "agree_pct": 48.0,
+  "jitter": 9.698
+ },
+ "late40": {
+  "v_err_rms": 7.994,
+  "v_err_max": 22.383,
+  "drift_m": 0.48,
+  "dist_m": 318.3,
+  "drift_pct": 0.15,
+  "lost_frames": 0,
+  "agree_pct": 59.1,
+  "jitter": 8.037
+ },
+ "height5": {
+  "v_err_rms": 0.291,
+  "v_err_max": 0.863,
+  "drift_m": 2.38,
+  "dist_m": 318.3,
+  "drift_pct": 0.75,
+  "lost_frames": 0,
+  "agree_pct": 99.7,
+  "jitter": 0.152
+ },
+ "offset_search": {
+  "true_offset_s": 0.04,
+  "found_correction_s": 0.04,
+  "jitter_min": 0.145,
+  "jitter_at_zero_correction": 8.037
+ },
+ "sand10": {
+  "v_err_rms": 0.022,
+  "v_err_max": 0.111,
+  "drift_m": 0.12,
+  "dist_m": 79.9,
+  "drift_pct": 0.15,
+  "lost_frames": 0,
+  "agree_pct": 100.0,
+  "height_m": 10,
+  "speed": 2.0,
+  "gsd_cm": 2.16,
+  "tracks_median": 299,
+  "tracks_min": 277
+ },
+ "sand25": {
+  "v_err_rms": 0.024,
+  "v_err_max": 0.122,
+  "drift_m": 0.03,
+  "dist_m": 79.9,
+  "drift_pct": 0.04,
+  "lost_frames": 0,
+  "agree_pct": 100.0,
+  "height_m": 25,
+  "speed": 2.0,
+  "gsd_cm": 5.39,
+  "tracks_median": 299,
+  "tracks_min": 228
+ },
+ "sand40": {
+  "v_err_rms": 0.158,
+  "v_err_max": 0.55,
+  "drift_m": 0.3,
+  "dist_m": 79.9,
+  "drift_pct": 0.38,
+  "lost_frames": 0,
+  "agree_pct": 89.1,
+  "height_m": 40,
+  "speed": 2.0,
+  "gsd_cm": 8.62,
+  "tracks_median": 292,
+  "tracks_min": 240
+ },
+ "faint": [
+  {
+   "v_err_rms": 0.022,
+   "v_err_max": 0.156,
+   "drift_m": 0.12,
+   "dist_m": 79.9,
+   "drift_pct": 0.15,
+   "lost_frames": 0,
+   "agree_pct": 99.7,
+   "contrast": 1.0,
+   "tracks_median": 299,
+   "fast": 4829,
+   "laplacian_std": 19.9
+  },
+  {
+   "v_err_rms": 0.022,
+   "v_err_max": 0.13,
+   "drift_m": 0.14,
+   "dist_m": 79.9,
+   "drift_pct": 0.18,
+   "lost_frames": 0,
+   "agree_pct": 99.0,
+   "contrast": 0.3,
+   "tracks_median": 291,
+   "fast": 3,
+   "laplacian_std": 10.5
+  },
+  {
+   "v_err_rms": 2.929,
+   "v_err_max": 9.612,
+   "drift_m": 65.22,
+   "dist_m": 79.9,
+   "drift_pct": 81.59,
+   "lost_frames": 0,
+   "agree_pct": 53.9,
+   "contrast": 0.1,
+   "tracks_median": 173,
+   "fast": 0,
+   "laplacian_std": 9.3
+  },
+  {
+   "v_err_rms": 3.877,
+   "v_err_max": 9.029,
+   "drift_m": 79.18,
+   "dist_m": 79.9,
+   "drift_pct": 99.06,
+   "lost_frames": 0,
+   "agree_pct": 7.1,
+   "contrast": 0.03,
+   "tracks_median": 107,
+   "fast": 0,
+   "laplacian_std": 9.1
+  }
+ ]
+}

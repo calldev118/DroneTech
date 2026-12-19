@@ -1,0 +1,103 @@
+{
+ "part1": {
+  "old": {
+   "mass_g": 1982.6,
+   "p_pack_w": 236.5,
+   "t20_new_min": 25.59,
+   "t20_eol_min": 20.25,
+   "tw": 1.818,
+   "r1_margin_g": 17.4
+  },
+  "zt6": {
+   "mass_g": 1901.6,
+   "p_pack_w": 222.8,
+   "t20_new_min": 27.2,
+   "t20_eol_min": 21.53,
+   "tw": 1.895,
+   "r1_margin_g": 98.4
+  },
+  "zt6_peak": {
+   "mass_g": 1901.6,
+   "p_pack_w": 231.3,
+   "t20_new_min": 26.18,
+   "t20_eol_min": 20.72,
+   "tw": 1.895,
+   "r1_margin_g": 98.4
+  },
+  "zt6_mid360": {
+   "mass_g": 2191.6,
+   "p_pack_w": 279.1,
+   "t20_new_min": 21.61,
+   "t20_eol_min": 17.07,
+   "tw": 1.645,
+   "r1_margin_g": -191.6
+  },
+  "swap_g": -81.0,
+  "legs_g": 7.0
+ },
+ "part2": {
+  "dm_g": 103.0,
+  "cg_move_mm": -5.9,
+  "battery_forward_mm": 17.4
+ },
+ "part3": {
+  "clear_old_mm": 75.3,
+  "clear_new_mm": 23.8,
+  "cg_height_old_mm": 176.2,
+  "tip_old_deg": 31.0,
+  "legs": [
+   {
+    "legs_mm": 180.0,
+    "camera_clear_mm": 23.8,
+    "cg_height_mm": 176.9,
+    "tip_deg": 30.9
+   },
+   {
+    "legs_mm": 200.0,
+    "camera_clear_mm": 43.8,
+    "cg_height_mm": 196.9,
+    "tip_deg": 28.3
+   },
+   {
+    "legs_mm": 220.0,
+    "camera_clear_mm": 63.8,
+    "cg_height_mm": 216.9,
+    "tip_deg": 26.1
+   }
+  ],
+  "foot_edge_mm": 106.1,
+  "edge_needed_mm": 125.2,
+  "foot_radius_needed_mm": 177.1,
+  "splay_deg": 7.0,
+  "new_bottom_z": -177.4
+ },
+ "part4": {
+  "hfov": 84.5,
+  "vfov": 54.1,
+  "dfov": 92.4,
+  "props_enter_old_deg": 23.25,
+  "props_enter_new_deg": 25.25,
+  "lens_z": -137.4,
+  "speed_props_new": 16.4,
+  "zt6_pitch_max": 25.0
+ },
+ "part5": {
+  "i_avg_at_crt_a": 0.492,
+  "i_peak_at_crt_a": 1.136,
+  "vmin_margin_v": 2.2,
+  "vmax_margin_v": 8.4,
+  "pct_of_hover": 3.0
+ },
+ "part6": {
+  "distance_m": 0.215,
+  "b_max_uT": 1.005,
+  "heading_err_deg": 1.74
+ },
+ "assumed": {
+  "height_axis_mm": 131.5,
+  "cables_g": 15.0,
+  "mag_moment": 0.05,
+  "b_h_uT": 33.0,
+  "lens_ball_mm": 40.0
+ }
+}

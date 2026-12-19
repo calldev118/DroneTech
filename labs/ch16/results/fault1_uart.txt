@@ -1,0 +1,12 @@
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 1, reset flags 0x0E000000: power-on
+flight skeleton: 7 tasks, rate loop on TIM2 at 1 kHz, watchdog 100 ms
+t   500 ms, rate loops 497, missed 0
+t  1000 ms, rate loops 997, missed 0
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 2, reset flags 0x0E000000: power-on
+black box: task starved, task "nav", value 76, at 1079 ms
+black box: watchdog last fed at 1003 ms, last alive at 1102 ms
+flight skeleton: 7 tasks, rate loop on TIM2 at 1 kHz, watchdog 100 ms

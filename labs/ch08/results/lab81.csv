@@ -1,0 +1,5 @@
+case,hover_W,hover_min,v_best_endurance,best_endurance_min,v_best_range,range_km
+"sea level, 1.762 kg",184.1,19.3,8.0,23.0,12.5,14.23
+"sea level, 2.0 kg (R1)",221.7,16.0,8.6,19.1,13.2,12.59
+R4 corner (rho 1.000),202.6,17.5,8.8,20.9,13.8,14.31
+Leh summer (rho 0.766),229.6,15.5,10.2,18.5,15.7,14.44

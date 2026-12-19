@@ -1,0 +1,78 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What happened at Marana, Arizona, on 8 April 2000?","An MV-22 Osprey, arriving 2,000 ft high, descended at 250 % of the acceptable rate at near 40 knots with an 8-15 knot tailwind, entered vortex ring state and crashed; 19 Marines died (AFPS, 28 July 2000).",DroneTech::ch37
+Why does one big rotor hover on less power than four small ones?,"Ideal power P = T^1.5 / sqrt(2 rho A): a bigger disk moves more air more slowly. RD-2 as a helicopter: 114 W against 166 W (ratio 0.69, with a 10 % tail rotor).",DroneTech::ch37
+Why do helicopters change blade pitch instead of rotor speed?,A big rotor has too much inertia to change speed quickly; collective and cyclic pitch change the thrust and its direction at constant rpm.,DroneTech::ch37
+Collective pitch?,"All blades' pitch together: more thrust, climb (and more engine power to hold rpm).",DroneTech::ch37
+Cyclic pitch?,"Each blade's pitch varies once per revolution, so the disk's lift is uneven and the disk (and thrust) tilts: steering.",DroneTech::ch37
+What is a swashplate?,"Two rings on a ball round the mast: the stationary lower ring is pushed by servos, the rotating upper ring drives each blade's pitch link. Slide = collective, tilt = cyclic.",DroneTech::ch37
+CCPM 120 deg mixing formula?,"h_i = c + a cos(psi_i) + b sin(psi_i) for servos at 0, +120, -120 deg: the inverse Clarke transform.",DroneTech::ch37
+CCPM: 8 deg collective with 2 deg forward cyclic?,"(10, 7, 7). With 2 deg right instead: (8, 9.73, 6.27).",DroneTech::ch37
+Why is every CCPM servo flight-critical?,"Each servo serves collective and both cyclics; if one sticks, the plate cannot be held where commanded.",DroneTech::ch37
+Lock number?,gamma = rho a c R^4 / I_b: aerodynamic over inertial forces on a blade; 5 to 10 for real rotors. Small = heavy blade.,DroneTech::ch37
+Flapping equation in hover?,"beta'' + (gamma/8) beta' + nu^2 beta = gamma (theta/8 - lambda/6), with theta = theta0 + theta1s sin(psi); time = azimuth.",DroneTech::ch37
+Why does a teetering blade answer cyclic 90 deg later?,Its flap frequency nu = 1 per rev equals the forcing: a driven oscillator at resonance lags 90 deg whatever its damping.,DroneTech::ch37
+Flap lag formula?,"phi = atan2(gamma/8, nu^2 - 1): 90 deg at nu = 1; 72 deg at nu 1.15, gamma 8; 57 deg at nu 1.15, gamma 4.",DroneTech::ch37
+Coning angle example?,"gamma 8, theta0 8 deg, lambda 0.05: beta0 = 8 (0.1396/8 - 0.05/6) = 4.18 deg.",DroneTech::ch37
+Why is a helicopter's control rigged with a phase angle?,"The disk tilts where the flap peaks, a quarter-turn after the pitch peak (less for stiff hubs), so the pitch must peak that far ahead.",DroneTech::ch37
+Ways to cancel a rotor's torque?,"Tail rotor (about a tenth of hover power), coaxial pair, tandem rotors, NOTAR; multirotors cancel in pairs.",DroneTech::ch37
+Vortex ring state?,"A rotor descending into its own wake: the wake recirculates round the tips, thrust falls and fluctuates, the aircraft shakes and sinks.",DroneTech::ch37
+VRS boundaries (Johnson 2005)?,Roughness from about 0.23 vh (to 1.25 vh); unstable about 0.5 to 1.5 vh of descent; gone with forward speed of about 1 vh.,DroneTech::ch37
+Why is VRS unstable?,Where d(Vz+v)/dVz < 0 a faster sink raises the total inflow and lowers the thrust: negative damping (Johnson).,DroneTech::ch37
+How do you leave VRS?,Fly forwards or sideways into clean air; do not add collective while descending vertically (it feeds the ring).,DroneTech::ch37
+RD-3Q's VRS numbers?,vh 6.96 m/s; rough from 1.60 m/s (315 ft/min); unstable 3.48 to 10.44 m/s. Q_WP_SPD_DN 1.5 m/s stays below.,DroneTech::ch37
+V-22's VRS numbers?,vh 21.3 m/s; rough from 4.9 m/s (964 ft/min); unstable 10.6 to 31.9 m/s.,DroneTech::ch37
+How does a tailwind matter for VRS?,It steals airspeed: at low airspeed the wake is not swept away. Johnson's model fades VRS out between about 0.75 and 0.95 vh of forward speed.,DroneTech::ch37
+What is a tilt-rotor roll-off?,One rotor enters VRS before the other; the thrust difference rolls the aircraft (Johnson's term).,DroneTech::ch37
+Autorotation?,"Descending, the upflow through the rotor drives it with no power; the pilot lowers collective, then flares with the rotor's stored energy to land.",DroneTech::ch37
+Ideal autorotation speed?,"Where Vz + v = 0: about 1.9 vh in Johnson's model; real rotors about 1.8 vh, like a flat disc with CD about 1.2.",DroneTech::ch37
+Why can't RD-2 autorotate usefully?,Its fixed-pitch propellers cannot lower their pitch; a dead motor's propeller only brakes.,DroneTech::ch37
+What does a maple seed teach?,"It autorotates; a leading-edge vortex on its wing doubles its lift (Lentink et al., Science 2009).",DroneTech::ch37
+Paper spinner numbers?,"0.96 g, radius 92.5 mm: vh 0.378 m/s; at 1.8 vh falls at 0.68 m/s, 2.9 s from 2 m; equivalent CD 1.23.",DroneTech::ch37
+Four VTOL fixed-wing layouts?,"Quadplane (separate lift and cruise), tailsitter (whole aircraft pitches 90 deg), tilt-rotor (rotors tilt), tilt-wing (wing and rotors tilt).",DroneTech::ch37
+Quadplane strengths and weaknesses?,"Simple, robust, two independent propulsion systems; but carries the lift system as dead weight and drag all flight.",DroneTech::ch37
+Tailsitter strengths and weaknesses?,"Lightest, one propulsion set; but a sail in wind (30 deg lean in 8 m/s), payload in two attitudes, props a compromise.",DroneTech::ch37
+Tilt-rotor strengths and weaknesses?,"Efficient in hover and cruise; but heavy, flight-critical tilt mechanisms, wing in the downwash in hover.",DroneTech::ch37
+RD-3Q in one line?,"RD-3 v2 + 958 g lift system (4 x 13x6.5 props, 800 KV, two 20x18 mm booms 800 mm apart) = 4.146 kg; 103.4 W and 80.7 min at 16 m/s.",DroneTech::ch37
+Where must a quadplane's lift rotors be?,Centred on the CG so they share the weight equally: RD-3Q's motors 370 mm ahead of and behind the 76 mm CG.,DroneTech::ch37
+Best lift propeller for RD-3Q and why?,"APC 13x6.5 E: least hover power (89.4 W at 5,056 rpm, FM 0.79); low pitch suits hover; 15 inch would come within 57 mm of the cruise prop.",DroneTech::ch37
+Why size lift motors at 20 % charge?,"The last landing is at the reserve with sagged voltage. 800 KV: T/W 2.35 full, 1.82 at 20 %; 580 KV only 1.27.",DroneTech::ch37
+RD-3Q hover power?,"15.1 A per motor, 30.2 A from the pack (10.1 A per cell), 424 W into the ESCs, 452 W from the cells.",DroneTech::ch37
+Boom resonance problem on RD-3Q?,Front boom's first mode 69 Hz lies in the rotor's 67-126 Hz band; a 22x20 tube (80 Hz) would be nearer the 84 Hz hover. Tap test plus harmonic notch.,DroneTech::ch37
+What does RD-3Q's lift system cost in cruise?,"dCD0 0.0116 and 958 g: 103.4 W against 69.6 W; mass costs 10.4 W, drag 23.4 W. Endurance 80.7 min against 134.",DroneTech::ch37
+Which VTOL layout flew longest in Lab 37.2?,Tilt-rotor 88.7 min; quadplane 80.7; tailsitter 79.4; multirotor 36.0 (ASSUMED layout masses and drags).,DroneTech::ch37
+ArduPlane's forward transition stages?,"AIRSPEED_WAIT (cruise motor on, lift motors hold) -> TIMER (at AIRSPEED_MIN, lift throttle ramps down over Q_TRANSITION_MS) -> DONE.",DroneTech::ch37
+Q_ASSIST_SPEED?,Below it the lift motors help in fixed-wing modes; source advice: 3 m/s below the minimum airspeed. RD-3Q: 11.,DroneTech::ch37
+Q_ASSIST_ANGLE?,"Attitude error beyond which the lift motors help (default 30 deg), after Q_ASSIST_DELAY (0.5 s).",DroneTech::ch37
+Translational lift?,"A rotor moving edgewise meets fresh air, so its induced velocity falls: vi = vh^2 / sqrt(V^2 + vi^2) (Glauert).",DroneTech::ch37
+RD-3Q's lift rotors at 14 m/s?,"Carrying 39 % of the weight, they draw 72 W against 452 W in hover; whole transition 9.6 s, 115 m, 0.91 Wh.",DroneTech::ch37
+Peak power of a transition?,"At its start: cruise motor at full plus lift motors at hover, 718 W for RD-3Q.",DroneTech::ch37
+How does a quadplane stop from cruise?,"Airbrake (pitch up, Q_BCK_PIT_LIM) then tilt back on the lift motors; ArduPlane plans with Q_TRANS_DECEL (2 m/s^2: 64 m, 8 s from 16 m/s).",DroneTech::ch37
+Back-transition by drag alone?,RD-3Q: 18 s and 202 m to 8 m/s; 79 s and 488 m to 3 m/s. Too slow: braking is needed.,DroneTech::ch37
+What is a tilt-rotor's transition corridor?,"Nacelle angles that hold height at each airspeed within thrust and wing limits. RD-3 tilt-rotor: <= 60 deg in hover, fully forward from 10.5 m/s.",DroneTech::ch37
+ArduPlane VTOL landing approach height?,It initially aims for the current altitude when the land item starts: bring the aircraft down on the wing before it.,DroneTech::ch37
+Good vs poor quadplane mission in SITL?,"Good (upwind first leg, descend on wing to 40 m): 8.0 Wh VTOL; poor (turn in transition, land from 120 m): 13.9 Wh. 42 % saved.",DroneTech::ch37
+What rescued the poor plan's upset?,Q_ASSIST_ANGLE: in a climbing turn (45 deg commanded, 50 deg reached) the nose dropped to -32 deg and it lost 36 m; lift motors came on at up to 890 W.,DroneTech::ch37
+Why does a quadplane rock hovering in a side wind?,"Wind on the fin turns the nose; yaw by reaction torque is weak and saturates the motors, starving roll and pitch.",DroneTech::ch37
+Weathervaning?,"In VTOL position modes ArduPlane yaws the nose into wind at Q_WVANE_GAIN deg/s per deg of lean. Not in QSTABILIZE, QHOVER or QAUTOTUNE.",DroneTech::ch37
+Weathervaning result in SITL?,"Roll swing 17.9 -> 0.1 deg, motors at a limit 19 % -> 0, 370 W (wing lifts ~8 N nose into wind).",DroneTech::ch37
+Motor cant result in SITL?,3 deg cant gives ~2.7x yaw authority (0.29 vs 0.17 N m) but held 62 deg off the wind at 468 W.,DroneTech::ch37
+Cruise-motor failure in SITL?,"974 m out: glide ~9.5:1; home on lift motors 149 s, 13.2 Wh; QLAND 5.8 Wh. Reserve (38.9 Wh) reaches ~2.4 km.",DroneTech::ch37
+Coaxial penalty in simple momentum theory?,Lower rotor works in the upper wake (2 vu): 117.9 W vs 69.0 W; pair 1.35 x two isolated rotors (one shared disk 1.41).,DroneTech::ch37
+Why do coaxial rotors counter-rotate?,To cancel torque and swirl; it does not recover the energy lost working in the other's wake.,DroneTech::ch37
+Tricopter yaw?,"Tail motor tilts on a servo: trim 3.1 deg cancels its torque; at 30 deg 0.83 N m, 9x a quad's torque-split yaw.",DroneTech::ch37
+Tricopter and bicopter weak points?,"Tail servo flight-critical (tricopter spins if it fails); bicopter: both tilt servos and motors, slow weak pitch.",DroneTech::ch37
+Why are big multirotors less efficient per kg?,"Mass ~k^3, disk area ~k^2: disk loading ~k, hover power per kg ~sqrt(k); prop inertia ~D^5 slows control.",DroneTech::ch37
+"ACAI after one failure (10 kg, T/W 2)?","Quad -1.59 (never), hexa PNPNPN 0 (never), PPNNPN -0.53 worst, octo +0.66 (from T/W 1.45), X8 +0.08 (1.95), Y6 -4.36 (2.9).",DroneTech::ch37
+Fault-tolerant heavy-lift design needs?,"Layout with positive ACAI after a failure, detection in tens of ms, mixer reconfiguration, no common causes (power, wiring, ESC boards), parachute over people.",DroneTech::ch37
+Why do tethers run at hundreds of volts?,"Loss I^2 R at fixed fraction: R = 0.1 V^2/P, so copper area and mass ~1/V^2. 1.2 kW, 110 m: 48 V 39 kg copper; 400 V 0.56 kg.",DroneTech::ch37
+Tethered drone failsafe?,On-board battery for a controlled landing if the cable or ground supply fails; cleared site for the cable.,DroneTech::ch37
+Geometric scaling of endurance and agility?,"Endurance ~k^-0.5, angular acceleration ~1/k: small drones should hover longer and be more agile.",DroneTech::ch37
+Why don't small drones hover longer in practice?,"Low Reynolds number lowers FM (half-size RD-2: 0.56 vs 0.69, endurance 1.15 not 1.41), small motors are less efficient, fixed masses don't shrink.",DroneTech::ch37
+5-inch FPV quad (Chapter 14)?,"About 700 g, 6S 1,100 mAh, 1,880 KV, T/W above 5, 5-6 min of hard flying; rate mode, low-latency video, stiff frame.",DroneTech::ch37
+India's nano category?,"Up to 250 g; Drone Rules 2021 ask no remote pilot certificate, type certificate or insurance for any use (Chapter 2).",DroneTech::ch37
+Battery vs fuel at 1.5 kW?,"Hydrogen fuel cell lighter than batteries after 0.65 h, petrol generator after 0.55 h; at 2 h: 14.3 / 7.1 / 5.1 kg (ASSUMED figures).",DroneTech::ch37
+Solar on RD-3's wing at Delhi?,"June noon 86.7 W (> 69.6 W cruise for 4.9 h), 682 Wh a day; night needs 720 Wh (3.4 kg); December peak 46.6 W, never enough.",DroneTech::ch37
+Meinel clear-sky model?,"Direct normal 1353 x 0.7^(AM^0.678), AM = 1/sin(elevation); global about 1.1 x direct x sin(elevation).",DroneTech::ch37
+Airbus Zephyr?,"Solar HALE: 25 m span, 75 kg, batteries for the night, up to 70,000 ft; 64 days (2022, crashed); 67 days 6 h 52 min (2025, ditched).",DroneTech::ch37

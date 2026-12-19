@@ -1,0 +1,18 @@
+Six-position accelerometer calibration (2 s per pose at 100 Hz):
+  true bias [ 0.08 -0.05  0.11] m/s^2; true scale errors [ 0.015 -0.008  0.006]
+  simple: bias [ 0.0797 -0.0507  0.1098]  scale [ 0.015 -0.008  0.006]
+  full:   bias [ 0.0801 -0.05    0.1097]
+          (I+E) estimated =
+[[ 1.015  0.004 -0.006]
+ [ 0.002  0.992  0.005]
+ [-0.003  0.003  1.006]]
+  level error from the true x, y bias before calibration: [0.467 0.292] deg
+  after (full): [0.0008 0.0003] deg
+  0.05 m/s^2 uncorrected bias, position error after  1 s: 0.03 m
+  0.05 m/s^2 uncorrected bias, position error after 10 s: 2.50 m
+  0.05 m/s^2 uncorrected bias, position error after 30 s: 22.50 m
+
+Gyro temperature calibration (30 min warm-up, 18 -> 58 C):
+  bias change over the run 0.1440 deg/s = 8.6 deg/min of heading drift
+  cubic about 35 C (deg/s per C^k, highest first): [-1.900000e-06  5.860000e-05  4.168100e-03  2.001638e-01]
+  residual after the fit: 0.00278 deg/s rms (noise of a 1 s average: 0.0028)

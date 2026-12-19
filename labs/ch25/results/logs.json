@@ -1,0 +1,3066 @@
+{
+ "ap_base": {
+  "inventory": {
+   "types": 72,
+   "records": 319465,
+   "top": [
+    [
+     "SIM2",
+     4194664
+    ],
+    [
+     "ESC",
+     2843840
+    ],
+    [
+     "ESCX",
+     1350824
+    ],
+    [
+     "IMU",
+     479844
+    ],
+    [
+     "XKY0",
+     213120
+    ],
+    [
+     "XKF1",
+     199024
+    ],
+    [
+     "MAG",
+     186585
+    ],
+    [
+     "XKY1",
+     184704
+    ]
+   ],
+   "mb": 12.87,
+   "minutes": 3.74,
+   "mb_per_min": 3.44
+  },
+  "review": {
+   "roll_err_rms": 0.17913166450068474,
+   "pitch_err_rms": 0.3361436388316165,
+   "vib_max": 1.6896460056304932,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.289779663085938,
+   "out_max": 0.631,
+   "out_spread": 0.004444569499155881
+  },
+  "modes": [
+   [
+    46.70631,
+    "GUIDED"
+   ],
+   [
+    46.707143,
+    "GUIDED"
+   ],
+   [
+    51.695147,
+    "AUTO"
+   ]
+  ],
+  "errors": [],
+  "texts": [
+   [
+    46.70631,
+    "Arming motors"
+   ],
+   [
+    46.707143,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    46.707143,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    46.707143,
+    "Param space used: 250/4096"
+   ],
+   [
+    46.707143,
+    "RC Protocol: UDP"
+   ],
+   [
+    46.707143,
+    "New mission"
+   ],
+   [
+    46.707143,
+    "New rally"
+   ],
+   [
+    46.707143,
+    "New fence"
+   ],
+   [
+    46.707143,
+    "Frame: QUAD/X"
+   ],
+   [
+    46.707143,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    51.695147,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    51.697646,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    55.090455,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    55.190415,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    67.119808,
+    "Mission: 2 WP"
+   ],
+   [
+    92.209768,
+    "Reached command #2"
+   ],
+   [
+    92.209768,
+    "Mission: 3 WP"
+   ],
+   [
+    114.632462,
+    "Reached command #3"
+   ],
+   [
+    114.632462,
+    "Mission: 4 WP"
+   ],
+   [
+    139.195133,
+    "Reached command #4"
+   ],
+   [
+    139.195133,
+    "Mission: 5 RTL"
+   ],
+   [
+    207.302046,
+    "SIM Hit ground at 0.500733 m/s"
+   ],
+   [
+    209.472844,
+    "Disarming motors"
+   ]
+  ]
+ },
+ "px4_base": {
+  "inventory": {
+   "types": 91,
+   "records": 624415,
+   "top": [
+    [
+     "vehicle_local_position",
+     5589120
+    ],
+    [
+     "estimator_states",
+     4961196
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     3260880
+    ],
+    [
+     "estimator_innovation_variances",
+     3260880
+    ],
+    [
+     "estimator_innovations",
+     3260880
+    ],
+    [
+     "estimator_status",
+     3004668
+    ],
+    [
+     "vehicle_attitude",
+     2841363
+    ],
+    [
+     "sensor_combined",
+     2794176
+    ]
+   ],
+   "params": 970,
+   "mb": 53.89,
+   "minutes": 3.88,
+   "mb_per_min": 13.89
+  },
+  "review": {
+   "roll_err_rms": 1.6641086913129326,
+   "pitch_err_rms": 1.6845790481650684,
+   "vib_max": 2.069533348083496,
+   "volt_min": 16.200000762939453,
+   "curr_max": -1.0,
+   "out_max": 0.6257754564285278,
+   "out_spread": 0.03471343591809273
+  },
+  "modes": [
+   [
+    18446744073709.414,
+    "LOITER"
+   ],
+   [
+    81.624,
+    "MISSION"
+   ],
+   [
+    169.924,
+    "LOITER"
+   ],
+   [
+    169.936,
+    "RTL"
+   ],
+   [
+    231.924,
+    "LOITER"
+   ]
+  ],
+  "errors": [],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/10_07_14.ulg"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.032,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.048,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    3.1,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.536,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.32,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    81.612,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    83.82,
+    "[commander] Armed by external command"
+   ],
+   [
+    83.82,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    83.82,
+    "[navigator] Executing Mission"
+   ],
+   [
+    83.82,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    85.668,
+    "[commander] Takeoff detected"
+   ],
+   [
+    169.916,
+    "[navigator] Mission finished, loitering"
+   ],
+   [
+    169.924,
+    "[commander] Returning to launch"
+   ],
+   [
+    169.936,
+    "[navigator] RTL: start return at 246 m (30 m above destination)"
+   ],
+   [
+    193.64,
+    "[navigator] RTL: land at destination"
+   ],
+   [
+    229.92,
+    "[commander] Landing detected"
+   ],
+   [
+    231.924,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    231.924,
+    "[tone_alarm] notify neutral"
+   ],
+   [
+    231.928,
+    "[vehicle_imu] ACC 0 (1310988) offset committed: [0.000 0.000 0.000]->[-0.264 0.018 -0.005])"
+   ]
+  ]
+ },
+ "ap_battery12": {
+  "inventory": {
+   "types": 73,
+   "records": 241028,
+   "top": [
+    [
+     "SIM2",
+     3153904
+    ],
+    [
+     "ESC",
+     2138240
+    ],
+    [
+     "ESCX",
+     1015664
+    ],
+    [
+     "IMU",
+     360828
+    ],
+    [
+     "XKY0",
+     160320
+    ],
+    [
+     "XKF1",
+     149632
+    ],
+    [
+     "MAG",
+     140280
+    ],
+    [
+     "XKY1",
+     138944
+    ]
+   ],
+   "mb": 9.72,
+   "minutes": 2.96,
+   "mb_per_min": 3.28
+  },
+  "review": {
+   "roll_err_rms": 0.21061117043670993,
+   "pitch_err_rms": 0.4064507017425205,
+   "vib_max": 1.7318053245544434,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.597225189208984,
+   "out_max": 0.635,
+   "out_spread": 0.005738772455089821
+  },
+  "modes": [
+   [
+    43.745828,
+    "GUIDED"
+   ],
+   [
+    43.746661,
+    "GUIDED"
+   ],
+   [
+    48.759655,
+    "AUTO"
+   ],
+   [
+    121.141524,
+    "LAND"
+   ]
+  ],
+  "errors": [
+   [
+    121.141524,
+    "FAILSAFE_BATT",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    43.745828,
+    "Arming motors"
+   ],
+   [
+    43.746661,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.746661,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.746661,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.746661,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.746661,
+    "New mission"
+   ],
+   [
+    43.746661,
+    "New rally"
+   ],
+   [
+    43.746661,
+    "New fence"
+   ],
+   [
+    43.746661,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.746661,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.759655,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.762154,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.181619,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.189116,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.196811,
+    "Mission: 2 WP"
+   ],
+   [
+    89.276775,
+    "Reached command #2"
+   ],
+   [
+    89.276775,
+    "Mission: 3 WP"
+   ],
+   [
+    111.699469,
+    "Reached command #3"
+   ],
+   [
+    111.699469,
+    "Mission: 4 WP"
+   ],
+   [
+    121.141524,
+    "Battery 1 is critical 16.80V used 7560 mAh"
+   ],
+   [
+    121.141524,
+    "Battery Failsafe"
+   ],
+   [
+    160.218387,
+    "SIM Hit ground at 0.500724 m/s"
+   ],
+   [
+    162.409177,
+    "Disarming motors"
+   ],
+   [
+    163.442097,
+    "PreArm: Battery 1 low capacity failsafe"
+   ],
+   [
+    163.442097,
+    "PreArm: Battery failsafe"
+   ]
+  ]
+ },
+ "ap_battery21": {
+  "inventory": {
+   "types": 73,
+   "records": 284357,
+   "top": [
+    [
+     "SIM2",
+     3731160
+    ],
+    [
+     "ESC",
+     2529760
+    ],
+    [
+     "ESCX",
+     1201636
+    ],
+    [
+     "IMU",
+     426924
+    ],
+    [
+     "XKY0",
+     189600
+    ],
+    [
+     "XKF1",
+     177072
+    ],
+    [
+     "MAG",
+     166005
+    ],
+    [
+     "XKY1",
+     164320
+    ]
+   ],
+   "mb": 11.46,
+   "minutes": 3.36,
+   "mb_per_min": 3.41
+  },
+  "review": {
+   "roll_err_rms": 0.13596370507253505,
+   "pitch_err_rms": 0.26060766937413105,
+   "vib_max": 1.6081569194793701,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.592002868652344,
+   "out_max": 0.631,
+   "out_spread": 0.002904490828589501
+  },
+  "modes": [
+   [
+    43.723337,
+    "GUIDED"
+   ],
+   [
+    43.72417,
+    "GUIDED"
+   ],
+   [
+    48.729667,
+    "AUTO"
+   ],
+   [
+    108.144225,
+    "RTL"
+   ]
+  ],
+  "errors": [
+   [
+    108.144225,
+    "FAILSAFE_BATT",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    43.723337,
+    "Arming motors"
+   ],
+   [
+    43.72417,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.72417,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.72417,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.72417,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.72417,
+    "New mission"
+   ],
+   [
+    43.72417,
+    "New rally"
+   ],
+   [
+    43.72417,
+    "New fence"
+   ],
+   [
+    43.72417,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.72417,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.729667,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.732166,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.189116,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.194114,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.156827,
+    "Mission: 2 WP"
+   ],
+   [
+    89.23929,
+    "Reached command #2"
+   ],
+   [
+    89.23929,
+    "Mission: 3 WP"
+   ],
+   [
+    108.144225,
+    "Battery 1 is low 16.80V used 6720 mAh"
+   ],
+   [
+    108.144225,
+    "Battery Failsafe"
+   ],
+   [
+    184.689428,
+    "SIM Hit ground at 0.500874 m/s"
+   ],
+   [
+    186.86689,
+    "Disarming motors"
+   ],
+   [
+    189.444192,
+    "PreArm: Battery 1 low capacity failsafe"
+   ],
+   [
+    189.444192,
+    "PreArm: Battery failsafe"
+   ]
+  ]
+ },
+ "ap_fence": {
+  "inventory": {
+   "types": 73,
+   "records": 277645,
+   "top": [
+    [
+     "SIM2",
+     3642896
+    ],
+    [
+     "ESC",
+     2469760
+    ],
+    [
+     "ESCX",
+     1173136
+    ],
+    [
+     "IMU",
+     416772
+    ],
+    [
+     "XKY0",
+     185040
+    ],
+    [
+     "XKF1",
+     172816
+    ],
+    [
+     "MAG",
+     162120
+    ],
+    [
+     "XKY1",
+     160368
+    ]
+   ],
+   "mb": 11.19,
+   "minutes": 3.3,
+   "mb_per_min": 3.39
+  },
+  "review": {
+   "roll_err_rms": 0.13857520070726953,
+   "pitch_err_rms": 0.26737534260132595,
+   "vib_max": 1.3117233514785767,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.28982162475586,
+   "out_max": 0.63,
+   "out_spread": 0.0029099157485418022
+  },
+  "modes": [
+   [
+    43.698347,
+    "GUIDED"
+   ],
+   [
+    43.69918,
+    "GUIDED"
+   ],
+   [
+    48.699679,
+    "AUTO"
+   ],
+   [
+    105.49945,
+    "RTL"
+   ]
+  ],
+  "errors": [
+   [
+    105.49945,
+    "FAILSAFE_FENCE",
+    2
+   ],
+   [
+    111.98019,
+    "FAILSAFE_FENCE",
+    0
+   ]
+  ],
+  "texts": [
+   [
+    43.698347,
+    "Arming motors"
+   ],
+   [
+    43.69918,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.69918,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.69918,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.69918,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.69918,
+    "New mission"
+   ],
+   [
+    43.69918,
+    "New rally"
+   ],
+   [
+    43.69918,
+    "New fence"
+   ],
+   [
+    43.69918,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.69918,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.699679,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.702178,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.106649,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.201611,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.131837,
+    "Mission: 2 WP"
+   ],
+   [
+    89.224296,
+    "Reached command #2"
+   ],
+   [
+    89.224296,
+    "Mission: 3 WP"
+   ],
+   [
+    105.49945,
+    "Circle fence breached"
+   ],
+   [
+    105.49945,
+    "Manual recovery started"
+   ],
+   [
+    111.98019,
+    "Fence breach cleared"
+   ],
+   [
+    180.870956,
+    "SIM Hit ground at 0.500190 m/s"
+   ],
+   [
+    183.061746,
+    "Disarming motors"
+   ]
+  ]
+ },
+ "ap_fence0": {
+  "inventory": {
+   "types": 73,
+   "records": 277543,
+   "top": [
+    [
+     "SIM2",
+     3641303
+    ],
+    [
+     "ESC",
+     2468720
+    ],
+    [
+     "ESCX",
+     1172623
+    ],
+    [
+     "IMU",
+     416664
+    ],
+    [
+     "XKY0",
+     184980
+    ],
+    [
+     "XKF1",
+     172816
+    ],
+    [
+     "MAG",
+     162015
+    ],
+    [
+     "XKY1",
+     160316
+    ]
+   ],
+   "mb": 11.19,
+   "minutes": 3.3,
+   "mb_per_min": 3.39
+  },
+  "review": {
+   "roll_err_rms": 0.13889384353216208,
+   "pitch_err_rms": 0.26781634158370915,
+   "vib_max": 1.4823977947235107,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.289806365966797,
+   "out_max": 0.63,
+   "out_spread": 0.0029079714841218412
+  },
+  "modes": [
+   [
+    43.745828,
+    "GUIDED"
+   ],
+   [
+    43.746661,
+    "GUIDED"
+   ],
+   [
+    48.719671,
+    "AUTO"
+   ],
+   [
+    105.509446,
+    "RTL"
+   ]
+  ],
+  "errors": [
+   [
+    105.509446,
+    "FAILSAFE_FENCE",
+    2
+   ],
+   [
+    112.03017,
+    "FAILSAFE_FENCE",
+    0
+   ]
+  ],
+  "texts": [
+   [
+    43.745828,
+    "Arming motors"
+   ],
+   [
+    43.746661,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.746661,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.746661,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.746661,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.746661,
+    "New mission"
+   ],
+   [
+    43.746661,
+    "New rally"
+   ],
+   [
+    43.746661,
+    "New fence"
+   ],
+   [
+    43.746661,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.746661,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.719671,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.72217,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.119144,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.214106,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.141833,
+    "Mission: 2 WP"
+   ],
+   [
+    89.226795,
+    "Reached command #2"
+   ],
+   [
+    89.226795,
+    "Mission: 3 WP"
+   ],
+   [
+    105.509446,
+    "Circle fence breached"
+   ],
+   [
+    105.509446,
+    "Manual recovery started"
+   ],
+   [
+    112.03017,
+    "Fence breach cleared"
+   ],
+   [
+    180.900944,
+    "SIM Hit ground at 0.499272 m/s"
+   ],
+   [
+    183.07674,
+    "Disarming motors"
+   ]
+  ]
+ },
+ "ap_gcs": {
+  "inventory": {
+   "types": 73,
+   "records": 257003,
+   "top": [
+    [
+     "SIM2",
+     3378104
+    ],
+    [
+     "ESC",
+     2290360
+    ],
+    [
+     "ESCX",
+     1087902
+    ],
+    [
+     "IMU",
+     386532
+    ],
+    [
+     "XKF1",
+     160384
+    ],
+    [
+     "XKY0",
+     153600
+    ],
+    [
+     "MAG",
+     150360
+    ],
+    [
+     "SURF",
+     143150
+    ]
+   ],
+   "mb": 10.35,
+   "minutes": 3.11,
+   "mb_per_min": 3.33
+  },
+  "review": {
+   "roll_err_rms": 0.1446186960304469,
+   "pitch_err_rms": 0.28429780925482667,
+   "vib_max": 1.3393073081970215,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.597267150878906,
+   "out_max": 0.634,
+   "out_spread": 0.003100558659217878
+  },
+  "modes": [
+   [
+    43.648367,
+    "GUIDED"
+   ],
+   [
+    43.6492,
+    "GUIDED"
+   ],
+   [
+    48.662194,
+    "AUTO"
+   ],
+   [
+    94.971996,
+    "GUIDED"
+   ],
+   [
+    100.204069,
+    "RTL"
+   ]
+  ],
+  "errors": [
+   [
+    100.204069,
+    "FAILSAFE_GCS",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    43.648367,
+    "Arming motors"
+   ],
+   [
+    43.6492,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.6492,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.6492,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.6492,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.6492,
+    "New mission"
+   ],
+   [
+    43.6492,
+    "New rally"
+   ],
+   [
+    43.6492,
+    "New fence"
+   ],
+   [
+    43.6492,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.6492,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.662194,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.664693,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.089156,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.094154,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.101849,
+    "Mission: 2 WP"
+   ],
+   [
+    89.194308,
+    "Reached command #2"
+   ],
+   [
+    89.194308,
+    "Mission: 3 WP"
+   ],
+   [
+    100.204069,
+    "GCS Failsafe"
+   ],
+   [
+    169.641283,
+    "SIM Hit ground at 0.501373 m/s"
+   ],
+   [
+    171.829574,
+    "Disarming motors"
+   ],
+   [
+    184.449524,
+    "PreArm: GCS failsafe on"
+   ]
+  ]
+ },
+ "ap_gps": {
+  "inventory": {
+   "types": 73,
+   "records": 206359,
+   "top": [
+    [
+     "SIM2",
+     2734591
+    ],
+    [
+     "ESC",
+     1854040
+    ],
+    [
+     "ESCX",
+     880650
+    ],
+    [
+     "IMU",
+     312876
+    ],
+    [
+     "XKY0",
+     130020
+    ],
+    [
+     "XKF1",
+     129808
+    ],
+    [
+     "MAG",
+     121695
+    ],
+    [
+     "SURF",
+     115900
+    ]
+   ],
+   "mb": 8.31,
+   "minutes": 2.66,
+   "mb_per_min": 3.12
+  },
+  "review": {
+   "roll_err_rms": 0.16387768812396736,
+   "pitch_err_rms": 0.31906566395623187,
+   "vib_max": 8.243694305419922,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.592052459716797,
+   "out_max": 0.631,
+   "out_spread": 0.003980155306298533
+  },
+  "modes": [
+   [
+    43.743329,
+    "GUIDED"
+   ],
+   [
+    43.744162,
+    "GUIDED"
+   ],
+   [
+    48.742162,
+    "AUTO"
+   ],
+   [
+    103.157054,
+    "LAND"
+   ]
+  ],
+  "errors": [
+   [
+    103.157054,
+    "EKFCHECK",
+    2
+   ],
+   [
+    103.157054,
+    "FAILSAFE_EKFINAV",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    43.743329,
+    "Arming motors"
+   ],
+   [
+    43.744162,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.744162,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.744162,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.744162,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.744162,
+    "New mission"
+   ],
+   [
+    43.744162,
+    "New rally"
+   ],
+   [
+    43.744162,
+    "New fence"
+   ],
+   [
+    43.744162,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.744162,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.742162,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.744661,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.201611,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.206609,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.171821,
+    "Mission: 2 WP"
+   ],
+   [
+    89.259282,
+    "Reached command #2"
+   ],
+   [
+    89.259282,
+    "Mission: 3 WP"
+   ],
+   [
+    103.157054,
+    "EKF variance"
+   ],
+   [
+    103.157054,
+    "EKF Failsafe: changed to Land Mode"
+   ],
+   [
+    110.21423,
+    "EKF3 IMU1 stopped aiding"
+   ],
+   [
+    110.224226,
+    "EKF3 IMU0 stopped aiding"
+   ],
+   [
+    117.502147,
+    "SmartRTL deactivated: bad position"
+   ],
+   [
+    142.380525,
+    "SIM Hit ground at 0.493050 m/s"
+   ],
+   [
+    144.659613,
+    "Disarming motors"
+   ],
+   [
+    146.457227,
+    "PreArm: GPS 1: Bad fix"
+   ],
+   [
+    146.457227,
+    "PreArm: Fence requires position"
+   ]
+  ]
+ },
+ "ap_rc": {
+  "inventory": {
+   "types": 73,
+   "records": 249142,
+   "top": [
+    [
+     "SIM2",
+     3266535
+    ],
+    [
+     "ESC",
+     2214560
+    ],
+    [
+     "ESCX",
+     1051916
+    ],
+    [
+     "IMU",
+     373680
+    ],
+    [
+     "XKY0",
+     166080
+    ],
+    [
+     "XKF1",
+     155120
+    ],
+    [
+     "MAG",
+     145425
+    ],
+    [
+     "XKY1",
+     143936
+    ]
+   ],
+   "mb": 10.04,
+   "minutes": 3.04,
+   "mb_per_min": 3.3
+  },
+  "review": {
+   "roll_err_rms": 0.14896607833530673,
+   "pitch_err_rms": 0.28577193596307454,
+   "vib_max": 1.367690086364746,
+   "volt_min": 16.799999237060547,
+   "curr_max": 31.591968536376953,
+   "out_max": 0.631,
+   "out_spread": 0.0032231046931407953
+  },
+  "modes": [
+   [
+    43.74083,
+    "GUIDED"
+   ],
+   [
+    43.741663,
+    "GUIDED"
+   ],
+   [
+    48.734665,
+    "AUTO"
+   ],
+   [
+    95.324355,
+    "RTL"
+   ]
+  ],
+  "errors": [
+   [
+    95.324355,
+    "RADIO",
+    2
+   ],
+   [
+    95.324355,
+    "FAILSAFE_RADIO",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    43.74083,
+    "Arming motors"
+   ],
+   [
+    43.741663,
+    "ArduCopter V4.7.3 (d9c5097c)"
+   ],
+   [
+    43.741663,
+    "7abdbb0a7cb64b7caa62b1d5262a652e"
+   ],
+   [
+    43.741663,
+    "Param space used: 250/4096"
+   ],
+   [
+    43.741663,
+    "RC Protocol: UDP"
+   ],
+   [
+    43.741663,
+    "New mission"
+   ],
+   [
+    43.741663,
+    "New rally"
+   ],
+   [
+    43.741663,
+    "New fence"
+   ],
+   [
+    43.741663,
+    "Frame: QUAD/X"
+   ],
+   [
+    43.741663,
+    "GPS 1: probing for u-blox at 230400 baud"
+   ],
+   [
+    48.734665,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    48.737164,
+    "Mission: 1 Takeoff"
+   ],
+   [
+    52.194114,
+    "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    52.201611,
+    "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+   ],
+   [
+    64.166823,
+    "Mission: 2 WP"
+   ],
+   [
+    89.254284,
+    "Reached command #2"
+   ],
+   [
+    89.254284,
+    "Mission: 3 WP"
+   ],
+   [
+    95.324355,
+    "Radio Failsafe"
+   ],
+   [
+    164.971485,
+    "SIM Hit ground at 0.501058 m/s"
+   ],
+   [
+    167.164774,
+    "Disarming motors"
+   ],
+   [
+    168.454258,
+    "PreArm: Radio failsafe on"
+   ]
+  ]
+ },
+ "px4_battery12": {
+  "inventory": {
+   "types": 91,
+   "records": 431780,
+   "top": [
+    [
+     "vehicle_local_position",
+     3850752
+    ],
+    [
+     "estimator_states",
+     3418437
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     2246860
+    ],
+    [
+     "estimator_innovation_variances",
+     2246860
+    ],
+    [
+     "estimator_innovations",
+     2246860
+    ],
+    [
+     "estimator_status",
+     2070321
+    ],
+    [
+     "vehicle_attitude",
+     1960490
+    ],
+    [
+     "sensor_combined",
+     1925040
+    ]
+   ],
+   "params": 970,
+   "mb": 37.32,
+   "minutes": 2.67,
+   "mb_per_min": 13.98
+  },
+  "review": {
+   "roll_err_rms": 1.80558929368097,
+   "pitch_err_rms": 1.9469673096374263,
+   "vib_max": 1.8524965047836304,
+   "volt_min": 13.4448881149292,
+   "curr_max": -1.0,
+   "out_max": 0.6183018088340759,
+   "out_spread": 0.0388956256210804
+  },
+  "modes": [
+   [
+    18446744073709.383,
+    "LOITER"
+   ],
+   [
+    44.212,
+    "MISSION"
+   ],
+   [
+    98.36,
+    "LOITER"
+   ],
+   [
+    103.364,
+    "RTL"
+   ],
+   [
+    124.096,
+    "LAND"
+   ],
+   [
+    159.496,
+    "MISSION"
+   ]
+  ],
+  "errors": [
+   [
+    97.58,
+    "battery_warning",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_58_32.ulg"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.028,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.012,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    2.632,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.248,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.28,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    44.2,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    46.372,
+    "[commander] Armed by external command"
+   ],
+   [
+    46.372,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    46.376,
+    "[navigator] Executing Mission"
+   ],
+   [
+    46.376,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    48.004,
+    "[commander] Takeoff detected"
+   ],
+   [
+    97.58,
+    "[health_and_arming_checks] Low battery"
+   ],
+   [
+    97.592,
+    "[tone_alarm] battery warning (slow)"
+   ],
+   [
+    98.36,
+    "[failsafe] Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    98.36,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    103.364,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    103.364,
+    "[navigator] RTL: start return at 246 m (30 m above destination)"
+   ],
+   [
+    124.084,
+    "[health_and_arming_checks] Emergency battery level"
+   ],
+   [
+    124.096,
+    "[commander] System does not support shutdown"
+   ],
+   [
+    124.096,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    157.492,
+    "[commander] Landing detected"
+   ],
+   [
+    159.496,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    159.496,
+    "[tone_alarm] notify neutral"
+   ],
+   [
+    159.712,
+    "[health_and_arming_checks] Critical battery"
+   ],
+   [
+    159.724,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    160.048,
+    "[tone_alarm] battery warning (slow)"
+   ]
+  ]
+ },
+ "px4_battery21": {
+  "inventory": {
+   "types": 91,
+   "records": 496429,
+   "top": [
+    [
+     "vehicle_local_position",
+     4420416
+    ],
+    [
+     "estimator_states",
+     3923886
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     2579080
+    ],
+    [
+     "estimator_innovation_variances",
+     2579080
+    ],
+    [
+     "estimator_innovations",
+     2579080
+    ],
+    [
+     "estimator_status",
+     2376438
+    ],
+    [
+     "vehicle_attitude",
+     2252481
+    ],
+    [
+     "sensor_combined",
+     2209824
+    ]
+   ],
+   "params": 970,
+   "mb": 42.9,
+   "minutes": 3.07,
+   "mb_per_min": 13.97
+  },
+  "review": {
+   "roll_err_rms": 1.8406814167938141,
+   "pitch_err_rms": 1.8787882564597593,
+   "vib_max": 1.62515127658844,
+   "volt_min": 13.69791316986084,
+   "curr_max": -1.0,
+   "out_max": 0.6447556614875793,
+   "out_spread": 0.04070252180099487
+  },
+  "modes": [
+   [
+    18446744073709.477,
+    "LOITER"
+   ],
+   [
+    44.556,
+    "MISSION"
+   ],
+   [
+    113.74,
+    "LOITER"
+   ],
+   [
+    118.744,
+    "RTL"
+   ],
+   [
+    183.22,
+    "MISSION"
+   ]
+  ],
+  "errors": [
+   [
+    99.248,
+    "battery_warning",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_57_46.ulg"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.028,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.004,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    2.516,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.6,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.416,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    44.544,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    46.752,
+    "[commander] Armed by external command"
+   ],
+   [
+    46.752,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    46.756,
+    "[navigator] Executing Mission"
+   ],
+   [
+    46.756,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    48.504,
+    "[commander] Takeoff detected"
+   ],
+   [
+    99.248,
+    "[health_and_arming_checks] Low battery"
+   ],
+   [
+    99.26,
+    "[tone_alarm] battery warning (slow)"
+   ],
+   [
+    113.728,
+    "[health_and_arming_checks] Critical battery"
+   ],
+   [
+    113.74,
+    "[failsafe] Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    113.74,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    118.744,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    118.744,
+    "[navigator] RTL: start return at 246 m (30 m above destination)"
+   ],
+   [
+    147.644,
+    "[navigator] RTL: land at destination"
+   ],
+   [
+    181.216,
+    "[commander] Landing detected"
+   ],
+   [
+    183.22,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    183.22,
+    "[tone_alarm] notify neutral"
+   ],
+   [
+    183.232,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    183.544,
+    "[health_and_arming_checks] Low battery"
+   ],
+   [
+    183.556,
+    "[tone_alarm] battery warning (slow)"
+   ]
+  ]
+ },
+ "px4_fence": {
+  "inventory": {
+   "types": 91,
+   "records": 480719,
+   "top": [
+    [
+     "vehicle_local_position",
+     4284672
+    ],
+    [
+     "estimator_states",
+     3803328
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     2499840
+    ],
+    [
+     "estimator_innovation_variances",
+     2499840
+    ],
+    [
+     "estimator_innovations",
+     2499840
+    ],
+    [
+     "estimator_status",
+     2303424
+    ],
+    [
+     "vehicle_attitude",
+     2174767
+    ],
+    [
+     "sensor_combined",
+     2142048
+    ]
+   ],
+   "params": 970,
+   "mb": 41.56,
+   "minutes": 2.98,
+   "mb_per_min": 13.95
+  },
+  "review": {
+   "roll_err_rms": 1.834827880251203,
+   "pitch_err_rms": 1.7140230127676224,
+   "vib_max": 1.6731270551681519,
+   "volt_min": 16.200000762939453,
+   "curr_max": -1.0,
+   "out_max": 0.6153348088264465,
+   "out_spread": 0.04176421836018562
+  },
+  "modes": [
+   [
+    18446744073709.465,
+    "LOITER"
+   ],
+   [
+    44.396,
+    "MISSION"
+   ],
+   [
+    106.56,
+    "LOITER"
+   ],
+   [
+    111.564,
+    "RTL"
+   ],
+   [
+    177.564,
+    "MISSION"
+   ]
+  ],
+  "errors": [
+   [
+    106.548,
+    "geofence_breached",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_53_39.ulg"
+   ],
+   [
+    0.004,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.004,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.004,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.028,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    0.992,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    3.152,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    7.208,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.272,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    44.384,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    46.58,
+    "[commander] Armed by external command"
+   ],
+   [
+    46.58,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    46.584,
+    "[navigator] Executing Mission"
+   ],
+   [
+    46.584,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    48.38,
+    "[commander] Takeoff detected"
+   ],
+   [
+    106.548,
+    "[health_and_arming_checks] Geofence: exceeding maximum distance to Home"
+   ],
+   [
+    106.56,
+    "[failsafe] Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    106.56,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    111.564,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    111.564,
+    "[navigator] RTL: start return at 246 m (30 m above destination)"
+   ],
+   [
+    140.168,
+    "[navigator] RTL: land at destination"
+   ],
+   [
+    175.56,
+    "[commander] Landing detected"
+   ],
+   [
+    177.564,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    177.564,
+    "[tone_alarm] notify neutral"
+   ],
+   [
+    177.568,
+    "[vehicle_imu] ACC 0 (1310988) offset committed: [0.000 0.000 0.000]->[-0.037 -0.038 0.003])"
+   ]
+  ]
+ },
+ "px4_fence0": {
+  "inventory": {
+   "types": 87,
+   "records": 1509791,
+   "top": [
+    [
+     "vehicle_local_position",
+     13920576
+    ],
+    [
+     "estimator_states",
+     12357195
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     8122100
+    ],
+    [
+     "estimator_innovation_variances",
+     8122100
+    ],
+    [
+     "estimator_innovations",
+     8122100
+    ],
+    [
+     "estimator_status",
+     7483935
+    ],
+    [
+     "vehicle_attitude",
+     7100982
+    ],
+    [
+     "sensor_combined",
+     6959184
+    ]
+   ],
+   "params": 970,
+   "mb": 129.28,
+   "minutes": 9.67,
+   "mb_per_min": 13.37
+  },
+  "review": {
+   "roll_err_rms": NaN,
+   "pitch_err_rms": NaN,
+   "vib_max": 0.12399289757013321,
+   "volt_min": 16.200000762939453,
+   "curr_max": -1.0,
+   "out_max": 0.002887957263737917,
+   "out_spread": 0.001960305729880929
+  },
+  "modes": [
+   [
+    18446744073709.492,
+    "LOITER"
+   ],
+   [
+    43.944,
+    "MISSION"
+   ]
+  ],
+  "errors": [],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_59_55.ulg"
+   ],
+   [
+    0.016,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.016,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.016,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.036,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.02,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    2.532,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.616,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.332,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    43.924,
+    "[navigator] Geofence violation for waypoint 3"
+   ],
+   [
+    43.924,
+    "[navigator] mission check failed"
+   ],
+   [
+    43.932,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    46.108,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    46.108,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    50.404,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    50.404,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    54.724,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    54.724,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    59.06,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    59.06,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    63.404,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    63.404,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    67.76,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    67.76,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    72.104,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    72.104,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    76.424,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    76.424,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    80.756,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    80.756,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    85.104,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    85.104,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    89.484,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    89.484,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    93.688,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    93.688,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    98.012,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    98.012,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    102.368,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    102.368,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    106.724,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    106.724,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    111.1,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    111.1,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    115.444,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    115.444,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    119.776,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    119.776,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    124.096,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    124.096,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    128.432,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    128.432,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    132.776,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    132.776,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    137.148,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    137.148,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    141.48,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    141.48,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    145.72,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    145.72,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    150.064,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    150.064,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    154.384,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    154.384,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    158.752,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    158.752,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    163.096,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    163.096,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    167.452,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    167.452,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    171.772,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    171.772,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    176.116,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    176.116,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    180.484,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    180.484,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    184.864,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    184.864,
+    "[tone_alarm] notify negative"
+   ],
+   [
+    189.184,
+    "[commander] Arming denied: Resolve system health failures first"
+   ],
+   [
+    189.184,
+    "[tone_alarm] notify negative"
+   ]
+  ]
+ },
+ "px4_gcs": {
+  "inventory": {
+   "types": 91,
+   "records": 462909,
+   "top": [
+    [
+     "vehicle_local_position",
+     4124160
+    ],
+    [
+     "estimator_states",
+     3660831
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     2406180
+    ],
+    [
+     "estimator_innovation_variances",
+     2406180
+    ],
+    [
+     "estimator_innovations",
+     2406180
+    ],
+    [
+     "estimator_status",
+     2217123
+    ],
+    [
+     "vehicle_attitude",
+     2102590
+    ],
+    [
+     "sensor_combined",
+     2061744
+    ]
+   ],
+   "params": 970,
+   "mb": 40.0,
+   "minutes": 2.86,
+   "mb_per_min": 13.99
+  },
+  "review": {
+   "roll_err_rms": 1.6843214671775948,
+   "pitch_err_rms": 1.6865293895262459,
+   "vib_max": 1.595413088798523,
+   "volt_min": 16.200000762939453,
+   "curr_max": -1.0,
+   "out_max": 0.6105824112892151,
+   "out_spread": 0.04037727415561676
+  },
+  "modes": [
+   [
+    18446744073709.363,
+    "LOITER"
+   ],
+   [
+    44.0,
+    "MISSION"
+   ],
+   [
+    95.18,
+    "LOITER"
+   ],
+   [
+    113.7,
+    "RTL"
+   ],
+   [
+    170.872,
+    "LOITER"
+   ]
+  ],
+  "errors": [
+   [
+    108.68,
+    "gcs_connection_lost",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_50_38.ulg"
+   ],
+   [
+    0.004,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.004,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.004,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.024,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.0,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    2.404,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.488,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.34,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    43.988,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    46.16,
+    "[commander] Armed by external command"
+   ],
+   [
+    46.16,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    46.16,
+    "[navigator] Executing Mission"
+   ],
+   [
+    46.16,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    48.104,
+    "[commander] Takeoff detected"
+   ],
+   [
+    108.68,
+    "[commander] Connection to ground station lost"
+   ],
+   [
+    108.68,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    108.692,
+    "[failsafe] Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    108.692,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    113.7,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    113.7,
+    "[navigator] RTL: start return at 247 m (31 m above destination)"
+   ],
+   [
+    136.392,
+    "[navigator] RTL: land at destination"
+   ],
+   [
+    168.868,
+    "[commander] Landing detected"
+   ],
+   [
+    170.872,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    170.872,
+    "[tone_alarm] notify neutral"
+   ]
+  ]
+ },
+ "px4_gps": {
+  "inventory": {
+   "types": 91,
+   "records": 442780,
+   "top": [
+    [
+     "vehicle_local_position",
+     3999744
+    ],
+    [
+     "estimator_states",
+     3550710
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     2333800
+    ],
+    [
+     "estimator_innovation_variances",
+     2333800
+    ],
+    [
+     "estimator_innovations",
+     2333800
+    ],
+    [
+     "estimator_status",
+     2150430
+    ],
+    [
+     "vehicle_attitude",
+     2038645
+    ],
+    [
+     "sensor_combined",
+     1999680
+    ]
+   ],
+   "params": 970,
+   "mb": 38.17,
+   "minutes": 2.78,
+   "mb_per_min": 13.73
+  },
+  "review": {
+   "roll_err_rms": 1.259900855148885,
+   "pitch_err_rms": 1.2450386891214948,
+   "vib_max": 5.430910110473633,
+   "volt_min": 16.200000762939453,
+   "curr_max": -1.0,
+   "out_max": 0.6206939220428467,
+   "out_spread": 0.03815755248069763
+  },
+  "modes": [
+   [
+    18446744073709.42,
+    "LOITER"
+   ],
+   [
+    44.18,
+    "MISSION"
+   ],
+   [
+    100.396,
+    "DESCEND"
+   ],
+   [
+    165.696,
+    "MISSION"
+   ]
+  ],
+  "errors": [
+   [
+    100.384,
+    "global_position_invalid",
+    1
+   ],
+   [
+    100.384,
+    "local_position_invalid",
+    1
+   ],
+   [
+    100.384,
+    "local_velocity_invalid",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_59_13.ulg"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.008,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.032,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.056,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    2.46,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.536,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.248,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    44.168,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    46.364,
+    "[commander] Armed by external command"
+   ],
+   [
+    46.364,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    46.364,
+    "[navigator] Executing Mission"
+   ],
+   [
+    46.364,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    48.212,
+    "[commander] Takeoff detected"
+   ],
+   [
+    100.284,
+    "[mc_pos_control] invalid setpoints"
+   ],
+   [
+    100.284,
+    "[mc_pos_control] Failsafe: blind land"
+   ],
+   [
+    100.396,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    100.396,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    163.692,
+    "[commander] Landing detected"
+   ],
+   [
+    165.696,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    165.696,
+    "[tone_alarm] notify neutral"
+   ]
+  ]
+ },
+ "px4_rc": {
+  "inventory": {
+   "types": 91,
+   "records": 428812,
+   "top": [
+    [
+     "vehicle_local_position",
+     3828096
+    ],
+    [
+     "estimator_states",
+     3398202
+    ],
+    [
+     "estimator_innovation_test_ratios",
+     2233560
+    ],
+    [
+     "estimator_innovation_variances",
+     2233560
+    ],
+    [
+     "estimator_innovations",
+     2233560
+    ],
+    [
+     "estimator_status",
+     2058066
+    ],
+    [
+     "vehicle_attitude",
+     1950690
+    ],
+    [
+     "sensor_combined",
+     1913520
+    ]
+   ],
+   "params": 970,
+   "mb": 37.07,
+   "minutes": 2.66,
+   "mb_per_min": 13.94
+  },
+  "review": {
+   "roll_err_rms": 1.7443603429904877,
+   "pitch_err_rms": 1.841210532973249,
+   "vib_max": 2.6998491287231445,
+   "volt_min": 16.200000762939453,
+   "curr_max": -1.0,
+   "out_max": 0.6301828622817993,
+   "out_spread": 0.0409102663397789
+  },
+  "modes": [
+   [
+    18446744073709.43,
+    "LOITER"
+   ],
+   [
+    44.212,
+    "MISSION"
+   ],
+   [
+    95.224,
+    "LOITER"
+   ],
+   [
+    100.228,
+    "RTL"
+   ],
+   [
+    158.548,
+    "MISSION"
+   ]
+  ],
+  "errors": [
+   [
+    95.212,
+    "manual_control_signal_lost",
+    1
+   ]
+  ],
+  "texts": [
+   [
+    0.0,
+    "[logger] Opened full log file: ./log/2026-12-17/09_47_41.ulg"
+   ],
+   [
+    0.0,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.0,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.0,
+    "[mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)"
+   ],
+   [
+    0.016,
+    "[px4] Startup script returned successfully"
+   ],
+   [
+    1.06,
+    "[health_and_arming_checks] Preflight Fail: no heading reference"
+   ],
+   [
+    2.464,
+    "[commander] \u001b[32mReady for takeoff!\u001b[0m"
+   ],
+   [
+    5.54,
+    "[health_and_arming_checks] Preflight Fail: No connection to the GCS"
+   ],
+   [
+    9.348,
+    "[mavlink] partner IP: 127.0.0.1"
+   ],
+   [
+    44.2,
+    "[tone_alarm] notify positive"
+   ],
+   [
+    46.372,
+    "[commander] Armed by external command"
+   ],
+   [
+    46.372,
+    "[tone_alarm] arming warning"
+   ],
+   [
+    46.376,
+    "[navigator] Executing Mission"
+   ],
+   [
+    46.376,
+    "[navigator] Climb to 30.0 meters above home"
+   ],
+   [
+    48.22,
+    "[commander] Takeoff detected"
+   ],
+   [
+    95.224,
+    "[failsafe] Failsafe activated: entering Hold for 5 seconds"
+   ],
+   [
+    95.224,
+    "[tone_alarm] battery warning (fast)"
+   ],
+   [
+    100.228,
+    "[failsafe] Failsafe activated"
+   ],
+   [
+    100.228,
+    "[navigator] RTL: start return at 247 m (30 m above destination)"
+   ],
+   [
+    123.224,
+    "[navigator] RTL: land at destination"
+   ],
+   [
+    156.544,
+    "[commander] Landing detected"
+   ],
+   [
+    158.548,
+    "[commander] Disarmed by landing"
+   ],
+   [
+    158.548,
+    "[tone_alarm] notify neutral"
+   ]
+  ]
+ }
+}

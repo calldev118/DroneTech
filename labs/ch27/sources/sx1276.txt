@@ -1,0 +1,66 @@
+Excerpt: Semtech SX1276/77/78/79 datasheet Rev. 4, March 2015, Table 13 and the RFS_L*_HF rows.
+
+
+Table 13 Range of Spreading Factors
+
+                                 SpreadingFactor        Spreading Factor     LoRa Demodulator
+                               (RegModulationCfg)       (Chips / symbol)           SNR
+                                         6                     64                    -5 dB
+                                         7                    128                   -7.5 dB
+                                         8                    256                   -10 dB
+                                         9                    512                  -12.5 dB
+                                        10                    1024                  -15 dB
+                                        11                    2048                 -17.5 dB
+                                        12                    4096                  -20 dB
+
+Note that the spreading factor, SpreadingFactor, must be known in advance on both transmit and receive sides of the link
+as different spreading factors are orthogonal to each other. Note also the resulting signal to noise ratio (SNR) required at
+the receiver input. It is the capability to receive signals with negative SNR that increases the sensitivity, so link budget and
+range, of the LoRa receiver.
+                 RF sensitivity, Long-Range Mode,       SF = 6                          -     -131     -     dBm
+                 highest LNA gain, LnaBoost for Band    SF = 7                          -     -134     -     dBm
+ RFS_L10_HF
+                 1, using split Rx/Tx path              SF = 8                          -     -138     -     dBm
+                 10.4 kHz bandwidth                     SF = 11                         -     -146     -     dBm
+                                                        SF = 6                          -     -121     -     dBm
+                                                        SF = 7                          -     -126     -     dBm
+                 RF sensitivity, Long-Range Mode,
+                                                        SF = 8                          -     -129     -     dBm
+                 highest LNA gain, LnaBoost for Band
+ RFS_L62_HF                                             SF = 9                          -     -132     -     dBm
+                 1, using split Rx/Tx path
+                                                        SF = 10                         -     -135     -     dBm
+                 62.5 kHz bandwidth
+                                                        SF = 11                         -     -137     -     dBm
+                                                        SF = 12                         -     -139     -     dBm
+                                                        SF = 6                          -     -118     -     dBm
+                                                        SF = 7                          -     -123     -     dBm
+                 RF sensitivity, Long-Range Mode,
+                                                        SF = 8                          -     -126     -     dBm
+                 highest LNA gain, LnaBoost for Band
+ RFS_L125_HF                                            SF = 9                          -     -129     -     dBm
+                 1, using split Rx/Tx path
+                                                        SF = 10                         -     -132     -     dBm
+                 125 kHz bandwidth
+                                                        SF = 11                         -     -133     -     dBm
+                                                        SF = 12                         -     -136     -     dBm
+                                                        SF = 6                          -     -115     -     dBm
+                                                        SF = 7                          -     -120     -     dBm
+                 RF sensitivity, Long-Range Mode,
+                                                        SF = 8                          -     -123     -     dBm
+                 highest LNA gain, LnaBoost for Band
+ RFS_L250_HF                                            SF = 9                          -     -125     -     dBm
+                 1, using split Rx/Tx path
+                                                        SF = 10                         -     -128     -     dBm
+                 250 kHz bandwidth
+                                                        SF = 11                         -     -130     -     dBm
+                                                        SF = 12                         -     -133     -     dBm
+                                                        SF = 6                          -     -111     -     dBm
+                                                        SF = 7                          -     -116     -     dBm
+                 RF sensitivity, Long-Range Mode,
+                                                        SF = 8                          -     -119     -     dBm
+                 highest LNA gain, LnaBoost for Band
+ RFS_L500_HF                                            SF = 9                          -     -122     -     dBm
+                 1, using split Rx/Tx path
+                                                        SF = 10                         -     -125     -     dBm
+                 500 kHz bandwidth

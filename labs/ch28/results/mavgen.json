@@ -1,0 +1,70 @@
+{
+ "stats": {
+  "count": 301,
+  "min_payload": 1,
+  "max_payload": 255,
+  "median_payload": 33,
+  "with_extensions": 77,
+  "largest": [
+   [
+    255,
+    "ENCAPSULATED_DATA"
+   ],
+   [
+    255,
+    "LOGGING_DATA"
+   ],
+   [
+    255,
+    "LOGGING_DATA_ACKED"
+   ]
+  ]
+ },
+ "check": {
+  "messages": 301,
+  "order": 301,
+  "crc_extra": 301,
+  "lengths": 301,
+  "frames": 6020,
+  "frames_same": 6020,
+  "signed_same": 1505,
+  "signed": 1505,
+  "decoded": 6020,
+  "mismatches": []
+ },
+ "heartbeat": {
+  "text": "HEARTBEAT uint32_t custom_mode uint8_t type uint8_t autopilot uint8_t base_mode uint8_t system_status uint8_t mavlink_version ",
+  "crc16": 11294,
+  "crc_extra": 50,
+  "order": [
+   "custom_mode",
+   "type",
+   "autopilot",
+   "base_mode",
+   "system_status",
+   "mavlink_version"
+  ]
+ },
+ "arm": {
+  "plain": "fd 20 00 00 07 ff be 4c 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 90 01 01 01 05 b2",
+  "signed": "fd 20 01 00 07 ff be 4c 00 00 00 00 80 3f 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 90 01 01 01 d2 2c 00 40 42 0f 00 00 00 fc 7c d5 f3 c0 29",
+  "full_payload": 33,
+  "sent_payload": 32,
+  "order": [
+   "param1",
+   "param2",
+   "param3",
+   "param4",
+   "param5",
+   "param6",
+   "param7",
+   "command",
+   "target_system",
+   "target_component",
+   "confirmation"
+  ],
+  "plain_len": 44,
+  "signed_len": 57
+ },
+ "common_count": 210
+}

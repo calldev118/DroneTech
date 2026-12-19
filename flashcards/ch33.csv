@@ -1,0 +1,85 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What did the Monviso software find, and what did people do?","From 2,600 drone pictures of 183 ha of Monviso's north face (29 July 2025), it flagged 'a tiny, anomalous cluster of bright red pixels': Ivaldo's helmet. People checked it, confirmed the find at 3,150 m in the Perotti Canal by 31 July, and recovered him. The software ran on the ground, after the flight.",DroneTech::ch33
+What is AI 'on the edge'?,"Running the model on the device itself (the drone's companion computer) while it works, instead of on a server or after the flight.",DroneTech::ch33
+When does a drone job need its AI on board?,"When the answer must change the flight within a fraction of a second (landing, following, avoiding, going back for a closer look). Survey jobs can usually run the model on the ground after the flight.",DroneTech::ch33
+Machine learning in one sentence?,"Instead of writing the rule, collect labelled examples and let an optimiser fit a function with many adjustable weights so that it gives the right labels.",DroneTech::ch33
+One neuron (logistic regression)?,"z = w.x + b, p = sigma(z) = 1/(1 + e^-z): a weighted sum through a squashing function, read as the probability of 'yes'.",DroneTech::ch33
+Cross-entropy loss and its gradient for one neuron?,"L = -[y ln p + (1 - y) ln(1 - p)]; dL/dw = (p - y) x, dL/db = p - y.",DroneTech::ch33
+Gradient descent?,w <- w - eta * average gradient; eta is the learning rate (step size).,DroneTech::ch33
+"Why is the learning rate limited, and by what?",Too large a step overshoots and diverges. For LMS the limit is 2/lambda_max of the input correlation matrix (the adaptive-filter result); for one neuron with cross-entropy about 8/lambda_max. Lab 33.1: lambda_max 212.5.,DroneTech::ch33
+What does back-propagation do?,"Applies the chain rule backwards from the loss through every layer, giving every weight's gradient for about the cost of one extra pass.",DroneTech::ch33
+Why does a network need a bend such as ReLU between layers?,Two linear layers make one linear layer; without the nonlinearity a deep network is no better than one neuron.,DroneTech::ch33
+How do you check back-propagation code?,Gradient check: compare each analytic gradient with a finite difference (L(w + h) - L(w - h))/2h. Lab 33.1's worst relative error: 9.5e-10.,DroneTech::ch33
+Overfitting?,"Fitting the training examples' accidents instead of the rule: training loss keeps falling while validation loss rises. Lab 33.1: 40 patches, 100 % training accuracy, 83 % validation.",DroneTech::ch33
+Defences against overfitting?,"More and more varied data, augmentation, early stopping on a validation set, weight decay, a smaller model, transfer learning.",DroneTech::ch33
+"Training, validation and test sets?","Training: fit the weights. Validation: choose the epoch, threshold and settings. Test: measured once at the end, never used for a choice.",DroneTech::ch33
+"Precision, recall and F1?","Precision TP/(TP + FP): of what it reported, how much was right. Recall TP/(TP + FN): of what was there, how much it found. F1 = 2PR/(P + R).",DroneTech::ch33
+Why is accuracy misleading for a rare class?,'Always no' scores high. Lab 33.1: 76.6 % accuracy finding nothing; one neuron 90.0 % but missing 40 % of the faults.,DroneTech::ch33
+What is a shortcut in learning?,A rule that separates the examples but is not what you meant. Lab 33.1's first neuron learned 'bright in the exact centre means no' from how the patches were cut.,DroneTech::ch33
+Why is a convolution layer a bank of FIR filters?,Each output channel is a bias plus the sum over input channels of a 2-D FIR filter; training chooses the taps. Libraries compute correlation (the kernel is not flipped).,DroneTech::ch33
+Weights and multiply-adds of a k x k convolution layer?,"k^2 C_in C_out weights; times H W output cells for multiply-adds. 3 x 3, 24 -> 48: 10,368 weights.",DroneTech::ch33
+What does a depthwise-separable convolution save?,"A k x k filter per channel then a 1 x 1 mix: cost ratio 1/C_out + 1/k^2. 3 x 3, 64 channels: 7.9 times less.",DroneTech::ch33
+Receptive field?,The patch of the input that can affect one output cell; it grows with every layer and stride.,DroneTech::ch33
+Stride and output size?,floor((H + 2p - k)/s) + 1; a network of total stride 8 turns 640 x 512 into an 80 x 64 grid.,DroneTech::ch33
+What do early CNN layers learn?,"Edges, colour blobs and textures, much like hand-designed filters (ResNet-18's first 64 filters, Lab 33.2); later layers combine them into parts and objects.",DroneTech::ch33
+One-stage vs two-stage detectors?,"One-stage (YOLO, SSD): every grid cell predicts objectness, class and box at once; fast. Two-stage (Faster R-CNN): a region proposal network first, then a classifier on each proposal; slower, often more precise.",DroneTech::ch33
+YOLO's original speed?,"45 pictures a second, Fast YOLO 155 (Redmon and others, CVPR 2016).",DroneTech::ch33
+Why does a one-stage detector need the focal loss?,"Nearly all cells are easy background; the focal loss down-weights well-classified examples so the few object cells are not swamped (Lin and others, ICCV 2017).",DroneTech::ch33
+Non-maximum suppression?,"Sort detections by score; keep the best, delete others of the same class that overlap it with IoU above a threshold (0.5); repeat.",DroneTech::ch33
+IoU?,"Area of intersection / area of union of two boxes. (10,10,20,30) and (12,14,22,34): 128/272 = 0.47.",DroneTech::ch33
+mAP50?,"Average precision (area under the precision-recall curve) at IoU 0.5, averaged over classes. mAP50-95 averages over IoU 0.5 to 0.95.",DroneTech::ch33
+Why add a distance rule (AP4px) for tiny objects?,"A 4 x 7 px box 1 px off falls below IoU 0.5 and counts as a miss; counting a detection within 4 px of the fault judges the finding, not the box.",DroneTech::ch33
+Segmentation?,A label for every pixel. Semantic: which class; instance: which object. U-Net (2015) is the classic encoder-decoder; SAM (2023) was trained on 1 billion masks in 11 million images.,DroneTech::ch33
+How do small aerial objects fare with a COCO detector?,"Lab 33.2: as the photo shrinks, cars and people below about 30 px long are mostly lost. Small objects need high-resolution features and their own training data.",DroneTech::ch33
+COCO and ImageNet?,"COCO: 2.5 million labelled instances in 328k images, 91 object types, everyday photos. ImageNet (ILSVRC): photos in 1,000 classes, used to pretrain backbones.",DroneTech::ch33
+Labelling rules?,"Written definitions of each class, how to draw the box, what to do with partly visible objects, and which look-alikes get no box; a second labeller re-checks a sample (the board examination's marking scheme).",DroneTech::ch33
+YOLO label format?,"One line per box: class, centre x, centre y, width, height, all as fractions of the picture's width and height.",DroneTech::ch33
+Ignore regions?,Objects less than half in the picture or too unclear to label: a detection on one counts neither as right nor wrong.,DroneTech::ch33
+"Why split by site, not at random?",Survey pictures overlap (92 % in Lab 33.6's flight); a random split puts near-copies on both sides and gives a score the model never reaches on a new site.,DroneTech::ch33
+What is the domain gap?,"The difference between training data and the real world (simulation vs reality, one site vs another). Lab 33.3's plants have no clouds, wind cooling, cracked glass or hot junction boxes.",DroneTech::ch33
+What is a dataset card?,"A short document with a dataset: why it was made, what it contains, how it was collected and labelled, uses and non-uses, and known gaps (after 'Datasheets for Datasets', Gebru and others, CACM 2021).",DroneTech::ch33
+Lab 33.3's dataset?,"Simulated 640 x 512 thermal pictures (13 mm lens, f 1083.3 px, 2.77 cm at 30 m): 480 training pictures from 8 plants with 1,861 hot cells and 466 substrings; validation, same-plant, new-plant and a new style-B site.",DroneTech::ch33
+Lab 33.3's labelling cost?,"(1,861 + 466) boxes x 5 s + 480 pictures x 10 s = 16,435 s, about 4.6 hours (times ASSUMED).",DroneTech::ch33
+A training step?,"A batch through the network, the loss, back-propagation, and one optimiser step; an epoch is one pass over the training set.",DroneTech::ch33
+AdamW?,Keeps running averages of each weight's gradient and its square and scales each weight's step by them (a per-weight step size); W adds decoupled weight decay.,DroneTech::ch33
+One-cycle learning-rate schedule?,"Warm up from a small rate over the first part (15 % in Lab 33.4), then fall smoothly to near zero.",DroneTech::ch33
+Augmentation?,"Random changes to each training picture (crop, flip, brightness) so the network sees new versions every epoch and cannot memorise.",DroneTech::ch33
+Batch-norm momentum trap?,"Running mean and variance follow the batches with a weight called momentum; torchvision's MobileNetV3 uses 0.01, too slow for a few hundred steps. Lab 33.4's first scratch run: val mAP50 0.55, 0.73 with the averages recomputed. TinyDet uses 0.1.",DroneTech::ch33
+What is transfer learning?,"Starting from weights learned on a big dataset (ImageNet) and training on the new task; early filters carry over, like a cricketer learning baseball.",DroneTech::ch33
+Choosing the operating point?,"On validation data: best F1 for a balance, or a recall target (90 %) where a miss is expensive. The job's costs decide, not the network.",DroneTech::ch33
+What is ONNX?,"Open Neural Network Exchange: one file with the network's graph of standard operations and its weights, loadable by ONNX Runtime, OpenCV DNN, TensorRT and vendors' compilers.",DroneTech::ch33
+8-bit quantisation?,"x ~ s (q - z): an integer q with a scale s and zero point z. Weights symmetric per channel (z = 0); activations asymmetric, range from calibration pictures. Error up to s/2, noise s/sqrt(12).",DroneTech::ch33
+Static post-training quantisation vs quantisation-aware training?,"Static PTQ: calibrate ranges with a few dozen pictures after training. QAT: simulate the rounding during training so the network learns to tolerate it (Jacob and others, CVPR 2018).",DroneTech::ch33
+Why can an 8-bit model be slower on a CPU?,"Without 8-bit dot-product instructions, integer multiply-adds take several instructions, and converting between integer and float at each layer costs time; float kernels are tuned for AVX2.",DroneTech::ch33
+Why are TOPS a poor guide?,"A peak, often at INT4 or with sparsity, ignoring memory bandwidth, unsupported layers and the CPU's own work. Measure the whole pipeline on the real board.",DroneTech::ch33
+Raspberry Pi AI HAT+ and AI HAT+ 2?,"AI HAT+ (Oct 2024): Hailo-8L 13 TOPS ($70) or Hailo-8 26 TOPS ($110). AI HAT+ 2 (Jan 2026): Hailo-10H, 40 TOPS INT4, about 20 INT8, 8 GB, $130.",DroneTech::ch33
+Jetson Orin Nano Super?,"NVIDIA developer kit, Dec 2024: 67 TOPS (sparse INT8), $249; runs TensorRT.",DroneTech::ch33
+What does a 7 W computer cost RD-2?,"7/217.9 = 3.2 % of hover power: 27.8 min falls to about 26.9 min, before its mass.",DroneTech::ch33
+SORT?,"Simple Online and Realtime Tracking (Bewley and others, ICIP 2016): Kalman prediction of each box, IoU cost, Hungarian matching; 260 Hz.",DroneTech::ch33
+ByteTrack's idea?,"Also use low-score detections, in a second round of matching, to keep existing tracks alive when objects are half hidden.",DroneTech::ch33
+Why can greedy matching be wrong?,"Taking the cheapest pair first can force a costly pair later; the Hungarian method finds the least total cost (A-1, B-2, C-3 at 1.05 instead of 1.45).",DroneTech::ch33
+Why track on the ground from a drone?,"A fixed object lands at the same ground point in every picture, whatever the drone did; in the picture it moves more than its own size between frames.",DroneTech::ch33
+Ground error from an attitude error?,About h tan(delta): 0.3 deg at 25 m is 13 cm; 1 deg at 30 m is 0.52 m.,DroneTech::ch33
+GNSS or RTK for a defect map?,"Ordinary GNSS (1 to 2 m) can name the wrong module; RTK (2 cm) puts the fault on the right module and nearly the right cell. For counting alone, the error that changes within seconds matters, and GNSS can do.",DroneTech::ch33
+Who decides the threshold?,"The job owner, informed by the engineer, because it trades misses against false alarms and only the job knows their costs; write it down.",DroneTech::ch33
+Signs a deployed detector has met a new kind of site?,"Shifted score distribution, sudden change in detections per picture, shorter tracks, image statistics unlike training. Score a small labelled sample before trusting it.",DroneTech::ch33
+India's data-protection law for drone pictures?,"Digital Personal Data Protection Act, 2023; DPDP Rules notified 14 Nov 2025 with an 18-month phase-in. Record only what the job needs, blur people, keep pictures only as long as needed.",DroneTech::ch33
+What is a model card?,"A short document with a model: intended use and non-use, training and test data, scores by condition, known limits (Mitchell and others, FAT* 2019).",DroneTech::ch33
+Ultralytics YOLO licence?,"AGPL-3.0, or a paid Enterprise licence for closed products; it matters if a model ships inside a drone.",DroneTech::ch33
+IEC TS 62446-3:2017?,"Outdoor infrared thermography of PV modules and plants: equipment, conditions, procedure, report, personnel and a matrix of thermal abnormalities.",DroneTech::ch33
+Lab 33.4: how much did ImageNet weights help TinyDet?,testA mAP50 with 480 pictures: 0.915 (ImageNet) vs 0.722 (random); with 48: 0.597 vs 0.153. Transfer learning matters more when data is scarce.,DroneTech::ch33
+Lab 33.4: what did the new style-B site cost?,"mAP50 0.915 -> 0.838, mostly substrings (AP50 0.978 -> 0.877); hot cells still found (AP4px 0.979) but boxes less exact. Nothing in the output warned.",DroneTech::ch33
+Lab 33.4: what did fine-tuning on 20 style-B pictures do?,"Raised substrings found within 4 px from 0.891 to 0.947 and kept style A, but lowered hot-cell AP50 (0.798 -> 0.728). Test every class and metric after any change.",DroneTech::ch33
+Lab 33.4's operating points on testA's 471 hot cells (4-px rule)?,"Best F1: 446 found, 25 missed, 28 false (P 0.941, R 0.947). 98 % recall: 468 found, 3 missed, 172 false (P 0.731, R 0.994).",DroneTech::ch33
+"Which threshold costs less at Rs 2,000 a miss and Rs 200 a false alarm?","98 % recall: Rs 40,400 vs Rs 55,600 for best F1. It pays when a miss costs more than 144/22 = 6.5 false alarms.",DroneTech::ch33
+Why did quantising all of TinyDet to 8 bits fail?,"One first-layer channel spans -316 to +178 while others span under +-1; one scale per tensor gives a step of 1.9, so small channels round to nothing. mAP50 0.915 -> 0.028.",DroneTech::ch33
+What is a quantisation sensitivity scan?,"Quantise one layer at a time, measure how far the output moves, keep the sensitive layers in float. TinyDet: 19 of 39 convolutions kept, 73 % of MACs in 8 bits, mAP50 0.912 vs 0.915.",DroneTech::ch33
+Lab 33.5's timing on the book's server (two threads)?,"PyTorch 30.8 ms, ONNX float 12.8 ms, mixed 8-bit 14.1 ms, all 8-bit 20.1 ms per 640 x 512 picture. 8 bits gave no speed-up without dot-product instructions.",DroneTech::ch33
+Does RD-2 need a Jetson for TinyDet?,"No: 0.61 GMAC a picture, 5 pictures/s = 0.006 TOPS; one server core manages about 40 pictures/s. The Pi 5's CPU is enough (measure on the Pi). R181's condition not met.",DroneTech::ch33
+Why does SORT-style tracking fail on hot cells from a moving drone?,"The drone moves 1 m (43 px at 25 m) between pictures while a hot cell is 4 px wide: boxes never overlap, IoU is 0. Lab 33.6: 0 found.",DroneTech::ch33
+Lab 33.6: ground tracking with RTK vs ordinary GNSS?,"RTK: 55 of 56 faults, 1 counted twice, map error 14 cm median. GNSS: all 56, but 17 counted twice (error wandered between passes), 1.0 m map error.",DroneTech::ch33
+Why does the per-picture threshold matter less in a tracked survey?,Each fault is seen about 13 times and needs 3 sightings: best F1 misses 5 % of hot cells per picture but only 1 of 56 faults in the survey.,DroneTech::ch33
+How does a convolution layer relate to TinyDet's cost?,"0.61 GMAC a picture, 401 M of it in the neck's two 3 x 3 layers at stride 8; depthwise-separable versions would cut TinyDet to about 0.26 GMAC.",DroneTech::ch33
+What did a COCO detector do on shrinking drone photos (Lab 33.2)?,"Cars: 11 of 11 at 56 px, 2 at 28 px, none smaller. People: 15 of 15 at 36 px, none at 18 px. Aerial work needs aerial data and fine features.",DroneTech::ch33

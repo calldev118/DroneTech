@@ -1,0 +1,4 @@
+policy,rate_delay_avg_us,rate_delay_max_us,rate_missed,nav_cpu_us,telem_cpu_us
+superloop,71.0,3770,6,15000,6000
+cooperative,0.0,0,0,15000,6000
+rtos,0.0,0,0,15000,6000

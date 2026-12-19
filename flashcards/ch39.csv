@@ -1,0 +1,85 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to Genesis on 8 Sep 2004?,"Its drogue parachute did not deploy; the sample-return capsule hit the Utah desert at 193 mph (311 kph). Four G-switches were mounted inverted, per an erroneous design, exactly as drawn.",DroneTech::ch39
+"Which test was deleted on Genesis, and what replaced it?","A centrifuge test of the G-switches' direction was 'deleted in favor of drawing inspections'; the unit test checked only continuity, not orientation.",DroneTech::ch39
+What does 'test as you fly' mean?,"Test a part in the configuration, orientation and with the stimulus it meets in flight (same harness, firmware, battery, mounting), not just on a bench for continuity.",DroneTech::ch39
+Why does a continuity test not prove a sensor is right?,"It shows a wire is connected, not that the part points the right way or acts with the right sign. Continuity is not correctness.",DroneTech::ch39
+What is integration?,Putting separately designed and tested parts together into a system and proving at each step that the combination still meets the requirements (right side of the V-model).,DroneTech::ch39
+Four things an integration plan states per stage?,"What is added, the entry criterion (what must already have passed), the test, and the pass criterion (written before the test).",DroneTech::ch39
+Why integrate bottom-up?,"Fault isolation: the suspect is the last part added. 10 parts at 5 % each: a full build is fault-free only 0.95^10 = 60 % of the time, and the fault could be anywhere.",DroneTech::ch39
+RD-2's integration plan?,"13 stages in 8 levels: frame; bare harness and FC on USB; PM/PDB/BEC 2; FC on power; GNSS, RC, telemetry, ESCs (props off), payload; one motor on the stand; props on tied down; tethered hover.",DroneTech::ch39
+Rules for every integration stage?,"One change at a time; record the configuration (firmware hash, parameter commit, serials); test as you fly; pass line written first; a failed test red-tags the drone.",DroneTech::ch39
+New house analogy for integration?,"Check water, gas and electricity in the empty flat before moving furniture in: a leak found early costs a plumber, found later costs the kitchen.",DroneTech::ch39
+Commonest mechanical first-build mistake?,Motor screws too long: they pierce the stator winding's enamel and short it; the ESC burns at the first load. Check screw length against the thread depth.,DroneTech::ch39
+Where may threadlocker be used?,"Medium-strength (blue) on metal-to-metal threads only, never on plastics: it cracks polycarbonate and ABS (R42).",DroneTech::ch39
+What is a witness mark?,"A paint-pen stripe across a screw head and the part after torquing; a screw that turns breaks the stripe, visible on a walk-round.",DroneTech::ch39
+Why does a soldered stranded wire break just past the joint?,Solder wicks up and stiffens the wire; vibration bends it at the stiff-flexible hinge until strands break. Tie it down near the joint; heat-shrink it.,DroneTech::ch39
+Why is carbon fibre a wiring hazard?,"It conducts and its cut edges are sharp: a chafed wire can short to the frame or put it at battery voltage. Sand edges, use grommets, test isolation rail to frame.",DroneTech::ch39
+Three bare-harness tests?,"Continuity (connects what the drawing says), isolation (+, - and frame mutually open), four-wire resistance of every power joint.",DroneTech::ch39
+Why not measure a harness with a two-wire meter?,"Its leads and resolution give +-0.30 ohm uncertainty, 76 times RD-2's 3.97 mOhm main path.",DroneTech::ch39
+Four-wire (Kelvin) measurement?,Force a known current through one pair of leads and sense the voltage with another pair that carries no current: R = V_sense / I_test; the leads' resistance drops out.,DroneTech::ch39
+RD-2's harness at 5 A?,Main path 19.9 mV = 3.97 mOhm; each ESC branch 8.28 mOhm; drop at the 40 A cap 0.242 V (R55 limit 0.25 V); pass line 1.5x each joint's book value.,DroneTech::ch39
+A 5 mOhm bad joint at 40 A?,0.20 V drop and I^2 R = 8 W in a joint the size of a pea; at a 5 A test it reads 30 mV instead of 5 mV.,DroneTech::ch39
+Why does the beeper not judge a power joint?,It sounds below tens of ohms; a 50 mOhm joint (80 W at 40 A) beeps like a perfect one.,DroneTech::ch39
+Why is the first plug-in dangerous?,"A short with nothing limiting it draws hundreds of amperes: Lab 39.2 455 A after 1 s and 1,033 J in the fault; reversed, 361 A through the MOSFET body diodes.",DroneTech::ch39
+Why doesn't a fuse protect the electronics?,"Semiconductors die in microseconds; a fuse opens in milliseconds to seconds. A fuse protects wires (R76: none in the main path, 3 A on BEC 2).",DroneTech::ch39
+What is a smoke stopper?,"A current limiter in series with the pack for the first power-up after wiring work (a 12 V car bulb, a PTC device, or a current-limited supply); removed before the motors run.",DroneTech::ch39
+How does a bulb limit current into a short?,Tungsten's resistance rises about 15x from cold to hot (R ~ T^1.2): a healthy drone keeps it cool and low; a short heats it and the current settles near 2 A while it glows brightly.,DroneTech::ch39
+21 W bulb (P21W) numbers?,"R_hot = 12^2/21 = 6.86 ohm; cold 0.46 ohm. Healthy drone sees 15.56 V; short limited to 2.08 A, 0.03 J in the fault.",DroneTech::ch39
+21 W or 55 W bulb for RD-2?,21 W: limits a short to 2 A and flashes visibly. 55 W (2.62 ohm hot): 5.4 A into a short; suits drones drawing over about 1 A at idle.,DroneTech::ch39
+The TV mechanic's series lamp?,A 100-200 W bulb in series with a repaired set: dim after a flash = OK; bright and staying bright = still shorted. Same as a drone's smoke stopper.,DroneTech::ch39
+Inrush through the cold bulb?,About 34 A for about 1 ms (tau = R C = 0.5 ohm x 1.97 mF); the capacitors store 0.28 J either way.,DroneTech::ch39
+Choosing a bench-supply current limit?,About 50 % above the healthy drone's peak start-up current. Lab 39.2: 1 A reset the electronics during ESC tones; 2 A was fine.,DroneTech::ch39
+First power-up checklist?,Look and measure isolation; plug in through the smoke stopper; idle current vs budget (0.36 A); rails at the loads; touch/sniff after 1 min; remove the stopper.,DroneTech::ch39
+The HP 200A and the smoke stopper?,Hewlett's 1939 oscillator used a lamp's thermal resistance rise to stabilise amplitude; the smoke stopper uses the same thermal feedback to limit current.,DroneTech::ch39
+Parameter chain for RD-2?,"Design log -> decision table (rd2_config.py) -> parameter file -> load -> full read-back (0 absent, 0 different) (R143).",DroneTech::ch39
+Why read back parameters?,A renamed parameter loads silently and is absent; values are clamped; another file can overwrite. Only a read-back shows what the aircraft holds.,DroneTech::ch39
+Calibrations vs settings?,"Calibrations (accel, compass, radio ranges, power-module scales) are measured on each drone and never copied; settings come from the decision table.",DroneTech::ch39
+Read-back analogy?,The bank shows the beneficiary's name before an NEFT/IMPS transfer: check what arrived before it is too late.,DroneTech::ch39
+What did Lab 39.3's cross-check find?,"41 settings in the design log: 15 agree, 1 differed (SERVO_BLH_POLES 14 vs 12, fixed), 21 in no file (now rd2_bench.parm), 3 excluded (test flights), 2 calibrations.",DroneTech::ch39
+Why does SERVO_BLH_POLES matter?,"The ESC reports electrical rpm; the autopilot divides by pole pairs. 14 set on a 12-pole motor reads 6/7: 4,416 instead of 5,152 rpm; notch at 73.6 Hz, only 6.5 dB at the true line.",DroneTech::ch39
+The frame-type finding?,"The frame decision was excluded from SITL files (for PX4), so ArduPilot SITL's FRAME_TYPE 0 (+) ran on the X airframe in the Ch 25-35 SITL labs. Motor test gave 3,1,4,2.",DroneTech::ch39
+A + mixer on an X frame?,"Control axes rotated 45 deg: a roll command gives 0.71 roll and 0.71 pitch. For a symmetric quad, like losing 45 deg of phase margin; yaw unaffected.",DroneTech::ch39
+Why did the + mixer go unnoticed?,"It flies: ArduPilot's tuned loops had margin, the survey square tracked 0.13 m RMS either way. Only a motor test showed it.",DroneTech::ch39
+Old file's four wrong values (Lab 39.3)?,"ATC_ANGLE_MAX 45, FS_THR_ENABLE 0, INS_HNTCH_ENABLE 0, WP_SPD 15: caught by the read-back.",DroneTech::ch39
+Attitude test by hand?,"Tilt nose down, roll right, turn clockwise: the GCS horizon and heading must move the same way by about the same amount, for each IMU.",DroneTech::ch39
+Hot and cold taps analogy?,Both taps give water (continuity) but the H tap gives cold (function): like a motor turning the wrong way or an IMU rotated.,DroneTech::ch39
+ArduPilot motor test order on a quad X?,"Letters go clockwise from the first motor right of forward: A, B, C, D = outputs 1, 4, 2, 3 (front right CCW, rear right CW, rear left CCW, front left CW).",DroneTech::ch39
+How to reverse a motor's direction?,"Swap any two of its three phase wires, or set it in the BLHeli/AM32 ESC; never by fitting the opposite propeller.",DroneTech::ch39
+Why not fix a reversed motor with the opposite prop?,"It lifts, but three motors turn one way: yaw torque unbalanced, yaw loop saturates; Lab 39.4 spun past 180 deg/s.",DroneTech::ch39
+Radio failsafe bench test?,"Arm with props off, switch off the transmitter: expect 'Radio Failsafe - Disarming'. The receiver must be set to no pulses, not hold (R91).",DroneTech::ch39
+Why is a 'hold' receiver dangerous?,"On link loss it keeps sending the last sticks, so no failsafe fires and the drone flies on: a classic fly-away.",DroneTech::ch39
+Battery failsafe on the bench?,Power from a bench supply and lower the voltage: warnings at BATT_LOW_VOLT 13.9 V and critical 13.2 V (R73).,DroneTech::ch39
+Copying a power-module scale?,Wrong by the ratio of the dividers: SITL's 10.1 V/V module with PM02's 18.182 read 30.24 V for 16.80 V.,DroneTech::ch39
+How fast do build mistakes crash (Lab 39.4)?,"Motors 1-3 swapped 0.18 s after lift-off at 4 cm; board 180 deg 0.28 s; board 90 deg 0.81 s; reversed motor 200 deg/s yaw by 2.9 s; + mixer wobbles, down at 7.5 s.",DroneTech::ch39
+Why must these be caught props-off?,"Most are lost in under a second, before a pilot (at least 0.25 s reaction) can react.",DroneTech::ch39
+Resolution vs accuracy?,Resolution: smallest displayed step. Accuracy: closeness to the truth (% of reading + counts). FC showed 16.699 V but was 0.9 % off.,DroneTech::ch39
+Combined and expanded uncertainty?,u_c = sqrt(sum u_i^2); U95 = 2 u_c; a +-a limit with no other information is a/sqrt(3) (GUM).,DroneTech::ch39
+Legal Metrology analogy?,"A jeweller's scale is trusted because it was checked against standard weights traceable to NPL, not because it shows three decimals.",DroneTech::ch39
+Power-module calibration?,At >= 4 currents (0 to 20 A) against a zeroed DC clamp meter; fit I = (V - offset) x scale; voltage: new = old x meter / FC.,DroneTech::ch39
+Lab 39.5's power-module fit?,"37.87 A/V, offset 13.4 mV (true 37.85, 12.3 mV); datasheet 36.364 reads 0.45 A at 0 A; mAh error -55 vs -16 of 6,672; BATT_VOLT_MULT 18.02.",DroneTech::ch39
+Load-cell calibration points?,"Masses up and down (hysteresis: +0.68 g coming down), local g (9.7915 at Delhi; 9.80665 is 0.15 % off); U95 0.28 % at 475 g, dominated by the masses.",DroneTech::ch39
+Probe ground-clip ringing?,Tip C (12 pF) and clip L (150 nH) resonate at 119 MHz; a 4 ns edge showed 23.0 V (+37 %) on a 16.8 V node. A 5 mm spring shows it clean.,DroneTech::ch39
+Two more probe rules?,"Compensate a 10x probe on the square-wave output; the ground clip is mains earth, so never clip it to a non-ground point of an earthed circuit.",DroneTech::ch39
+Optical tachometer mistake?,Counting both blades instead of one reflective mark doubles the reading.,DroneTech::ch39
+IR thermometer mistake?,"Shiny metal has low emissivity, so IR reads far too low; use a thermocouple with good contact or paint/tape.",DroneTech::ch39
+How to do a tap test?,"Tap the arm tip with a pencil, record with a phone's voice recorder (48 kHz), FFT for f1, logarithmic decrement for damping (zeta ~ delta / 2 pi).",DroneTech::ch39
+RD-2's tap test result?,"f1 = 225.9 Hz (FEA 236-240), zeta 0.020; R48 passes: blade pass 172 Hz outside 192-226 Hz; at the 40 A cap blade pass 231 Hz.",DroneTech::ch39
+Tapping the matka?,A potter taps a pot: clear and long ring = sound; dull short knock = cracked. A tap test asks the structure its frequency and damping.,DroneTech::ch39
+Why not a phone accelerometer for a tap test?,"At about 400 Hz a 226 Hz ring aliases to |226 - 400| = 174 Hz, right on blade pass; sample far above the frequencies of interest with an anti-alias filter.",DroneTech::ch39
+Four lines of a tied-down spectrum?,"1x rotor 86 Hz (imbalance), 2x blade pass 172 Hz, arm mode 226 Hz, 6x electrical 516 Hz (six pole pairs).",DroneTech::ch39
+ArduPilot's VIBE?,"Accel minus its 5 Hz low-pass, squared, 2 Hz low-pass, square root: RMS vibration in m/s^2. Wiki: below 30 normally acceptable, above 60 nearly always problems; clipping ideally 0.",DroneTech::ch39
+Lab 39.6's VIBE results?,"As bought 19.6 (7.7 g peak), balanced 10.5, loose clamp 32.8 (mode down to 166 Hz); no clipping. RD-2's tether pass line: < 15 (R265).",DroneTech::ch39
+Notch Q from FREQ and BW?,"N = 2 log2(f/(f - BW/2)), Q = sqrt(2^N)/(2^N - 1). FREQ 60, BW 30: Q 1.71; BW 15: Q 3.73. Only the ratio matters.",DroneTech::ch39
+What does a notch cost?,Phase lag below it: eight R68 notches lag 23 deg at 10 Hz (BW 30) or 11 deg (BW 15). Choose from the first flight log (R265).,DroneTech::ch39
+Does soft-mounting the FC fix vibration?,"It filters above its own resonance and amplifies near it; fix the source first (balance props, tighten clamps); Lab 39.6: balancing halved VIBE.",DroneTech::ch39
+Thermal soak lesson (Lab 39.7)?,Stopped at 6 min: one exponential predicted 68.8 C (true 78.8); two time constants (26 and 292 s) predicted 78.3. Soak until < 1 C change in 5 min.,DroneTech::ch39
+BEC 2 on a 45 C day?,Case 45 + 48.3 = 93.3 C; junction + psi_JT P = 3.0 C: 96.2 C; R18 margin 13.8 C.,DroneTech::ch39
+Why tether a first hover?,It limits what an undetected fault can do: the drone can rise and tilt but cannot climb away or reach people.,DroneTech::ch39
+Snatch load formula?,"F = F_net + sqrt(F_net^2 + k m v^2), k = EA/L: the line's stiffness, not its strength, sets the force.",DroneTech::ch39
+Lab 39.7's tether peaks?,"At 2.66 m/s after 0.4 m slack at full throttle: polyester braid 981 N (52.7x weight), paracord 324 N, paracord + 0.3 m shock cord 78 N (4.2x).",DroneTech::ch39
+Goods-train buffers analogy?,Springs in the couplings spread the starting jerk over time and stretch; a tether's shock cord does the same.,DroneTech::ch39
+RD-2's tether set-up (R267)?,"1 m paracord with 0.3 m shock cord, 0.4 m slack, bridle under the CG to the central plates, anchor >= 10 kg, emergency-stop switch (RCx_OPTION 31) tested.",DroneTech::ch39
+A drone tips as it gets light on its gear: what now?,"Mixer, orientation or motor-direction fault: cut throttle or hit emergency stop, back to the bench.",DroneTech::ch39
+First tethered-hover log checks?,"Hover throttle, VIBE and clipping, gyro spectrum before/after the notch, four motor outputs close together, battery sag.",DroneTech::ch39

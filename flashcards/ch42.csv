@@ -1,0 +1,121 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is the main drone law in India (Dec 2026)?,"The Drone Rules, 2021 (G.S.R. 589(E), 25 Aug 2021) with the 2022, 2023 and 2024 amendments, under the Bharatiya Vayuyan Adhiniyam, 2024.",DroneTech::ch42
+"When did the Bharatiya Vayuyan Adhiniyam, 2024 come into force?","1 January 2025 (Act 16 of 2024, assent 11 December 2024). It replaced the Aircraft Act, 1934.",DroneTech::ch42
+Why are the 2021 Drone Rules still valid under the 2024 Act?,"Section 43(2) of the Act keeps rules, certificates and permissions made under the 1934 Act, as far as they are consistent with it.",DroneTech::ch42
+How does the 2024 Act define an aircraft?,"""Any machine that can derive support in the atmosphere from reactions of the air, other than reactions of the air against the earth's surface"": drones included, hovercraft excluded.",DroneTech::ch42
+What did the 2022 amendment do?,"G.S.R. 108(E), 11 Feb 2022: the remote pilot licence became a remote pilot certificate issued through the RPTO; DGCA's separate licence (rule 34(4)) was removed.",DroneTech::ch42
+What did the 2023 amendment do?,"G.S.R. 715(E), 27 Sep 2023: Form D-4 (RPC) accepts any government ID and address proof instead of a passport.",DroneTech::ch42
+What did the 2024 amendment do?,"G.S.R. 515(E), 21 Aug 2024: the same passport change for Forms D-2 and D-3 (registration, transfer, deregistration).",DroneTech::ch42
+Which rules apply above 500 kg?,"Rule 2(2): the aircraft rules (Aircraft Rules, 1937; Bharatiya Vayuyan Niyam, 2026 from 1 Jan 2027) apply as well as the Drone Rules.",DroneTech::ch42
+Which drones are outside the Drone Rules?,"Rule 2(3): those belonging to, or used by, the naval, military or air forces of the Union.",DroneTech::ch42
+"What replaces the Aircraft Rules, 1937, and when?","The Bharatiya Vayuyan Niyam, 2026 (220 rules, 8 chapters, 6 schedules), from 1 January 2027.",DroneTech::ch42
+What is the draft Drone Bill?,"The Civil Drone (Promotion and Regulation) Bill, 2025, published 16 Sep 2025 for comment; it would replace the Drone Rules. Still a draft (Dec 2026, ASSUMED).",DroneTech::ch42
+Draft Bill: biggest change for hobby flyers?,Section 23: no individual may operate without an RPC (no exemption in the section); s.6: UIN to own or operate.,DroneTech::ch42
+Draft Bill: penalty for zone violations?,"Section 27(8): imprisonment up to 3 years, or a fine up to Rs 1 lakh, or both.",DroneTech::ch42
+eGCA or Digital Sky: which does what?,"eGCA: UIN, type certificate, RPC, RPTO approval. Digital Sky: the airspace map, flight permissions and accident reports.",DroneTech::ch42
+Shall vs may in rules?,"Shall is a duty; may is a power or choice. Rule 12's safety features 'may, in future' be notified: not compulsory yet.",DroneTech::ch42
+The five habits for reading a rule?,Definitions first; shall vs may; provisos and exemptions; lists are closed; apply every amendment.,DroneTech::ch42
+Drone categories in rule 4?,"Aeroplane, rotorcraft, hybrid; sub-categories RPAS, model RPAS, autonomous UAS.",DroneTech::ch42
+Weight classes in rule 5?,Nano <= 250 g; micro > 250 g to <= 2 kg; small to <= 25 kg; medium to <= 150 kg; large above; by maximum all-up weight including payload.,DroneTech::ch42
+Is exactly 2.000 kg micro or small?,Micro: the rule says 'less than or equal to 2 kilograms'.,DroneTech::ch42
+What is a model RPAS?,"At most 25 kg, used for education, research, design, testing or recreation only, and flown within visual line of sight (rule 3).",DroneTech::ch42
+Is RD-2 a model RPAS?,"On study flights yes (1.9 kg, education, within sight). On a paid survey no: 'only' excludes commercial use.",DroneTech::ch42
+Which drones need no type certificate to operate?,Rule 13(2): model RPAS and nano drones; and R&D under rule 42. No TC is needed to manufacture or import.,DroneTech::ch42
+Does a nano drone need a UIN?,"Yes. Rule 14 requires a UIN 'unless exempted', and no rule exempts nano drones.",DroneTech::ch42
+What does a nano drone need for paid work?,"Only a UIN: no TC (13(2)(b)), no RPC (36(a)), no insurance (44 proviso).",DroneTech::ch42
+Who needs an RPC?,"Everyone except nano operators and micro non-commercial operators (rules 31, 36).",DroneTech::ch42
+Who needs third-party insurance?,Every drone except nano (rule 44(1) and its proviso).,DroneTech::ch42
+RD-2 study flights need?,"UIN and insurance (micro, model RPAS, non-commercial).",DroneTech::ch42
+RD-2 paid survey needs?,"Type certificate, UIN, RPC and insurance.",DroneTech::ch42
+RD-3 (3.188 kg) recreation needs?,"UIN, RPC, insurance: small, so rule 36(b) does not apply; a model, so no TC.",DroneTech::ch42
+Why does a hobby BVLOS flight need a TC?,A model RPAS must fly within visual line of sight; beyond sight it is an RPAS and must conform to a TC (rule 6).,DroneTech::ch42
+Rule 42 R&D exemption: who?,"Government-recognised R&D bodies, recognised educational institutions, DPIIT startups, authorised testing entities, manufacturers with a GSTIN.",DroneTech::ch42
+Rule 42 R&D exemption: where and what?,"Research, development and testing, in a green zone, within their own premises or an open area under their control. Exempts TC, UIN, permission and RPC; not insurance.",DroneTech::ch42
+Is 'commercial' defined in the Drone Rules?,"No. Read it in its ordinary sense (for payment or business); when in doubt, treat a flight as commercial.",DroneTech::ch42
+RD-2's mass margin to the micro line?,"2,000 - 1,901.6 = 98.4 g.",DroneTech::ch42
+RD-2 with a 150 g parachute?,"2,051.6 g: small. Still a model on study flights (no TC), but now needs an RPC (rule 36(b) covers only micro).",DroneTech::ch42
+RD-2 with parachute and Remote ID?,"2,066.6 g, 66.6 g over 2 kg: small; R287 keeps a micro study build and a small safety build.",DroneTech::ch42
+A 25.0 kg sprayer with a full tank is?,Small (<= 25 kg). One more kilogram of liquid makes it medium. MTOW includes the full tank.,DroneTech::ch42
+Rule 14 in one sentence?,"No person shall operate a drone without first registering it and obtaining a UIN, unless exempted.",DroneTech::ch42
+What must a UIN application give (rule 15(1))?,"Form D-2, the fee, and the number of the type certificate the drone conforms to.",DroneTech::ch42
+What is a UIN linked to (rule 15(3))?,The maker's serial number and the serial numbers of the flight control module and the remote pilot station.,DroneTech::ch42
+You swap the flight controller. What does rule 15(4) say?,"Update the new serial number on the platform within 7 days or before operating, whichever is earlier: before the next flight.",DroneTech::ch42
+The model RPAS registration puzzle?,"Rule 14 needs a UIN, rule 15(1) asks for a TC number, rule 13 says a model needs no TC. The route for a self-built model must be asked of DGCA (R286).",DroneTech::ch42
+Transfer and deregistration forms?,"Form D-3 (rules 17, 18). Deregister a drone 'permanently lost or permanently damaged'.",DroneTech::ch42
+Airspace map resolution (rule 19)?,Horizontal resolution of 10 m or finer; machine-readable API (rule 20).,DroneTech::ch42
+Green zone (rule 3)?,Up to 120 m (400 ft) where not red or yellow; up to 60 m (200 ft) in the 8-12 km band from an operational airport's perimeter.,DroneTech::ch42
+Yellow zone?,"Controlled airspace needing ATC permission: above 120 m in green areas, above 60 m at 8-12 km, and from the ground at 5-8 km (PIB 24 Sep 2021).",DroneTech::ch42
+Red zone?,No-drone zone; operation only with Central Government permission.,DroneTech::ch42
+Within 5 km of an airport perimeter?,The map shows the zones individually (red or yellow).,DroneTech::ch42
+From where are the 5/8/12 km measured?,"From the perimeter of an operational airport, not from the runway centre.",DroneTech::ch42
+Yellow zone radius before 2021?,"45 km from the airport perimeter; reduced to 12 km by the Drone Rules, 2021.",DroneTech::ch42
+Who gives yellow-zone permission?,"The ATC authority concerned: AAI, IAF, Navy, HAL etc.",DroneTech::ch42
+How much notice before a zone change (rule 23)?,It takes effect no sooner than 7 days after the update.,DroneTech::ch42
+Temporary red zone (rule 24)?,"Declared by a state, UT or law-enforcement agency, by an officer of SP rank or above, for up to 96 hours at a time; UIN holders within 5 km to be informed if possible.",DroneTech::ch42
+Does a missing temporary-red-zone alert excuse the pilot?,No: it 'shall not absolve a remote pilot' of checking the map.,DroneTech::ch42
+When must the map be checked?,"Before every flight (rule 21). R289: at planning, at T-7 and on the day, with dated screenshots.",DroneTech::ch42
+Why check at T-7?,"Any permanent change in force on day T was made by T-7 (rule 23), leaving time to apply for permission.",DroneTech::ch42
+What does only a day-of check catch?,Temporary red zones (no notice).,DroneTech::ch42
+R289's boundary margin?,Fence at least 50 m inside any zone boundary: 10 m map + 2.5 m GNSS + 25 m fence overshoot + spare.,DroneTech::ch42
+Job A in Lab 42.2?,"8.08 km from the perimeter: green to 60 m, flown at 25 m, 75.8 m from the 8 km line: no permission, passes R289.",DroneTech::ch42
+12 km rings vs 45 km rings?,"166 airports x 586.5 km2 = 3.0 % of India; with 45 km, 34.6 % (overlaps not removed).",DroneTech::ch42
+RPC eligibility (rule 33)?,"18 to 65 years, class 10 passed, DGCA-specified training at an authorised RPTO.",DroneTech::ch42
+"Who applies for the RPC, and when?","The RPTO, in Form D-4 on the platform, within 7 days of the training and test (rule 34).",DroneTech::ch42
+RPC validity?,"10 years, renewable for up to 10 years with refresher courses (rule 35).",DroneTech::ch42
+Does an RPC cover every drone?,"No: rule 32 makes it name the category, sub-category and class. A small rotorcraft RPC does not cover a small aeroplane.",DroneTech::ch42
+RPTO authorisation?,"Form D-5, Rs 1,000; DGCA may issue within 60 days; valid 10 years (rules 39, 40).",DroneTech::ch42
+RPC and RPTO counts?,"Jul 2024: 16,000 RPCs, 116 RPTOs. Feb 2025: 23,410, 164. Feb 2026: 39,890 RPCs, 244 RPTOs, 38,575 UINs.",DroneTech::ch42
+Why was the passport requirement removed?,"PIB, 5 Oct 2023: it 'was becoming a hurdle for aspiring drone pilots especially in the agricultural sector across rural India'.",DroneTech::ch42
+Type certificate process (rule 9)?,Form D-1 and a prototype to the testing entity; QCI or the entity reports within 60 days; DGCA issues the TC within 15 days.,DroneTech::ch42
+What does a TC certify?,"A design (a type). Each drone must conform to it: built to the certified drawings, parts and firmware.",DroneTech::ch42
+Certification Scheme for UAS?,"Notified 26 Jan 2022 with QCI; ISO/IEC 17065-style; certification bodies approved by QCI; documents, then physical checks and a flight test; SoC to DGCA.",DroneTech::ch42
+How many UAS models were type certified by Jul 2024?,"70, by 48 makers.",DroneTech::ch42
+Rule 10?,"DGCA may accept a foreign regulator's approval, only from countries the government notifies.",DroneTech::ch42
+Rule 12's possible safety features?,"No Permission-No Takeoff hardware and firmware, a real-time tracking beacon (location, altitude, speed, UIN) and geo-fencing; at least 6 months to comply once notified. Not notified (Dec 2026).",DroneTech::ch42
+Fees under rule 46?,"TC Rs 100, UIN Rs 100, RPC Rs 100, RPTO Rs 1,000; testing entities and RPTOs may charge market rates.",DroneTech::ch42
+Maximum penalty under the Drone Rules?,Rs 1 lakh (rule 50). Zone (rule 22) and arms (rule 27) breaches are cognizable and non-compoundable (49(2)).,DroneTech::ch42
+Rule 49(4)?,"The Drone Rules are in addition to, not in place of, other laws: privacy, trespass, criminal law still apply.",DroneTech::ch42
+Drone import policy?,"DGFT, 9 Feb 2022: import of drones prohibited except R&D, defence and security (with authorisation); components free.",DroneTech::ch42
+Can RD-2's parts be imported?,"Yes: components are free to import. A complete foreign drone is not, except under the exceptions.",DroneTech::ch42
+PLI scheme for drones?,Notified 30 Sep 2021; Rs 120 crore over three years; 20 % of value addition; 23 MSMEs shortlisted by Jul 2024.,DroneTech::ch42
+PLI on Rs 10 crore sales with Rs 6 crore bought-in parts?,"0.2 x 4 = Rs 0.8 crore (Rs 80 lakh), subject to the scheme's terms.",DroneTech::ch42
+GST on drones?,Reduced to a uniform 5 % in September 2025.,DroneTech::ch42
+Export exemption?,Drones made or imported purely for export need no TC or UIN.,DroneTech::ch42
+Rule 26?,No one shall operate a drone so as to endanger the safety and security of any person or property. India sets no fixed distance from people.,DroneTech::ch42
+Rule 29?,Give way to manned aircraft and remain clear of them.,DroneTech::ch42
+Accident report (rule 30)?,The remote pilot reports on Digital Sky within 48 hours.,DroneTech::ch42
+Is a fly-away an accident?,Yes: rule 3 includes a drone that 'goes missing or is completely inaccessible'.,DroneTech::ch42
+Insurance law for drones?,"Rule 44: the Motor Vehicles Act, 1988 applies mutatis mutandis to third-party insurance; IRDAI may approve special products.",DroneTech::ch42
+BVLOS in India (Dec 2026)?,"No general framework; an RPC does not authorise it; needs a specific exemption (DGCA notice 4 Jul 2026 as reported, ASSUMED wording).",DroneTech::ch42
+Spraying: two legal points from the SOP?,Only DGCA-certified pilots; the public told 24 h ahead via the Gram Panchayat and Agriculture Officer. The pesticide must be approved for drone use.,DroneTech::ch42
+Lab 42.4: first paid flight with RD-2's own TC?,"Day 113 (3 + 30 + 60 + 15 + 2 + 3), delivery on day 119.",DroneTech::ch42
+Lab 42.4: first paid flight with a bought certified drone?,"Day 22 (3 + 14 + 2 + 3), delivery on day 28; the RPC path has 7 days of slack.",DroneTech::ch42
+Lab 42.4: a yellow-zone site?,Permission (21 days ASSUMED) becomes critical: first flight on day 26.,DroneTech::ch42
+Radio approval for drones in India?,"Equipment Type Approval from WPC; drones are excluded from self-declaration, so ETA is by scrutiny.",DroneTech::ch42
+India's licence-exempt bands for RD-2's links?,"2.400-2.4835 GHz (G.S.R. 45(E)), 5.725-5.875 GHz (1048(E)), 865-868 MHz (853(E)); not 915 MHz.",DroneTech::ch42
+DPDP Act basics for a drone job?,"Identifiable people in images are personal data: notice, lawful ground, security, breach reporting, deletion. Personal or domestic use is outside the Act.",DroneTech::ch42
+When do the DPDP duties apply?,"DPDP Rules notified 13 Nov 2025; main duties (notice, consent, security, breaches) from 13 May 2027.",DroneTech::ch42
+Data fiduciary vs processor in a survey?,Usually the client decides the purpose (fiduciary); the operator processes on its behalf (processor); the contract says so.,DroneTech::ch42
+FAA small UA?,Under 55 lb at take-off (107.3); up to 87 kn and 400 ft AGL (107.51); a remote pilot certificate for commercial flying.,DroneTech::ch42
+FAA registration threshold?,Over 0.55 lb (249.5 g) unless recreational and 0.55 lb or less (48.15).,DroneTech::ch42
+FAA over-people energy limits?,Category 2: 11 ft-lb (14.91 J); category 3: 25 ft-lb (33.90 J). RD-2: 3.96 and 5.97 m/s.,DroneTech::ch42
+FAA Remote ID date?,Required after 16 Sep 2023 (89.105); enforcement discretion until 16 Mar 2024.,DroneTech::ch42
+Standard Remote ID vs broadcast module?,"Standard: built in, sends the control station's position. Module: retrofitted, sends the take-off position; flight within sight.",DroneTech::ch42
+EASA's three categories?,"Open (low risk, no authorisation), specific (authorised on a risk assessment: SORA, PDRA, STS), certified (like manned aviation). By risk, not payment.",DroneTech::ch42
+EASA open subcategories?,"A1 over people, not crowds (C0, C1, <250 g built); A2 close to people (C2, 30 m or 5 m low speed); A3 far from people (C3, C4, built <= 25 kg, 150 m from built-up areas).",DroneTech::ch42
+EU class marks?,"C0 < 250 g; C1 < 900 g with Remote ID and geo-awareness; C2 <= 4 kg with 3 m/s low-speed mode; C3, C4 <= 25 kg; C5, C6 for STS.",DroneTech::ch42
+UK from 1 Jan 2026?,Flyer ID from 100 g; Operator ID for camera drones from 100 g or any from 250 g; UK0-UK6; unmarked camera drones >= 100 g need Remote ID from 1 Jan 2028.,DroneTech::ch42
+Why does Remote ID exist?,At Gatwick (Dec 2018) no one could identify the drone or find its pilot. Remote ID broadcasts the ID and the drone's and pilot's positions to any phone nearby.,DroneTech::ch42
+Remote ID message types (F3411)?,"0 Basic ID, 1 Location/Vector, 2 Authentication, 3 Self-ID, 4 System, 5 Operator ID, 0xF message pack; 25 bytes each.",DroneTech::ch42
+How is latitude sent in Remote ID?,"As a signed 32-bit integer of degrees x 10^7, little-endian; one step is 1.11 cm.",DroneTech::ch42
+How is altitude sent in Remote ID?,"(h + 1000) / 0.5 as 16 bits: 0.5 m steps from -1,000 to 31,767.5 m.",DroneTech::ch42
+Remote ID over which radios?,"Bluetooth 4 legacy, Bluetooth 5 long range, Wi-Fi beacon, Wi-Fi NAN.",DroneTech::ch42
+Free-space loss at 2.44 GHz?,"40.2 dB at 1 m, plus 20 dB per decade of distance.",DroneTech::ch42
+Lab 42.3 Remote ID reach?,"Bluetooth 4: 246 m; Bluetooth 5 coded: 777 m; Wi-Fi beacon: 1,231 m (ASSUMED radios, 10 dB margin).",DroneTech::ch42
+India's UTM framework?,"24 Oct 2021: airspace up to 1000 ft AGL, UTM service providers, broadcast Remote ID (< 100 m expected) and network Remote ID that 'may' be required (not for nano in green).",DroneTech::ch42
+ArduPilot Remote ID support?,"AP_OpenDroneID, off by default; '-ODID' builds for boards such as Pixhawk 6X and Cube Orange, not Pixhawk 6C. Pre-arm: 'DID_ENABLE must be 1'.",DroneTech::ch42
+Three kinds of legal facts and their re-check intervals (Lab 42.6)?,"Law 180 days (and on effective dates), status 30 days, counts 90 days.",DroneTech::ch42
+How stale is this chapter?,6 of 17 facts on the day of writing; 11 of 17 on 1 Jun 2027.,DroneTech::ch42
+Primary sources for Indian drone law?,"The Gazette, the Ministry's drone division page, DGCA's eGCA and Digital Sky, PIB, India Code, DGFT, DoT, MeitY.",DroneTech::ch42

@@ -1,0 +1,86 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What went wrong with Hubble's mirror, and why was it missed?",It was ground precisely to the wrong shape (1.3 mm spacing error in the null corrector used to test it). Two other tests showed the error but were discounted; reliance on a single test method. Lesson: an independent check.,DroneTech::ch35
+How was Hubble's flaw corrected?,"December 1993 servicing mission: COSTAR (corrective mirrors for the other instruments) and WFPC2, a camera with its own corrective optics.",DroneTech::ch35
+The camera chain from light to number?,"Photons hit a photodiode, make electrons (quantum efficiency), collected during exposure, converted to a voltage and amplified, then digitised by the ADC into DN.",DroneTech::ch35
+What sets the best possible SNR of a pixel?,"Shot noise: photons arrive at random, so N electrons vary by sqrt(N). SNR = N / sqrt(N + read noise^2); at full well about sqrt(full well).",DroneTech::ch35
+Photon transfer curve?,"Variance against mean of flat frames: slope = gain (DN per electron), intercept = read noise, top = full well. Lab 35.1: gain 0.249, read 2.75 e, full well 8,785 e.",DroneTech::ch35
+Dynamic range?,"Full well / read noise, in dB: 20 log10. Lab 35.1: 70.1 dB.",DroneTech::ch35
+Exposure from EV?,"t = N^2 / 2^EV at ISO 100. EV 15 sunny at f/2.8: 1/4,180 s; EV 12 overcast: 1/522 s.",DroneTech::ch35
+Motion blur in pixels?,"v t / GSD. At 5 m/s and 1.18 cm GSD: 1/1,000 s gives 0.42 px; 1/522 s gives 0.81 px.",DroneTech::ch35
+Raise ISO or lengthen the shutter in poor light (mapping)?,"Raise ISO: blur cannot be removed; noise is random and partly averaged by overlapping photos. Keep 1/1,000 s or faster.",DroneTech::ch35
+Rolling vs global shutter?,"Rolling reads rows one after another (tens of ms); global exposes all rows at once. Rolling: stretch, lean, wobble, bent propellers.",DroneTech::ch35
+"Rolling-shutter stretch at 5 m/s, 30 ms readout, 1.18 cm GSD?",5 x 0.030 / 0.0118 = 12.7 px.,DroneTech::ch35
+Why are fan blades bent in a phone photo?,"Rolling shutter: each row is read at a different moment, and the blade moves between the top rows and the bottom rows.",DroneTech::ch35
+Megapixels vs quality?,"Pixel size, lens, shutter and readout matter more. Small pixels collect fewer photons and are noisier.",DroneTech::ch35
+GSD formula?,"GSD = p h / f (pixel pitch x height / focal length) = height x IFOV. ZT6 thermal (12 um, 13 mm): 0.923 mrad, 2.31 cm at 25 m.",DroneTech::ch35
+GSD in map-app terms?,"The zoom level: low height = zoomed in, more detail, less area; high = zoomed out.",DroneTech::ch35
+Highest height for IEC TS 62446-3's 3 cm per pixel with the ZT6 thermal?,0.03 / 0.923e-3 = 32.5 m.,DroneTech::ch35
+Hyperfocal distance?,H = f^2 / (N c): a lens focused at H is sharp from H/2 to infinity. ZT6 thermal: about 7 m.,DroneTech::ch35
+Diffraction spot?,"About 2.44 lambda N: 24 um at 10 um and f/1.0, two thermal pixels. Thermal lenses are fast (f/1.0) and germanium.",DroneTech::ch35
+Trigger distance and line spacing?,Trigger d = (1 - forward overlap) x footprint along; spacing s = (1 - side overlap) x footprint across.,DroneTech::ch35
+RD-2's 25 m mapping survey (Lab 35.2)?,"GSD 1.18 cm; trigger 5.11 m; 13 lines 12.5 m apart; 3,140 m; about 600 photos in 10.5 min; precheck PASS.",DroneTech::ch35
+Why put the footprint's long side across the track?,Fewer lines and turns; more photos along the track cost nothing.,DroneTech::ch35
+Why were Lab 35.2's photos 58 mm late?,"ArduPilot checks the trigger distance 50 times a second (10 cm at 5 m/s), and each next photo is measured from the last.",DroneTech::ch35
+Why switch the trigger per line?,"Turn photos are tilted and wasted: 23 with the trigger always on, 1 when switched per line (Lab 35.2).",DroneTech::ch35
+CAM_MAX_ROLL?,ArduPilot postpones photos while the roll exceeds it (0 = off).,DroneTech::ch35
+What does a gimbal do (chicken)?,"Holds the camera still in space against the drone's lean, gusts and vibration, like a chicken's neck holding its head still. It turns, it cannot cancel translation.",DroneTech::ch35
+Gimbal lock?,"When two gimbal axes line up (pitch at 90 deg makes roll and yaw both turn about the line of sight), one degree of freedom is lost.",DroneTech::ch35
+Lab 35.3's four mounts (pitch RMS)?,Fixed 3.55 deg; servo 0.059 deg; brushless 0.0012 deg; unbalanced 0.0012 deg but 4x the torque.,DroneTech::ch35
+Why did the servo mount still smear thermal pictures?,"Smear depends on rate, not angle: the servo passed 1.4 deg/s RMS of fast rocking and vibration.",DroneTech::ch35
+What does gimbal imbalance cost?,"Not the picture but the motor: a constant torque (3.5 mN m for 120 g at 3 mm), heat and saturation in hard manoeuvres.",DroneTech::ch35
+Why isolate a gimbal on rubber balls?,The gimbal loop cannot follow 83 Hz; balls at about 12 Hz pass only 3.6 % of it (zeta 0.1).,DroneTech::ch35
+What must not vibrate near 12 Hz on RD-2's gimbal?,Anything: the balls amplify about 5 times at resonance (zeta 0.1).,DroneTech::ch35
+Four ways to trigger a camera?,"A pulse (servo/relay, SERVOn_FUNCTION 10), a MAVLink command, through the gimbal's protocol (CAM1_TYPE 4), or the camera's own timer.",DroneTech::ch35
+RD-2's ZT6 set-up in ArduPilot?,MNT1_TYPE 8 (Siyi) on a serial port with SERIALn_PROTOCOL 8; CAM1_TYPE 4 (pictures through the mount).,DroneTech::ch35
+Shutter lag and geotags?,The camera exposes tens to hundreds of ms after the trigger: tag error v x lag. 80 ms at 5 m/s: 0.40 m. Removing the mean leaves v x spread: 0.11 m.,DroneTech::ch35
+Hot-shoe feedback?,"The camera's flash contact wired to CAM1_FEEDBAK_PIN marks the true exposure, so the tag is taken then.",DroneTech::ch35
+Lever arm?,"The vector from GNSS antenna to camera; it moves with attitude: 0.25 m below, at 10 deg of roll, 4.3 cm sideways.",DroneTech::ch35
+Raw 4K30 video bit rate?,"3840 x 2160 x 1.5 B x 8 x 30 = 2.99 Gbit/s; the ZT6 records 15 Mbit/s H.265, about 200 times smaller.",DroneTech::ch35
+How does video compression work?,"Predict each block (intra from the same frame, inter from earlier frames by motion vectors), transform the residual, quantise (the loss), entropy-code.",DroneTech::ch35
+I-frame vs P-frame?,"I-frame: decodable alone, large. P-frame: predicted from earlier frames, small. A late joiner waits for the next I-frame.",DroneTech::ch35
+H.264 vs H.265 (Lab 35.2)?,H.265 at 2 Mbit/s 36.3 dB; H.264 needs about 4 Mbit/s (36.0 dB). Roughly half the rate for the same quality.,DroneTech::ch35
+Why does a video freeze once a second?,"The I-frame burst: 176 kB holds a 9 Mbit/s link for 157 ms. Intra refresh: largest frame 24 kB, 21 ms.",DroneTech::ch35
+Glass-to-glass delay?,"Sensor frame and readout, encoder, link, jitter buffer, decoder, screen: digital links rarely below 100 ms; analogue FPV almost none.",DroneTech::ch35
+RD-2's live stream (R222)?,"960 x 540 at about 2 Mbit/s, under a quarter of the 9 Mbit/s radio; intra refresh when flying by video; 4K recorded on the pod.",DroneTech::ch35
+Wien's law?,"lambda_max = 2898 / T um: the Sun 0.5 um, a 300 K surface 9.7 um.",DroneTech::ch35
+Thermal windows?,"3-5 um (mid-wave) and 8-14 um (long-wave); drone cameras mostly long-wave, where room-temperature objects are brightest and uncooled bolometers work.",DroneTech::ch35
+How much does 8-14 um radiance change per kelvin at 30 C?,About 1.5 % per K (Lab 35.4); 38 % of all the radiation lies in the band.,DroneTech::ch35
+How does a snake see heat?,"A pit viper's pit has a thin heat-sensitive membrane over air behind a small opening, a pinhole camera for infrared: the same design as a microbolometer pixel.",DroneTech::ch35
+Microbolometer?,"Membranes of VOx or amorphous silicon on thin legs over the readout chip; infrared warms them and their resistance changes about 2 %/K. Uncooled, light, cheap.",DroneTech::ch35
+Bolometer time constant?,"tau = C_th / G_th, about 10 ms (ASSUMED for the ZT6): a low-pass filter; thinner legs are more sensitive and slower.",DroneTech::ch35
+Thermal smear?,v tau / GSD: 5 m/s x 10 ms / 2.31 cm = 2.17 px; 2 m/s 0.87 px; 0.5 px at 1.15 m/s.,DroneTech::ch35
+NETD?,Noise-equivalent temperature difference: the temperature difference equal to the noise. ZT6 50 mK; IEC asks <= 0.1 K at 30 C.,DroneTech::ch35
+What does a thermal camera actually measure?,"Radiance. L = tau [eps L(T) + (1 - eps) L(T_refl)] + (1 - tau) L(T_atm); it calculates T with the eps, T_refl and path you give it.",DroneTech::ch35
+"Glass at 45 C, sky -10 C, camera at eps = 1?","Reads 38.2 C, 6.8 K low: 15 % of the signal is reflected cold sky. Set right: 45.0 C.",DroneTech::ch35
+Why judge faults by differences?,A 20 K rise reads 17.7 K at eps = 1 (12 % low) while the absolute reading is 6.8 K low; differences under the same conditions survive wrong settings better.,DroneTech::ch35
+Does a thermal camera see through glass or walls?,"No: glass, brick and water are opaque at 8-14 um. It sees surfaces and reflections.",DroneTech::ch35
+IEC TS 62446-3 for drones?,"8-14 um (or 2-5), NETD <= 0.1 K, error < +-2 K, max 3 cm of module edge per pixel, 3 x 3 pixel measuring spot, adjustable eps and T_refl, radiometric data, photo camera about 30x the pixels, conditions recorded.",DroneTech::ch35
+IEA PVPS drone thermography conditions?,"More than 600 W/m2 irradiance, wind under 28 km/h, low cloud, at most 3 cm/pixel.",DroneTech::ch35
+Why does a 30 mm hot point fade with height?,"Smaller than a pixel above about 32 m: averaged with cool glass over the 3 x 3 spot. 21 K at 10 m, 4.7 K at 25 m, 0.7 K at 60 m (true +30 K).",DroneTech::ch35
+RD-2's two-pass inspection (R220)?,"Screening at 25 m and 5 m/s to find faults; measuring at <= 2 m/s over flagged rows. 1 MW: 7.4 min at 5 m/s, 18.5 min at 2 m/s.",DroneTech::ch35
+Power-line thermal inspection?,"Loose joints heat by I^2 R; compare each joint with the same joint on the other phases, at high load, with a visible photo. Shiny metal's low emissivity makes absolute readings unreliable.",DroneTech::ch35
+Why do leaves reflect near-infrared?,"Their spongy inner cells scatter NIR (40-50 % reflected), while chlorophyll absorbs red: the red edge near 700 nm.",DroneTech::ch35
+NDVI?,"(NIR - red) / (NIR + red): water < 0, soil 0.1-0.2, sparse crop 0.3-0.5, dense canopy 0.7-0.9. Rouse and others, 1974.",DroneTech::ch35
+Why does NDVI cancel a cloud but not haze?,A cloud scales both bands alike (ratio cancels); haze adds light (an offset does not cancel). Crop 0.778 drops 0.028 under haze.,DroneTech::ch35
+Multispectral camera kit?,"4-6 filtered cameras (blue, green, red, red edge, NIR), usually global shutters, a downwelling light sensor, and a reflectance calibration panel.",DroneTech::ch35
+Lab 35.5's wrong label?,"The catalogue said reflectance = DN x 0.0001 - 0.1; the files had no offset. With it, 98 % of blue pixels would be negative and NDVI > 1 in 75 % of pixels. Physics, not the label, decided.",DroneTech::ch35
+Sentinel-2 vs drone for NDVI?,"Satellite: free, every few days, 10 m pixels, blocked by cloud; 23 % of Punjab's 10 m pixels mixed. Drone: centimetres, under clouds, on demand.",DroneTech::ch35
+Hyperspectral push-broom?,"Images one line at a time through a prism or grating, spectrum per pixel; each line has its own pose, so it needs a precise GNSS-INS.",DroneTech::ch35
+LiDAR?,"Range by laser time of flight: d = c t / 2 (1 ns = 15 cm). Measures shape directly, in any light, with several returns through canopy gaps.",DroneTech::ch35
+Livox Mid-360?,"905 nm, 200,000 points/s, 360 x -7..52 deg, 40 m at 10 % reflectivity, 265 g, 6.5 W, class 1.",DroneTech::ch35
+Could RD-2 carry a Mid-360 with the ZT6?,"No: 2,191.6 g, over R1's 2 kg; flight time 21.6 min.",DroneTech::ch35
+Gas sensors on drones?,"Electrochemical, NDIR and open-path laser (TDLAS); inlets above or ahead of the downwash; slow response puts a leak far from where it was.",DroneTech::ch35
+"Drop from 30 m at 5 m/s, 1 kg box?","2.81 s, lands 10.4 m ahead at 17.5 m/s with 154 J. With a 0.6 m parachute: 6.0 m/s, 18 J. Winch 1 m/s: 30 s.",DroneTech::ch35
+Spray dose formula?,"dose (L/ha) = 10,000 Q / (60 v w) = 166.7 Q / (v w), Q in L/min, v in m/s, w in m. (600 Q / (v w) with v in km/h.)",DroneTech::ch35
+"25 L/ha, 4 m swath, 5 m/s?",3.0 L/min; 10 L covers 0.4 ha (an acre) in 3.3 min.,DroneTech::ch35
+ArduPilot's sprayer?,"Pump = ground speed (cm/s) x SPRAY_PUMP_RATE (% at 1 m/s), floor SPRAY_PUMP_MIN; on 0.1 s after exceeding SPRAY_SPEED_MIN, off 1 s after falling below; runs at 3 Hz. SERVO functions 22 pump, 23 spinner.",DroneTech::ch35
+Lab 35.6: constant pump vs speed-scaled?,"Constant: CV 50 %, line ends up to 170 L/ha, 12.3 L. Scaled: CV 23 %, 92 % within +-20 %, 10.2 L. Off in turns: 0.08 L outside. Run-out: 95 % within +-20 %.",DroneTech::ch35
+Namo Drone Didi?,"Cabinet 29 Nov 2023: Rs 1,261 crore, 15,000 drones to women's SHGs for renting to farmers; 80 % of the cost up to Rs 8 lakh; 15 days' training.",DroneTech::ch35
+A tank that empties?,25 to 15 kg: hover power falls by 2.15x; control 1.7x livelier; slosh; tune and test full and empty; tank at the CG with baffles.,DroneTech::ch35
+Why the SIYI ZT6 for RD-2?,"640 x 512 VOx thermal behind 13 mm (R204's geometry), 4K visible, 3 axes, ArduPilot driver, Ethernet, 197 g, 6.5 W.",DroneTech::ch35
+What did the ZT6 change on RD-2?,"1,901.6 g and 27.2 min; CG 5.9 mm back (battery 17.4 mm forward); 220 mm legs splayed so feet are at 177 mm (30 deg); MNT1_PITCH_MAX 20 deg (props at 25.3); compass test; shade (50 C limit).",DroneTech::ch35
+Why do taller legs reduce the tip-over angle?,They raise the CG while the feet stay put: angle = arctan(foot distance / CG height). Spread the feet or lower the CG.,DroneTech::ch35
+Why can't compass calibration remove a gimbal yaw motor's field?,"Calibration removes fields fixed to the frame; the yaw motor's magnet turns relative to the compass: 1.0 uT at 0.215 m, up to 1.7 deg.",DroneTech::ch35
+R219-R226 in one line each?,"R219 ZT6; R220 IEC inspection; R221 mapping triggers and tags; R222 video; R223 gimbal limits and balance; R224 legs, battery mark, mass; R225 compass, EMC, heat; R226 privacy.",DroneTech::ch35

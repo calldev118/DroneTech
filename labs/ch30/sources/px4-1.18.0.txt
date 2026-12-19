@@ -1,0 +1,378 @@
+Excerpts from PX4-Autopilot v1.18.0 (git 935addf), BSD-3-Clause, as built in
+tools/sitl/PX4-Autopilot. Line numbers are those of that tree.
+
+--- src/modules/uxrce_dds_client/utilities.hpp (topic names), lines 26-48
+   26  static bool generate_topic_name(char *topic_name, const char *client_namespace, const char *topic,
+   27  				uint32_t message_version = 0)
+   28  {
+   29  	if (topic[0] == '/') {
+   30  		topic++;
+   31  	}
+   32  
+   33  	char version[16];
+   34  
+   35  	if (message_version != 0) {
+   36  		snprintf(version, sizeof(version), "_v%u", (unsigned)message_version);
+   37  		version[sizeof(version) - 1] = '\0';
+   38  
+   39  	} else {
+   40  		version[0] = '\0';
+   41  	}
+   42  
+   43  	if (client_namespace != nullptr) {
+   44  		int ret = snprintf(topic_name, TOPIC_NAME_SIZE, "rt/%s/%s%s", client_namespace, topic, version);
+   45  		return (ret > 0 && ret < TOPIC_NAME_SIZE);
+   46  	}
+   47  
+   48  	int ret = snprintf(topic_name, TOPIC_NAME_SIZE, "rt/%s%s", topic, version);
+
+--- utilities.hpp (QoS of PX4's data writers), lines 75-84
+   75  	// data writer
+   76  	datawriter_id = uxr_object_id(topic_id.id, UXR_DATAWRITER_ID);
+   77  
+   78  	uxrQoS_t qos = {
+   79  		.durability = UXR_DURABILITY_TRANSIENT_LOCAL,
+   80  		.reliability = UXR_RELIABILITY_BEST_EFFORT,
+   81  		.history = UXR_HISTORY_KEEP_LAST,
+   82  		.depth = 0,
+   83  	};
+   84  
+
+--- utilities.hpp (QoS of PX4's data readers), lines 132-141
+  132  	// data reader
+  133  	uxrObjectId datareader_id = uxr_object_id(id, UXR_DATAREADER_ID);
+  134  
+  135  	uxrQoS_t qos = {
+  136  		.durability = UXR_DURABILITY_VOLATILE,
+  137  		.reliability = UXR_RELIABILITY_BEST_EFFORT,
+  138  		.history = UXR_HISTORY_KEEP_LAST,
+  139  		.depth = queue_depth,
+  140  	};
+  141  
+
+--- Tools/msg/templates/ucdr/msg.h.em (outgoing stamps), lines 136-144
+  136  	print('\tstatic_assert(sizeof(topic.{0}) == {1}, "size mismatch");'.format(field_name, field_size))
+  137  
+  138  	if field_type == 'uint64' and field_name == 'timestamp':
+  139  		print('\tconst uint64_t timestamp_adjusted = topic.timestamp + time_offset;')
+  140  		print('\tmemcpy(buf.iterator, &timestamp_adjusted, sizeof(topic.{0}));'.format(field_name))
+  141  
+  142  	elif field_type == 'uint64' and field_name == 'timestamp_sample':
+  143  		print('\tconst uint64_t timestamp_sample_adjusted = topic.timestamp_sample + time_offset;')
+  144  		print('\tmemcpy(buf.iterator, &timestamp_sample_adjusted, sizeof(topic.{0}));'.format(field_name))
+
+--- msg.h.em (incoming stamps), lines 163-170
+  163  
+  164  	print('\tstatic_assert(sizeof(topic.{0}) == {1}, "size mismatch");'.format(field_name, field_size))
+  165  	print('\tmemcpy(&topic.{0}, buf.iterator, sizeof(topic.{0}));'.format(field_name))
+  166  
+  167  	if field_type == 'uint64' and (field_name == 'timestamp' or field_name == 'timestamp_sample'):
+  168  		print('\tif (topic.{0} == 0) topic.{0} = hrt_absolute_time();'.format(field_name, field_name))
+  169  		print('\telse topic.{0} = math::min(topic.{0} - time_offset, hrt_absolute_time());'.format(field_name, field_name))
+  170  
+
+--- src/modules/commander/HealthAndArmingChecks/checks/offboardCheck.cpp, lines 40-72
+   40  	reporter.failsafeFlags().offboard_control_signal_lost = true;
+   41  
+   42  	offboard_control_mode_s offboard_control_mode;
+   43  	const NavModes affected_modes = (NavModes)reporter.failsafeFlags().mode_req_offboard_signal;
+   44  	const bool has_affected_modes = affected_modes != NavModes::None;
+   45  	bool has_specific_reason = false;
+   46  
+   47  	if (_offboard_control_mode_sub.copy(&offboard_control_mode)) {
+   48  
+   49  		bool data_is_recent = hrt_absolute_time() < offboard_control_mode.timestamp
+   50  				      + static_cast<hrt_abstime>(_param_com_of_loss_t.get() * 1_s);
+   51  
+   52  		bool offboard_available = (offboard_control_mode.position || offboard_control_mode.velocity
+   53  					   || offboard_control_mode.acceleration || offboard_control_mode.attitude || offboard_control_mode.body_rate
+   54  					   || offboard_control_mode.thrust_and_torque || offboard_control_mode.direct_actuator) && data_is_recent;
+   55  
+   56  		if (offboard_control_mode.position && reporter.failsafeFlags().local_position_invalid) {
+   57  			offboard_available = false;
+   58  			has_specific_reason = true;
+   59  
+   60  			if (has_affected_modes) {
+   61  				/* EVENT
+   62  				 * @description
+   63  				 * Offboard position control requires a valid local position estimate.
+   64  				 */
+   65  				reporter.armingCheckFailure(affected_modes, health_component_t::system,
+   66  							    events::ID("check_modes_offboard_no_local_position"),
+   67  							    events::Log::Error, "Offboard requires local position");
+   68  				reporter.clearCanRunBits(affected_modes);
+   69  			}
+   70  
+   71  		} else if (offboard_control_mode.velocity && reporter.failsafeFlags().local_velocity_invalid) {
+   72  			offboard_available = false;
+
+--- src/modules/commander/commander_params.yaml, lines 172-230
+  172      COM_FAIL_ACT_T:
+  173        description:
+  174          short: Delay between failsafe condition triggered and failsafe reaction
+  175          long: |-
+  176            Before entering failsafe (RTL, Land, Hold), wait COM_FAIL_ACT_T seconds in Hold mode
+  177            for the user to realize.
+  178            During that time the user can switch modes, but cannot take over control via the manual control override feature (see MAN_OVERRIDE_SPD).
+  179            Afterwards the configured failsafe action is triggered and the user may use manual control override.
+  180  
+  181            A zero value disables the delay.
+  182        type: float
+  183        default: 5.0
+  184        unit: s
+  185        min: 0.0
+  186        max: 25.0
+  187        decimal: 1
+  188      COM_OF_LOSS_T:
+  189        description:
+  190          short: Offboard connection loss timeout
+  191          long: |-
+  192            Time-out to wait when offboard connection is lost before triggering offboard lost action
+  193  
+  194            See COM_OBL_RC_ACT to configure action.
+  195        type: float
+  196        default: 1.0
+  197        unit: s
+  198        min: 0
+  199        max: 60
+  200        increment: 0.01
+  201      COM_QC_ACT:
+  202        description:
+  203          short: Set action after a quadchute
+  204        type: enum
+  205        values:
+  206          -1: Warning only
+  207          0: Return mode
+  208          1: Land mode
+  209          2: Hold mode
+  210        default: 0
+  211      COM_OBL_RC_ACT:
+  212        description:
+  213          short: Set offboard loss failsafe mode
+  214          long: |-
+  215            The offboard loss failsafe will only be entered after a timeout,
+  216            set by COM_OF_LOSS_T in seconds.
+  217        type: enum
+  218        values:
+  219          0: Position mode
+  220          1: Altitude mode
+  221          2: Stabilized
+  222          3: Return mode
+  223          4: Land mode
+  224          5: Hold mode
+  225          6: Terminate
+  226          7: Disarm
+  227        default: 0
+  228      COM_ARM_IMU_ACC:
+  229        description:
+  230          short: Max accelerometer inconsistency for arming
+
+--- ROMFS/px4fmu_common/init.d-posix/rcS, lines 310-326
+  310  	fi
+  311  fi
+  312  if [ -n "$ROS_DOMAIN_ID" ]
+  313  then
+  314  	# Match UXRCE_DDS_DOM_ID with ROS_DOMAIN_ID, if defined
+  315  	param set UXRCE_DDS_DOM_ID $ROS_DOMAIN_ID
+  316  else
+  317  	param set UXRCE_DDS_DOM_ID 0
+  318  fi
+  319  uxrce_dds_port=8888
+  320  if [ -n "$PX4_UXRCE_DDS_PORT" ]
+  321  then
+  322  	# Override port if environment variable is defined
+  323  	uxrce_dds_port="$PX4_UXRCE_DDS_PORT"
+  324  fi
+  325  
+  326  uxrce_dds_client start -t udp -p $uxrce_dds_port $uxrce_dds_ns
+
+--- src/modules/uxrce_dds_client/uxrce_dds_client.cpp (first sync), lines 340-362
+  340  	uxr_set_request_callback(session, on_request, this);
+  341  	uint8_t sync_timeouts = 0;
+  342  
+  343  	// Spin until in sync with the Agent or the session time sync has multiple timeouts
+  344  	while (_synchronize_timestamps) {
+  345  		if (uxr_sync_session(session, 1000)) {
+  346  			if (_timesync.sync_converged()) {
+  347  				PX4_INFO("synchronized with time offset %-5" PRId64 "us", session->time_offset / 1000);
+  348  
+  349  				if (_param_uxrce_dds_syncc.get() > 0) {
+  350  					syncSystemClock(session);
+  351  				}
+  352  
+  353  				break;
+  354  			}
+  355  
+  356  			sync_timeouts = 0;
+  357  
+  358  		} else {
+  359  			sync_timeouts++;
+  360  		}
+  361  
+  362  		if (sync_timeouts > TIMESYNC_MAX_TIMEOUTS) {
+
+--- uxrce_dds_client.cpp (sync again each second), lines 721-741
+  721  
+  722  			// time sync session
+  723  			if (_synchronize_timestamps && hrt_elapsed_time(&last_sync_session) > 1_s) {
+  724  
+  725  				if (uxr_sync_session(&session, 10) && _timesync.sync_converged()) {
+  726  					last_sync_session = hrt_absolute_time();
+  727  
+  728  					if (_param_uxrce_dds_syncc.get() > 0) {
+  729  						syncSystemClock(&session);
+  730  					}
+  731  				}
+  732  
+  733  				if (!_timesync_converged && _timesync.sync_converged()) {
+  734  					PX4_DEBUG("time sync converged");
+  735  
+  736  				} else if (_timesync_converged && !_timesync.sync_converged()) {
+  737  					PX4_DEBUG("time sync no longer converged");
+  738  				}
+  739  
+  740  				_timesync_converged = _timesync.sync_converged();
+  741  			}
+
+--- src/lib/timesync/Timesync.hpp, lines 63-91
+   63  // filter reacts to clock skewing (e.g cause by temperature changes to the oscillator).
+   64  // Larger values will cause large-amplitude oscillations.
+   65  static constexpr double ALPHA_GAIN_INITIAL = 0.05;
+   66  static constexpr double BETA_GAIN_INITIAL = 0.05;
+   67  static constexpr double ALPHA_GAIN_FINAL = 0.003;
+   68  static constexpr double BETA_GAIN_FINAL = 0.003;
+   69  
+   70  // Filter gain scheduling
+   71  //
+   72  // The filter interpolates between the INITIAL and FINAL gains while the number of
+   73  // exhanged timesync packets is less than CONVERGENCE_WINDOW. A lower value will
+   74  // allow the timesync to converge faster, but with potentially less accurate initial
+   75  // offset and skew estimates.
+   76  static constexpr uint32_t CONVERGENCE_WINDOW = 500;
+   77  
+   78  // Outlier rejection and filter reset
+   79  //
+   80  // Samples with round-trip time higher than MAX_RTT_SAMPLE are not used to update the filter.
+   81  // More than MAX_CONSECUTIVE_HIGH_RTT number of such events in a row will throw a debug message
+   82  // but not reset the filter.
+   83  // Samples whose calculated clock offset is more than MAX_DEVIATION_SAMPLE off from the current
+   84  // estimate are not used to update the filter. More than MAX_CONSECUTIVE_HIGH_DEVIATION number
+   85  // of such events in a row will reset the filter. This usually happens only due to a time jump
+   86  // on the remote system.
+   87  // TODO : automatically determine these using ping statistics?
+   88  static constexpr uint64_t MAX_RTT_SAMPLE = 10_ms;
+   89  static constexpr uint64_t MAX_DEVIATION_SAMPLE = 100_ms;
+   90  static constexpr uint32_t MAX_CONSECUTIVE_HIGH_RTT = 10;
+   91  static constexpr uint32_t MAX_CONSECUTIVE_HIGH_DEVIATION = 10;
+
+--- src/lib/timesync/Timesync.cpp, lines 45-75
+   45  void Timesync::update(const uint64_t now_us, const int64_t remote_timestamp_ns, const int64_t originate_timestamp_ns)
+   46  {
+   47  	// Message originating from this system, compute time offset from it
+   48  	if (remote_timestamp_ns > 0) {
+   49  		// Calculate time offset between this system and the remote system, assuming RTT for
+   50  		// the timesync packet is roughly equal both ways.
+   51  		int64_t offset_us = (int64_t)((originate_timestamp_ns / 1000ULL) + now_us - (remote_timestamp_ns / 1000ULL) * 2) / 2 ;
+   52  
+   53  		// Calculate the round trip time (RTT) it took the timesync packet to bounce back to us from remote system
+   54  		uint64_t rtt_us = now_us - (originate_timestamp_ns / 1000ULL);
+   55  
+   56  		// Calculate the difference of this sample from the current estimate
+   57  		uint64_t deviation = llabs((int64_t)_time_offset - offset_us);
+   58  
+   59  		if (rtt_us < MAX_RTT_SAMPLE) {	// Only use samples with low RTT
+   60  
+   61  			if (sync_converged() && (deviation > MAX_DEVIATION_SAMPLE)) {
+   62  
+   63  				// Increment the counter if we have a good estimate and are getting samples far from the estimate
+   64  				_high_deviation_count++;
+   65  
+   66  				// We reset the filter if we received 5 consecutive samples which violate our present estimate.
+   67  				// This is most likely due to a time jump on the offboard system.
+   68  				if (_high_deviation_count > MAX_CONSECUTIVE_HIGH_DEVIATION) {
+   69  					PX4_DEBUG("time jump detected. Resetting time synchroniser.");
+   70  					// Reset the filter
+   71  					reset_filter();
+   72  				}
+   73  
+   74  			} else {
+   75  
+
+--- src/modules/uxrce_dds_client/dds_topics.yaml, lines 88-90
+   88    - topic: /fmu/out/vehicle_odometry
+   89      type: px4_msgs::msg::VehicleOdometry
+   90      rate_limit: 100.
+
+--- src/modules/simulation/simulator_sih/sih.cpp (lockstep), lines 103-120
+  103  void Sih::lockstep_loop()
+  104  {
+  105  	int rate = math::min(_imu_gyro_ratemax.get(), _imu_integration_rate.get());
+  106  
+  107  	// default to 400Hz (2500 us interval)
+  108  	if (rate <= 0) {
+  109  		rate = 400;
+  110  	}
+  111  
+  112  	// 200 - 2000 Hz
+  113  	int sim_interval_us = math::constrain(int(roundf(1e6f / rate)), 500, 5000);
+  114  
+  115  	float speed_factor = 1.f;
+  116  	const char *speedup = getenv("PX4_SIM_SPEED_FACTOR");
+  117  
+  118  	if (speedup) {
+  119  		speed_factor = atof(speedup);
+  120  	}
+
+--- src/modules/uxrce_dds_client/module.yaml, lines 10-15
+   10  
+   11        port_config_param:
+   12          name: UXRCE_DDS_CFG
+   13          group: UXRCE-DDS Client
+   14        supports_networking: true
+   15  
+
+--- src/modules/uxrce_dds_client/module.yaml, lines 88-106
+   88          UXRCE_DDS_SYNCT:
+   89              description:
+   90                  short: Enable uXRCE-DDS timestamp synchronization
+   91                  long: When enabled, uxrce_dds_client will synchronize the timestamps
+   92                      of the incoming and outgoing messages measuring the offset
+   93                      between the Agent OS time and the PX4 time.
+   94              type: boolean
+   95              category: System
+   96              reboot_required: true
+   97              default: 1
+   98  
+   99          UXRCE_DDS_SYNCC:
+  100              description:
+  101                  short: Enable uXRCE-DDS system clock synchronization
+  102                  long: When enabled along with UXRCE_DDS_SYNCT, uxrce_dds_client will
+  103                      set the system clock using the agents UTC timestamp.
+  104              type: boolean
+  105              category: System
+  106              reboot_required: true
+
+--- src/modules/commander/px4_custom_mode.h, lines 44-66
+   44  enum PX4_CUSTOM_MAIN_MODE {
+   45  	PX4_CUSTOM_MAIN_MODE_MANUAL = 1,
+   46  	PX4_CUSTOM_MAIN_MODE_ALTCTL,
+   47  	PX4_CUSTOM_MAIN_MODE_POSCTL,
+   48  	PX4_CUSTOM_MAIN_MODE_AUTO,
+   49  	PX4_CUSTOM_MAIN_MODE_ACRO,
+   50  	PX4_CUSTOM_MAIN_MODE_OFFBOARD,
+   51  	PX4_CUSTOM_MAIN_MODE_STABILIZED,
+   52  	PX4_CUSTOM_MAIN_MODE_RATTITUDE_LEGACY,
+   53  	PX4_CUSTOM_MAIN_MODE_SIMPLE, /* unused, but reserved for future use */
+   54  	PX4_CUSTOM_MAIN_MODE_TERMINATION,
+   55  	PX4_CUSTOM_MAIN_MODE_ALTITUDE_CRUISE
+   56  };
+   57  
+   58  // These values are transmitted over MAVLink (custom_mode sub_mode): never reorder or
+   59  // insert in the middle, always append new modes at the end to keep existing values stable.
+   60  enum PX4_CUSTOM_SUB_MODE_AUTO {
+   61  	PX4_CUSTOM_SUB_MODE_AUTO_READY = 1,
+   62  	PX4_CUSTOM_SUB_MODE_AUTO_TAKEOFF,
+   63  	PX4_CUSTOM_SUB_MODE_AUTO_LOITER,
+   64  	PX4_CUSTOM_SUB_MODE_AUTO_MISSION,
+   65  	PX4_CUSTOM_SUB_MODE_AUTO_RTL,
+   66  	PX4_CUSTOM_SUB_MODE_AUTO_LAND,

@@ -1,0 +1,82 @@
+#separator:Comma
+#html:false
+#tags column:3
+What three questions must a mission drone answer?,"Where am I (navigation), where should I go (guidance), how do I make the airframe do it (control).",DroneTech::ch29
+WGS84's two defining numbers?,"Equatorial radius a = 6,378,137 m and flattening f = 1/298.257223563; polar radius b = 6,356,752.3 m (21.4 km less); e^2 = 0.00669438.",DroneTech::ch29
+Geodetic vs geocentric latitude?,"Geodetic: angle of the ellipsoid's normal to the equator (maps, GNSS). Geocentric: angle seen from the Earth's centre. Up to 0.19 deg apart (21 km) at 45 deg.",DroneTech::ch29
+Prime-vertical radius of curvature N?,"N = a / sqrt(1 - e^2 sin^2 phi); 6,383,039 m at Delhi. Used in X = (N+h) cos phi cos lambda, Y = (N+h) cos phi sin lambda, Z = (N(1-e^2)+h) sin phi.",DroneTech::ch29
+RD-2's home in ECEF?,"Kartavya Path, Delhi (28.6129 N, 77.2295 E, h 163.349 m): X 1,238,667.6, Y 5,465,038.7, Z 3,036,385.4 m.",DroneTech::ch29
+How far does the ground fall below a flat ENU frame?,"About d^2 / (2R): 7.8 cm at 1 km, 2.0 m at 5 km, 7.8 m at 10 km.",DroneTech::ch29
+The three heights?,"Ellipsoidal h (GNSS), orthometric H above the geoid / mean sea level (maps, airspace), height above ground (rangefinder). h = H + N.",DroneTech::ch29
+Geoid height N at Delhi and Bangalore?,"Delhi -52.65 m, Bangalore (IISC) -86.2 m (EGM96). GNSS height reads that much less than height above sea level.",DroneTech::ch29
+Where is the lowest point of the geoid?,"About -107 m at 4.75 N, 78.75 E, just south of Sri Lanka (EGM96): India sits in the Earth's deepest geoid low.",DroneTech::ch29
+SEYG's heights?,"h = -37.6 m, N = -41.27 m, so H = +3.67 m: 'below the ellipsoid' but above the sea.",DroneTech::ch29
+UTM in India?,"Zones 42-47; Delhi and Bangalore in 43N (72-78 E, central meridian 75 E). Delhi E 717,987.3, N 3,167,131.2; scale 1.000186 (Bangalore 1.000562); grid convergence 1.07 deg.",DroneTech::ch29
+ArduPilot's LATLON_TO_M?,"0.011131884502145034 m per 1e-7 degree: a sphere of 6,378,100 m. East-west times cos(latitude).",DroneTech::ch29
+ArduPilot's distance error at Delhi?,"+0.44 % north (sphere vs meridian radius M = 6,350,057 m), -0.077 % east. 0.44 m in 100 m. Harmless for waypoints (same conversion both ends).",DroneTech::ch29
+"Heading, course, bearing?",Heading: where the nose points. Course/track over ground: where it moves. Bearing: direction to a target.,DroneTech::ch29
+Wind triangle?,Ground velocity = air velocity + wind. Crab sin c = w_cross / V_air; ground speed V cos c + w_along.,DroneTech::ch29
+RD-3's crab in a 6 m/s crosswind?,"sin c = 6/16, c = 22.0 deg; heading 022 for track 000; ground speed 14.83 m/s.",DroneTech::ch29
+Why does a fixed wing lose its wind estimate without GNSS?,"Wind = ground velocity - air velocity, and only GNSS measures ground velocity.",DroneTech::ch29
+What is a pseudorange?,"c x (receive time by receiver clock - transmit time): the range plus the receiver clock error (and delays). Clock = 4th unknown, so 4 satellites.",DroneTech::ch29
+1 ns of clock error is how far?,0.30 m. 1 ms is 300 km.,DroneTech::ch29
+GPS L1 C/A in numbers?,"1,575.42 MHz (154 x 10.23 MHz); 1,023-chip Gold code at 1.023 Mchip/s, repeats every 1 ms; 50 bit/s navigation message; CDMA.",DroneTech::ch29
+Minimum GPS L1 C/A power and C/N0?,-128.5 dBm (-158.5 dBW). With -172 dBm/Hz noise (2 dB NF): C/N0 = 43.5 dB-Hz; 19.5 dB below the noise in 2 MHz.,DroneTech::ch29
+Processing gain of C/A?,"10 log10(1,023,000 / 50) = 43.1 dB. 1 ms correlation (1 kHz): SNR 13.5 dB at 43.5 dB-Hz.",DroneTech::ch29
+Measured C/N0 at IISC?,"Median 41.8 dB-Hz; 48.2 above 60 deg elevation, 27.6 below 15 deg.",DroneTech::ch29
+Code chip and L1 wavelength?,"Chip 293 m (read to about a metre); L1 carrier 19.0 cm (phase to mm, but integer ambiguity).",DroneTech::ch29
+What is acquisition?,"Searching each satellite's code over 1,023 code phases and kHz of Doppler for the correlation peak; then DLL/PLL tracking and message reading.",DroneTech::ch29
+Broadcast ephemeris?,"6 Kepler elements + 9 corrections, uploaded about every 2 h, valid about 4 h; IS-GPS-200 equations give ECEF.",DroneTech::ch29
+Broadcast orbit accuracy (Lab 29.2)?,0.83 m median vs IGS precise orbits after antenna offsets (1.77 m before); p95 2.14 m.,DroneTech::ch29
+Earth's rotation during signal flight?,Flight 67-86 ms; Bangalore moves at 453 m/s: forgetting the Sagnac correction moved the fix 33.7 m east.,DroneTech::ch29
+Orbit heights?,"GPS 20,182 km (11.97 h), GLONASS 19,130 km, Galileo 23,222 km (14.08 h), BeiDou MEO 21,528 km + GEO/IGSO 35,786 km, NavIC and QZSS ~35,786 km.",DroneTech::ch29
+Shared frequencies?,"1,575.42 MHz: GPS L1, Galileo E1, BeiDou B1C, QZSS L1, NavIC L1 (NVS). 1,176.45 MHz: L5, E5a, B2a, NavIC L5.",DroneTech::ch29
+Satellites in view at IISC?,"GPS 9.3, GLONASS 6.8, Galileo 9.1, BeiDou 15.8, NavIC 8.1 tracked (4 usable), QZSS 3.9.",DroneTech::ch29
+NavIC design (ISRO)?,"7 satellites: GEO at 32.5, 83, 129.5 E; 4 IGSO crossing 55 and 111.75 E, inclined 29 deg; India + 1,500 km; better than 20 m (2 sigma); L5 1,176.45, S band, L1 on NVS.",DroneTech::ch29
+NavIC alone at Bangalore (6 Dec 2026)?,"4 usable satellites, HDOP 5.6, VDOP 15.2: 5.89 m horizontal RMS, 15.25 m vertical. About 1 m per unit DOP: geometry, not range error.",DroneTech::ch29
+NavIC I11's orbit?,"a 25,097 km, e 0.369, i 20.1 deg (9,464 to 27,972 km up). Which satellite sends it: no source found.",DroneTech::ch29
+Linearised GNSS equation?,"Residuals = G x (dr, c dt); each row [-u_i, 1], u = unit line of sight. Weighted LS: (G'WG)^-1 G'W drho, iterate.",DroneTech::ch29
+Our SPP vs RTKLIB at IISC?,"Ours 1.87 m horizontal RMS (p95 3.66), RTKLIB 2.00 m; median difference 0.50 m.",DroneTech::ch29
+Ionosphere in numbers?,Delay 40.3 TEC / f^2; Klobuchar overhead at IISC 1.5 m (02 IST) to 7.0 m (14 IST); removes about half; L5 delay = 1.793 x L1.,DroneTech::ch29
+Troposphere at IISC (Saastamoinen)?,"2.18 m overhead, 4.35 m at 30 deg, 8.41 m at 15 deg, 12.5 m at 10 deg, 25 m at 5 deg.",DroneTech::ch29
+What do missing delay models do to a fix?,"Push it up: 13.6 m too high at IISC; Klobuchar only 6.2 m, Saastamoinen only 7.3 m, both -0.03 m.",DroneTech::ch29
+Ionosphere-free L1/L5?,2.261 rho1 - 1.261 rho5; removes first-order ionosphere; noise x 2.59.,DroneTech::ch29
+What is DOP?,"Geometry's multiplier of range error: from diag of (G'G)^-1 in ENU + clock: HDOP sqrt(qE+qN), VDOP sqrt(qU), PDOP, GDOP.",DroneTech::ch29
+Two satellites 2-D HDOP?,"sqrt(2) / sin(2 alpha): 1.41 for 90 deg apart, 3.35 for 25 deg.",DroneTech::ch29
+IISC GPS DOP and errors?,"HDOP 0.92, VDOP 1.69, 8.9 satellites; 1.87 m horizontal and 1.88 m vertical RMS.",DroneTech::ch29
+Why is GNSS height worse?,"All satellites above: height seen from one side and tangled with the clock; VDOP > HDOP. Use baro for height, rangefinder for landing.",DroneTech::ch29
+Elevation mask trade (IISC)?,"0-20 deg: accuracy unchanged (3.4-3.6 m p95). 30 deg: 20 % of epochs no fix, PDOP up to 21.7.",DroneTech::ch29
+Weak-satellite epoch?,"21:57:30: G24 at 11.1 deg, 24.6 dB-Hz, residual 16.3 m: RTKLIB 20.2 m up error, ours 4.6 m (sin^2 weights).",DroneTech::ch29
+Velocity from GNSS?,"From Doppler (1 m/s = 5.3 Hz at L1), solved like position: cm/s noise. GPS1_RATE_MS default 200 (5 Hz); RD-2 10 Hz.",DroneTech::ch29
+What is SBAS / GAGAN?,"Geostationary broadcast of orbit/clock corrections, an ionospheric grid and integrity. GAGAN: ISRO + AAI, PRN 127/128/132 (GSAT-8/10/15); RNP 0.1 30 Dec 2013, APV-1 21 Apr 2015. GPS_SBAS_MODE 0/1/2.",DroneTech::ch29
+DGPS results (Lab 29.3)?,"Seychelles 5.7 km: 1.89 m single -> 0.24 m horizontal, 0.44 m vertical. Toulouse 1.3 km: 0.34 m. Stops at decimetres (code noise, multipath).",DroneTech::ch29
+Double difference?,Between receivers removes the satellite clock (and most orbit/atmosphere); between satellites removes both receivers' clocks. Leaves geometry + integer wavelengths.,DroneTech::ch29
+Float vs fixed RTK?,"Float: integers estimated as reals (dm). Fixed: integer set accepted by the ratio test (we used 3): mm-cm. NMEA GGA 4 fixed, 5 float; GPS_RAW_INT fix_type 6 / 5.",DroneTech::ch29
+RTK results (Lab 29.3)?,"Toulouse 1.3 km: 99.8 % fixed, 2.2 mm / 3.7 mm. Seychelles 5.7 km, 576 m higher: 20 % fixed, 13 cm high; troposphere estimated: 46 %, 13 mm / 37 mm.",DroneTech::ch29
+Why did the Seychelles RTK struggle?,Different troposphere: the model left 0.65 m between stations at 15 deg and was wrong by enough to put RTK 13 cm high; estimating ZTD helped.,DroneTech::ch29
+RTCM 3 messages?,"1005 base antenna position; MSM 1074/1077 GPS, 1094/1097 Galileo (also 1084, 1124...); compact binary with CRC.",DroneTech::ch29
+Two routes for RTK corrections to ArduPilot?,"Ground station injects RTCM in MAVLink GPS_RTCM_DATA (up to 180 bytes each; GPS_INJECT_TO), or NTRIP over the internet (caster, mountpoint, port 2101).",DroneTech::ch29
+PPK vs RTK?,"Same maths afterwards from logs: no link to lose, forward-backward processing, base data from CORS later; photos tied by time-stamps. GPS_RAW_DATA 1.",DroneTech::ch29
+PPP?,"No base: precise orbits/clocks, dual frequency, models, troposphere estimated; converges over tens of minutes to hours. Lab: 24 h halves agree within 7 cm.",DroneTech::ch29
+Moving-baseline yaw in ArduPilot?,"Two F9P: GPS1_TYPE 17 (base), GPS2_TYPE 18 (rover); EK3_SRC1_YAW 2 (GPS) or 3 (GPS, compass fallback). Error ~ sigma / d: 5 mm over 0.5 m = 0.57 deg.",DroneTech::ch29
+Jamming vs spoofing?,"Jamming drowns signals (fix lost, drone knows); spoofing fakes them (confident wrong fix). Scintillation can act like jamming near the magnetic equator.",DroneTech::ch29
+Jammer effect on C/N0?,C / (N0 + J / B_J). Range grows as sqrt(power): x3.16 per tenfold.,DroneTech::ch29
+"Jam ranges (patch, line of sight)?","Lose tracking / no new fix: 10 mW 577 m / 1,375 m; 1 W 5,773 m / 13,749 m; 10 W 18.3 / 43.5 km.",DroneTech::ch29
+How do you see jamming in ArduPilot logs?,"UBX1: jamInd, agcCnt, noisePerMS; every satellite's C/N0 falling together.",DroneTech::ch29
+The 50 m spoof jump (Lab 29.4)?,"Rejected by the 5-sigma gate for 10 s (50 samples), then EKF reset to GNSS: drone flown 50.2 m away while its estimate says home.",DroneTech::ch29
+The slow drag (Lab 29.4)?,0.3 m/s never rejected: drone led 54.2 m in 180 s with a calm filter. Faster drags (1-10 m/s) are rejected but win at each 10 s reset.,DroneTech::ch29
+EKF3's reset timers?,"posRetryTimeUseVel_ms 10,000 (10 s with velocity aiding), posRetryTimeNoVel_ms 7,000.",DroneTech::ch29
+When does a second receiver help against spoofing?,"Only if the spoofer cannot fool both: a different receiver on other bands or systems, or with OSNMA. Twins side by side see the same fakes.",DroneTech::ch29
+ArduPilot's two-receiver check?,Pre-arm refuses if positions differ by 50 m or more ('GPS positions differ'); GPS_AUTO_SWITCH blends or chooses in flight.,DroneTech::ch29
+Galileo OSNMA?,"Signed navigation messages; initial service 24 July 2025. Proves the message is from Galileo, not that the signal's timing is genuine.",DroneTech::ch29
+DGCA and GNSS interference?,"AC 01 of 2023 (24 Nov 2023); about 465 reports Nov 2023-Feb 2025 reported to ICAO, mostly near Amritsar and Jammu.",DroneTech::ch29
+Pointing at the waypoint in a crosswind?,"Pursuit curve downwind: RD-3 from 150 m off, 6 m/s wind, went 492 m off the line and passed the end 21.8 m to the side.",DroneTech::ch29
+L1 guidance law?,"a = K V^2 sin(eta) / L1, K = 4 zeta^2, L1 = zeta T V / pi (0.3183099 x DAMPING x PERIOD x groundspeed); bank = atan(a / g cos pitch), limited by ROLL_LIMIT_DEG.",DroneTech::ch29
+L1 defaults?,"NAVL1_PERIOD 17 s, NAVL1_DAMPING 0.75, NAVL1_XTRACK_I 0.02; sin(Nu1) limited to 0.7071 (45 deg capture), Nu to +-90 deg.",DroneTech::ch29
+What do PERIOD and DAMPING mean physically?,"Linearised: y'' + (4 zeta^2 V / L1) y' + (4 zeta^2 V^2 / L1^2) y = 0: natural frequency 2 zeta V / L1, period T, damping zeta.",DroneTech::ch29
+RD-3's L1 numbers?,"PERIOD 17: L1 60.2 m, within 2 m in 28.7 s, overshoot 3.0 m, bank 34.1 deg. PERIOD 10: 21.3 s, 42.5 deg. PERIOD 25: 35.2 s, 26.1 deg.",DroneTech::ch29
+Copter waypoint navigation in ArduPilot 4.7?,"AC_WPNav S-curves: WP_SPD 10 m/s, WP_ACC 2.5 m/s^2, WP_JERK 1 m/s^3, WP_RADIUS_M 2 m; position controller tilts into the wind.",DroneTech::ch29
+IMU dead-reckoning drift?,"b t^2 / 2: 2 mg gives 8.8 m in 30 s, 35 m in 60 s. Lab 29.4's filter (bias estimated): 12.4 m in 180 s.",DroneTech::ch29
+Optical flow speed?,v = flow rate x height (after removing gyro rotation): 0.1 rad/s at 5 m = 0.5 m/s. Needs texture and a rangefinder; fails over water. EK3_SRC1_VELXY 5.,DroneTech::ch29
+VIO and SLAM?,Camera(+IMU) motion estimate drifting with distance; SLAM builds a map and corrects drift at loop closures. Sent as ExternalNav (EK3_SRCx_POSXY 6).,DroneTech::ch29
+EKF3 source sets and GSF?,"Up to three sets (EK3_SRC1_/2_/3_*) switched by RC or MAVLink. EK3_SRC1_YAW 8: Gaussian sum filter yaw from GNSS velocity, no compass.",DroneTech::ch29

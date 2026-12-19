@@ -1,0 +1,79 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is the difference between a bus and a protocol?,"The bus is the wires, voltages and timing; the protocol is the agreed meaning of the bits: where a message starts, what each byte is, and how to check it.",DroneTech::ch17
+"What does 8N1 mean, and how many bits does a byte take?","8 data bits, no parity, 1 stop bit; with the start bit, 10 bits per byte.",DroneTech::ch17
+Why must a UART's two ends agree on the baud rate?,"There is no clock wire: the receiver times every bit from the start bit's falling edge, using its own clock.",DroneTech::ch17
+In what order does a UART send the bits of a byte?,"Start bit (0), then the data bits least significant first, then parity (if any), then stop bit(s) (1). The line idles high.",DroneTech::ch17
+"How long is one CRSF byte at 420,000 baud, and a 26-byte frame?","10 / 420,000 = 23.8 µs per byte; 26 bytes = 0.62 ms, sent every 4 ms at 250 Hz (15.5 % of the time).",DroneTech::ch17
+"Why does an STM32F405 risk losing UART bytes at 420,000 baud?","Its USART has no receive FIFO: each byte must be read within about 23.8 µs, before the next one completes, or it is lost (overrun). Use DMA or a fast interrupt.",DroneTech::ch17
+How much baud-rate error can 8N1 tolerate?,In theory 0.5 / 9.5 = 5.3 % between the two clocks together (8E2: 4.3 %); in practice keep it under about 2 %.,DroneTech::ch17
+What is the usual sign of a wrong baud rate?,Many framing errors (stop bit read as 0) and random-looking bytes.,DroneTech::ch17
+"What is an inverted UART, and which RC protocol uses one?","Every level reversed: idle low, start bit high. SBUS (100,000 baud, 8E2, inverted).",DroneTech::ch17
+What is a half-duplex (single-wire) UART?,"One wire used for both directions in turn, e.g. FrSky telemetry ports, or a CRSF handset module link.",DroneTech::ch17
+Why are I²C outputs open-drain?,"Many chips share each wire; open-drain outputs can only pull low, so no two outputs ever fight. Pull-up resistors make the high level.",DroneTech::ch17
+What does an I²C transfer look like?,"START, 7-bit address + read/write bit, ACK, then data bytes each followed by ACK (or NACK), STOP. For a register read: write the register, repeated START, read.",DroneTech::ch17
+What sets the smallest I²C pull-up?,"The drivers' sink current: R_min = (V_DD − V_OL) / I_OL, e.g. (3.3 − 0.4) / 3 mA = 967 Ω.",DroneTech::ch17
+What sets the largest I²C pull-up?,"The rise time: R_max = t_r / (0.8473 C_bus); t_r ≤ 300 ns at 400 kHz, 1,000 ns at 100 kHz.",DroneTech::ch17
+Why is 4.7 kΩ often wrong for 400 kHz I²C?,"At 100 pF it gives a 398 ns rise, over the 300 ns limit. 1.5 kΩ gives 127 ns.",DroneTech::ch17
+What is clock stretching?,An I²C target holds SCL low to make the controller wait while it prepares data.,DroneTech::ch17
+How do you clear a stuck I²C bus?,"Toggle SCL up to nine times until the target releases SDA, then send a STOP; do it at every start-up.",DroneTech::ch17
+What is the classic I²C address mistake?,"Using the 8-bit form (address shifted left plus R/W bit, e.g. 0xEE) where the 7-bit address (0x77) is needed.",DroneTech::ch17
+What are SPI's four wires?,"SCK (clock), MOSI/PICO (controller to target), MISO/POCI (target to controller), and one chip select (CS) per chip.",DroneTech::ch17
+What are the SPI modes?,CPOL (clock idle level) and CPHA (sample on first or second edge): modes 0–3. A wrong mode gives values shifted by one bit (0x8E for 0x47).,DroneTech::ch17
+Why are IMUs on SPI?,"An IMU read takes 11.4 µs on SPI at 10.5 MHz against 390 µs on 400 kHz I²C, and its own chip select means it never waits for another chip.",DroneTech::ch17
+Why does CAN use a differential pair?,The receiver reads only CAN_H minus CAN_L; interference that reaches both twisted wires equally cancels.,DroneTech::ch17
+CAN's two bus states?,"Dominant (logic 0): CAN_H about 3.5 V, CAN_L about 1.5 V. Recessive (logic 1): both about 2.5 V. Dominant always wins.",DroneTech::ch17
+How do you check CAN termination?,"Power off, measure CAN_H to CAN_L: 60 Ω (two 120 Ω in parallel) is right; 120 Ω means one missing; 40 Ω one too many.",DroneTech::ch17
+How does CAN arbitration work?,Each node sends its identifier and listens; a node that sends recessive 1 but reads dominant 0 stops. The lowest identifier wins and its frame is not disturbed.,DroneTech::ch17
+Why does CAN insert stuff bits?,No clock wire: receivers resynchronise on edges. After 5 equal bits the sender inserts one opposite bit; 6 equal bits mean an error flag.,DroneTech::ch17
+How long is a CAN frame with 8 data bytes?,Standard (11-bit ID): 111 bits plus up to 24 stuff bits. Extended (29-bit ID): 131 plus up to 29 (160).,DroneTech::ch17
+What are CAN's error-passive and bus-off states?,"Transmit error counter above 127: error passive (may not interrupt others); above 255: bus-off, the node disconnects itself.",DroneTech::ch17
+What does DroneCAN put in the 29-bit identifier?,"A 5-bit priority, a 16-bit message type ID, a service bit and the 7-bit source node ID.",DroneTech::ch17
+What is DroneCAN's tail byte?,"The last data byte of every frame: start-of-transfer, end-of-transfer, toggle bit and a 5-bit transfer ID.",DroneTech::ch17
+Why does a multi-frame DroneCAN transfer carry its own CRC?,"To check the reassembled message (no missing or mixed frames), and because it starts from the type's signature, that both ends agree on the layout.",DroneTech::ch17
+What is Cyphal?,"UAVCAN version 1, renamed in 2022: runs on CAN FD (up to 64 bytes), UDP and serial; DroneCAN continues the older UAVCAN v0.",DroneTech::ch17
+Why does a USB serial port ignore the baud rate?,"USB CDC-ACM carries the bytes in USB packets at 12 Mbit/s; there is no real UART, so the baud rate is only a setting.",DroneTech::ch17
+Pixhawk connector standard: what is on pin 1 and the last pin?,"Pin 1 +5 V, last pin ground; cables are straight (pin to pin) and the device swaps TX/RX inside.",DroneTech::ch17
+Where does a u-blox GNSS with a compass plug in?,"GPS1: GNSS on its UART, compass and LED on its I²C. A DroneCAN GNSS goes to CAN1 instead.",DroneTech::ch17
+What does RD-1's bus plan put on SPI1?,"The ICM-42688-P IMU alone, so it never waits for another chip.",DroneTech::ch17
+How does PWM carry an RC channel?,"As a pulse width repeated about 50 times a second: 1,000 µs one end, 1,500 µs centre, 2,000 µs the other end, one wire per channel.",DroneTech::ch17
+How does PPM carry several channels?,"On one wire: the time between marks is each channel's value, and a sync gap (≥ 2.7 ms in ArduPilot) marks the start. 8 channels in 22.5 ms.",DroneTech::ch17
+Why is PPM slow?,"A stick movement can wait up to a whole 22.5 ms frame, against about 4.6 ms for CRSF at 250 Hz.",DroneTech::ch17
+SBUS in one line?,"25 bytes, 100,000 baud, 8E2, inverted: header 0x0F, 16 channels of 11 bits, flags byte (ch17, ch18, frame lost, failsafe), footer 0x00.",DroneTech::ch17
+Why is SBUS called a weak protocol?,"No checksum, only per-byte parity, which misses two flipped bits in a byte; ArduPilot treats channels 1–4 at or below 875 µs as failsafe.",DroneTech::ch17
+iBUS in one line?,"FlySky: 32 bytes at 115,200 8N1, 0x20 0x40, 14 channels of 16 bits in µs, 16-bit checksum (0xFFFF minus the sum).",DroneTech::ch17
+What are the parts of a CRSF frame?,"Address/sync (0xC8 to the flight controller), length (type+payload+CRC, 2–62), type, payload, CRC-8 (poly 0xD5) over type and payload.",DroneTech::ch17
+CRSF frame types 0x16 and 0x14?,"0x16: 16 RC channels packed 11 bits each in 22 bytes. 0x14: link statistics (RSSI, LQ, SNR, power).",DroneTech::ch17
+CRSF baud rates?,"416,666 (TBS Crossfire) or 420,000 (ExpressLRS), 8N1, not inverted, both wires (telemetry back).",DroneTech::ch17
+How does ArduPilot convert a CRSF value to µs?,"(v − 992) × 5/8 + 1,500: 172 → 987.5 µs, 992 → 1,500, 1,811 → 2,011.9; steps of 0.625 µs.",DroneTech::ch17
+Decode CRSF channel 1 from bytes 0x5B 0x55.,"0x5B + (0x55 AND 7) × 256 = 91 + 1,280 = 1,371 → 1,736.9 µs.",DroneTech::ch17
+ExpressLRS packet rates?,"2.4 GHz: 50 to 1,000 Hz; 900 MHz: mostly 25 to 250 Hz. Faster: lower latency; slower: longer range. One CRSF frame per packet.",DroneTech::ch17
+What errors does CRSF's CRC-8 always catch?,Every error with an odd number of bits (its polynomial has the factor x+1) and every burst of up to 8 bits in CRC order.,DroneTech::ch17
+Which 2-bit errors pass CRC-8 0xD5?,Only those 93 or 186 bits apart (its period is 93): 0.49 % of all bit pairs in a 26-byte frame.,DroneTech::ch17
+Why do some 8-bit wire bursts pass CRSF's CRC?,"The UART sends LSB first but the CRC works MSB first, so a wire burst can span up to 16 CRC positions.",DroneTech::ch17
+What share of random damage passes an 8-bit CRC?,About 1 in 256.,DroneTech::ch17
+Three receiver failsafe behaviours?,"No pulses (frames stop), hold (last values) or preset values. Only no pulses lets the flight controller see the loss reliably.",DroneTech::ch17
+Why must a receiver's failsafe be set to no pulses?,"With hold, frames keep arriving with the last sticks and the flight controller's timeout never fires: a fly-away.",DroneTech::ch17
+"RD-1's RC failsafe time, and why?","300 ms: at 10 m/s only 3 m on a stale command, and 75 lost frames in a row at 250 Hz, which short fades do not produce.",DroneTech::ch17
+ArduPilot's default RC failsafe timeout?,RC_FS_TIMEOUT = 1.0 s (range 0.1–10 s).,DroneTech::ch17
+"Read the NMEA GGA latitude 2836.77400,N.",ddmm.mmmmm: 28° + 36.774′/60 = 28.6129° N.,DroneTech::ch17
+How is an NMEA checksum computed?,"XOR of every character between $ and *, written as two hex digits. It cannot catch characters that swap places.",DroneTech::ch17
+"NMEA or UBX: which, and why?","UBX: binary, compact, Fletcher checksum, carries velocity and accuracy estimates; NAV-PVT 100 bytes in 8.7 ms at 115,200. NMEA GGA takes 78 ms at 9,600 baud.",DroneTech::ch17
+What is UBX NAV-PVT?,"Class 0x01, ID 0x07, 92-byte payload (100-byte frame): time, fix, position (1e-7 deg), height, velocity N/E/D, accuracy estimates.",DroneTech::ch17
+How does ArduPilot set up a u-blox receiver?,"It finds the baud rate from a list, sends $PUBX,41 to switch the port to UBX at 115,200 or faster, then configures the messages and rate.",DroneTech::ch17
+What is MSP?,"MultiWii Serial Protocol: request–reply, $M< / $M> (v1, XOR checksum) or $X (v2, CRC-8 0xD5); used by Betaflight, INAV, OSDs and DJI goggles.",DroneTech::ch17
+What is DisplayPort (MSP)?,MSP messages that let the flight controller draw its OSD in digital video systems; ArduPilot SERIALn_PROTOCOL 42.,DroneTech::ch17
+KISS ESC telemetry frame?,"10 bytes at 115,200: temperature, voltage (0.01 V), current (0.01 A), consumption (mAh), eRPM/100, CRC-8 poly 0x07. One ESC answers at a time.",DroneTech::ch17
+Why use bidirectional DShot for rpm instead of a telemetry wire?,"Rpm on every motor command, at loop rate, on the same wire; KISS telemetry comes one ESC at a time and resolves only 100 eRPM (16.7 rpm on 12 poles).",DroneTech::ch17
+The MAVLink 2 header?,"0xFD, length, incompatibility flags, compatibility flags, sequence, system ID, component ID, 3-byte message ID: 10 bytes, then payload, then CRC-16.",DroneTech::ch17
+What is MAVLink's CRC_EXTRA?,"A byte derived from the message's definition, added to the CRC but not sent; a sender and receiver with different definitions fail the CRC.",DroneTech::ch17
+How big is a MAVLink HEARTBEAT frame?,"21 bytes: 10 header, 9 payload, 2 CRC (CRC_EXTRA 50). Signed frames add 13 bytes.",DroneTech::ch17
+What does the MAVLink sequence number do?,"Counts 0–255 per sender, so the receiver can count lost frames.",DroneTech::ch17
+What does ArduCopter send on a MAVLink port before it is asked?,"Only HEARTBEAT, once a second: its stream rates default to 0. All streams at 4 Hz: 3,404 B/s, 59 % of 57,600 baud.",DroneTech::ch17
+What does a logic analyser show that a scope does not?,"Many channels over a long time as 0s and 1s, decoded into bytes, frames and values. A scope shows the real voltage shape: edges, ringing, levels.",DroneTech::ch17
+How fast must a logic analyser sample?,"At least 4 samples per bit, better 10: CRSF at 420,000 baud needs 2–4 MS/s; SBUS about 1 MS/s.",DroneTech::ch17
+What should you check first when a bus does not work?,"Ground, wiring (TX to RX), power and levels; then the raw line on an analyser before trusting any decoder.",DroneTech::ch17
+Lab 17.2: polling every 10 ms vs parsing in the interrupt?,"Polling used 140 of 348 frames (up to 3.7 ms late, 10 ms for new input); the interrupt used all 348, each 13.3 µs after its last byte.",DroneTech::ch17
+Why did RD-1's receive interrupt move to priority 0x50?,"It now calls the kernel (task notification), which only interrupts at 0x50 or less urgent may do.",DroneTech::ch17
+What is the lesson of Qantas 72 for bus design?,"A message can pass every check of its form and still be wrong: also check range, age and consistency with other sources.",DroneTech::ch17

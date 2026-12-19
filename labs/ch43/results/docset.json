@@ -1,0 +1,279 @@
+{
+ "n": 20,
+ "by_baseline": {
+  "functional": [
+   "RD2-PRD-001",
+   "RD2-CONOPS-001",
+   "RD2-SRS-001",
+   "RD2-CMP-001"
+  ],
+  "allocated": [
+   "RD2-ICD-001",
+   "RD2-HDD-001",
+   "RD2-SDD-001",
+   "RD2-TS-001",
+   "RD2-VP-001"
+  ],
+  "product": [
+   "RD2-BOM-001",
+   "RD2-DWG-001",
+   "RD2-SAF-001",
+   "RD2-TC-001",
+   "RD2-TR-001",
+   "RD2-CM-001",
+   "RD2-FM-001",
+   "RD2-ICA-001",
+   "RD2-MFG-001",
+   "RD2-QP-001",
+   "RD2-UM-001"
+  ]
+ },
+ "by_status": {
+  "to write": 3,
+  "skeleton": 4,
+  "simulated only": 1,
+  "draft": 12,
+  "released": 0
+ },
+ "complete": 0.375,
+ "missing": [],
+ "docs": [
+  {
+   "num": "RD2-PRD-001",
+   "title": "Product requirements document",
+   "baseline": "functional",
+   "what": "who the customer is, missions, constraints, price target",
+   "sources": [
+    "design/reference-drones.md",
+    "labs/ch38/README.md"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-CONOPS-001",
+   "title": "Concept of operations",
+   "baseline": "functional",
+   "what": "where, when and how RD-2P flies; crews; limits",
+   "sources": [
+    "labs/ch38/README.md",
+    "labs/ch41/results/sora.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-SRS-001",
+   "title": "System requirements specification",
+   "baseline": "functional",
+   "what": "R1 to R295 with rationale and verification method",
+   "sources": [
+    "design/reference-drones.md",
+    "labs/ch43/results/rtm.csv"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-ICD-001",
+   "title": "Interface control document",
+   "baseline": "allocated",
+   "what": "every interface: signal, connector, protocol, owner",
+   "sources": [
+    "labs/ch43/results/trade.json"
+   ],
+   "missing": [],
+   "status": "skeleton"
+  },
+  {
+   "num": "RD2-HDD-001",
+   "title": "Hardware design description",
+   "baseline": "allocated",
+   "what": "airframe, power, propulsion, avionics, harness",
+   "sources": [
+    "labs/ch10",
+    "labs/ch11",
+    "labs/ch14",
+    "labs/ch19"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-SDD-001",
+   "title": "Software design description",
+   "baseline": "allocated",
+   "what": "ArduPilot build, parameters, scripts, companion software",
+   "sources": [
+    "labs/ch25",
+    "labs/ch26",
+    "labs/ch30",
+    "labs/ch39/results/rd2_bench.parm"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-TS-001",
+   "title": "Trade studies",
+   "baseline": "allocated",
+   "what": "battery (Ch 14), flight controller (Lab 43.2), payload (Ch 35)",
+   "sources": [
+    "labs/ch14/results/battery_options.csv",
+    "labs/ch43/results/trade.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-BOM-001",
+   "title": "Bill of materials (indented, costed)",
+   "baseline": "product",
+   "what": "part numbers, quantities, masses, prices, sources",
+   "sources": [
+    "labs/ch43/results/bom.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-DWG-001",
+   "title": "Drawings and CAD",
+   "baseline": "product",
+   "what": "frame, mounts, legs; tolerances",
+   "sources": [
+    "labs/ch10"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-SAF-001",
+   "title": "Safety case and hazard log",
+   "baseline": "product",
+   "what": "hazards, FMEA, fault trees, SORA",
+   "sources": [
+    "labs/ch41/results/fmea_fta.json",
+    "labs/ch41/results/sora.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-VP-001",
+   "title": "Verification plan (test plan)",
+   "baseline": "allocated",
+   "what": "what is verified how: the matrix and the test plan",
+   "sources": [
+    "labs/ch43/results/rtm.csv",
+    "labs/ch43/results/envtest.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-TC-001",
+   "title": "Test cards and procedures",
+   "baseline": "product",
+   "what": "bench, flight and end-of-line procedures",
+   "sources": [
+    "labs/ch39/results/integration.json",
+    "labs/ch40/results/test_cards.md",
+    "labs/ch43/results/line.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-TR-001",
+   "title": "Test reports",
+   "baseline": "product",
+   "what": "results against the cards, signed and dated",
+   "sources": [
+    "labs/ch39/results/first_hover.json",
+    "labs/ch40/results/flight_tests.json"
+   ],
+   "missing": [],
+   "status": "simulated only"
+  },
+  {
+   "num": "RD2-CM-001",
+   "title": "Compliance matrix (type certificate)",
+   "baseline": "product",
+   "what": "each certification requirement, how it is met, evidence",
+   "sources": [
+    "labs/ch42/results/rules.json"
+   ],
+   "missing": [],
+   "status": "skeleton"
+  },
+  {
+   "num": "RD2-FM-001",
+   "title": "Flight manual",
+   "baseline": "product",
+   "what": "limits, normal and emergency procedures",
+   "sources": [
+    "labs/ch40",
+    "labs/ch41"
+   ],
+   "missing": [],
+   "status": "to write"
+  },
+  {
+   "num": "RD2-ICA-001",
+   "title": "Maintenance manual (continued airworthiness)",
+   "baseline": "product",
+   "what": "inspection intervals, part lives, repairs",
+   "sources": [
+    "labs/ch40/results/maintenance.json"
+   ],
+   "missing": [],
+   "status": "draft"
+  },
+  {
+   "num": "RD2-MFG-001",
+   "title": "Manufacturing and inspection instructions",
+   "baseline": "product",
+   "what": "work instructions per station, inspection points",
+   "sources": [
+    "labs/ch43/results/line.json"
+   ],
+   "missing": [],
+   "status": "skeleton"
+  },
+  {
+   "num": "RD2-QP-001",
+   "title": "Quality plan",
+   "baseline": "product",
+   "what": "gauges, SPC, traceability, nonconformance, FRACAS",
+   "sources": [
+    "labs/ch43/results/quality.json",
+    "labs/ch41/results/reliability.json"
+   ],
+   "missing": [],
+   "status": "skeleton"
+  },
+  {
+   "num": "RD2-CMP-001",
+   "title": "Configuration management plan",
+   "baseline": "functional",
+   "what": "baselines, change control (ECR, ECO), numbering, releases",
+   "sources": [
+    "design/reference-drones.md"
+   ],
+   "missing": [],
+   "status": "to write"
+  },
+  {
+   "num": "RD2-UM-001",
+   "title": "User manual and quick-start card",
+   "baseline": "product",
+   "what": "unpacking, charging, first flight, legal duties",
+   "sources": [
+    "labs/ch42/README.md"
+   ],
+   "missing": [],
+   "status": "to write"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is systems engineering for?,"Looking after the whole product and its joins: what it must do, how it is divided into parts, how the parts fit, and how we prove the whole works, so that good teams do not build parts that fail together.",DroneTech::ch43
+Name NASA's project phases.,"Pre-Phase A concept studies; A concept and technology development; B preliminary design; C final design and fabrication; D assembly, integration and test; E operations and sustainment; F closeout.",DroneTech::ch43
+What does the V-model pair together?,"Each design level on the left (mission, system, subsystem, component) with the test level opposite it on the right (acceptance, system test, integration test, unit test) that verifies it.",DroneTech::ch43
+"Verification answers which question, and validation which?","Verification: ""Was the end product realized right?"" (against its requirements). Validation: ""Was the right end product realized?"" (against the real need).",DroneTech::ch43
+Give a drone that passes verification but fails validation.,"One that meets every endurance and accuracy requirement but cannot be launched from the muddy fields its farmers work in, or whose app they cannot use.",DroneTech::ch43
+Name the four verification methods.,"Test, analysis, inspection, demonstration (T, A, I, D).",DroneTech::ch43
+How does demonstration differ from test?,Demonstration shows the product achieves the requirement without detailed data gathering (a mechanic swaps an arm in five minutes); test collects detailed measured data.,DroneTech::ch43
+What makes a requirement good?,"One idea, ""shall"", a number with a unit, a written reason, and a stated verification method, so that a test can fail it.",DroneTech::ch43
+What does a requirements traceability matrix answer?,"Is every requirement verified, is every test there for a requirement, and what else changes if a requirement changes.",DroneTech::ch43
+"Lab 43.1: how many of RD-2's family requirements are verified in the book, wait for hardware, or need service records?","107 in the book, 179 need the real hardware, 9 only in service (of 295).",DroneTech::ch43
+What did Lab 43.1 reveal about R10?,"It was ""verified"" by Chapter 14, which never costed anything. When Lab 43.3 costed it, the study build was ₹90,860, 1.82 times the ₹50,000 limit.",DroneTech::ch43
+What is an impact analysis in a traceability matrix?,Following the citations between requirements to find every row a change would touch; a change to R35 reaches six rows in RD-2's log.,DroneTech::ch43
+What are the functional and physical views of an architecture?,"Functional: what the drone must do (store energy, thrust, sense, estimate, control, communicate, carry payload). Physical: the boxes that do it. Allocation maps one to the other.",DroneTech::ch43
+What is an N² chart?,"A square grid with the subsystems on the diagonal; the cell in row i, column j holds what flows from i to j (power, signal, data, mechanical load).",DroneTech::ch43
+Which subsystem is RD-2's hub in its N² chart?,"The flight controller, with 16 of the 50 interface ends; changing it touches more than anything else.",DroneTech::ch43
+Why is an empty cell in an N² chart good?,It is an interface that does not exist and cannot fail.,DroneTech::ch43
+What is an interface control document?,"The written agreement for each interface: what flows, levels, connector and pins, protocol and timing, the owner on each side, and how it may change.",DroneTech::ch43
+What are the five steps of a trade study?,Screen with the hard requirements; choose independent criteria; weight them; score against written anchors; test the answer's sensitivity.,DroneTech::ch43
+Why screen with the hard requirements first?,"An option that breaks a ""shall"" cannot be chosen however well it scores; scoring it first lets strengths hide a disqualifying flaw.",DroneTech::ch43
+How does AHP turn pairwise judgements into weights?,"The weights are the principal eigenvector of the judgement matrix (a_ij = how many times i matters more than j, a_ji = 1/a_ij).",DroneTech::ch43
+Define the AHP consistency index and ratio.,"CI = (λmax − n)/(n − 1); CR = CI / RI(n), RI the random index (0.58 for n = 3, 1.24 for n = 6). Accept CR < 0.10.",DroneTech::ch43
+Quick approximation to AHP weights?,"The geometric mean of each row, divided by their sum.",DroneTech::ch43
+What was Lab 43.2's make-or-buy result?,"A tie: own board 3.627, Pixhawk 6X 3.622; each wins about half the time when the weights are shaken. The supply-chain weight (0.23) decides.",DroneTech::ch43
+What should a trade study do when two options are level?,"Name the judgement that decides between them and buy information (real quotes, a prototype) that could break the tie.",DroneTech::ch43
+What is a design review for?,"To decide whether the project is ready for its next, more expensive step, judged by people who did not do the work, against entry and success criteria.",DroneTech::ch43
+List the main life-cycle reviews in order.,"SRR, SDR/MDR, PDR, CDR, TRR, PRR, SAR/ORR (system requirements, system definition, preliminary design, critical design, test readiness, production readiness, acceptance/operational readiness).",DroneTech::ch43
+What does a PDR show?,"That the preliminary design is right, risks are known, budgets hold, and long-lead parts are ordered.",DroneTech::ch43
+What does a PRR ask?,"Can we build it repeatedly, at rate, at the planned cost: line balanced, instructions, end-of-line test, suppliers qualified, first articles inspected.",DroneTech::ch43
+Name the three baselines and when each is set.,"Functional (after SRR: system requirements); allocated (after PDR: subsystem requirements and interfaces); product (after CDR and production: drawings, parts, software, processes).",DroneTech::ch43
+What are the four parts of configuration management?,"Identification, change control, status accounting, audits.",DroneTech::ch43
+"What are an ECR, a CCB and an ECO?",Engineering change request (what and why); change control board (judges the impact); engineering change order (the approved change with its effective point).,DroneTech::ch43
+Functional vs physical configuration audit?,Functional: the tests show the design meets its requirements. Physical: the built item matches its drawings and lists.,DroneTech::ch43
+Is a drone's parameter file a configuration item?,"Yes: its values set the aircraft's behaviour, so it has a number and revision and changes only through change control.",DroneTech::ch43
+What is a where-used list?,"For a part, every assembly, document, test and requirement that refers to it: the basis for pricing a change.",DroneTech::ch43
+How many requirements name RD-2's motor?,"35 (Lab 43.3): a ₹3,200 part change touches 35 requirements and about ten documents.",DroneTech::ch43
+"Why does a new motor need R111's model rerun, not just a thrust test?","Its KV, resistance, mass and thrust feed sizing, endurance, control gains, the notch filter and the wind case.",DroneTech::ch43
+Qualification vs acceptance testing?,"Qualification proves the design's margin above service levels, once, on a unit usually not sold. Acceptance checks each production unit's workmanship at service levels.",DroneTech::ch43
+What margin does GEVS put between acceptance and qualification random vibration?,3 dB: qualification has twice the PSD (14.1 against 10.0 Grms for components).,DroneTech::ch43
+What is a protoflight unit?,One that is both qualified and then flown: tested at qualification levels for a shorter time.,DroneTech::ch43
+Name four environmental test standards a drone maker in India meets.,"MIL-STD-810H, IEC 60068-2 (with India's IS 9000), JSS 55555 (defence), IEC 60529 (IP code).",DroneTech::ch43
+What does MIL-STD-810H ask before any test level is chosen?,"Tailoring: levels from the product's real life-cycle profile, not the default numbers.",DroneTech::ch43
+What gaps did writing RD-2P's environmental test plan reveal?,No requirement for transport vibration or temperature change; no levels for shock in transit or dust.,DroneTech::ch43
+What does IP43 mean?,Protected against objects over 1 mm (4) and against spraying water up to 60° from vertical (3); it does not keep out dust.,DroneTech::ch43
+"What is a PSD, and what is Grms?",Power spectral density: mean square acceleration per hertz (g²/Hz) against frequency. Grms is the square root of the area under it.,DroneTech::ch43
+What does +6 dB per octave mean for a PSD?,It rises four times per doubling of frequency: PSD ∝ f².,DroneTech::ch43
+Area of a PSD segment with PSD ∝ f^m?,(P2 f2 − P1 f1)/(m + 1).,DroneTech::ch43
+What is the GEVS component qualification level?,"0.026 g²/Hz at 20 Hz, +6 dB/oct to 0.16 at 50 Hz, flat to 800 Hz, −6 dB/oct to 0.026 at 2,000 Hz: 14.1 Grms.",DroneTech::ch43
+State Miles' equation.,"Grms response = sqrt(π/2 · fn · Q · PSD(fn)), Q = 1/(2ζ).",DroneTech::ch43
+Miles: RD-2's FC isolator vs its arm mode?,"Isolator 30 Hz, Q 5: 3.70 Grms (a quarter of the input). Arm 168 Hz, Q 20: 29.1 Grms (twice the input).",DroneTech::ch43
+State the Arrhenius acceleration factor.,"AF = exp(Ea/k · (1/Tuse − 1/Ttest)), T in kelvin, k = 8.617 × 10⁻⁵ eV/K.",DroneTech::ch43
+Arrhenius from 40 °C to 85 °C with 0.7 eV?,About 26.,DroneTech::ch43
+State the Coffin–Manson acceleration factor.,"(ΔTtest/ΔTuse)^n, n ≈ 2.5 for solder; 100 K against 25 K gives 32.",DroneTech::ch43
+When is an accelerated test invalid?,"When the higher stress starts a different failure mechanism (for example, heating a lithium-ion pack until new chemistry begins).",DroneTech::ch43
+Test hours to demonstrate an MTBF M at confidence C with r failures?,"T = M · χ²(C, 2r + 2)/2; with no failures, M · ln(1/(1 − C)).",DroneTech::ch43
+"Demonstrate 400 h MTBF at 90 %: how long with 0, 1, 2 failures?","921 h, 1,556 h, 2,129 h.",DroneTech::ch43
+Chance of passing a zero-failure test of T hours if the true MTBF is M?,P = exp(−T/M) (Poisson with no failures).,DroneTech::ch43
+"If a product is exactly as good as the claimed MTBF, how often does it pass a zero-failure 90 % test?",10 % of the time.,DroneTech::ch43
+How much better must a product be to pass a zero-failure 90 % test 90 % of the time?,"About 22 times the demonstrated MTBF (8,742 h for a 400 h claim).",DroneTech::ch43
+What is an operating-characteristic (OC) curve?,"The chance a test passes against the product's true quality; plan a demonstration with it, not just its length.",DroneTech::ch43
+State the success-run rule.,n = ln(1 − C)/ln(R) trials in a row without a failure show reliability R at confidence C.,DroneTech::ch43
+Success run for 0.99 at 90 %?,"230 trials (0.95: 45; 0.999: 2,302).",DroneTech::ch43
+What does Weibayes do?,Uses a known Weibull shape to plan a no-failure test for wear-out parts: hours per unit to show a B-life.,DroneTech::ch43
+"Weibayes for RD-2's motors (β 3.76, B10 409 h) with 6 motors?","Each must run about 577 h without failure (η 744 h, Chapter 41's value).",DroneTech::ch43
+What did the FAA say about failures in the M2's D&R testing?,"""The FAA has determined that there is no acceptable percentage of failures in testing.""",DroneTech::ch43
+What is an indented BOM?,"The product at level 0, assemblies at level 1, their parts at level 2..., each line with part number, quantity, mass, price, supplier, origin, lead time and alternates.",DroneTech::ch43
+RD-2's costed builds (Lab 43.3)?,"Study ₹90,860; study + Pi ₹1,00,910; survey ₹3,15,910 (ZT6 pod two-thirds); RD-2S ₹41,700.",DroneTech::ch43
+Which items are 73 % of RD-2's study build cost?,"Flight controller with power module (₹33,560), motors (₹20,000), ESCs (₹7,200), GNSS (₹6,000).",DroneTech::ch43
+What is design to cost?,Cost treated as a requirement with budgets per assembly; designs that break it are changed through explicit trades a review can accept or refuse.,DroneTech::ch43
+What does RD-2S give up to meet R10?,"The rangefinder (drops R102), the telemetry radio (weakens R95), and it needs a new motor qualified from the start (R111).",DroneTech::ch43
+State Wright's learning curve.,"T_n = T_1 · n^b, b = log₂(L); each doubling of units built multiplies the hours by L.",DroneTech::ch43
+RD-2P's 100th unit with an 85 % curve from 16 h?,"5.43 h (1,000th: 3.17 h).",DroneTech::ch43
+What is NRE?,"Non-recurring engineering: design, tooling, test rigs, certification and documents, paid once before the first sale.",DroneTech::ch43
+"NRE break-even formula, and RD-2P's answer?","N = NRE/(price − unit cost); ₹35 lakh / ₹1,88,728 = 19 drones.",DroneTech::ch43
+"For RD-2P, is labour or purchasing the bigger cost lever?","Purchasing: labour is under 1 % of the 100th unit's cost of ₹3,51,272.",DroneTech::ch43
+What share of RD-2's survey BOM value is Chinese-made (ASSUMED origins)?,About 94 % (study build about 89 %).,DroneTech::ch43
+What happened to the Indian Army's logistics-drone order in February 2025?,Contracts for 400 drones worth over ₹230 crore were cancelled after Chinese components were found; makers must now certify their parts.,DroneTech::ch43
+Five supply-chain risks and answers?,"Single source (second source, stock); lead time (order at PDR); origin and security (record origin, firmware source); price and currency (clauses, buffers); counterfeits (approved vendors, incoming inspection, lot traceability).",DroneTech::ch43
+What are DFM and DFA?,"Design for manufacture (each part easy and cheap to make) and design for assembly (fewer parts and fasteners, one way to fit, one direction).",DroneTech::ch43
+Boothroyd–Dewhurst's three questions for each part?,Does it move relative to its neighbours? Must it be a different material? Must it be separate for assembly or service? Three noes: merge or delete it.,DroneTech::ch43
+DFA design efficiency formula?,E = 3 · Nmin / t_total (an ideal 3 s per minimal part).,DroneTech::ch43
+RD-2's arm before and after DFA?,"Rev B: 19 parts, 160.5 s, 3.7 %. v4: 8 parts, 51 s, 11.8 %.",DroneTech::ch43
+What is poka-yoke?,"Mistake-proofing: design so that a part or plug can only go in the right way (keyed connectors, asymmetric parts).",DroneTech::ch43
+Define takt time.,Available time / demand: the pace at which customers want the product.,DroneTech::ch43
+RD-2P's takt at 20 a day in one 7.5 h shift?,"27,000/20 = 1,350 s (22.5 minutes).",DroneTech::ch43
+What is the ranked positional weight method?,Weight each task by its time plus all tasks that depend on it; place tasks heaviest first into the earliest station allowed by precedence and the takt.,DroneTech::ch43
+RD-2P's balanced line?,7 stations (minimum 6) at 83.8 % efficiency; the 16.2 % balance delay is waiting.,DroneTech::ch43
+What does RD-2P's end-of-line test check?,"Signed firmware and parameters, sensors and compass on a jig, motor order and direction, links and failsafe, a tethered hover in a cage with logs, and records to the database (37 minutes).",DroneTech::ch43
+FPY vs RTY?,"First-pass yield of one step; rolled throughput yield = product of all FPYs, the share passing every step without rework.",DroneTech::ch43
+RD-2P's RTY?,0.97 × 0.97 × 0.98 × 0.99 × 0.95 = 0.867: 2.66 reworks a day at 20 a day.,DroneTech::ch43
+State Little's law.,L = λW: average items in the system = throughput × average time in it.,DroneTech::ch43
+What did Lab 43.5's simulation show about variability?,"Same averages, ±30 % instead of ±15 % task times: flow 177 → 277 min, WIP 7.8 → 12.2 drones.",DroneTech::ch43
+What is an as-built record?,"For each serial number: lots of traced parts, firmware hash, parameter revision, EOL test values and the customer.",DroneTech::ch43
+How did traceability shrink the ESC recall?,Lot E-2611: 25 drones and 21 customers instead of every drone built in those weeks (about 400).,DroneTech::ch43
+What sets the size of your worst recall?,Lot sizes: a lot of 200 motors spans 50 drones.,DroneTech::ch43
+What does ISO 9001 certify?,"That a company's processes are defined, followed, measured and improved (process approach, PDCA, risk-based thinking, records, audits, corrective action), not that a product is good.",DroneTech::ch43
+When was ISO 9001:2026 published?,"16 September 2026, replacing ISO 9001:2015 and its 2024 amendment.",DroneTech::ch43
+What does AS9100 add to ISO 9001?,"Aerospace clauses: configuration management, first article inspection (AS9102), counterfeit-part prevention, product safety, key characteristics, foreign object control.",DroneTech::ch43
+What will succeed AS9100D?,"IA9100 (the IAQG prefix), expected late 2026 or early 2027; not confirmed published on 18 December 2026.",DroneTech::ch43
+Lean's seven wastes?,"Transport, inventory, motion, waiting, over-production, over-processing, defects.",DroneTech::ch43
+What are 5S?,"Sort, set in order, shine, standardise, sustain.",DroneTech::ch43
+What are jidoka and kaizen?,Jidoka: stop the line at the first defect. Kaizen: small continuous improvements by the people doing the work.,DroneTech::ch43
+What is DMAIC?,"Six Sigma's project method: define, measure, analyse, improve, control.",DroneTech::ch43
+Cp and Cpk formulas?,"Cp = (USL − LSL)/6σ; Cpk = min(USL − μ, μ − LSL)/3σ.",DroneTech::ch43
+Usual Cpk targets?,At least 1.33; 1.67 for safety characteristics.,DroneTech::ch43
+Why does six sigma mean 3.4 DPMO?,"Motorola allowed a 1.5σ drift of the mean: 6σ − 1.5σ = 4.5σ, whose one-sided tail is 3.4 per million.",DroneTech::ch43
+What is a gauge R&R study?,"Measuring a few parts several times to split the spread into the gauge's and the parts'; GRR < 10 % good, > 30 % reject, ndc ≥ 5.",DroneTech::ch43
+Why is the PM02 rejected as the EOL gauge?,"GRR 31.3 %, P/T 24.6 %, only 4 distinct categories; a jig shunt gives 7.2 % and 19.",DroneTech::ch43
+Common-cause vs special-cause variation?,"Common: the noise of a stable process, leave it alone. Special: something changed, find it.",DroneTech::ch43
+X-bar and R chart limits for subgroups of 5?,x̿ ± 0.577 R̄; UCL_R = 2.114 R̄; σ̂ = R̄/2.326.,DroneTech::ch43
+Four Western Electric rules?,One point beyond 3σ; 2 of 3 beyond 2σ on one side; 4 of 5 beyond 1σ; 8 in a row on one side of the centre.,DroneTech::ch43
+Control limits vs specification limits?,Control limits come from the process's own variation; specification limits from the design and customer.,DroneTech::ch43
+What did the propeller-lot change do to RD-2P's capability?,"Mean 26 → 27.2 A: Cpk 1.53 → 0.92, defects 4 → 2,881 per million; the chart caught it on its first subgroup while every drone still passed.",DroneTech::ch43
+Type certificate vs production certificate?,TC approves the design; PC approves the maker's system for building copies that conform to it.,DroneTech::ch43
+What is continued airworthiness?,"After delivery: reporting and fixing failures, service bulletins, current maintenance instructions; a certificate is an ongoing relationship.",DroneTech::ch43
+Matternet M2's certification dates?,"Applied 21 May 2018; criteria proposed 20 Nov 2020, final 25 Feb 2022; TC September 2022; PC 30 Nov 2022.",DroneTech::ch43
+Under which US rule was the M2 certified?,"14 CFR 21.17(b), special class: criteria written for an aircraft with no ready standard.",DroneTech::ch43
+Name four conditions the M2's D&R tests had to cover.,"Any four of: distance, duration, route complexity, weight, CG, density altitude, temperature, airspeed, wind, weather, night, energy-storage capacity, aircraft-to-pilot ratio.",DroneTech::ch43
+What ASTM standard now guides D&R programmes?,ASTM F3478-20: durability and reliability flight demonstration programmes for low-risk UAS under FAA oversight.,DroneTech::ch43
+Two stages of QCI's ISO/IEC 17065-based UAS scheme?,"A type test of the design, then production control (factory audit and surveillance).",DroneTech::ch43
+Which documents form RD-2P's functional baseline?,"PRD, CONOPS, SRS and the configuration management plan.",DroneTech::ch43
+PRD vs SRS?,"PRD: needs in the customer's language. SRS: testable ""shall"" requirements with verification methods.",DroneTech::ch43
+How complete is RD-2P's document set (Lab 43.7)?,"About 38 %: 12 drafts, 4 skeletons, 1 simulated only, 3 to write (flight manual, user manual, CM plan).",DroneTech::ch43
+RD-2P's motor warranty cost for 1 and 2 years?,"1 year (150 h): 0.97 % of drones, ₹63 a drone. 2 years: 12.3 %, ₹801: 13 times more, because of wear-out.",DroneTech::ch43
+"When are RD-2P's motors replaced, and why?",At 200 h (R303): 2.8 % of drones have had a motor failure by then; the drone-level B10 is 283 h.,DroneTech::ch43
+How is a spares stock set?,"The smallest stock s with P(Poisson(μ) ≤ s) ≥ 0.95, μ = rate × fleet hours in the lead time.",DroneTech::ch43
+Why did old-fleet motor spares jump 17 times?,The bearings wear out: demand in six weeks rises from about 1 motor (fleet 150 h old) to 39 (600 h); stock 3 → 50.,DroneTech::ch43
+"What do the Battery Waste Management Rules, 2022 require of a drone maker selling packs?","Extended producer responsibility: register, collect and recycle or refurbish the packs it sells; mark the EPR number (2025 amendment).",DroneTech::ch43
+"What does the Consumer Protection Act, 2019 add after the sale?","Product liability (Chapter VI, s.84): the manufacturer is liable for harm from manufacturing or design defects, among other grounds.",DroneTech::ch43
+Sell drones vs drone as a service (Lab 43.3)?,"Sell: NPV ₹3.74 crore, but ₹0.62 crore at half volume, two loss years. Service: ₹0.33 crore, pays from year one, worst cash ₹21 lakh against ₹57 lakh.",DroneTech::ch43
+Why does halving volume cut the selling NPV so much?,"Fixed costs and NRE stay; most profit is volume above break-even, so profit falls far more than in proportion.",DroneTech::ch43
+What single point of failure did ideaForge's prospectus list?,"One manufacturing facility in Navi Mumbai (about 21,000 sq ft, leave-and-licence premises).",DroneTech::ch43

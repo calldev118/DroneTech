@@ -1,0 +1,3 @@
+black box: HardFault, task "telem", HFSR 0x40000000, at 1006 ms, PC 0x08001228, LR 0x08001201, CFSR 0x02000000
+watchdog last fed at 1003 ms, last alive at 1006 ms
+PC is at telem_task at labs/ch16/fw/flight.c:202

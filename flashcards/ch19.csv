@@ -1,0 +1,76 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is a printed circuit board made of?,"Glass-fibre and epoxy (FR-4) with copper on its faces (and inside, on multilayer boards), etched into tracks, pads and pours, joined between layers by plated vias; solder mask and silkscreen on top.",DroneTech::ch19
+What is a via?,A small plated hole that connects copper on one layer to copper on another.,DroneTech::ch19
+Why is placement most of a PCB's design work?,"It fixes how long, crowded and noisy every connection must be; no clever routing fixes a bad placement.",DroneTech::ch19
+What does PM-19 do?,"A 3S-4S, 60 A power module: measures battery current (0.5 mOhm shunt + INA240A3, 50 mV/A) and voltage (divider 11.0) and makes 5.2 V 3 A for the flight controller.",DroneTech::ch19
+Why is PM-19's shunt 0.5 mOhm?,A compromise: 1.8 W and 30 mV at 60 A. Bigger wastes power and heats; smaller makes the amplifier's offset a larger error.,DroneTech::ch19
+What is a four-terminal (Kelvin) shunt?,"A shunt with two big terminals for the current and two small sense terminals, so the measured voltage includes no copper resistance.",DroneTech::ch19
+Why does high-side current sensing need a special amplifier?,"Its inputs sit at the battery voltage (up to 16.8 V) while its output is near ground: it needs a common-mode range beyond its supply and high CMRR, like the INA240 (-4 to 80 V).",DroneTech::ch19
+What is PM-19's current scale and full scale?,0.5 mOhm x 100 = 50 mV/A (BATT_AMP_PERVLT 20.0); output to 3.1 V gives 62 A.,DroneTech::ch19
+Why does the INA240 run from 3.3 V on PM-19?,"So that its output can never exceed 3.3 V, the most the flight controller's ADC pins can take: protection by design.",DroneTech::ch19
+What are PM-19's voltage divider ratio and filter?,39k over 3.9k = 11.0; 470 nF with 3.55 kOhm gives 95 Hz; 16.8 V reads 1.53 V.,DroneTech::ch19
+How is a buck converter's output set with a divider?,Vout = VREF (1 + Rtop/Rbot); LMR33630: 1 V x (1 + 100k/23.7k) = 5.22 V.,DroneTech::ch19
+How do you size a buck inductor?,"L = (Vin - Vout)/(fsw K Iout) x Vout/Vin, with ripple ratio K 0.2-0.4; PM-19: 8.2 uH, 1.1 A ripple, peak 3.55 A.",DroneTech::ch19
+Why does PM-19's buck converter have an enable divider?,"It turns on at 8.07 V and off at 7.41 V: it keeps the FC powered until the pack is truly flat, and avoids restarting repeatedly on a dead pack.",DroneTech::ch19
+What does a TVS diode do on a battery input?,"It conducts above its breakdown voltage and clamps spikes (SMAJ20A: about 32 V), protecting the converter (38 V max) while staying off at 16.8 V.",DroneTech::ch19
+Where should you buy integrated circuits?,"From the manufacturer's authorised distributors (DigiKey, Mouser, element14, LCSC); a price far below theirs suggests counterfeits.",DroneTech::ch19
+What is the difference between a symbol and a footprint?,"A symbol is the part's picture and pins in the schematic; a footprint is its copper pads, outline and courtyard on the board. They are joined by pin/pad number.",DroneTech::ch19
+What does ERC check?,"Electrical suspicion in the schematic: unconnected inputs, outputs driving each other, power inputs not driven (fixed with a power flag).",DroneTech::ch19
+What does DRC check?,"The board against the design rules (clearance, width, drill, edge) and the netlist (unconnected items), and with parity, against the schematic.",DroneTech::ch19
+Does passing DRC mean the board will work?,"No: DRC checks only the rules and connections given; it knows nothing about current, heat, impedance, noise or a wrong schematic.",DroneTech::ch19
+What files does a factory need?,"Gerbers (one per layer), an Excellon drill file; for assembly also the paste layer, BOM and pick-and-place (centroid) file.",DroneTech::ch19
+What is a ratsnest line?,A thin straight line in the board editor showing a connection from the netlist not yet made in copper.,DroneTech::ch19
+Where does return current flow at DC?,"Along the paths of least resistance, spread across the plane.",DroneTech::ch19
+Where does return current flow at high frequency?,"Directly under the signal track, the path of least loop inductance.",DroneTech::ch19
+How is high-frequency return current spread under a track at height h?,"J(x) = I/(pi h) x 1/(1 + (x/h)^2); half within +-h, 79.5 % within +-3h.",DroneTech::ch19
+At what frequency did Lab 19.2 find the return current half-way to its HF path?,About 29 kHz for a track 1.51 mm above a 40 mm plane.,DroneTech::ch19
+What does a slot in the ground plane do to a signal crossing it?,"Forces the return current round the slot, enlarging the loop: more inductance, ringing, ground noise and emissions (15 mm detour 10.8 nH vs 1.6 nH).",DroneTech::ch19
+Why are flight controllers 4 layers or more?,"A solid ground 0.2 mm under the top layer gives every track a tiny return loop (7x closer than 2-layer), makes RF lines practical and decouples power.",DroneTech::ch19
+When does a track become a transmission line?,When it is longer than about a tenth of the wavelength (or comparable to the distance an edge travels in its rise time).,DroneTech::ch19
+What sets a microstrip's impedance?,"Width w, height h above the plane and the board's permittivity: Z0 depends on w/h and er.",DroneTech::ch19
+How wide is a 50 Ohm microstrip on FR-4?,2.86 mm over 1.51 mm (1.6 mm 2-layer board); 0.38 mm over 0.2 mm prepreg.,DroneTech::ch19
+How does a field solver find Z0?,"It solves Laplace's equation for the capacitance per metre with and without the dielectric: Z0 = 1/(c sqrt(C C_air)), eeff = C/C_air.",DroneTech::ch19
+What is the GPS L1 wavelength on FR-4?,"About 103 mm (eeff 3.4), so feeds longer than about 10 mm need 50 Ohm lines.",DroneTech::ch19
+How thick is 1 oz copper?,34.8 um (2 oz: 70 um).,DroneTech::ch19
+What is sheet resistance?,"The resistance of any square of copper edge to edge: rho/t. 0.494 mOhm per square for 1 oz, 0.247 for 2 oz. Count squares to get a track's resistance.",DroneTech::ch19
+What is the IPC-2221 track formula?,"I = k dT^0.44 A^0.725 (A in mil^2; k 0.048 outer, 0.024 inner).",DroneTech::ch19
+How wide must copper be for 60 A?,"IPC-2221: 2,372 mil^2, 22 mm of 2 oz on an outer layer for a 30 degC rise (44 mm of 1 oz).",DroneTech::ch19
+What does PM-19's power copper lose at 60 A?,Strips 0.112 mOhm per side: 13.4 mV and 0.81 W for both sides together.,DroneTech::ch19
+How much current can a 0.4 mm via carry?,About 1.2 A for a 10 degC rise (IPC-2221 inner rule on the barrel); resistance about 0.82 mOhm.,DroneTech::ch19
+How many vias does 30 A need to change layer?,"About 26 vias of 0.4 mm, placed close to where the current must cross (PM-19: 29 within 8 mm of each shunt pad).",DroneTech::ch19
+What happens if a current-sense amplifier is connected to a shunt's current pads?,"Copper in the measured path adds resistance: 2 mm of 1 mm wide 2 oz is 0.494 mOhm, making a 0.5 mOhm shunt read 99 % high, and drift with temperature.",DroneTech::ch19
+Why route sense tracks as a close pair?,"The small loop picks up little magnetic field from the high current, and common noise is rejected by the amplifier.",DroneTech::ch19
+What is a buck converter's hot loop?,Input capacitor -> VIN -> switches -> ground pin -> capacitor: the loop carrying the fastest-changing current.,DroneTech::ch19
+Why must the hot loop be small?,"Spike V = L di/dt: 3 A in 5 ns gives 3 V with 5 nH, 9 V with 15 nH, plus ringing and emissions.",DroneTech::ch19
+Give four buck converter layout rules.,Small input capacitor at VIN/GND pins; short switching node; feedback from the output capacitors routed away from SW and the inductor; thermal pad on vias to a pour.,DroneTech::ch19
+Why does PM-19 filter its current signal before the ADC?,"The INA240's 400 kHz bandwidth passes ESC ripple, which the ADC would alias; the 72 Hz RC cuts 24 kHz by 1/332 (-50 dB).",DroneTech::ch19
+Give three layout rules for analogue signals.,Away from switching nodes and inductors; unbroken ground underneath; heavy current kept out of the signal ground.,DroneTech::ch19
+Where should an IMU go on a flight controller?,"Near the centre, away from regulators (heat), mounting holes (stress) and switching parts, on its own supply, with axes marked.",DroneTech::ch19
+Why cover a barometer with foam?,"Against the propellers' wind and bright light, which some barometer dies react to.",DroneTech::ch19
+Why use shielded inductors on drone boards?,"Their magnetic field stays inside the ferrite, sparing compasses and nearby circuits.",DroneTech::ch19
+"How does a magnetic field fall with distance for a wire, a pair and a small loop?","1/d for a wire, 1/d^2 for a pair, 1/d^3 for a small loop.",DroneTech::ch19
+What field does PM-19's own current loop make at the compass?,"About 0.63 uT at 150 mm and 40 A (dipole of 266 mm^2), up to about 1 deg of heading.",DroneTech::ch19
+What are the three parts of every EMI problem?,"A source, a coupling path and a victim; remove any one.",DroneTech::ch19
+What is the knee frequency of an edge?,"f_knee = 0.35 / t_rise: 70 MHz for 5 ns, 350 MHz for 1 ns.",DroneTech::ch19
+What does a decoupling capacitor do?,Supplies a chip's fast current spikes locally so they do not travel round a large loop.,DroneTech::ch19
+What is a capacitor above its self-resonant frequency?,"An inductor: |Z| = 2 pi f L, set by its mounted inductance (package, pads, via).",DroneTech::ch19
+What is the self-resonance of a 100 nF 0603 with 1 nH?,About 16 MHz.,DroneTech::ch19
+Why does decoupling placement matter more than value?,At fast-edge frequencies the capacitor is inductive; a long connection doubles its inductance and the supply dip.,DroneTech::ch19
+Why can plugging in a LiPo cause a spike near twice its voltage?,Lead inductance and low-ESR ceramics form an undamped LC circuit that overshoots.,DroneTech::ch19
+What ESD level does IEC 61000-4-2 level 4 test?,8 kV contact discharge (15 kV air).,DroneTech::ch19
+How can a flight controller hurt GNSS reception?,"Clock, bus and converter harmonics near 1,575 MHz; cure with distance, a mast, 50 Ohm feeds with via fences, solid ground and slow edges.",DroneTech::ch19
+What is thermal resistance?,"Temperature rise per watt: dT = P theta, Ohm's law for heat.",DroneTech::ch19
+How hot does PM-19 get?,"On a 45 degC day in still air: 72 degC at 40 A, 87 degC at 60 A; 58 degC at 60 A in the propellers' wash.",DroneTech::ch19
+Why is a datasheet's theta_JA not for design?,It is measured on a standard 4-layer JEDEC board in still air with nothing else heating it.,DroneTech::ch19
+How is a board's average temperature estimated?,"theta = 1/(h A) for both faces; h about 15 W/m2K in still air (convection + radiation), about 50 in prop wash.",DroneTech::ch19
+What failed in the Xbox 360 red ring of death?,"Solder bumps inside the GPU package cracked after repeated heating and cooling, because materials expand differently and the underfill was too soft.",DroneTech::ch19
+Why do large ceramic capacitors crack?,"The board bends (screws, connectors, edges); stiff ceramics cannot flex. Keep them away from edges, holes and connectors.",DroneTech::ch19
+What is tombstoning?,A small part stands on end in reflow because one pad (on a big pour) melts later and the other's surface tension lifts it.,DroneTech::ch19
+"What is a thermal relief, and where must it not be used?","Spokes joining a pad to a pour, to reduce heat drawn away; not on high-current pads such as PM-19's 60 A path.",DroneTech::ch19
+What are JLCPCB's 2-layer track/gap limits?,"0.10/0.10 mm in 1 oz, 0.16/0.16 mm in 2 oz; PM-19 uses 0.2/0.2 mm.",DroneTech::ch19
+What is the stencil area ratio rule?,Opening area / wall area = LW / (2(L+W)t) at least 0.66 (IPC-7525).,DroneTech::ch19
+What are the steps of SMT assembly?,"Stencil-print solder paste, pick-and-place, reflow (SAC305 melts at 217-220 degC), then inspection (AOI, X-ray) and through-hole parts.",DroneTech::ch19
+What are PM-19's eight bring-up steps?,Look; ohm-meter for shorts; current-limited supply (100 mA); rails; load the 5 V; current sweep; thermal soak; on the drone.,DroneTech::ch19
+Which three parameters calibrate an analogue power module in ArduPilot?,"BATT_VOLT_MULT, BATT_AMP_PERVLT and BATT_AMP_OFFSET (BATT_MONITOR 4).",DroneTech::ch19

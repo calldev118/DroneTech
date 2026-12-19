@@ -1,0 +1,34 @@
+// rd1_rx.repl: Renode platform for Chapter 17's receiver bench: Chapter 16's
+// platform (labs/ch16/fw/renode/rd1_rtos.repl) plus the clock of the UARTs.
+// Renode's STM32 UART model times every character from its BRR register and
+// its input clock, which it assumes to be 8 MHz unless told: without this, a
+// CRSF frame took 3.25 ms to arrive instead of 0.62 ms.
+using "platforms/cpus/stm32f4.repl"
+
+flash: @ {
+        sysbus 0x08000000;
+        sysbus 0x00000000
+    }
+
+cpu:
+    PerformanceInMips: 168
+
+nvic:
+    systickFrequency: 168000000
+
+timer2:
+    frequency: 84000000
+
+timer5:
+    frequency: 84000000
+
+usart2:
+    frequency: 42000000
+
+usart3:
+    frequency: 42000000
+
+UserLED: Miscellaneous.LED @ gpioPortD
+
+gpioPortD:
+    12 -> UserLED@0

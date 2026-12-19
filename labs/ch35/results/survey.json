@@ -1,0 +1,314 @@
+{
+ "plan": {
+  "gsd_cm": 1.183,
+  "across_m": 45.417,
+  "along_m": 25.547,
+  "trigg_m": 5.109,
+  "spacing_max_m": 13.625,
+  "spacing_m": 12.5,
+  "n_lines": 13,
+  "length_m": 3140.0,
+  "time_s": 628.0,
+  "photos_est": 520,
+  "photo_rate_hz": 0.979,
+  "check": [
+   {
+    "rule": "1 fence circle",
+    "result": "PASS",
+    "detail": "farthest point 239 m from the centre of a 470 m fence; needs 7 m inside (braking 5 m + GNSS)"
+   },
+   {
+    "rule": "2 ceiling",
+    "result": "PASS",
+    "detail": "highest 25 m, ceiling 115 m less 5 m"
+   },
+   {
+    "rule": "3 legs",
+    "result": "PASS",
+    "detail": "27 legs, all at least 10 m clear"
+   },
+   {
+    "rule": "4 return home",
+    "result": "PASS",
+    "detail": "a straight return home from anywhere on the route is clear"
+   },
+   {
+    "rule": "5 energy",
+    "result": "PASS",
+    "detail": "route 3509 m, about 13.2 min, 3295 mAh; 3425 mAh spare above BATT_LOW_MAH"
+   },
+   {
+    "rule": "6 ending",
+    "result": "PASS",
+    "detail": "ends with RTL"
+   },
+   {
+    "rule": "7 splines",
+    "result": "PASS",
+    "detail": "no spline legs"
+   }
+  ],
+  "verdict": "PASS"
+ },
+ "always": {
+  "photos": 599,
+  "on_lines": 576,
+  "wasted": 23,
+  "spacing_mean": 5.167,
+  "spacing_min": 3.508,
+  "spacing_max": 5.209,
+  "spacing_excess_mm": 58.1,
+  "roll_abs_max": 16.66,
+  "pitch_mean": -2.99,
+  "gimbal": {
+   "min": 13,
+   "median": 18,
+   "pct_ge9": 100.0,
+   "pct_lt5": 0.0
+  },
+  "fixed": {
+   "min": 7,
+   "median": 18,
+   "pct_ge9": 99.9,
+   "pct_lt5": 0.0
+  },
+  "geotag": {
+   "lag_ms": [
+    40,
+    120
+   ],
+   "err_mean_m": 0.392,
+   "err_max_m": 0.612,
+   "err_after_mean_lag_m_rms": 0.113,
+   "err_after_mean_lag_px": 9.5,
+   "lag_spread_ms": 22.7
+  },
+  "upload": true,
+  "reached": true,
+  "texts": [
+   [
+    644.23,
+    "Mission: 27 WP"
+   ],
+   [
+    691.08,
+    "Reached command #27"
+   ],
+   [
+    691.08,
+    "Mission: 28 WP"
+   ],
+   [
+    694.93,
+    "Reached command #28"
+   ],
+   [
+    694.93,
+    "Mission: 29 WP"
+   ],
+   [
+    743.68,
+    "Reached command #29"
+   ],
+   [
+    743.68,
+    "Mission: 30 SetCamTrigDst"
+   ],
+   [
+    743.68,
+    "Mission: 31 RTL"
+   ]
+  ]
+ },
+ "lines": {
+  "photos": 597,
+  "on_lines": 596,
+  "wasted": 1,
+  "spacing_mean": 5.087,
+  "spacing_min": 0.702,
+  "spacing_max": 5.209,
+  "spacing_excess_mm": -22.0,
+  "roll_abs_max": 16.99,
+  "pitch_mean": -2.65,
+  "gimbal": {
+   "min": 13,
+   "median": 18,
+   "pct_ge9": 100.0,
+   "pct_lt5": 0.0
+  },
+  "fixed": {
+   "min": 7,
+   "median": 17,
+   "pct_ge9": 99.9,
+   "pct_lt5": 0.0
+  },
+  "geotag": {
+   "lag_ms": [
+    40,
+    120
+   ],
+   "err_mean_m": 0.384,
+   "err_max_m": 0.601,
+   "err_after_mean_lag_m_rms": 0.111,
+   "err_after_mean_lag_px": 9.4,
+   "lag_spread_ms": 22.7
+  },
+  "upload": true,
+  "reached": true,
+  "texts": [
+   [
+    691.27,
+    "Mission: 50 SetCamTrigDst"
+   ],
+   [
+    691.27,
+    "Mission: 51 WP"
+   ],
+   [
+    695.07,
+    "Reached command #51"
+   ],
+   [
+    695.07,
+    "Mission: 52 SetCamTrigDst"
+   ],
+   [
+    695.07,
+    "Mission: 53 WP"
+   ],
+   [
+    743.87,
+    "Reached command #53"
+   ],
+   [
+    743.87,
+    "Mission: 54 SetCamTrigDst"
+   ],
+   [
+    743.87,
+    "Mission: 55 RTL"
+   ]
+  ]
+ },
+ "video": {
+  "size": [
+   960,
+   540
+  ],
+  "fps": 30,
+  "alt": 40.0,
+  "gsd_cm": 7.57,
+  "seconds": 15.0,
+  "raw_mbps": 124.4,
+  "runs": [
+   {
+    "codec": "libx264",
+    "kbps": 500,
+    "psnr_db": 26.15,
+    "real_kbps": 453,
+    "max_frame_kB": 44.8,
+    "mean_frame_kB": 1.81,
+    "max_frame_ms_on_link": 39.8
+   },
+   {
+    "codec": "libx264",
+    "kbps": 1000,
+    "psnr_db": 29.96,
+    "real_kbps": 948,
+    "max_frame_kB": 89.1,
+    "mean_frame_kB": 3.79,
+    "max_frame_ms_on_link": 79.2
+   },
+   {
+    "codec": "libx264",
+    "kbps": 2000,
+    "psnr_db": 33.29,
+    "real_kbps": 1994,
+    "max_frame_kB": 157.8,
+    "mean_frame_kB": 8.03,
+    "max_frame_ms_on_link": 140.3
+   },
+   {
+    "codec": "libx264",
+    "kbps": 4000,
+    "psnr_db": 36.04,
+    "real_kbps": 4022,
+    "max_frame_kB": 215.0,
+    "mean_frame_kB": 16.41,
+    "max_frame_ms_on_link": 191.1
+   },
+   {
+    "codec": "libx264",
+    "kbps": 8000,
+    "psnr_db": 38.65,
+    "real_kbps": 8121,
+    "max_frame_kB": 259.7,
+    "mean_frame_kB": 33.53,
+    "max_frame_ms_on_link": 230.9
+   },
+   {
+    "codec": "libx265",
+    "kbps": 500,
+    "psnr_db": 28.94,
+    "real_kbps": 503,
+    "max_frame_kB": 50.7,
+    "mean_frame_kB": 2.0,
+    "max_frame_ms_on_link": 45.0
+   },
+   {
+    "codec": "libx265",
+    "kbps": 1000,
+    "psnr_db": 32.6,
+    "real_kbps": 1001,
+    "max_frame_kB": 97.0,
+    "mean_frame_kB": 3.99,
+    "max_frame_ms_on_link": 86.2
+   },
+   {
+    "codec": "libx265",
+    "kbps": 2000,
+    "psnr_db": 36.33,
+    "real_kbps": 2001,
+    "max_frame_kB": 176.2,
+    "mean_frame_kB": 8.0,
+    "max_frame_ms_on_link": 156.6
+   },
+   {
+    "codec": "libx265",
+    "kbps": 4000,
+    "psnr_db": 38.52,
+    "real_kbps": 4001,
+    "max_frame_kB": 240.9,
+    "mean_frame_kB": 16.19,
+    "max_frame_ms_on_link": 214.1
+   },
+   {
+    "codec": "libx265",
+    "kbps": 8000,
+    "psnr_db": 40.58,
+    "real_kbps": 7988,
+    "max_frame_kB": 289.7,
+    "mean_frame_kB": 32.73,
+    "max_frame_ms_on_link": 257.5
+   },
+   {
+    "codec": "libx264-refresh",
+    "kbps": 2000,
+    "psnr_db": 28.61,
+    "real_kbps": 1092,
+    "max_frame_kB": 24.1,
+    "mean_frame_kB": 4.5,
+    "max_frame_ms_on_link": 21.5
+   },
+   {
+    "codec": "libx264-refresh",
+    "kbps": 4000,
+    "psnr_db": 32.44,
+    "real_kbps": 2287,
+    "max_frame_kB": 49.0,
+    "mean_frame_kB": 9.44,
+    "max_frame_ms_on_link": 43.5
+   }
+  ]
+ }
+}

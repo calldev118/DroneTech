@@ -1,0 +1,214 @@
+Excerpts from ArduPilot ArduCopter V4.7.3 (git d9c5097c), GPLv3, as built in
+tools/sitl/ardupilot. Line numbers are those of that tree.
+
+--- GCS_MAVLink/MissionItemProtocol.h, lines 95-95
+   95      const uint16_t  upload_timeout_ms = 8000;
+
+--- GCS_MAVLink/MissionItemProtocol.cpp, lines 79-110
+   79      GCS_MAVLINK &_link,
+   80      const mavlink_mission_count_t &packet,
+   81      const mavlink_message_t &msg)
+   82  {
+   83      if (!mavlink2_requirement_met(_link, msg)) {
+   84          return;
+   85      }
+   86  
+   87      if (!cancel_upload(_link, msg)) {
+   88          return;
+   89      }
+   90  
+   91      if (packet.count > max_items()) {
+   92          // FIXME: different items take up different storage space!
+   93          send_mission_ack(_link, msg, MAV_MISSION_NO_SPACE);
+   94          GCS_SEND_TEXT(MAV_SEVERITY_WARNING, "Only %u items are supported", (unsigned)max_items());
+   95          return;
+   96      }
+   97  
+   98      MAV_MISSION_RESULT ret_alloc = allocate_receive_resources(packet.count);
+   99      if (ret_alloc != MAV_MISSION_ACCEPTED) {
+  100          send_mission_ack(_link, msg, ret_alloc);
+  101          return;
+  102      }
+  103  
+  104      truncate(packet);
+  105  
+  106      if (packet.count == 0) {
+  107          // no requests to send...
+  108          transfer_is_complete(_link, msg);
+  109          return;
+  110      }
+
+--- GCS_MAVLink/MissionItemProtocol.cpp, lines 389-412
+  389      // stop waypoint receiving if timeout
+  390      const uint32_t tnow = AP_HAL::millis();
+  391      if (tnow - timelast_receive_ms > upload_timeout_ms) {
+  392          receiving = false;
+  393          timeout();
+  394          const mavlink_channel_t chan = link->get_chan();
+  395          if (HAVE_PAYLOAD_SPACE(chan, MISSION_ACK)) {
+  396              mavlink_msg_mission_ack_send(chan,
+  397                                           dest_sysid,
+  398                                           dest_compid,
+  399                                           MAV_MISSION_OPERATION_CANCELLED,
+  400                                           mission_type());
+  401          }
+  402          link = nullptr;
+  403          free_upload_resources();
+  404          return;
+  405      }
+  406      // resend request if we haven't gotten one:
+  407      const uint32_t wp_recv_timeout_ms = 1000U + link->get_stream_slowdown_ms();
+  408      if (tnow - timelast_request_ms > wp_recv_timeout_ms) {
+  409          timelast_request_ms = tnow;
+  410          link->send_message(next_item_ap_message_id());
+  411      }
+  412  }
+
+--- AP_Mission/AP_Mission.h, lines 27-27
+   27  #define AP_MISSION_EEPROM_COMMAND_SIZE      15      // size in bytes of all mission commands
+
+--- AP_Mission/AP_Mission.cpp, lines 80-86
+   80  
+   81      // work out maximum index for our storage size
+   82      if (_storage.size() >= AP_MISSION_EEPROM_COMMAND_SIZE+4) {
+   83          _commands_max = (_storage.size()-4U) / AP_MISSION_EEPROM_COMMAND_SIZE;
+   84      }
+   85      if (_cmd_total.get() > _commands_max) {
+   86          // wipe mission if storage not available, but don't save. This allows sdcard error to be fixed and reboot
+
+--- GCS_MAVLink/GCS_Param.cpp, lines 53-75
+   53      const uint32_t tstart = AP_HAL::micros();
+   54  
+   55      // use at most 30% of bandwidth on parameters
+   56      const uint32_t link_bw = _port->bw_in_bytes_per_second();
+   57  
+   58      uint32_t bytes_allowed = link_bw * (tnow - _queued_parameter_send_time_ms) / 3333;
+   59      const uint16_t size_for_one_param_value_msg = MAVLINK_MSG_ID_PARAM_VALUE_LEN + packet_overhead();
+   60      if (bytes_allowed < size_for_one_param_value_msg) {
+   61          bytes_allowed = size_for_one_param_value_msg;
+   62      }
+   63      if (bytes_allowed > txspace()) {
+   64          bytes_allowed = txspace();
+   65      }
+   66      uint32_t count = bytes_allowed / size_for_one_param_value_msg;
+   67  
+   68      // when we don't have flow control we really need to keep the
+   69      // param download very slow, or it tends to stall
+   70      if (!have_flow_control() && count > 5) {
+   71          count = 5;
+   72      }
+   73      if (async_replies_sent_count >= count) {
+   74          return;
+   75      }
+
+--- GCS_MAVLink/GCS.cpp, lines 29-59
+   29  #ifndef MAV_SYSID_DEFAULT
+   30  #if APM_BUILD_TYPE(APM_BUILD_AntennaTracker)
+   31  #define MAV_SYSID_DEFAULT 2
+   32  #else
+   33  #define MAV_SYSID_DEFAULT 1
+   34  #endif  // APM_BUILD_TYPE(APM_BUILD_AntennaTracker)
+   35  #endif  // defined(MAV_SYSID_DEFAULT)
+   36  
+   37  const AP_Param::GroupInfo GCS::var_info[] {
+   38      // @Param: _SYSID
+   39      // @DisplayName: MAVLink system ID of this vehicle
+   40      // @Description: Allows setting an individual MAVLink system id for this vehicle to distinguish it from others on the same network.
+   41      // @Range: 1 255
+   42      // @User: Advanced
+   43      AP_GROUPINFO("_SYSID",    1,     GCS,  sysid,  MAV_SYSID_DEFAULT),
+   44  
+   45      // @Param: _GCS_SYSID
+   46      // @DisplayName: My ground station number
+   47      // @Description: This sets what MAVLink source system IDs are accepted for GCS failsafe handling, RC overrides and manual control. When MAV_GCS_SYSID_HI is less than MAV_GCS_SYSID then only this value is considered to be a GCS. When MAV_GCS_SYSID_HI is greater than or equal to MAV_GCS_SYSID then the range of values between MAV_GCS_SYSID and MAV_GCS_SYSID_HI (inclusive) are all treated as valid GCS MAVLink system IDs
+   48      // @Range: 1 255
+   49      // @Increment: 1
+   50      // @User: Advanced
+   51      AP_GROUPINFO("_GCS_SYSID",    2,      GCS, mav_gcs_sysid, 255),
+   52  
+   53      // @Param: _GCS_SYSID_HI
+   54      // @DisplayName: ground station system ID, maximum
+   55      // @Description: Upper limit of MAVLink source system IDs considered to be from the GCS. When this is less than MAV_GCS_SYSID then only MAV_GCS_SYSID is used as GCS ID. When this is greater than or equal to MAV_GCS_SYSID then the range of values from MAV_GCS_SYSID to MAV_GCS_SYSID_HI (inclusive) is treated as a GCS ID.
+   56      // @Range: 0 255
+   57      // @Increment: 1
+   58      // @User: Advanced
+   59      AP_GROUPINFO("_GCS_SYSID_HI",    5,   GCS, mav_gcs_sysid_high, 0),
+
+--- GCS_MAVLink/MAVLink_routing.h, lines 10-10
+   10  #define MAVLINK_MAX_ROUTES 20
+
+--- AP_Mission/AP_Mission.h, lines 43-43
+   43  #define AP_MISSION_FIRST_REAL_COMMAND       1       // command #0 reserved to hold home position
+
+--- AP_Mission/AP_Mission.cpp, lines 522-537
+  522  bool AP_Mission::replace_cmd(uint16_t index, const Mission_Command& cmd)
+  523  {
+  524      // sanity check index
+  525      if (index >= (unsigned)_cmd_total) {
+  526          return false;
+  527      }
+  528  
+  529      // Writing index zero is not allowed, it must be home
+  530      if (index == 0) {
+  531          // Really should be returning false in this case, but in order to not break things we return true
+  532          return true;
+  533      }
+  534  
+  535      // attempt to write the command to storage
+  536      return write_cmd_to_storage(index, cmd);
+  537  }
+
+--- GCS_MAVLink/MissionItemProtocol.cpp, lines 271-298
+  271      // check if this is the requested waypoint
+  272      if (cmd.seq != request_i) {
+  273          send_mission_ack(msg, MAV_MISSION_INVALID_SEQUENCE);
+  274          return;
+  275      }
+  276      // make sure the item is coming from the system that initiated the upload
+  277      if (msg.sysid != dest_sysid) {
+  278          send_mission_ack(msg, MAV_MISSION_DENIED);
+  279          return;
+  280      }
+  281      if (msg.compid != dest_compid) {
+  282          send_mission_ack(msg, MAV_MISSION_DENIED);
+  283          return;
+  284      }
+  285  
+  286      const uint16_t _item_count = item_count();
+  287  
+  288      MAV_MISSION_RESULT result;
+  289      if (cmd.seq < _item_count) {
+  290          // command index is within the existing list, replace the command
+  291          result = replace_item(cmd);
+  292      } else if (cmd.seq == _item_count) {
+  293          // command is at the end of command list, add the command
+  294          result = append_item(cmd);
+  295      } else {
+  296          // beyond the end of the command list, return an error
+  297          result = MAV_MISSION_ERROR;
+  298      }
+
+--- GCS_MAVLink/GCS_Common.cpp, lines 1023-1026
+ 1023      if (!prot->receiving) {
+ 1024          send_mission_ack(msg, type, MAV_MISSION_ERROR);
+ 1025          return;
+ 1026      }
+
+--- libraries/GCS_MAVLink/MissionItemProtocol.cpp, lines 142-158 (item requests are answered unless an upload is in progress)
+void MissionItemProtocol::handle_mission_request_int(GCS_MAVLINK &_link,
+                                                     const mavlink_mission_request_int_t &packet,
+                                                     const mavlink_message_t &msg)
+{
+    if (!mavlink2_requirement_met(_link, msg)) {
+        return;
+    }
+
+    if (receiving) {
+        // someone is uploading a mission; reject fetching of points
+        // until done or timeout
+        send_mission_ack(_link, msg, MAV_MISSION_DENIED);
+        return;
+    }
+
+    mavlink_mission_item_int_t ret_packet;
+    const MAV_MISSION_RESULT result_code = get_item(packet.seq, ret_packet);

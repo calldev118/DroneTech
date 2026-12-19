@@ -1,0 +1,64 @@
+// Excerpt: ArduPilot SiK master, Firmware/radio/radio_443x.c lines 655-677 and
+// Firmware/radio/parameters.c lines 58-69 (GPL/BSD per file). Fetched 2026-12-17.
+#define NUM_DATA_RATES 13
+#define NUM_RADIO_REGISTERS 12
+
+// this is the list of registers that we will use the register tables for
+__code static const uint8_t reg_index[NUM_RADIO_REGISTERS] = {
+		EZRADIOPRO_IF_FILTER_BANDWIDTH, // 0x1C
+		EZRADIOPRO_CLOCK_RECOVERY_GEARSHIFT_OVERRIDE, // 0x1F
+		EZRADIOPRO_CLOCK_RECOVERY_OVERSAMPLING_RATIO, // 0x20
+		EZRADIOPRO_CLOCK_RECOVERY_OFFSET_2, // 0x21
+		EZRADIOPRO_CLOCK_RECOVERY_OFFSET_1, // 0x22
+		EZRADIOPRO_CLOCK_RECOVERY_OFFSET_0, // 0x23
+		EZRADIOPRO_CLOCK_RECOVERY_TIMING_LOOP_GAIN_1, // 0x24
+		EZRADIOPRO_CLOCK_RECOVERY_TIMING_LOOP_GAIN_0, // 0x25
+		EZRADIOPRO_AFC_LIMITER, // 0x2A
+		EZRADIOPRO_TX_DATA_RATE_1, // 0x6E
+		EZRADIOPRO_TX_DATA_RATE_0, // 0x6F
+		EZRADIOPRO_FREQUENCY_DEVIATION, // 0x72
+};
+
+// air data rates in kbps units
+__code static const uint8_t air_data_rates[NUM_DATA_RATES] = {
+	2,	4,	8,	16,	19,	24,	32,	48,	64,	96,	128,	192,	250
+};
+	{"SERIAL_SPEED",   57}, // match APM default of 57600
+	{"AIR_SPEED",      64}, // relies on MAVLink flow control
+	{"NETID",          25},
+	{"TXPOWER", 	   20},
+	{"ECC",             0},
+	{"MAVLINK",         1},
+	{"OPPRESEND",       0},
+	{"MIN_FREQ",        0},
+	{"MAX_FREQ",        0},
+	{"NUM_CHANNELS",    0},
+	{"DUTY_CYCLE",    100},
+	{"LBT_RSSI",        0},
+
+// Firmware/radio/main.c lines 323-347 (band defaults)
+	switch (g_board_frequency) {
+	case FREQ_433:
+		freq_min = 433050000UL;
+		freq_max = 434790000UL;
+		txpower = 10;
+		num_fh_channels = 10;
+		break;
+	case FREQ_470:
+		freq_min = 470000000UL;
+		freq_max = 471000000UL;
+		txpower = 10;
+		num_fh_channels = 10;
+		break;
+	case FREQ_868:
+		freq_min = 868000000UL;
+		freq_max = 870000000UL;
+		txpower = 10;
+		num_fh_channels = 10;
+		break;
+	case FREQ_915:
+		freq_min = 915000000UL;
+		freq_max = 928000000UL;
+		txpower = 20;
+		num_fh_channels = MAX_FREQ_CHANNELS;
+		break;

@@ -1,0 +1,34 @@
+// rd1_bench.repl: Renode platform for Chapter 15's bench, an STM32F407 Discovery
+// board with an ICM-42688-P on SPI1 (chip select on PA4). Renode's own STM32F4
+// description, with the clocks set to what the firmware configures (Renode's
+// timers do not follow the RCC settings) and the SPI1 receive DMA request wired
+// to DMA2 stream 0, as in the real chip (RM0090 Table 43: channel 3).
+using "platforms/cpus/stm32f4.repl"
+
+cpu:
+    PerformanceInMips: 168
+
+nvic:
+    systickFrequency: 168000000
+
+timer1:
+    frequency: 168000000
+
+timer2:
+    frequency: 84000000
+
+timer5:
+    frequency: 84000000
+
+spi1:
+    DMAReceive -> dma2@0
+
+imu: Sensors.ICM42688P @ spi1
+
+gpioPortA:
+    4 -> imu@0
+
+UserLED: Miscellaneous.LED @ gpioPortD
+
+gpioPortD:
+    12 -> UserLED@0

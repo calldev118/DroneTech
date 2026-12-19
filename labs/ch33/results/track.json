@@ -1,0 +1,52 @@
+{
+ "pictures": 260,
+ "faults_in_plant": 56,
+ "thresholds": [
+  0.621,
+  0.343
+ ],
+ "detections": 749,
+ "false_detections": 6,
+ "glare_pictures": 0,
+ "naive": 749,
+ "image": {
+  "tracks": 0,
+  "faults_in_survey": 56,
+  "found": 0,
+  "missed": 56,
+  "duplicates": 0,
+  "false_tracks": 0
+ },
+ "image_cmc": {
+  "tracks": 63,
+  "faults_in_survey": 56,
+  "found": 47,
+  "missed": 9,
+  "duplicates": 15,
+  "false_tracks": 1
+ },
+ "ground_rtk": {
+  "tracks": 57,
+  "faults_in_survey": 56,
+  "found": 55,
+  "missed": 1,
+  "duplicates": 1,
+  "false_tracks": 1,
+  "map_error_m": {
+   "median": 0.135,
+   "p95": 0.225
+  }
+ },
+ "ground_gnss": {
+  "tracks": 74,
+  "faults_in_survey": 56,
+  "found": 56,
+  "missed": 0,
+  "duplicates": 17,
+  "false_tracks": 1,
+  "map_error_m": {
+   "median": 1.016,
+   "p95": 2.079
+  }
+ }
+}

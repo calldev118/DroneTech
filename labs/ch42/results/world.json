@@ -1,0 +1,119 @@
+{
+ "study flights": {
+  "india": {
+   "category": "micro",
+   "needs": [
+    "UIN",
+    "insurance"
+   ],
+   "height": "120 m green (60 m at 8-12 km)",
+   "people": "no rule distance; rule 26: not endanger any person or property",
+   "remote_id": "RIT 'may' be required (UTM framework 2021); rule 12 not notified"
+  },
+  "usa": {
+   "category": "small UA (< 55 lb), recreational 44809",
+   "needs": [
+    "registration (> 0.55 lb)",
+    "remote ID (Part 89)",
+    "TRUST test (recreational; ASSUMED)"
+   ],
+   "height": "400 ft (122 m) AGL; 87 kn",
+   "people": "over people only in categories 1-4: 0.55 lb or less, 11 or 25 ft-lb impact limits, or an airworthiness certificate",
+   "remote_id": "standard remote ID or a broadcast module"
+  },
+  "eu": {
+   "category": "open A3 (privately built, < 25 kg)",
+   "needs": [
+    "operator registration",
+    "online training and test (A1/A3; ASSUMED)",
+    "remote ID (EASA's open-category page: all, with limited exceptions; FAQs: C1 to C3; check)"
+   ],
+   "height": "120 m AGL",
+   "people": "A3: at least 150 m from residential, commercial, industrial or recreational areas; no uninvolved people",
+   "remote_id": "direct remote ID"
+  },
+  "uk": {
+   "category": "open A3 (no UK class mark, over 250 g; ASSUMED)",
+   "needs": [
+    "Flyer ID (100 g or more)",
+    "Operator ID (camera and 100 g, or 250 g)"
+   ],
+   "height": "120 m",
+   "people": "A3: far from people and built-up areas (ASSUMED as EU)",
+   "remote_id": "unmarked camera drones of 100 g or more: from 1 Jan 2028"
+  }
+ },
+ "paid survey": {
+  "india": {
+   "category": "micro",
+   "needs": [
+    "TC",
+    "UIN",
+    "RPC",
+    "insurance"
+   ],
+   "height": "120 m green (60 m at 8-12 km)",
+   "people": "no rule distance; rule 26: not endanger any person or property",
+   "remote_id": "RIT 'may' be required (UTM framework 2021); rule 12 not notified"
+  },
+  "usa": {
+   "category": "small UA (< 55 lb), Part 107",
+   "needs": [
+    "registration (> 0.55 lb)",
+    "remote ID (Part 89)",
+    "remote pilot certificate (Part 107)"
+   ],
+   "height": "400 ft (122 m) AGL; 87 kn",
+   "people": "over people only in categories 1-4: 0.55 lb or less, 11 or 25 ft-lb impact limits, or an airworthiness certificate",
+   "remote_id": "standard remote ID or a broadcast module"
+  },
+  "eu": {
+   "category": "open A3 (privately built, < 25 kg)",
+   "needs": [
+    "operator registration",
+    "online training and test (A1/A3; ASSUMED)",
+    "remote ID (EASA's open-category page: all, with limited exceptions; FAQs: C1 to C3; check)"
+   ],
+   "height": "120 m AGL",
+   "people": "A3: at least 150 m from residential, commercial, industrial or recreational areas; no uninvolved people; a paid survey near people needs the specific category (STS, PDRA or SORA, Chapter 41)",
+   "remote_id": "direct remote ID"
+  },
+  "uk": {
+   "category": "open A3 (no UK class mark, over 250 g; ASSUMED)",
+   "needs": [
+    "Flyer ID (100 g or more)",
+    "Operator ID (camera and 100 g, or 250 g)",
+    "specific category for work near people"
+   ],
+   "height": "120 m",
+   "people": "A3: far from people and built-up areas (ASSUMED as EU)",
+   "remote_id": "unmarked camera drones of 100 g or more: from 1 Jan 2028"
+  }
+ },
+ "energy": {
+  "FAA category 2 (11 ft-lb)": {
+   "energy_J": 14.91,
+   "v_max": 3.96
+  },
+  "FAA category 3 (25 ft-lb)": {
+   "energy_J": 33.9,
+   "v_max": 5.97
+  },
+  "EU C1 (80 J, ASSUMED)": {
+   "energy_J": 80.0,
+   "v_max": 9.17
+  },
+  "RD-2 falling from 40 m (Ch 41)": {
+   "energy_J": 456.0,
+   "v_max": 21.9
+  },
+  "0.55 lb in kg": {
+   "energy_J": null,
+   "v_max": 0.2495
+  },
+  "55 lb in kg": {
+   "energy_J": null,
+   "v_max": 24.948
+  }
+ }
+}

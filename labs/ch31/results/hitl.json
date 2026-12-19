@@ -1,0 +1,195 @@
+{
+ "rate_hz": 400.0,
+ "messages": [
+  {
+   "what": "IMU, baro, magnetometer",
+   "message": "HIL_SENSOR",
+   "bytes": 77,
+   "rate_hz": 400.0,
+   "bytes_s": 30800.0,
+   "direction": "PC to FC"
+  },
+  {
+   "what": "GNSS fix",
+   "message": "HIL_GPS",
+   "bytes": 50,
+   "rate_hz": 10.0,
+   "bytes_s": 500.0,
+   "direction": "PC to FC"
+  },
+  {
+   "what": "motor outputs",
+   "message": "HIL_ACTUATOR_CONTROLS",
+   "bytes": 93,
+   "rate_hz": 400.0,
+   "bytes_s": 37200.0,
+   "direction": "FC to PC"
+  }
+ ],
+ "load_bytes_s": {
+  "PC to FC": 31300.0,
+  "FC to PC": 37200.0
+ },
+ "base_delay_ms": 4.75,
+ "nominal": {
+  "pm_deg": 52.922528731466315,
+  "wc": 14.262642613526173,
+  "delay_margin_ms": 64.76165742030217
+ },
+ "links": [
+  {
+   "link": "USB, quiet Linux PC",
+   "capacity_bytes_s": null,
+   "extra_ms": 4.500000000000001,
+   "pm_deg": 49.24517721240315,
+   "delay_margin_ms": 60.2616574203022,
+   "fits": true
+  },
+  {
+   "link": "UART 921,600 baud",
+   "capacity_bytes_s": 92160,
+   "load_fraction": 0.4036458333333333,
+   "serialise_ms": 1.8446180555555556,
+   "extra_ms": 4.344618055555555,
+   "pm_deg": 49.3721536633893,
+   "delay_margin_ms": 60.417039364746614,
+   "fits": true
+  },
+  {
+   "link": "USB, busy Windows PC",
+   "capacity_bytes_s": null,
+   "extra_ms": 17.599999999999998,
+   "pm_deg": 38.53999834579693,
+   "delay_margin_ms": 47.16165742030217,
+   "fits": true
+  },
+  {
+   "link": "UART 115,200 baud",
+   "capacity_bytes_s": 11520,
+   "load_fraction": 3.2291666666666665,
+   "serialise_ms": 14.756944444444445,
+   "extra_ms": 17.256944444444443,
+   "pm_deg": 38.82033964987369,
+   "delay_margin_ms": 47.50471297585775,
+   "fits": false
+  }
+ ],
+ "sweep": [
+  {
+   "extra_ms": 0.0,
+   "pm_deg": 52.922528731466315
+  },
+  {
+   "extra_ms": 2.5,
+   "pm_deg": 50.87955566532011
+  },
+  {
+   "extra_ms": 5.0,
+   "pm_deg": 48.83658259917391
+  },
+  {
+   "extra_ms": 7.5,
+   "pm_deg": 46.79360953302768
+  },
+  {
+   "extra_ms": 10.0,
+   "pm_deg": 44.750636466881446
+  },
+  {
+   "extra_ms": 12.5,
+   "pm_deg": 42.70766340073524
+  },
+  {
+   "extra_ms": 15.0,
+   "pm_deg": 40.66469033458901
+  },
+  {
+   "extra_ms": 17.5,
+   "pm_deg": 38.62171726844281
+  },
+  {
+   "extra_ms": 20.0,
+   "pm_deg": 36.578744202296576
+  },
+  {
+   "extra_ms": 22.5,
+   "pm_deg": 34.53577113615037
+  },
+  {
+   "extra_ms": 25.0,
+   "pm_deg": 32.49279807000414
+  },
+  {
+   "extra_ms": 27.5,
+   "pm_deg": 30.44982500385791
+  },
+  {
+   "extra_ms": 30.0,
+   "pm_deg": 28.406851937711707
+  },
+  {
+   "extra_ms": 32.5,
+   "pm_deg": 26.363878871565475
+  },
+  {
+   "extra_ms": 35.0,
+   "pm_deg": 24.320905805419272
+  },
+  {
+   "extra_ms": 37.5,
+   "pm_deg": 22.27793273927304
+  },
+  {
+   "extra_ms": 40.0,
+   "pm_deg": 20.23495967312681
+  },
+  {
+   "extra_ms": 42.5,
+   "pm_deg": 18.191986606980606
+  },
+  {
+   "extra_ms": 45.0,
+   "pm_deg": 16.149013540834375
+  },
+  {
+   "extra_ms": 47.5,
+   "pm_deg": 14.106040474688172
+  },
+  {
+   "extra_ms": 50.0,
+   "pm_deg": 12.06306740854194
+  },
+  {
+   "extra_ms": 52.5,
+   "pm_deg": 10.020094342395709
+  },
+  {
+   "extra_ms": 55.0,
+   "pm_deg": 7.977121276249505
+  },
+  {
+   "extra_ms": 57.5,
+   "pm_deg": 5.934148210103302
+  },
+  {
+   "extra_ms": 60.0,
+   "pm_deg": 3.8911751439570423
+  },
+  {
+   "extra_ms": 62.5,
+   "pm_deg": 1.8482020778108392
+  },
+  {
+   "extra_ms": 65.0,
+   "pm_deg": -0.19477098833536388
+  },
+  {
+   "extra_ms": 67.5,
+   "pm_deg": -2.2377440544815954
+  },
+  {
+   "extra_ms": 70.0,
+   "pm_deg": -4.2807171206277985
+  }
+ ]
+}

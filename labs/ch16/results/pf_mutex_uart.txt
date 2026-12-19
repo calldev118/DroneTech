@@ -1,0 +1,105 @@
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 1, reset flags 0x0E000000: power-on
+Pathfinder replay: pipe lock = mutex (priority inheritance)
+cycle  1: bc_dist waited  2037.0 us for the pipe, finished  2538.6 us after release
+cycle  2: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle  3: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle  4: bc_dist waited  2038.4 us for the pipe, finished  2540.1 us after release
+cycle  5: bc_dist waited  2038.4 us for the pipe, finished  2540.1 us after release
+cycle  6: bc_dist waited     2.1 us for the pipe, finished   503.9 us after release
+cycle  7: bc_dist waited  2037.3 us for the pipe, finished  2538.8 us after release
+cycle  8: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle  9: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 10: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 11: bc_dist waited     1.9 us for the pipe, finished   503.5 us after release
+cycle 12: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 13: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 14: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 15: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 16: bc_dist waited     1.9 us for the pipe, finished   503.5 us after release
+cycle 17: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 18: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 19: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 20: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release
+cycle 21: bc_dist waited     1.9 us for the pipe, finished   503.5 us after release
+task     pri  T ms  C us  runs late   R avg   R max   S max  stack%  CPU %
+bc_sched   7    20    20    21    0    21.9    22.0     1.1      12    0.6
+bc_dist    6    20   500    21    0  2151.3  2540.3     1.1      15    2.4
+comms      4    20  2000    21    4  9083.2 27086.1  7088.8      12   30.5
+asi_met    2    20  4000    21    4 13229.7 32091.9 12094.8      14   19.1
+telem      1    10     0    39    9  8701.7 36155.1 36101.1      10    0.1
+idle 46.9 %, CPU load 53.1 %
+trace 69 events, t in counts of 1/84 us
+T 0x000006D9 2 1 0
+T 0x00000781 0 4 0
+T 0x000007B6 3 4 0
+T 0x000007F5 4 4 0
+T 0x00028FD7 0 2 0
+T 0x00029016 3 2 0
+T 0x000290BE 6 4 6
+T 0x0002917B 0 4 0
+T 0x00052B73 5 4 0
+T 0x00052BBD 6 4 2
+T 0x00052C3B 0 2 0
+T 0x00052C7A 4 2 0
+T 0x0005D0C9 5 2 0
+T 0x0005D132 2 2 0
+T 0x0005D1DA 0 3 0
+T 0x000862D7 2 3 0
+T 0x0008637F 0 4 0
+T 0x000863B3 2 4 0
+T 0x00086451 0 5 0
+T 0x00086D81 2 5 0
+T 0x00086E1E 0 0 0
+T 0x000CD0D7 0 5 0
+T 0x000CD12B 2 5 0
+T 0x000CD1D3 0 0 0
+T 0x0019A241 0 1 0
+T 0x0019A94F 2 1 0
+T 0x0019A9F7 0 4 0
+T 0x0019AA2B 3 4 0
+T 0x0019AA6A 4 4 0
+T 0x001C324C 0 2 0
+T 0x001C328B 3 2 0
+T 0x001C3333 6 4 6
+T 0x001C33F0 0 4 0
+T 0x001ECDE9 5 4 0
+T 0x001ECE32 6 4 2
+T 0x001ECEBB 0 2 0
+T 0x001ECEEF 4 2 0
+T 0x001F733E 5 2 0
+T 0x001F73A7 2 2 0
+T 0x001F744F 0 3 0
+T 0x0033448C 0 1 0
+T 0x00334B9A 2 1 0
+T 0x00334C42 0 3 0
+T 0x0035D4CC 0 2 0
+T 0x0035D50B 3 2 0
+T 0x0035D54A 4 2 0
+T 0x00367999 5 2 0
+T 0x00367A02 2 2 0
+T 0x00367AAA 0 3 0
+T 0x004031EF 2 3 0
+T 0x0040326D 0 3 0
+T 0x0042C36A 2 3 0
+T 0x0042C412 0 4 0
+T 0x0042C447 2 4 0
+T 0x0042C4C5 0 4 0
+T 0x0042C4F9 3 4 0
+T 0x0042C538 4 4 0
+T 0x0047E68A 5 4 0
+T 0x0047E6F3 2 4 0
+T 0x0047E791 0 5 0
+T 0x0047F97D 2 5 0
+T 0x0047F9FB 0 5 0
+T 0x0047FA4F 2 5 0
+T 0x0047FACD 0 5 0
+T 0x0047FB21 2 5 0
+T 0x0047FB9F 0 5 0
+T 0x0047FBE9 2 5 0
+T 0x0047FC9B 0 0 0
+T 0x004CE736 0 1 0
+end of trace
+REPORT DONE
+cycle 22: bc_dist waited  2037.1 us for the pipe, finished  2538.6 us after release

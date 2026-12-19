@@ -1,0 +1,85 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is SVAMITVA?,"A scheme launched on 24 April 2020 to map village abadi areas with survey-grade drones and the CORS network and give owners property cards (a 'Record of Rights'); by Jan 2025, 3,17,715 villages flown, about 2.25 crore cards (PIB).",DroneTech::ch38
+Survey of India's large-scale UAV mapping numbers?,"GSD 5 cm or better; horizontal accuracy +/-10 cm urban, +/-20 cm rural; 1:500 scale; 'PPK/RTK Enabled UAV require very less GCPs'.",DroneTech::ch38
+What is mission engineering?,"Starting from the requirement (product, accuracy, defect size, POD, payload and range), planning the flight and aircraft to meet it, and checking the result with a measurement.",DroneTech::ch38
+Four farm uses of drones?,"Spraying liquids, spreading granules and seeds, scouting (multispectral/NDVI), mapping fields.",DroneTech::ch38
+Kisan drones: two claims of the 2022 factsheet?,'At least 10 times more area can be sprayed per day per drone' than knapsack sprayers; '80-90 per cent of water can be saved'.,DroneTech::ch38
+SMAM drone grants (2022)?,Institutes/KVKs up to 100 % or Rs 10 lakh; FPOs up to 75 %; CHCs 40 % or Rs 4 lakh; agriculture graduates 50 % or Rs 5 lakh.,DroneTech::ch38
+Namo Drone Didi?,"Central sector scheme for women SHGs: 80 % of the cost of drone and accessories up to Rs 8 lakh; 14,500 SHGs in 2024-26; rental spraying for farmers (PIB, 1 Nov 2024).",DroneTech::ch38
+NDVI as a doctor's look?,"Like a doctor reading a face, NDVI shows where the crop looks unwell, often before the eye sees it; it says where to sample, not what is wrong.",DroneTech::ch38
+Variable-rate application?,"The field is zoned from NDVI, an agronomist sets a dose per zone, and the pump follows a prescription map.",DroneTech::ch38
+SOP (2021) requirements on the drone?,Handle a depleting tank; accurate altitude sensor; variable flow control; RTH on empty tank with auto restart from the RTH point; GPS accuracy characterised and used for the buffer.,DroneTech::ch38
+SOP (2021) requirements on the crew?,DGCA-certified pilots (NIPHM module); 24 h written notice to Gram Panchayat; no alcohol 8 h before; calibration; 5 min water test; triple rinse; approved products only; records within 7 days.,DroneTech::ch38
+Does the SOP give wind or height limits?,No: those come from each product's label and approval; the drone must hold and record whatever the label asks.,DroneTech::ch38
+"Why do passes, not area, set a spraying job's time?","Spraying time depends on area, but each pass ends in a turn (about 7 s) that sprays nothing; passes = width across the lines / swath.",DroneTech::ch38
+Which way should spray lines run?,"Along the field's longest dimension (fewest passes and turns). Lab 38.1: 17 passes at 175 deg, 32 at 65 deg (7.9 vs 9.9 min).",DroneTech::ch38
+Edge buffer from GNSS accuracy?,"Buffer = 95 % position error + margin: standalone 2.5+0.5 = 3.0 m, SBAS 2.0 m, RTK 0.55 m (Lab 38.1, ASSUMED errors).",DroneTech::ch38
+Unsprayed share of a square field?,About 4b/sqrt(A): 3 m buffer on 1 ha leaves about 12 %; on 0.2 ha 25 %; with RTK (0.55 m) 2 to 5 %.,DroneTech::ch38
+Lab 38.1's field with standalone GNSS vs RTK?,0.688 ha and 17.2 L vs 0.773 ha and 19.3 L of the 0.793 ha field.,DroneTech::ch38
+Hover power of a 10 L sprayer full vs empty?,"P ~ m^1.5: 25 kg vs 15 kg gives 3,503 W vs 1,628 W (ratio 2.15).",DroneTech::ch38
+What happens when the tank runs dry mid-pass?,"RTH, refill, then resume at the exact point where spraying stopped (SOP 5.1 vi), not at the start of the pass.",DroneTech::ch38
+Lab 38.1's working day?,"Each field: 8.0 min flying, 10.0 min job, + 20 min overheads; 12 fields and 8.3 ha (20 acres) in 6 h; 1.26 packs an hour: 1 charger, 3 packs.",DroneTech::ch38
+Packs and chargers rule?,"Chargers = packs emptied an hour x charge time (round up); packs in rotation = chargers + 2 (flying, ready, charging).",DroneTech::ch38
+Orthomosaic?,One map-scale image of the site with tilt and relief removed: every pixel in its true position.,DroneTech::ch38
+DSM vs DTM?,"DSM: top surface (roofs, trees, pile tops). DTM: bare ground. DSM - DTM = canopy height model (heights of objects).",DroneTech::ch38
+Photogrammetry as two eyes?,"Your eyes 6.5 cm apart see a near finger jump against the wall (parallax); photos metres apart see ground points shift, giving height.",DroneTech::ch38
+"Survey plan for 5 cm with a 1,200 px focal length?","h = GSD x f_px = 60 m; footprint 36 x 48 m; 80 %/70 % overlap: photos 7.2 m apart (1.2 s at 6 m/s), lines 14.4 m apart; 176 photos for 140 x 100 m.",DroneTech::ch38
+Why high overlap?,Every point needs several views from different places to match and triangulate; a wider base between views gives better heights.,DroneTech::ch38
+Height error from parallax?,"sigma_Z ~ H^2 sigma_px / (f_px B): 60 m, 1,200 px, B 7.2 m, 0.3 px: 12.5 cm; B 28.8 m: 3.1 cm.",DroneTech::ch38
+Structure from motion steps?,"Features (SIFT), matching (ratio test), geometric check (fundamental matrix by RANSAC), tracks, triangulation, bundle adjustment.",DroneTech::ch38
+Lowe's ratio test?,Keep a match only if its descriptor distance is clearly smaller (here < 0.75 x) than the second-best candidate's.,DroneTech::ch38
+Epipolar constraint?,"A point in one photo must lie on a known line in the other, set by the fundamental matrix; RANSAC finds the F most matches obey.",DroneTech::ch38
+A track?,"Chained matches across photos: one physical point seen in several photos (Lab 38.2: 45,896 tracks, 7.4 views each).",DroneTech::ch38
+Bundle adjustment?,"Least-squares fit of all camera poses and point positions together, minimising reprojection error, with priors on GNSS/RTK positions, IMU attitude and GCPs.",DroneTech::ch38
+Why the Schur complement in bundle adjustment?,"Each point has 3 unknowns and few cameras; eliminating points first leaves a system the size of the camera unknowns (176 x 6 = 1,056 instead of 24,627).",DroneTech::ch38
+Reprojection error?,Distance in pixels between where a point is observed in a photo and where the model projects it; Lab 38.2: 0.13 px RMS.,DroneTech::ch38
+GNSS-only map in Lab 38.2?,Fits to 0.13 px but shifted 1.46 m horizontally and 2.44 m vertically by the receiver's common bias: precise but not accurate.,DroneTech::ch38
+Five GCPs in Lab 38.2?,"Check-point RMSE 1.8 cm horizontal, 6.8 cm vertical: within Survey of India's 10 cm.",DroneTech::ch38
+Two GCPs on one edge?,The block tilts about the line between them: 3.8 cm horizontal but 53 cm vertical error.,DroneTech::ch38
+Where should GCPs go?,"Round the edge of the area and one in the middle; check points elsewhere, never used in the adjustment.",DroneTech::ch38
+RTK without GCPs: the catch?,"RTK fixes the cameras, not the camera model: with the focal length 0.5 % off, Lab 38.2's heights were 0.28 m wrong. Keep check points; self-calibrate.",DroneTech::ch38
+Check point vs GCP?,"A GCP is used in the adjustment to anchor the block; a check point is surveyed the same way but kept out, to measure accuracy.",DroneTech::ch38
+PPK?,Post-processed kinematic: RTK's corrections applied after the flight from a base station's log.,DroneTech::ch38
+How is a DSM made from points?,"Bin points into cells (Lab 38.2: 0.5 m), take the median height, interpolate empty cells; dense matching fills nearly every pixel.",DroneTech::ch38
+Relief displacement?,Tall objects lean away from a photo's centre; the orthomosaic removes it by using the DSM. A true ortho uses a dense DSM.,DroneTech::ch38
+OpenDroneMap?,"Free, open-source photogrammetry: OpenSfM (SfM), OpenMVS (dense), orthophoto, DSM, DTM (SMRF filter); WebODM is its browser interface.",DroneTech::ch38
+QGIS?,"Free GIS that opens GeoTIFF orthomosaics and DSMs and LAS point clouds for measuring, boundaries and maps.",DroneTech::ch38
+Inspection vs mapping?,Mapping: everything at the same modest GSD and accurate position. Inspection: particular defects at a resolution fine enough to judge them.,DroneTech::ch38
+Crack find vs measure rule (Lab 38.3)?,Find at a quarter of a pixel (GSD <= 4 x width); measure across two pixels (GSD <= width / 2).,DroneTech::ch38
+"0.3 mm crack, ZT6 visible vs 30x zoom?","ZT6 (f 2,113 px): find from 2.54 m, measure from 0.32 m. 30x zoom: 76 m and 9.5 m.",DroneTech::ch38
+Newspaper and binoculars?,Walk closer or use binoculars: inspection drones carry zoom cameras rather than give up their safety distance.,DroneTech::ch38
+"Tower orbits, 40 m at 15 m radius?","VFOV 54.1 deg covers 15.3 m; 70 % overlap: rings 4.6 m apart, 10 rings x 45 photos = 450, 9.5 min, 7.1 mm GSD.",DroneTech::ch38
+Why not fly thermal inspection fast?,"A microbolometer responds in about 10 ms: at 13.6 m/s a hot spot smears 6 px and reads cooler. Screen fast, measure slowly (2 m/s).",DroneTech::ch38
+Standoff formula?,"d_min = e95 + gust drift + stopping distance + margin: 5.7 m standalone, 4.7 m SBAS, 3.2 m RTK (Lab 38.3).",DroneTech::ch38
+"Near a steel tower, what else changes?",The compass is disturbed (heading from dual-antenna GNSS) and GNSS suffers multipath: check reported accuracy at the standoff.,DroneTech::ch38
+Why is RD-3Q's payload limited by its lift motors?,"T/W >= 1.8 at 20 % charge caps the mass at 4.199 kg; with three packs, payload 0.203 kg; the wing could lift more.",DroneTech::ch38
+RD-3Q delivery with two packs? one pack?,"Two: 0.511 kg, 23.4 km radius, 43.3 A a cell. One: 0.819 kg but 86.6 A a cell (P45B rated 45 A): refused.",DroneTech::ch38
+Range in wind out and back?,"Radius x (1 - (w/V)^2): RD-3Q with 0.2 kg: 37.8 km calm, 28.3 km at 8 m/s, 23.0 km at 10 m/s.",DroneTech::ch38
+Landing vs winch vs parachute at the clinic?,"Landing: a VTOL cycle (about 9 Wh, hover over people). Winch: 40 s hover, +1.3 km radius. Parachute: no hover, needs a drop zone.",DroneTech::ch38
+Dabbawala lesson for delivery?,"A network is judged by reliability: every box, on time, every day, with hand-overs, spares and records.",DroneTech::ch38
+Hub fleet sizing (Lab 38.4)?,8 PHCs x 2 trips = 12.0 h; 10 h day x 70 % = 7 h per drone: 2 drones plus a spare. Ground time dominates short trips.,DroneTech::ch38
+What must BVLOS replace?,"The pilot's eyes: a C2 link over the route (two links, lost-link plan), detect and avoid (ADS-B, UTM), a reliable certified aircraft, airspace and route approval.",DroneTech::ch38
+Telangana BVLOS exemption?,"MoCA and DGCA granted Telangana a conditional exemption for experimental BVLOS drone flights to deliver vaccines (PIB, 7 May 2021), after a VLOS one in April.",DroneTech::ch38
+Radio horizon?,"d ~ 4.12 (sqrt(h1) + sqrt(h2)) km (heights in m, 4/3 Earth): 120 m and 10 m give 58 km.",DroneTech::ch38
+"POA, POD, POS?",POA: chance the person is in the area. POD: chance of detecting them if there. POS = sum of POA x POD: what the search maximises.,DroneTech::ch38
+Effective sweep width?,W = integral of the lateral range curve p(x): the width of a perfect sensor that finds the same number. RD-2 thermal at 60 m: 28.7 m.,DroneTech::ch38
+Coverage and random-search POD?,"C = W / S; POD = 1 - e^(-C) (Koopman). Parallel tracks do better: S 30 m: C 0.96, POD 0.62 (random) vs 0.90 (parallel).",DroneTech::ch38
+Optimal allocation of search effort?,"Give each area time until the marginal gain POA_i (W v / A_i) e^(-C_i) is equal everywhere (Koopman, Stone). First 30 min: POS 0.369 vs 0.237 evenly.",DroneTech::ch38
+Why not fly low to find a person?,Halving the height halves the footprint and sweep width: twice the time for the same area. Fly as high as the detector reliably allows.,DroneTech::ch38
+What the drone cannot see?,"People under thick canopy: leaves block thermal IR. With visibility 0.7, POS cannot exceed 0.7; ground teams search the cover.",DroneTech::ch38
+Updating POA after a search?,Bayes: an area searched with POD p and nothing found has its POA multiplied by (1 - p) (then renormalised).,DroneTech::ch38
+180-degree shutter rule?,"Shutter = 1 / (2 x frame rate): 1/50 s at 25 fps, for natural motion blur.",DroneTech::ch38
+Why ND filters?,"In sun at fixed aperture and lowest ISO a camera needs ~1/3,200 s; an ND64 (6 stops) restores 1/50 s. The camera's sunglasses.",DroneTech::ch38
+FPV latency?,Distance flown blind = speed x delay: 30 m/s x 40 ms = 1.2 m; analogue ~10 ms (0.3 m).,DroneTech::ch38
+How far until show drones 2 m apart merge?,The eye resolves about 1 arcmin (2.9e-4 rad): 2 / 2.9e-4 = about 7 km.,DroneTech::ch38
+How do show drones stay in step?,Each flies its own timed trajectory on GNSS time and RTK position; pilots monitor and can stop the show.,DroneTech::ch38
+Stockpile volume?,"V = sum over cells of max(DSM - base, 0) x cell area; base fitted to the ground round the toe. Lab 38.2: 416.2 vs 424.1 m3 (-1.9 %).",DroneTech::ch38
+Volume vs mass?,"The drone measures volume; mass needs the bulk density (e.g. 1.6 t/m3 ASSUMED for gravel), which must be measured on site.",DroneTech::ch38
+Why does a vertical bias ruin change detection?,It adds bias x area: 5 cm over 1 ha = 500 m3 that never moved. Tie both surveys to the same control and check it.,DroneTech::ch38
+Canopy height model?,CHM = DSM - DTM; each tree's height is its local maximum. Under closed canopy photogrammetry misses the ground; LiDAR helps.,DroneTech::ch38
+Fixed vs variable costs of a spraying drone (Lab 38.1)?,"Fixed: write-off 2.0, packs 1.2, insurance and repairs 0.8, crew 3.6 = Rs 7.6 lakh a year. Variable: Rs 60 an acre.",DroneTech::ch38
+Break-even formula?,"N = fixed / (fee - variable) = 760,000 / (400 - 60) = 2,235 acres a year; with 80 % subsidy 1,765.",DroneTech::ch38
+What decides a drone business's success?,"Utilisation: clustered bookings, full calendars, extra services, uptime; the subsidy only lowers the start cost.",DroneTech::ch38
+The auto-rickshaw lesson?,Fixed costs are due every day; only working hours earn. Avoid running empty and keep the vehicle running.,DroneTech::ch38

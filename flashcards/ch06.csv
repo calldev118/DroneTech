@@ -1,0 +1,51 @@
+#separator:Comma
+#html:false
+#tags column:3
+"Continuity equation?","Mass flow is the same at every cross-section: ρ A V = constant; for incompressible flow A1 V1 = A2 V2. Narrower means faster.",DroneTech::ch06
+"Bernoulli's equation and its four conditions?","p + 1/2 ρ V² = p0 along a streamline. Holds for steady flow, no friction (outside boundary layers), constant density (below Mach 0.3), and no energy added (not across a propeller).",DroneTech::ch06
+"Static, dynamic and total pressure?","Static p: felt by the moving air itself. Dynamic q = 1/2 ρ V²: kinetic energy per cubic metre. Total p0 = p + q: the pressure where the air is brought to rest.",DroneTech::ch06
+"How does a pitot-static tube measure airspeed?","Front hole = total pressure, side holes = static pressure; the difference is 1/2 ρ V², so V = √(2 Δp / ρ).",DroneTech::ch06
+"Dynamic pressure at RD-3's cruise (16 m/s)?","156.8 Pa: about 149 counts of an MS4525DO (about 1.05 Pa per count).",DroneTech::ch06
+"Indicated vs true airspeed?","Indicated (equivalent) airspeed uses sea-level density: V_EAS = √(2q/ρ0). True airspeed V_TAS = V_EAS / √(σ). At Leh (σ 0.625) an indicated 16 m/s is a true 20.2 m/s.",DroneTech::ch06
+"Why fly by indicated airspeed for stall protection?","The wing, like the pitot tube, feels dynamic pressure; a wing stalls at the same indicated airspeed at any altitude.",DroneTech::ch06
+"When does air stop being incompressible?","Above about Mach 0.3 (about 100 m/s), where density changes by more than about 5 %. RD-2's prop tips in hover: Mach 0.24.",DroneTech::ch06
+"Dynamic and kinematic viscosity of air?","μ = 1.789e-5 Pa s at 15 °C; ν = μ/ρ = 1.461e-5 m²/s at sea level. Gases get more viscous when hot.",DroneTech::ch06
+"Reynolds number?","Re = ρ V L / μ = V L / ν: inertia compared with viscosity. Same Re (and low Mach) means the same flow pattern and coefficients.",DroneTech::ch06
+"Reynolds number of RD-3's wing and RD-2's blade?","RD-3 wing (0.25 m, 16 m/s): 274,000. RD-2 blade at 75 % radius (20 mm, 60 m/s): 82,000.",DroneTech::ch06
+"A fruit fly in air feels like ...?","You swimming in honey: Re about 120 vs 240. Viscosity rules; there is no gliding.",DroneTech::ch06
+"Why do small drones 'feel thicker air'?","Low Re: boundary layers stay laminar, separate easily and form bubbles, so the same airfoil has more drag and less maximum lift. SD7037 best L/D: 116 at Re 1M, 27 at 40k.",DroneTech::ch06
+"No-slip condition?","Fluid touching a surface has zero velocity relative to it, for every fluid and surface.",DroneTech::ch06
+"What is the boundary layer (Prandtl 1904)?","The thin layer near a surface where the speed rises from zero to the outer speed; viscosity matters only inside it.",DroneTech::ch06
+"Laminar and turbulent BL thickness on a flat plate?","δ_lam = 4.91 x / √(Re_x); δ_turb = 0.37 x / Re_x^0.2. RD-3 trailing edge: 2.35 mm vs 7.56 mm.",DroneTech::ch06
+"Flat-plate skin friction?","Cf_lam = 1.328 / √(Re_L); Cf_turb = 0.074 / Re_L^0.2. On RD-3's wing turbulent is 2.4 times laminar (0.95 vs 0.40 N).",DroneTech::ch06
+"Where does flat-plate transition start?","Near Re_x = 500,000 (earlier with roughness, noise or turbulence; delayed by accelerating flow).",DroneTech::ch06
+"What causes flow separation?","An adverse pressure gradient (pressure rising downstream): the slow air near the wall runs out of momentum, stops and reverses, and the layer leaves the surface.",DroneTech::ch06
+"Why do turbulent boundary layers resist separation?","Their eddies mix fast outer air down to the wall, giving the near-wall air more momentum to climb the pressure rise.",DroneTech::ch06
+"What is a stall?","Flow separation over much of the upper surface at a large angle of attack: lift stops rising and falls, drag rises. It depends on angle of attack, not directly on speed.",DroneTech::ch06
+"Laminar separation bubble?","At low Re the laminar layer separates, turns turbulent in mid-air and reattaches, enclosing a pocket of slow circulating air that costs drag.",DroneTech::ch06
+"What does a turbulator do?","Trips the boundary layer to turbulent before it can separate, shrinking the laminar bubble. Vortex generators delay separation the same way.",DroneTech::ch06
+"Why does a cricket ball swing?","The seam trips the boundary layer to turbulent on one side, so it separates later there; the wake is deflected to the smooth side and the ball is pushed towards the seam side.",DroneTech::ch06
+"How does a wing make lift?","It turns the air downwards and has lower pressure above than below: the same physics seen as momentum or as pressure. The Kutta condition sets the circulation.",DroneTech::ch06
+"Equal transit time: true or false?","False. Air over the top reaches the trailing edge first (1.36 vs 1.72 chord-times in the Joukowski example) and never meets its neighbour from below.",DroneTech::ch06
+"Kutta condition and Kutta–Joukowski theorem?","Air leaves the sharp trailing edge smoothly from both surfaces; this fixes the circulation Γ, and lift per metre L' = ρ V Γ.",DroneTech::ch06
+"Four forces in steady level flight?","Lift = weight, thrust = drag. Thrust needed T = W / (L/D).",DroneTech::ch06
+"Glide angle?","tan γ = 1 / (L/D). RD-3 (L/D 12.2): 4.7°, 1,460 m from 120 m, sink 1.31 m/s.",DroneTech::ch06
+"Lift, drag and moment coefficients?","L = q S CL, D = q S CD, M = q S c CM with q = 1/2 ρ V². Dimensionless; depend on shape, angle of attack, Re and Mach.",DroneTech::ch06
+"Stall speed?","V_s = √(2W / (ρ S CLmax)). RD-3: 9.64 m/s at sea level with CLmax 1.21; true stall speed grows as 1/√(σ).",DroneTech::ch06
+"Drag polar?","CD = CD0 + k CL², k = 1/(π e AR). RD-3: CD = 0.027 + 0.0468 CL².",DroneTech::ch06
+"Best L/D condition?","Induced drag = zero-lift drag: CL* = √(CD0/k), (L/D)max = 1/(2 √(k CD0)). RD-3: 14.1 at 12.1 m/s.",DroneTech::ch06
+"RD-3's cruise numbers?","16 m/s, CL 0.438, CD 0.0360, L/D 12.2, drag 2.82 N, 45.1 W to the air.",DroneTech::ch06
+"What does NACA 2412 mean?","Maximum camber 2 % of chord at 40 % of chord, maximum thickness 12 %.",DroneTech::ch06
+"Angle of attack vs pitch angle?","Angle of attack: chord line vs relative wind. Pitch: body vs horizon. They differ by the flight-path angle.",DroneTech::ch06
+"Pressure coefficient?","Cp = (p - p_inf) / q_inf = 1 - (V/V_inf)² outside the BL; +1 at stagnation. Plotted with -Cp upwards.",DroneTech::ch06
+"Thin-airfoil lift slope?","2 π per radian = 0.110 per degree; Cl = a0 (α - α0).",DroneTech::ch06
+"Why quote Cm about the quarter chord?","It is close to the aerodynamic centre, where the moment hardly changes with angle of attack. Cambered airfoils pitch nose-down.",DroneTech::ch06
+"Why SD7037 for RD-3?","Lowest drag at cruise Cl 0.438 at Re 274,000 (L/D 59 vs 51-52), Clmax 1.34, 9.2 % thick (23 mm spar depth), Cm -0.080.",DroneTech::ch06
+"Induced drag and downwash?","Tip vortices make downwash that tilts the lift backwards: CDi = CL² / (π e AR), α_i = CL / (π e AR). Largest at low speed.",DroneTech::ch06
+"RD-3's wing by lifting line?","Rectangular AR 8: e = 0.935, slope 4.74/rad (77 % of 6.13). Tapered 0.45: e 0.985. Elliptical: e 1.000.",DroneTech::ch06
+"Why geese fly in a V?","Each bird flies just outside the wingtip of the one ahead, in the upwash of its tip vortex, saving energy.",DroneTech::ch06
+"Navier–Stokes equations (incompressible)?","∇·V = 0; ρ (dV/dt + (V·∇)V) = -∇p + μ ∇²V + ρ g. The convective term makes them nonlinear.",DroneTech::ch06
+"DNS, RANS, LES?","DNS resolves every eddy (cells ~ Re^(9/4)); RANS solves the averaged flow with a turbulence model (Spalart–Allmaras, k–ω SST); LES resolves large eddies, models small ones.",DroneTech::ch06
+"y+ and the first cell?","y+ = u_τ y / ν, u_τ = √(τ_w/ρ). For y+ = 1 on RD-3's wing the first cell is 18.6 µm.",DroneTech::ch06
+"Strouhal number of a cylinder?","St = f D / V, about 0.2 (0.175 at Re 120). Our lattice-Boltzmann run: 0.187.",DroneTech::ch06
+"Verify vs validate in CFD?","Verify: the equations are solved correctly (mesh refinement, convergence). Validate: the right equations for reality (compare with wind tunnel and flight).",DroneTech::ch06

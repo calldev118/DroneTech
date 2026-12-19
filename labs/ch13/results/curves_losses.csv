@@ -1,0 +1,8 @@
+item,watts
+Cells (inside the pack),0.808
+Shared wiring and PDB,0.160
+XT30 and ESC leads,0.080
+"ESC (MOSFETs, switching)",0.315
+Motor copper I^2 R,6.675
+"Motor iron, bearings (Io E)",2.565
+Shaft power to the propeller,37.264

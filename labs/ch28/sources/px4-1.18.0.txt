@@ -1,0 +1,62 @@
+Excerpt from PX4-Autopilot v1.18.0 (BSD-3-Clause), as built in tools/sitl.
+
+--- mavlink/mavlink_mission.h, lines 78-82
+   78  };
+   79  
+   80  static constexpr uint64_t MAVLINK_MISSION_PROTOCOL_TIMEOUT_DEFAULT = 5000000; ///< Protocol action timeout in us
+   81  static constexpr uint64_t MAVLINK_MISSION_RETRY_TIMEOUT_DEFAULT = 250000; ///< Protocol retry timeout in us
+   82  
+
+--- mavlink/mavlink_mission.cpp, lines 1152-1176
+ 1152  			if (_state == MAVLINK_WPM_STATE_GETLIST) {
+ 1153  				_time_last_recv = hrt_absolute_time();
+ 1154  
+ 1155  				if (wp.seq != _transfer_seq) {
+ 1156  					PX4_DEBUG("WPM: MISSION_ITEM ERROR: seq %u was not the expected %u", wp.seq, _transfer_seq);
+ 1157  
+ 1158  					/* Item sequence not expected, ignore item */
+ 1159  					return;
+ 1160  				}
+ 1161  
+ 1162  			} else if (_state == MAVLINK_WPM_STATE_IDLE) {
+ 1163  				if (_transfer_seq == wp.seq + 1) {
+ 1164  					// Assume this is a duplicate, where we already successfully got all mission items,
+ 1165  					// but the GCS did not receive the last ack and sent the same item again
+ 1166  					send_mission_ack(_transfer_partner_sysid, _transfer_partner_compid, MAV_MISSION_ACCEPTED, _transfer_current_crc32);
+ 1167  
+ 1168  				} else {
+ 1169  					PX4_DEBUG("WPM: MISSION_ITEM ERROR: no transfer");
+ 1170  
+ 1171  					_mavlink.send_statustext_critical("IGN MISSION_ITEM: No transfer\t");
+ 1172  					events::send(events::ID("mavlink_mission_no_transfer"), events::Log::Error,
+ 1173  						     "Ignoring mission item, no transfer in progress");
+ 1174  					send_mission_ack(_transfer_partner_sysid, _transfer_partner_compid, MAV_MISSION_ERROR);
+ 1175  				}
+ 1176  
+
+--- mavlink/mavlink_mission.cpp, lines 614-629 (a transfer with no message received for 5 s is aborted)
+
+	/* check for timed-out operations */
+	if (_state != MAVLINK_WPM_STATE_IDLE && (_time_last_recv > 0)
+	    && hrt_elapsed_time(&_time_last_recv) > MAVLINK_MISSION_PROTOCOL_TIMEOUT_DEFAULT) {
+
+		_mavlink.send_statustext_critical("Mission sync timeout\t");
+		events::send(events::ID("mavlink_mission_sync_timeout"), events::Log::Error,
+			     "Mission sync timeout, aborting transfer");
+
+		PX4_DEBUG("WPM: Last operation (state=%d) timed out, changing state to MAVLINK_WPM_STATE_IDLE", _state);
+
+		switch_to_idle_state();
+
+		// since we are giving up, reset this state also, so another request can be started.
+		_transfer_in_progress = false;
+
+
+--- mavlink/mavlink_mission.cpp, lines 939-945 (a request outside a transfer is ignored)
+
+			} else if (_state == MAVLINK_WPM_STATE_IDLE) {
+				PX4_DEBUG("WPM: MISSION_ITEM_REQUEST(_INT) ERROR: no transfer");
+
+				// Silently ignore this as some OSDs have buggy mission protocol implementations
+				//_mavlink.send_statustext_critical("IGN MISSION_ITEM_REQUEST(_INT): No active transfer");
+

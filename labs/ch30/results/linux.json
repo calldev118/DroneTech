@@ -1,0 +1,81 @@
+{
+ "kernel": {
+  "kernel": "6.12.118+deb13-cloud-amd64",
+  "version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20)",
+  "config": {
+   "CONFIG_NO_HZ_FULL": "y",
+   "CONFIG_PREEMPT_VOLUNTARY": "y",
+   "CONFIG_PREEMPT_DYNAMIC": "y",
+   "CONFIG_HZ": "250"
+  },
+  "cpus": 4,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "rlimit_rtprio": 0,
+  "loadavg_start": [
+   1.3525390625,
+   0.771484375,
+   0.45751953125
+  ],
+  "loadavg_end": [
+   0.32275390625,
+   0.56689453125,
+   0.42138671875
+  ]
+ },
+ "rate_hz": 1000,
+ "seconds": 30,
+ "runs": {
+  "c_default_slack": {
+   "samples": 30000,
+   "median_us": 102.6,
+   "p99_us": 239.0,
+   "p99_9_us": 583.0,
+   "p99_99_us": 3552.3,
+   "max_us": 5577.8,
+   "over_100us": 18022,
+   "over_500us": 39,
+   "missed_period": 19,
+   "nice": 0,
+   "log": "timer slack now 50000 ns\n30000 samples written to labs/ch30/build/c_default_slack.bin"
+  },
+  "c_slack_1ns": {
+   "samples": 30000,
+   "median_us": 54.7,
+   "p99_us": 130.2,
+   "p99_9_us": 224.8,
+   "p99_99_us": 1994.1,
+   "max_us": 2147.4,
+   "over_100us": 629,
+   "over_500us": 15,
+   "missed_period": 9,
+   "nice": 0,
+   "log": "SCHED_FIFO refused: Operation not permitted\ntimer slack now 1 ns\n30000 samples written to labs/ch30/build/c_slack_1ns.bin"
+  },
+  "c_slack_1ns_nice15": {
+   "samples": 30000,
+   "median_us": 62.7,
+   "p99_us": 183.3,
+   "p99_9_us": 444.9,
+   "p99_99_us": 2603.3,
+   "max_us": 3699.1,
+   "over_100us": 5349,
+   "over_500us": 24,
+   "missed_period": 13,
+   "nice": 15,
+   "log": "timer slack now 1 ns\n30000 samples written to labs/ch30/build/c_slack_1ns_nice15.bin"
+  },
+  "python": {
+   "samples": 30000,
+   "median_us": 112.0,
+   "p99_us": 225.5,
+   "p99_9_us": 579.3,
+   "p99_99_us": 2561.0,
+   "max_us": 4152.6,
+   "over_100us": 25301,
+   "over_500us": 33,
+   "missed_period": 21,
+   "nice": 0,
+   "python": "3.13.5"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+basic: set, get, survive a reboot, skip unchanged values
+compaction: 5,000 saves of 20 keys, 11 + 11 sector erases, all values right
+power cuts: 1300 cut points, 0 parameters lost, 0 wrong
+naive (erase, rewrite all): 1680 cut points, 18399 lost parameters at 1680 of them (100 %)
+all checks passed

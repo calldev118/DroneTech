@@ -1,0 +1,178 @@
+Excerpts from ArduPilot ArduCopter V4.7.3 (git d9c5097c), GPLv3, as built in
+tools/sitl/ardupilot. Line numbers are those of that tree.
+
+--- AP_L1_Control/AP_L1_Control.cpp, lines 12-32
+   12      // @Range: 1 60
+   13      // @Increment: 1
+   14      // @User: Standard
+   15      AP_GROUPINFO("PERIOD",    0, AP_L1_Control, _L1_period, 17),
+   16  
+   17      // @Param: DAMPING
+   18      // @DisplayName: L1 control damping ratio
+   19      // @Description: Damping ratio for L1 control. Increase this in increments of 0.05 if you are getting overshoot in path tracking. You should not need a value below 0.7 or above 0.85.
+   20      // @Range: 0.6 1.0
+   21      // @Increment: 0.05
+   22      // @User: Advanced
+   23      AP_GROUPINFO("DAMPING",   1, AP_L1_Control, _L1_damping, 0.75f),
+   24  
+   25      // @Param: XTRACK_I
+   26      // @DisplayName: L1 control crosstrack integrator gain
+   27      // @Description: Crosstrack error integrator gain. This gain is applied to the crosstrack error to ensure it converges to zero. Set to zero to disable. Smaller values converge slower, higher values will cause crosstrack error oscillation.
+   28      // @Range: 0 0.1
+   29      // @Increment: 0.01
+   30      // @User: Advanced
+   31      AP_GROUPINFO("XTRACK_I",   2, AP_L1_Control, _L1_xtrack_i_gain, 0.02),
+   32  
+
+--- AP_L1_Control/AP_L1_Control.cpp, lines 225-228
+  225  
+  226      // Calculate L1 gain required for specified damping
+  227      float K_L1 = 4.0f * _L1_damping * _L1_damping;
+  228  
+
+--- AP_L1_Control/AP_L1_Control.cpp, lines 255-258
+  255      // Calculate the L1 length required for specified period
+  256      // 0.3183099 = 1/1/pipi
+  257      _L1_dist = MAX(0.3183099f * _L1_damping * _L1_period * groundSpeed, dist_min);
+  258  
+
+--- AP_L1_Control/AP_L1_Control.cpp, lines 296-345
+  296          Vector2f B_air_unit = (B_air).normalized(); // Unit vector from WP B to aircraft
+  297          xtrackVel = _groundspeed_vector % (-B_air_unit); // Velocity across line
+  298          ltrackVel = _groundspeed_vector * (-B_air_unit); // Velocity along line
+  299          Nu = atan2f(xtrackVel,ltrackVel);
+  300          _nav_bearing = atan2f(-B_air_unit.y , -B_air_unit.x); // bearing (radians) from AC to L1 point
+  301      } else { // Calc Nu to fly along AB line
+  302  
+  303          // Calculate Nu2 angle (angle of velocity vector relative to line connecting waypoints)
+  304          xtrackVel = _groundspeed_vector % AB; // Velocity cross track
+  305          ltrackVel = _groundspeed_vector * AB; // Velocity along track
+  306          float Nu2 = atan2f(xtrackVel,ltrackVel);
+  307          // Calculate Nu1 angle (Angle to L1 reference point)
+  308          float sine_Nu1 = _crosstrack_error/MAX(_L1_dist, 0.1f);
+  309          // Limit sine of Nu1 to provide a controlled track capture angle of 45 deg
+  310          sine_Nu1 = constrain_float(sine_Nu1, -0.7071f, 0.7071f);
+  311          float Nu1 = asinf(sine_Nu1);
+  312  
+  313          // compute integral error component to converge to a crosstrack of zero when traveling
+  314          // straight but reset it when disabled or if it changes. That allows for much easier
+  315          // tuning by having it re-converge each time it changes.
+  316          if (_L1_xtrack_i_gain <= 0 || !is_equal(_L1_xtrack_i_gain.get(), _L1_xtrack_i_gain_prev)) {
+  317              _L1_xtrack_i = 0;
+  318              _L1_xtrack_i_gain_prev = _L1_xtrack_i_gain;
+  319          } else if (fabsf(Nu1) < radians(5)) {
+  320              _L1_xtrack_i += Nu1 * _L1_xtrack_i_gain * dt;
+  321  
+  322              // an AHRS_TRIM_X=0.1 will drift to about 0.08 so 0.1 is a good worst-case to clip at
+  323              _L1_xtrack_i = constrain_float(_L1_xtrack_i, -0.1f, 0.1f);
+  324          }
+  325  
+  326          // to converge to zero we must push Nu1 harder
+  327          Nu1 += _L1_xtrack_i;
+  328  
+  329          Nu = Nu1 + Nu2;
+  330          _nav_bearing = wrap_PI(atan2f(AB.y, AB.x) + Nu1);   // bearing (radians) from AC to L1 point
+  331      }
+  332  
+  333      _prevent_indecision(Nu);
+  334      _last_Nu = Nu;
+  335  
+  336      // Limit Nu to +-(pi/2)
+  337      Nu = constrain_float(Nu, -1.5708f, +1.5708f);
+  338      _latAccDem = K_L1 * groundSpeed * groundSpeed / _L1_dist * sinf(Nu);
+  339  
+  340      // Waypoint capture status is always false during waypoint following
+  341      _WPcircle = false;
+  342      _last_loiter.reached_loiter_target_ms = 0;
+  343  
+  344      _bearing_error = Nu; // bearing error angle (radians), +ve to left of track
+  345  
+
+--- AP_NavEKF3/AP_NavEKF3.cpp, lines 21, 35, 39, 73, 87, 91 (Copter and Plane defaults)
+   21  #if APM_BUILD_COPTER_OR_HELI || APM_BUILD_TYPE(APM_BUILD_Replay)
+   35  #define POS_I_GATE_DEFAULT      500
+   39  #define GLITCH_RADIUS_DEFAULT   25
+   73  #elif APM_BUILD_TYPE(APM_BUILD_ArduPlane)
+   87  #define POS_I_GATE_DEFAULT      500
+   91  #define GLITCH_RADIUS_DEFAULT   25
+
+--- AP_NavEKF3/AP_NavEKF3.cpp, lines 186-198
+  186      // @Param: POS_I_GATE
+  187      // @DisplayName: GPS position measurement gate size
+  188      // @Description: This sets the percentage number of standard deviations applied to the GPS position measurement innovation consistency check. Decreasing it makes it more likely that good measurements will be rejected. Increasing it makes it more likely that bad measurements will be accepted. If EK3_GLITCH_RAD has been set to 0 the horizontal position innovations will be clipped instead of rejected if they exceed the gate size so a smaller value of EK3_POS_I_GATE not exceeding 300 is recommended to limit the effect of GPS transient errors.
+  189      // @Range: 100 1000
+  190      // @Increment: 25
+  191      // @User: Advanced
+  192      AP_GROUPINFO("POS_I_GATE", 6, NavEKF3, _gpsPosInnovGate, POS_I_GATE_DEFAULT),
+  193  
+  194      // @Param: GLITCH_RAD
+  195      // @DisplayName: GPS glitch radius gate size (m)
+  196      // @Description: This controls the maximum radial uncertainty in position between the value predicted by the filter and the value measured by the GPS before the filter position and velocity states are reset to the GPS. Making this value larger allows the filter to ignore larger GPS glitches but also means that non-GPS errors such as IMU and compass can create a larger error in position before the filter is forced back to the GPS position. If EK3_GLITCH_RAD set to 0 the GPS innovations will be clipped instead of rejected if they exceed the gate size set by EK3_VEL_I_GATE and EK3_POS_I_GATE which can be useful if poor quality sensor data is causing GPS rejection and loss of navigation but does make the EKF more susceptible to GPS glitches. If setting EK3_GLITCH_RAD to 0 it is recommended to reduce EK3_VEL_I_GATE and EK3_POS_I_GATE to 300.
+  197      // @Range: 10 100
+  198      // @Increment: 5
+
+--- AP_NavEKF3/AP_NavEKF3.h, lines 493-494
+  493      const uint16_t posRetryTimeUseVel_ms = 10000;  // Position aiding retry time with velocity measurements (msec)
+  494      const uint16_t posRetryTimeNoVel_ms = 7000;    // Position aiding retry time without velocity measurements (msec)
+
+--- AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp, lines 815-851
+  815              ftype maxPosInnov2 = sq(MAX(0.01 * (ftype)frontend->_gpsPosInnovGate, 1.0))*(varInnovVelPos[3] + varInnovVelPos[4]);
+  816  
+  817              posTestRatio = (sq(innovVelPos[3]) + sq(innovVelPos[4])) / maxPosInnov2;
+  818              bool posCheckPassed = false; // boolean true if position measurements have passed innovation consistency check
+  819              if (posTestRatio < 1.0f || (PV_AidingMode == AID_NONE)) {
+  820                  posCheckPassed = true;
+  821                  lastGpsPosPassTime_ms = imuSampleTime_ms;
+  822              } else if ((frontend->_gpsGlitchRadiusMax <= 0) && (PV_AidingMode != AID_NONE)) {
+  823                  // Handle the special case where the glitch radius parameter has been set to a non-positive number.
+  824                  // The innovation variance is increased to limit the state update to an amount corresponding
+  825                  // to a test ratio of 1.
+  826                  lastGpsPosPassTime_ms = imuSampleTime_ms;
+  827                  varInnovVelPos[3] *= posTestRatio;
+  828                  varInnovVelPos[4] *= posTestRatio;
+  829                  posCheckPassed = true;
+  830                  lastGpsPosPassTime_ms = imuSampleTime_ms;
+  831              }
+  832  
+  833              // Use position data if healthy or timed out or bad IMU data
+  834              // Always fuse data if bad IMU to prevent aliasing and clipping pulling the state estimate away
+  835              // from the measurement un-opposed if test threshold is exceeded.
+  836              if (posCheckPassed || posTimeout || badIMUdata) {
+  837                  // if timed out or outside the specified uncertainty radius, reset to the external sensor
+  838                  // if velocity drift is being constrained, dont reset until gps passes quality checks
+  839                  const bool posVarianceIsTooLarge = (frontend->_gpsGlitchRadiusMax > 0) && (P[8][8] + P[7][7]) > sq(ftype(frontend->_gpsGlitchRadiusMax));
+  840                  if ((posTimeout || posVarianceIsTooLarge) && (!velAiding || gpsGoodToAlign)) {
+  841                      // reset the position to the current external sensor position
+  842                      ResetPosition(resetDataSource::DEFAULT);
+  843  
+  844                      // Don't fuse the same data we have used to reset states.
+  845                      fusePosData = false;
+  846  
+  847                      // Reset the position variances and corresponding covariances to a value that will pass the checks
+  848                      zeroStatesVarCov(7, 8);
+  849                      P[7][7] = sq(ftype(0.5f*frontend->_gpsGlitchRadiusMax));
+  850                      P[8][8] = P[7][7];
+  851  
+
+--- AP_Math/definitions.h, lines 48-53
+   48  #define RADIUS_OF_EARTH 6378100
+   49  
+   50  // convert a longitude or latitude point to meters or centimeters.
+   51  // Note: this does not include the longitude scaling which is dependent upon location
+   52  #define LATLON_TO_M     0.011131884502145034
+   53  #define LATLON_TO_M_INV 89.83204953368922
+
+--- AP_Common/Location.cpp, lines 369-374
+  369  ftype Location::get_distance(const Location &loc2) const
+  370  {
+  371      ftype dlat = (ftype)(loc2.lat - lat);
+  372      ftype dlng = ((ftype)diff_longitude(loc2.lng,lng)) * longitude_scale((lat+loc2.lat)/2);
+  373      return norm(dlat, dlng) * LOCATION_SCALING_FACTOR;
+  374  }
+
+--- AP_Common/Location.cpp, lines 528-532
+  528  ftype Location::longitude_scale(int32_t lat)
+  529  {
+  530      ftype scale = cosF(lat * (1.0e-7 * DEG_TO_RAD));
+  531      return MAX(scale, 0.01);
+  532  }

@@ -1,0 +1,44 @@
+#separator:Comma
+#html:false
+#tags column:3
+"Scalar vs vector?","A scalar has only a size (mass, speed, temperature). A vector has a size and a direction (velocity, thrust, wind, magnetic field), described by components in a frame.",DroneTech::ch04
+"Wind triangle?","v_ground = v_air + v_wind, so v_air = v_ground − v_wind. Wind direction is the direction it blows towards.",DroneTech::ch04
+"Thrust needed to accelerate a multicopter at a?","T = m (a − g). To accelerate horizontally it tilts by arctan(a/g): 14.3° for 2.5 m/s².",DroneTech::ch04
+"Dot product: formula and meaning?","a·b = a1b1 + a2b2 + a3b3 = |a||b|cos θ. With a unit vector it gives the part of a vector along that direction; zero means perpendicular.",DroneTech::ch04
+"Cross product uses on a drone?","Torque τ = r × F (motor torque about the centre) and velocity of a point on a turning body v = ω × r (GPS antenna lever arm).",DroneTech::ch04
+"Torque of RD-2's front-right motor in a hover?","r = (0.159, 0.159, 0) m, F = (0, 0, −4.32) N: τ = (−0.687, 0.687, 0) N·m (roll left, nose up).",DroneTech::ch04
+"Effectiveness matrix B of a quad?","Maps the motor thrusts to (T, τx, τy, τz): rows 1 (thrust), −y_i (roll), x_i (pitch), ±c (yaw, + for CCW props). One column per motor.",DroneTech::ch04
+"What is the mixer?","The inverse of the effectiveness matrix: f = B⁻¹ (T, τx, τy, τz). Each motor's share of the wanted thrust and torques.",DroneTech::ch04
+"Why must a quad mix CW and CCW propellers?","With all props the same hand, the yaw row of B is a multiple of the thrust row: determinant zero, rank 3, no yaw control.",DroneTech::ch04
+"Pseudo-inverse and where it is used?","B⁺ = Bᵀ(BBᵀ)⁻¹ gives the minimum-norm (least effort) motor thrusts when there are more motors than controls (hexa, octo). PX4 uses matrix::geninv in ControlAllocationPseudoInverse.",DroneTech::ch04
+"What is an eigenvalue?","λ in A v = λ v: a direction the matrix only stretches. Found from det(A − λI) = 0. Each motion of ẋ = Ax is a mixture of e^(λt) terms.",DroneTech::ch04
+"When is a linear system stable?","When every eigenvalue (pole) has a negative real part. The imaginary part is the oscillation frequency.",DroneTech::ch04
+"Why not differentiate a noisy barometer?","Differencing multiplies noise: σ_v = √2 σ_h / Δt (7 m/s from 0.1 m at 50 Hz). Longer windows add delay. Integrate the accelerometer instead and correct with the baro.",DroneTech::ch04
+"How does a flight controller count mAh used?","It integrates current: trapezoid rule Q ≈ Σ (I_k + I_k+1)/2 · Δt; mAh = A·s ÷ 3.6.",DroneTech::ch04
+"First-order step response?","y = 1 − e^(−t/τ): 63.2 % at τ, 95.0 % at 3τ, 99.3 % at 5τ. Transfer function 1/(τs + 1), pole at −1/τ.",DroneTech::ch04
+"Laplace transform key rule?","Differentiation in time becomes multiplication by s (zero initial conditions), turning differential equations into algebra.",DroneTech::ch04
+"Standard second-order transfer function?","G(s) = ωn² / (s² + 2ζωn s + ωn²); ωn sets speed, ζ sets damping. For the altitude loop ωn = √kp, ζ = kd / (2√kp).",DroneTech::ch04
+"Overshoot and settling time for ζ < 1?","Mp = exp(−πζ/√(1 − ζ²)) (44 % at ζ = 0.25, 4.6 % at 0.7); 2 % settling ts ≈ 4/(ζωn).",DroneTech::ch04
+"Pole positions and motion?","Left half-plane: dies away; imaginary axis: oscillates forever; right half-plane: grows. Height above the axis = oscillation frequency.",DroneTech::ch04
+"Frames a drone uses?","ECEF; latitude/longitude/height (WGS 84); local NED; body FRD; each sensor's own axes; ROS uses ENU and FLU.",DroneTech::ch04
+"Length of one degree?","Latitude: 111.3 km everywhere. Longitude: 111.3 cos(latitude) km (106.2 km at Hyderabad, 97.7 km at Delhi). MAVLink's 1e-7° = 1.11 cm.",DroneTech::ch04
+"NED to ENU? FRD to FLU?","NED (N, E, D) → ENU (E, N, −D). FRD (x, y, z) → FLU (x, −y, −z).",DroneTech::ch04
+"Why do flight controllers need sensor rotations?","Chips are soldered turned to suit the board layout; the driver applies a fixed rotation (Pixhawk 6C: icm42688p -R 6 = yaw 270°). Whole-board mounting: AHRS_ORIENTATION / SENS_BOARD_ROT.",DroneTech::ch04
+"Properties of a rotation matrix?","Columns are the turned axes; RᵀR = I so R⁻¹ = Rᵀ; det R = +1; v_NED = R v_body.",DroneTech::ch04
+"Drone Euler-angle order?","Z-Y-X (3-2-1): yaw ψ about z, then pitch θ about the new y, then roll φ about the newest x. R = Rz(ψ) Ry(θ) Rx(φ).",DroneTech::ch04
+"Euler angles from R?","φ = atan2(R32, R33), θ = −asin(R31), ψ = atan2(R21, R11).",DroneTech::ch04
+"What is gimbal lock?","At pitch ±90° the first and last Euler rotations are about the same axis, so one degree of freedom is lost and only ψ − φ (or ψ + φ) is defined; the Euler-rate equation divides by cos θ.",DroneTech::ch04
+"Euler's rotation theorem?","Any change of attitude is a single turn by an angle α about one fixed axis n (Euler, 1775).",DroneTech::ch04
+"Hamilton's quaternion rules?","i² = j² = k² = ijk = −1 (Broom Bridge, Dublin, 16 Oct 1843). ij = k but ji = −k: multiplication does not commute.",DroneTech::ch04
+"Unit quaternion for a turn α about n?","q = [cos(α/2), sin(α/2) n]. Turn a vector: q ⊗ [0, v] ⊗ q*. Combine: q1 ⊗ q2. q and −q are the same attitude.",DroneTech::ch04
+"Quaternion update from gyro rates?","q̇ = ½ q ⊗ [0, ω]; over a step multiply by [cos(|ω|Δt/2), sin(|ω|Δt/2) ω/|ω|] and normalise.",DroneTech::ch04
+"Quaternion element order pitfalls?","PX4, ArduPilot, MAVLink (q1 = w), Eigen constructor: [w, x, y, z]. SciPy as_quat() and ROS messages: [x, y, z, w].",DroneTech::ch04
+"Noise σ from a datasheet?","σ = noise density × √bandwidth. ICM-42688-P gyro 2.8 mdps/√Hz at 100 Hz: 0.028 °/s.",DroneTech::ch04
+"Noise of an average of N readings?","σ/√N (variances of independent errors add). 4 readings halve the noise; averaging adds delay.",DroneTech::ch04
+"Fusing two independent measurements?","Weight by 1/σ²: x̂ = (x1/σ1² + x2/σ2²)/(1/σ1² + 1/σ2²); 1/σ̂² = 1/σ1² + 1/σ2². The Kalman filter's core.",DroneTech::ch04
+"Gyro noise vs bias when integrating?","Noise gives a random walk σ√(Δt·t), growing as √t (about 0.015° per minute). Bias b gives b·t (0.1 °/s → 6° per minute). Estimators estimate the bias.",DroneTech::ch04
+"Euler, semi-implicit Euler, RK4?","Euler x+= h f(x): error ∝ h, invents energy in oscillators. Semi-implicit: update v then x with new v; keeps energy (ArduPilot SITL at 1200 Hz). RK4: four slopes, error ∝ h⁴.",DroneTech::ch04
+"Least squares in matrix form?","θ = (AᵀA)⁻¹Aᵀy (use numpy.linalg.lstsq). Born from Gauss finding Ceres in 1801.",DroneTech::ch04
+"Compass hard-iron calibration as linear least squares?","Readings lie on a sphere |m − b| = r. Rearranged: |m|² = 2 m·b + c with c = r² − |b|², linear in (b, c). Fitness = RMS residual; ArduPilot COMPASS_CAL_FIT default 16 mG, COMPASS_OFFS_MAX 1800.",DroneTech::ch04
+"Gradient descent and its step limit?","b ← b − α∇J. Converges only for 0 < α < 2/λ_max (λ = curvature); too small is slow, too large diverges.",DroneTech::ch04
+"Gauss–Newton vs Levenberg–Marquardt?","GN: δ = −(JᵀJ)⁻¹Jᵀr using the Jacobian, converges in a few steps. LM adds μI: large μ → careful gradient steps, small μ → GN. ArduPilot's compass calibrator uses LM.",DroneTech::ch04

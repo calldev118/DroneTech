@@ -1,0 +1,19 @@
+gcc -std=c11 -O1 -g -Wall -Wextra -Wconversion -Werror -fsanitize=address,undefined \
+    -fno-sanitize-recover=all test_crsf.c crsf.c -o build/test_crsf
+./build/test_crsf
+1. known frames: 300 channel + 30 link frames decoded, 0 skipped bytes
+2. 3532 noise bytes between frames: 300 of 300 channel frames found, 1 CRC and 6 length rejections
+3. corrupted frames, 100,000 of each kind (frame A corrupted, then good B, C, D):
+   error                rejected    by CRC*   by range  UNNOTICED   B late B lost
+   1 bit                  100000     100000          0          0     1432      9
+   2 bits                  99559      99547         12        441     1867     24
+   3 bits                 100000     100000          0          0     2190     16
+   wire burst <= 8         99960      99958          2         40     1136      6
+   1 byte replaced        100000     100000          0          0     1128     20
+   2 bytes replaced        99731      99703         28        269     1259     10
+   4 bytes replaced        99788      99756         32        212     1577     10
+   * or by the sync and length checks, when the error hit those bytes. B late: the
+     good frame after the bad one came out only after more bytes had arrived;
+     B lost: a false frame that passed the CRC by chance swallowed its start
+4. 10,000,000 random bytes: 0 channel frames, 0 link frames, 32 other frames accepted; 9320 CRC, 29998 length, 0 range rejections
+all checks passed

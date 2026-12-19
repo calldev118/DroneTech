@@ -1,0 +1,55 @@
+#separator:Comma
+#html:false
+#tags column:3
+What does an engineering drawing add to a 3D CAD model?,"The tolerances, material, finish, units, general tolerance standard and notes: it is the contract the part is made and inspected against.",DroneTech::ch09
+"Where is the top view in first-angle projection, used in India?",Below the front view; the left-side view goes to the right of it. The truncated-cone symbol in the title block shows the system.,DroneTech::ch09
+What does ISO 2768-m allow on a 6–30 mm and a 30–120 mm size?,"±0.2 mm and ±0.3 mm (general tolerances, medium class).",DroneTech::ch09
+What clearance does an H7/g6 fit give on a 16 mm shaft?,"0.006 to 0.035 mm: hole 0 to +0.018, shaft −0.006 to −0.017 mm. A sliding fit.",DroneTech::ch09
+Worst-case and RSS tolerance of a stack of parts?,"Worst case: the sum of the tolerances. RSS: the square root of the sum of their squares, for independent, centred parts (99.73 % inside at ±3σ).",DroneTech::ch09
+"RD-2's flight-controller gap: nominal, worst case and RSS?","0.8 mm nominal; worst case −0.46 to +2.06 mm (can touch); RSS +0.16 to +1.44 mm; about 1 build in 11,000 touches. The grommets give 60 % of the variance.",DroneTech::ch09
+"What do a datum, a basic dimension and a feature control frame do in GD&T?","Datum: a real feature measurements start from, in order (A, B, C). Basic dimension (boxed): the exact intended position. Frame: the allowed zone, e.g. position Ø0.2 at MMC relative to A, B, C.",DroneTech::ch09
+Position tolerance for a floating and a fixed fastener?,Floating (clearance holes in both parts): T = H − F. Fixed (threaded in one part): T = (H − F)/2 for each part. Plus the bonus when a hole departs from MMC.,DroneTech::ch09
+"Stiffness, strength and toughness: what is each?","Stiffness: deflection under load (E, EI). Strength: stress at yield or failure. Toughness: energy absorbed before breaking.",DroneTech::ch09
+Write Hooke's law and the bending stress formula.,"σ = E ε; σ = M y / I (largest at the outer fibre, zero on the neutral axis).",DroneTech::ch09
+"Tip deflection, tip slope and stiffness of a cantilever with a tip load?","δ = F L³/(3EI), θ = F L²/(2EI), k = 3EI/L³. Stiffness falls with the cube of length.",DroneTech::ch09
+Second moment of area of a round tube?,I = π (D⁴ − d⁴)/64. A 20 × 18 mm tube has 9.5 times the I of a solid rod of the same mass.,DroneTech::ch09
+Why does a tube beat a solid rod of the same mass in bending?,I grows with the square of the distance from the neutral axis; a tube puts all its material far out. Material near the axis carries almost nothing.,DroneTech::ch09
+"What are limit load, ultimate load and reserve factor?","Limit: the largest load expected in service, no permanent deformation. Ultimate: limit × 1.5, no failure. RF = allowable / actual stress, ≥ 1 at ultimate.",DroneTech::ch09
+"RD-2's arm: what tube, and why?","20 × 18 mm roll-wrapped carbon: f1 203 Hz (172 Hz with a soft clamp), above 1.25 × the 114 Hz full-throttle 1×, clear of the 166 Hz hover blade pass; 33.9 g. Stress is tiny (SF 135).",DroneTech::ch09
+Natural frequency of a beam with a tip mass (Rayleigh)?,"f1 = (1/2π) √(k / m_eff), with m_eff = m_tip + 0.236 m_beam and k = 3EI/L³.",DroneTech::ch09
+Dynamic amplification at resonance?,H = 1/(2ζ); with ζ = 0.02 (bolted metal or carbon) the response is 25 times the static one.,DroneTech::ch09
+What does a Campbell diagram show?,"Excitation frequencies (1×, blade pass) against rpm as sloping lines, and structural natural frequencies as horizontal bands; crossings are resonances.",DroneTech::ch09
+Which excitations shake a multirotor's arms?,"1× from propeller and motor imbalance (83–114 Hz on RD-2) and blade pass, 2× for two blades (166–228 Hz).",DroneTech::ch09
+"Euler buckling load, and K for a landing leg?","P_cr = π² E I / (K L)²; K = 2 for clamped–free (a leg), 1 pinned–pinned, 0.5 clamped–clamped.",DroneTech::ch09
+Why does a printed PLA leg buckle though it is strong in tension?,"Buckling depends on EI and length, not strength. An 8 mm PLA rod 180 mm long buckles at 46 N; a 3 m/s landing puts 405 N on each leg.",DroneTech::ch09
+RD-2's legs?,"10 × 8 mm carbon tubes, 180 mm: P_cr 2,207 N against 405 N per leg in a 3 m/s landing (margin 5.4), 7.9 g each; soft TPU feet.",DroneTech::ch09
+"What is fatigue, and what marks does it leave?","Failure under repeated loads far below the static strength. A crack starts at a stress raiser and grows a step per cycle, leaving curved beach marks, then a rough final break.",DroneTech::ch09
+"Basquin, Goodman and Miner in one line each?",σ_a = σ_f′ (2N)^b; equivalent amplitude σ_a / (1 − σ_m/σ_u); failure when Σ n_i/N_i = 1.,DroneTech::ch09
+"For aluminium (b ≈ −0.08), what does halving the stress do to fatigue life?","Multiplies it by about 2^(1/0.081) ≈ 5,000.",DroneTech::ch09
+Life of an aluminium arm held at resonance with a screw hole?,1.8 N imbalance → 2.3 MPa static × 25 (resonance) × 2.5 (hole) + Goodman = 150 MPa → about 2 million cycles = 6.3 h.,DroneTech::ch09
+What did the Comet tank test find?,"G-ALYU failed after about 3,060 pressurisations (1,230 flights + 1,830 tank cycles): fatigue at the corner of a window cut-out.",DroneTech::ch09
+Why did the Tacoma Narrows Bridge fail?,"Torsional aeroelastic flutter: self-excited, the twisting deck drew energy from a steady 64 km/h wind (negative damping). Not resonance with gusts.",DroneTech::ch09
+Flutter vs resonance?,Resonance needs a periodic force at a natural frequency. Flutter needs only a steady flow above a critical speed; the motion makes its own forcing.,DroneTech::ch09
+How does a screw hold a joint?,By preload: the stretched screw clamps the parts and friction carries the load; the screw's stress barely changes with each load cycle.,DroneTech::ch09
+"Torque–preload relation, and the preload of an M3 screw at 0.8 N·m?","T = K F d, K ≈ 0.2 dry: F = 0.8 / (0.2 × 0.003) = 1,333 N.",DroneTech::ch09
+Why use heat-set inserts in printed parts?,"A screw in printed plastic strips at about 1,270 N (M3, 6 mm) and the plastic creeps; a brass insert spreads the load (about 1,850 N) and takes repeated use.",DroneTech::ch09
+Safe torques for M3 into printed plastic and into an insert?,"About 0.38 N·m into plain plastic, 0.5–0.56 N·m into a heat-set insert, with a washer.",DroneTech::ch09
+Four defences against screws loosening by vibration?,Enough preload; thread-locker (metal threads only); lock nuts or washers; torque stripes checked before flight.,DroneTech::ch09
+Why must thread-locker never touch printed parts?,Anaerobic thread-lockers such as Loctite 243 can stress-crack thermoplastics; the maker does not recommend them on plastics.,DroneTech::ch09
+Bearing L10 life formula?,"L10 = (C/P)³ million revolutions, P = X F_r + Y F_a. Doubling the load cuts life by 8.",DroneTech::ch09
+What really kills drone motor bearings?,"Dust and sand, water washing out the grease, crash impacts (brinelling) and heat, not load: L10 is about 810,000 h in hover.",DroneTech::ch09
+Rule of mixtures for a UD ply?,E1 = V_f E_f + (1 − V_f) E_m: 139 GPa along the fibres at 60 %; across only 7.7 GPa (Halpin–Tsai).,DroneTech::ch09
+"How stiff is a quasi-isotropic carbon laminate, compared with aluminium per kg?",52.7 GPa in every direction: only 1.4 × aluminium per kg. UD along its fibres: 3.6 ×.,DroneTech::ch09
+What are [0/90]s and [0/45/−45/90]s?,"Cross-ply and quasi-isotropic symmetric lay-ups; s = mirror order, so the laminate does not warp.",DroneTech::ch09
+"Ashby indices for light tie, beam and panel?","Tie E/ρ, beam √E/ρ, panel E^(1/3)/ρ. Balsa scores 3.9 (beam) and 6.4 (panel) × aluminium.",DroneTech::ch09
+RD-3's spar?,"Two 10 × 1 mm pultruded carbon caps 20 mm apart on a 3 mm balsa web: RF 2.52 at 6 g, tip 28 mm at 4 g, 82 g. Wing estimate 564 g.",DroneTech::ch09
+"Skin depth formula, and its value in carbon at GNSS L1?",δ = 1/√(π f μ0 σ): 0.13–0.40 mm; a 1.5 mm plate absorbs 32–103 dB.,DroneTech::ch09
+Where do RD-2's antennas go?,GNSS on a mast above the top plate with open sky; RC and telemetry below and outside the frame at 90° to each other; glass-fibre covers.,DroneTech::ch09
+Why isolate aluminium from carbon fibre?,"Galvanic corrosion: carbon is noble, aluminium is not; with salt water between them the aluminium dissolves. Use glass layer, primer, nylon washers, anodising.",DroneTech::ch09
+Walls or infill for a stiffer printed part?,Walls: 3 walls give 44 % of a solid beam's stiffness for 25 % of the mass; a 4th wall adds as much stiffness as 20 % infill for half the mass.,DroneTech::ch09
+Why not laser-cut carbon fibre?,"The beam burns the epoxy, leaves a charred, weak edge and releases toxic fumes. Route it with extraction or wet; sand and seal edges.",DroneTech::ch09
+"What does vacuum bagging do, and with what force?",Atmospheric pressure (about 81 kPa at 0.2 bar absolute) squeezes out resin and air: 20 kN on a 0.25 m² skin.,DroneTech::ch09
+What does IP45 mean?,4: solid objects ≥ 1 mm kept out. 5: protected against water jets from any direction.,DroneTech::ch09
+IMD rainfall categories (mm in a day)?,"Moderate 15.6–64.4, heavy 64.5–115.5, very heavy 115.6–204.4, extremely heavy ≥ 204.5.",DroneTech::ch09
+How hot does a black part get in the sun on a 40 °C day?,About 78 °C parked in still air: above PLA (55 °C) and PETG (70 °C) softening. White: about 53 °C.,DroneTech::ch09
+What is conformal coating for?,"A thin varnish over a circuit board that keeps humidity and condensation off tracks and joints: no leakage, corrosion or shorts.",DroneTech::ch09

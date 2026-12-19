@@ -1,0 +1,2 @@
+black box: task starved, task "nav", value 76, at 1079 ms
+watchdog last fed at 1003 ms, last alive at 1102 ms

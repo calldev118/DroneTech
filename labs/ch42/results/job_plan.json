@@ -1,0 +1,472 @@
+{
+ "1 RD-2 (needs its own TC)": {
+  "tasks": {
+   "brief": {
+    "label": "Client brief, scope, contract, privacy notice",
+    "d": 3,
+    "after": [],
+    "src": "ASSUMED",
+    "ES": 0,
+    "EF": 3,
+    "LF": 3,
+    "LS": 0,
+    "slack": 0
+   },
+   "rpto": {
+    "label": "RPTO course and test (pilot)",
+    "d": 5,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 8,
+    "LF": 106,
+    "LS": 101,
+    "slack": 98
+   },
+   "rpc": {
+    "label": "RPTO applies on eGCA; RPC issued",
+    "d": 7,
+    "after": [
+     "rpto"
+    ],
+    "src": "rule 34(2): within 7 days",
+    "ES": 8,
+    "EF": 15,
+    "LF": 113,
+    "LS": 106,
+    "slack": 98
+   },
+   "uin": {
+    "label": "Register the drone: UIN on eGCA",
+    "d": 2,
+    "after": [
+     "tc"
+    ],
+    "src": "ASSUMED (rule 15 needs the TC number)",
+    "ES": 108,
+    "EF": 110,
+    "LF": 110,
+    "LS": 108,
+    "slack": 0
+   },
+   "ins": {
+    "label": "Third-party insurance policy",
+    "d": 3,
+    "after": [
+     "uin"
+    ],
+    "src": "ASSUMED (rule 44)",
+    "ES": 110,
+    "EF": 113,
+    "LF": 113,
+    "LS": 110,
+    "slack": 0
+   },
+   "sora": {
+    "label": "Site visit, risk assessment, mission sheet (R251)",
+    "d": 2,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 5,
+    "LF": 113,
+    "LS": 111,
+    "slack": 108
+   },
+   "fly": {
+    "label": "Flight day: map checked again, then fly",
+    "d": 1,
+    "after": [
+     "rpc",
+     "ins",
+     "sora",
+     "perm"
+    ],
+    "src": "rule 21 (and rule 24's temporary red zones)",
+    "ES": 113,
+    "EF": 114,
+    "LF": 114,
+    "LS": 113,
+    "slack": 0
+   },
+   "data": {
+    "label": "Process, report, deliver; delete per contract",
+    "d": 5,
+    "after": [
+     "fly"
+    ],
+    "src": "ASSUMED",
+    "ES": 114,
+    "EF": 119,
+    "LF": 119,
+    "LS": 114,
+    "slack": 0
+   },
+   "docs": {
+    "label": "Type-certificate file for RD-2 (Ch 43)",
+    "d": 30,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 33,
+    "LF": 33,
+    "LS": 3,
+    "slack": 0
+   },
+   "qci": {
+    "label": "QCI / testing entity examines and tests",
+    "d": 60,
+    "after": [
+     "docs"
+    ],
+    "src": "rule 9(2): within 60 days",
+    "ES": 33,
+    "EF": 93,
+    "LF": 93,
+    "LS": 33,
+    "slack": 0
+   },
+   "tc": {
+    "label": "DGCA issues the type certificate",
+    "d": 15,
+    "after": [
+     "qci"
+    ],
+    "src": "rule 9(3): within 15 days",
+    "ES": 93,
+    "EF": 108,
+    "LF": 108,
+    "LS": 93,
+    "slack": 0
+   },
+   "perm": {
+    "label": "No permission (green to 60 m, flying at 25 m)",
+    "d": 0,
+    "after": [
+     "sora"
+    ],
+    "src": "rule 22(2)",
+    "ES": 5,
+    "EF": 5,
+    "LF": 113,
+    "LS": 113,
+    "slack": 108
+   }
+  },
+  "length_days": 119,
+  "first_flight_day": 113,
+  "critical": [
+   "brief",
+   "docs",
+   "qci",
+   "tc",
+   "uin",
+   "ins",
+   "fly",
+   "data"
+  ],
+  "map_check_day": 106
+ },
+ "2 Type-certified drone": {
+  "tasks": {
+   "brief": {
+    "label": "Client brief, scope, contract, privacy notice",
+    "d": 3,
+    "after": [],
+    "src": "ASSUMED",
+    "ES": 0,
+    "EF": 3,
+    "LF": 3,
+    "LS": 0,
+    "slack": 0
+   },
+   "rpto": {
+    "label": "RPTO course and test (pilot)",
+    "d": 5,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 8,
+    "LF": 15,
+    "LS": 10,
+    "slack": 7
+   },
+   "rpc": {
+    "label": "RPTO applies on eGCA; RPC issued",
+    "d": 7,
+    "after": [
+     "rpto"
+    ],
+    "src": "rule 34(2): within 7 days",
+    "ES": 8,
+    "EF": 15,
+    "LF": 22,
+    "LS": 15,
+    "slack": 7
+   },
+   "uin": {
+    "label": "Register the drone: UIN on eGCA",
+    "d": 2,
+    "after": [
+     "tc"
+    ],
+    "src": "ASSUMED (rule 15 needs the TC number)",
+    "ES": 17,
+    "EF": 19,
+    "LF": 19,
+    "LS": 17,
+    "slack": 0
+   },
+   "ins": {
+    "label": "Third-party insurance policy",
+    "d": 3,
+    "after": [
+     "uin"
+    ],
+    "src": "ASSUMED (rule 44)",
+    "ES": 19,
+    "EF": 22,
+    "LF": 22,
+    "LS": 19,
+    "slack": 0
+   },
+   "sora": {
+    "label": "Site visit, risk assessment, mission sheet (R251)",
+    "d": 2,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 5,
+    "LF": 22,
+    "LS": 20,
+    "slack": 17
+   },
+   "fly": {
+    "label": "Flight day: map checked again, then fly",
+    "d": 1,
+    "after": [
+     "rpc",
+     "ins",
+     "sora",
+     "perm"
+    ],
+    "src": "rule 21 (and rule 24's temporary red zones)",
+    "ES": 22,
+    "EF": 23,
+    "LF": 23,
+    "LS": 22,
+    "slack": 0
+   },
+   "data": {
+    "label": "Process, report, deliver; delete per contract",
+    "d": 5,
+    "after": [
+     "fly"
+    ],
+    "src": "ASSUMED",
+    "ES": 23,
+    "EF": 28,
+    "LF": 28,
+    "LS": 23,
+    "slack": 0
+   },
+   "tc": {
+    "label": "Buy a type-certified drone with a thermal camera",
+    "d": 14,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED delivery",
+    "ES": 3,
+    "EF": 17,
+    "LF": 17,
+    "LS": 3,
+    "slack": 0
+   },
+   "perm": {
+    "label": "No permission (green to 60 m, flying at 25 m)",
+    "d": 0,
+    "after": [
+     "sora"
+    ],
+    "src": "rule 22(2)",
+    "ES": 5,
+    "EF": 5,
+    "LF": 22,
+    "LS": 22,
+    "slack": 17
+   }
+  },
+  "length_days": 28,
+  "first_flight_day": 22,
+  "critical": [
+   "brief",
+   "tc",
+   "uin",
+   "ins",
+   "fly",
+   "data"
+  ],
+  "map_check_day": 15
+ },
+ "3 Certified drone, site B (yellow)": {
+  "tasks": {
+   "brief": {
+    "label": "Client brief, scope, contract, privacy notice",
+    "d": 3,
+    "after": [],
+    "src": "ASSUMED",
+    "ES": 0,
+    "EF": 3,
+    "LF": 3,
+    "LS": 0,
+    "slack": 0
+   },
+   "rpto": {
+    "label": "RPTO course and test (pilot)",
+    "d": 5,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 8,
+    "LF": 19,
+    "LS": 14,
+    "slack": 11
+   },
+   "rpc": {
+    "label": "RPTO applies on eGCA; RPC issued",
+    "d": 7,
+    "after": [
+     "rpto"
+    ],
+    "src": "rule 34(2): within 7 days",
+    "ES": 8,
+    "EF": 15,
+    "LF": 26,
+    "LS": 19,
+    "slack": 11
+   },
+   "uin": {
+    "label": "Register the drone: UIN on eGCA",
+    "d": 2,
+    "after": [
+     "tc"
+    ],
+    "src": "ASSUMED (rule 15 needs the TC number)",
+    "ES": 17,
+    "EF": 19,
+    "LF": 23,
+    "LS": 21,
+    "slack": 4
+   },
+   "ins": {
+    "label": "Third-party insurance policy",
+    "d": 3,
+    "after": [
+     "uin"
+    ],
+    "src": "ASSUMED (rule 44)",
+    "ES": 19,
+    "EF": 22,
+    "LF": 26,
+    "LS": 23,
+    "slack": 4
+   },
+   "sora": {
+    "label": "Site visit, risk assessment, mission sheet (R251)",
+    "d": 2,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED",
+    "ES": 3,
+    "EF": 5,
+    "LF": 5,
+    "LS": 3,
+    "slack": 0
+   },
+   "fly": {
+    "label": "Flight day: map checked again, then fly",
+    "d": 1,
+    "after": [
+     "rpc",
+     "ins",
+     "sora",
+     "perm"
+    ],
+    "src": "rule 21 (and rule 24's temporary red zones)",
+    "ES": 26,
+    "EF": 27,
+    "LF": 27,
+    "LS": 26,
+    "slack": 0
+   },
+   "data": {
+    "label": "Process, report, deliver; delete per contract",
+    "d": 5,
+    "after": [
+     "fly"
+    ],
+    "src": "ASSUMED",
+    "ES": 27,
+    "EF": 32,
+    "LF": 32,
+    "LS": 27,
+    "slack": 0
+   },
+   "tc": {
+    "label": "Buy a type-certified drone with a thermal camera",
+    "d": 14,
+    "after": [
+     "brief"
+    ],
+    "src": "ASSUMED delivery",
+    "ES": 3,
+    "EF": 17,
+    "LF": 21,
+    "LS": 7,
+    "slack": 4
+   },
+   "perm": {
+    "label": "Permission from the ATC authority (yellow zone)",
+    "d": 21,
+    "after": [
+     "sora"
+    ],
+    "src": "ASSUMED lead time (rule 22(1))",
+    "ES": 5,
+    "EF": 26,
+    "LF": 26,
+    "LS": 5,
+    "slack": 0
+   }
+  },
+  "length_days": 32,
+  "first_flight_day": 26,
+  "critical": [
+   "brief",
+   "sora",
+   "perm",
+   "fly",
+   "data"
+  ],
+  "map_check_day": 19
+ },
+ "checks": {
+  "rule_23_notice_days": 7,
+  "rule_24_temp_red_max_h": 96,
+  "rule_30_report_h": 48
+ }
+}

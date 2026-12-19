@@ -1,0 +1,13 @@
+key,phase,s,v,vc,p_w
+lipo5,"Take-off, climb to 60 m",24,0,2.5,228.099
+lipo5,Transit 600 m,60,10,0,174.366
+lipo5,"Survey, 4.5 km of lines",900,5,0,178.907
+lipo5,Hover for oblique photos,120,0,0,198.669
+lipo5,Return 600 m,60,10,0,174.366
+lipo5,Descend at 1.5 m/s (R32),40,0,-1.5,189.258
+liion2,"Take-off, climb to 60 m",24,0,2.5,249.116
+liion2,Transit 600 m,60,10,0,188.909
+liion2,"Survey, 4.5 km of lines",900,5,0,197.028
+liion2,Hover for oblique photos,120,0,0,217.852
+liion2,Return 600 m,60,10,0,188.909
+liion2,Descend at 1.5 m/s (R32),40,0,-1.5,207.475

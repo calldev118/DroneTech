@@ -1,0 +1,108 @@
+{
+ "flight": {
+  "speed": 5.0,
+  "roll_mean": -5.16,
+  "roll_std": 1.191,
+  "pitch_mean": -3.38,
+  "pitch_std": 1.274,
+  "yaw_std": 0.397,
+  "rate_std_dps": [
+   1.04,
+   1.0,
+   0.1
+  ]
+ },
+ "roll": {
+  "fixed": {
+   "mean_deg": -5.064,
+   "rms_deg": 5.1988,
+   "max_deg": 6.8441,
+   "rate_rms_dps": 1.701,
+   "blur_vis_px": 0.126,
+   "blur_th_px": 0.322,
+   "ground_rms_m": 2.275
+  },
+  "servo": {
+   "mean_deg": 0.007,
+   "rms_deg": 0.0623,
+   "max_deg": 0.2124,
+   "rate_rms_dps": 1.385,
+   "blur_vis_px": 0.102,
+   "blur_th_px": 0.262,
+   "ground_rms_m": 0.027
+  },
+  "brushless": {
+   "mean_deg": 0.0,
+   "rms_deg": 0.0013,
+   "max_deg": 0.0044,
+   "rate_rms_dps": 0.028,
+   "blur_vis_px": 0.002,
+   "blur_th_px": 0.005,
+   "ground_rms_m": 0.001,
+   "torque_rms_mNm": 1.85,
+   "torque_max_mNm": 2.45
+  }
+ },
+ "pitch": {
+  "fixed": {
+   "mean_deg": -3.309,
+   "rms_deg": 3.5505,
+   "max_deg": 5.5088,
+   "rate_rms_dps": 1.661,
+   "blur_vis_px": 0.123,
+   "blur_th_px": 0.314,
+   "ground_rms_m": 1.551
+  },
+  "servo": {
+   "mean_deg": 0.003,
+   "rms_deg": 0.0585,
+   "max_deg": 0.1784,
+   "rate_rms_dps": 1.379,
+   "blur_vis_px": 0.102,
+   "blur_th_px": 0.261,
+   "ground_rms_m": 0.026
+  },
+  "brushless": {
+   "mean_deg": 0.0,
+   "rms_deg": 0.0012,
+   "max_deg": 0.0037,
+   "rate_rms_dps": 0.028,
+   "blur_vis_px": 0.002,
+   "blur_th_px": 0.005,
+   "ground_rms_m": 0.001,
+   "torque_rms_mNm": 1.26,
+   "torque_max_mNm": 1.95
+  },
+  "unbalanced": {
+   "mean_deg": 0.0,
+   "rms_deg": 0.0012,
+   "max_deg": 0.0036,
+   "rate_rms_dps": 0.028,
+   "blur_vis_px": 0.002,
+   "blur_th_px": 0.005,
+   "ground_rms_m": 0.001,
+   "torque_rms_mNm": 4.94,
+   "torque_max_mNm": 6.18
+  }
+ },
+ "yaw_two_axis": {
+  "yaw_std_deg": 0.397,
+  "edge_px_vis": 13.3,
+  "rate_rms_dps": 0.099,
+  "blur_edge_px_th": 0.006
+ },
+ "assumed": {
+  "J": 0.0002,
+  "k_c": 0.02,
+  "b_c": 0.002,
+  "tau_max": 0.08,
+  "crossover_hz": 15.0,
+  "servo_delay_s": 0.02,
+  "servo_tau_s": 0.03,
+  "imbalance_mm": 3.0,
+  "cam_mass": 0.12,
+  "vib_deg": 0.1,
+  "vib_hz": 83.4
+ },
+ "imbalance_static_mNm": 3.53
+}

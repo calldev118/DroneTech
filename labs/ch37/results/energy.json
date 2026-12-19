@@ -1,0 +1,162 @@
+{
+ "scaling": [
+  {
+   "k": 0.3,
+   "mass_kg": 0.051,
+   "prop_in": 3.0,
+   "disc_loading": 27.6,
+   "p_ideal_w": 1.7,
+   "w_per_kg_ideal": 32.9,
+   "rpm": 9098,
+   "re75": 11359,
+   "endurance_same_fm": 1.826,
+   "ang_acc_rel": 3.33,
+   "fm": 0.5,
+   "endurance_rel": 1.323
+  },
+  {
+   "k": 0.5,
+   "mass_kg": 0.238,
+   "prop_in": 5.0,
+   "disc_loading": 46.0,
+   "p_ideal_w": 10.1,
+   "w_per_kg_ideal": 42.5,
+   "rpm": 7047,
+   "re75": 24441,
+   "endurance_same_fm": 1.414,
+   "ang_acc_rel": 2.0,
+   "fm": 0.561,
+   "endurance_rel": 1.149
+  },
+  {
+   "k": 0.75,
+   "mass_kg": 0.802,
+   "prop_in": 7.5,
+   "disc_loading": 69.0,
+   "p_ideal_w": 41.8,
+   "w_per_kg_ideal": 52.0,
+   "rpm": 5754,
+   "re75": 44900,
+   "endurance_same_fm": 1.155,
+   "ang_acc_rel": 1.33,
+   "fm": 0.636,
+   "endurance_rel": 1.065
+  },
+  {
+   "k": 1.0,
+   "mass_kg": 1.902,
+   "prop_in": 10.0,
+   "disc_loading": 92.0,
+   "p_ideal_w": 114.3,
+   "w_per_kg_ideal": 60.1,
+   "rpm": 4983,
+   "re75": 69129,
+   "endurance_same_fm": 1.0,
+   "ang_acc_rel": 1.0,
+   "fm": 0.69,
+   "endurance_rel": 1.0
+  },
+  {
+   "k": 1.5,
+   "mass_kg": 6.418,
+   "prop_in": 15.0,
+   "disc_loading": 138.0,
+   "p_ideal_w": 472.4,
+   "w_per_kg_ideal": 73.6,
+   "rpm": 4069,
+   "re75": 126997,
+   "endurance_same_fm": 0.816,
+   "ang_acc_rel": 0.67,
+   "fm": 0.79,
+   "endurance_rel": 0.934
+  },
+  {
+   "k": 2.0,
+   "mass_kg": 15.213,
+   "prop_in": 20.0,
+   "disc_loading": 184.0,
+   "p_ideal_w": 1293.0,
+   "w_per_kg_ideal": 85.0,
+   "rpm": 3524,
+   "re75": 195525,
+   "endurance_same_fm": 0.707,
+   "ang_acc_rel": 0.5,
+   "fm": 0.79,
+   "endurance_rel": 0.809
+  }
+ ],
+ "sources": {
+  "p_kw": 1.5,
+  "pack_wh_kg": 210.4,
+  "h2_beats_battery_after_h": 0.65,
+  "gen_beats_battery_after_h": 0.55,
+  "mass_at": {
+   "0.5 h": {
+    "battery": 3.6,
+    "hydrogen": 4.4,
+    "petrol": 3.9
+   },
+   "1 h": {
+    "battery": 7.1,
+    "hydrogen": 5.3,
+    "petrol": 4.3
+   },
+   "2 h": {
+    "battery": 14.3,
+    "hydrogen": 7.1,
+    "petrol": 5.1
+   },
+   "4 h": {
+    "battery": 28.5,
+    "hydrogen": 10.7,
+    "petrol": 6.6
+   }
+  }
+ },
+ "solar": {
+  "21 June": {
+   "peak_w": 86.7,
+   "day_wh": 682.0,
+   "hours_self_powered": 4.88,
+   "first": 9.57,
+   "last": 14.43,
+   "night_h": 10.4,
+   "night_wh": 720.0,
+   "night_pack_kg": 3.42,
+   "day_surplus_wh": -268.0
+  },
+  "21 December": {
+   "peak_w": 46.6,
+   "day_wh": 273.0,
+   "hours_self_powered": 0.0,
+   "first": null,
+   "last": null,
+   "night_h": 14.0,
+   "night_wh": 973.0,
+   "night_pack_kg": 4.63,
+   "day_surplus_wh": -425.0
+  }
+ },
+ "assumed": {
+  "fm_small": [
+   15000.0,
+   0.5
+  ],
+  "fuel_cell": [
+   0.5,
+   0.5,
+   0.05
+  ],
+  "generator": [
+   0.18,
+   2.0,
+   0.15
+  ],
+  "buffer_kg": 0.5,
+  "solar": [
+   0.22,
+   0.8,
+   0.95
+  ]
+ }
+}

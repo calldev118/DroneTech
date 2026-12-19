@@ -1,0 +1,11 @@
+session,date,minutes,simulator,mode,drill,crashes,notes
+1,,30,,Angle,Hover tail-in at 2 m; hold a 1 m box for 60 s,,
+2,,30,,Angle,Hover side-on (left and right); slow sideways slides,,
+3,,30,,Angle,Hover nose-in; fly back to yourself,,
+4,,30,,Angle,Square circuits at constant height; land on a spot,,
+5,,30,,Angle,Circles both ways with the nose pointing along the path,,
+6,,30,,Angle,Figure-8 at walking speed; land on a spot,,
+7,,30,,Angle,Wind on: hover and circuits in 5 m/s wind with gusts,,
+8,,30,,Angle,Emergency drills: switch to manual landing; land in a small area,,
+9,,30,,Acro,Acro basics: hover and slow forward flight,,
+10,,30,,Acro,Acro circuits and figure-8; then a final Angle-mode check flight,,

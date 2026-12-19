@@ -1,0 +1,268 @@
+{
+ "need_margin": 10.0,
+ "links": {
+  "rc": {
+   "name": "RC uplink: ExpressLRS 2.4 GHz, 250 Hz (handset to RD-2)",
+   "rows": [
+    [
+     "Transmitter power",
+     20.0
+    ],
+    [
+     "Transmit antenna gain",
+     2.0
+    ],
+    [
+     "TX cable and connector (ASSUMED)",
+     -0.5
+    ],
+    [
+     "Free-space loss at 1 km",
+     -100.19557974865796
+    ],
+    [
+     "Receive antenna gain",
+     2.0
+    ],
+    [
+     "RX cable and connector (ASSUMED)",
+     -0.5
+    ],
+    [
+     "Polarisation, tilted dipoles (ASSUMED)",
+     -3.0
+    ],
+    [
+     "Pilot's body (ASSUMED)",
+     -3.0
+    ],
+    [
+     "Frame and arms (ASSUMED)",
+     -3.0
+    ]
+   ],
+   "prx": -86.19557974865796,
+   "sens": -108.0,
+   "margin": 21.804420251342037,
+   "range_10db": 3892.4318054875885,
+   "eirp": 21.5,
+   "erp": 19.35,
+   "f": 2440000000.0
+  },
+  "video_v1": {
+   "name": "Video + MAVLink downlink, first try: 5.8 GHz, 200 mW, 20 MHz, 8 dBi patch",
+   "rows": [
+    [
+     "Transmitter power",
+     23.0
+    ],
+    [
+     "Transmit antenna gain",
+     2.0
+    ],
+    [
+     "TX cable and connector (ASSUMED)",
+     -1.0
+    ],
+    [
+     "Free-space loss at 1 km",
+     -107.71634309314211
+    ],
+    [
+     "Receive antenna gain",
+     8.0
+    ],
+    [
+     "RX cable and connector (ASSUMED)",
+     -1.0
+    ],
+    [
+     "Axial-ratio mismatch, CP to CP (ASSUMED)",
+     -1.0
+    ],
+    [
+     "Frame and gimbal (ASSUMED)",
+     -3.0
+    ],
+    [
+     "Ground antenna pointing error (ASSUMED)",
+     -1.5
+    ]
+   ],
+   "prx": -82.21634309314211,
+   "sens": -84.96488723758827,
+   "margin": 2.748544144446157,
+   "range_10db": 433.9375246014413,
+   "eirp": 24.0,
+   "erp": 21.85,
+   "f": 5800000000.0
+  },
+  "video": {
+   "name": "Video + MAVLink downlink, final: 5.8 GHz, 500 mW, 10 MHz, 11 dBi helix",
+   "rows": [
+    [
+     "Transmitter power",
+     27.0
+    ],
+    [
+     "Transmit antenna gain",
+     2.0
+    ],
+    [
+     "TX cable and connector (ASSUMED)",
+     -1.0
+    ],
+    [
+     "Free-space loss at 1 km",
+     -107.71634309314211
+    ],
+    [
+     "Receive antenna gain",
+     11.0
+    ],
+    [
+     "RX cable and connector (ASSUMED)",
+     -1.0
+    ],
+    [
+     "Axial-ratio mismatch, CP to CP (ASSUMED)",
+     -1.0
+    ],
+    [
+     "Frame and gimbal (ASSUMED)",
+     -3.0
+    ],
+    [
+     "Ground antenna pointing error (ASSUMED)",
+     -1.5
+    ]
+   ],
+   "prx": -75.21634309314211,
+   "sens": -87.97518719422808,
+   "margin": 12.75884410108597,
+   "range_10db": 1373.8591327226638,
+   "eirp": 28.0,
+   "erp": 25.85,
+   "f": 5800000000.0
+  },
+  "lora866": {
+   "name": "Telemetry option: 866 MHz LoRa SF7, 125 kHz (GSR 853 Table II)",
+   "rows": [
+    [
+     "Transmitter power",
+     25.0
+    ],
+    [
+     "Transmit antenna gain",
+     2.15
+    ],
+    [
+     "TX cable and connector (ASSUMED)",
+     -0.5
+    ],
+    [
+     "Free-space loss at 1 km",
+     -91.1981410622303
+    ],
+    [
+     "Receive antenna gain",
+     2.15
+    ],
+    [
+     "RX cable and connector (ASSUMED)",
+     -0.5
+    ],
+    [
+     "Polarisation, tilted dipoles (ASSUMED)",
+     -3.0
+    ],
+    [
+     "Pilot's body (ASSUMED)",
+     -3.0
+    ],
+    [
+     "Frame and arms (ASSUMED)",
+     -3.0
+    ]
+   ],
+   "prx": -71.89814106223031,
+   "sens": -123.0,
+   "margin": 51.10185893776969,
+   "range_10db": 113525.37545488459,
+   "eirp": 26.65,
+   "erp": 24.5,
+   "f": 866000000.0
+  }
+ },
+ "elrs_rates": [
+  {
+   "name": "F1000",
+   "hz": 1000,
+   "sens": -104,
+   "toa_us": 389,
+   "margin_1km": 17.804420251342037,
+   "range_100mw": 2455.958435560697,
+   "range_25mw": 1230.8950142222272
+  },
+  {
+   "name": "500Hz",
+   "hz": 500,
+   "sens": -105,
+   "toa_us": 1507,
+   "margin_1km": 18.804420251342037,
+   "range_100mw": 2755.6306876976805,
+   "range_25mw": 1381.086921265619
+  },
+  {
+   "name": "333 Full",
+   "hz": 333,
+   "sens": -105,
+   "toa_us": 2374,
+   "margin_1km": 18.804420251342037,
+   "range_100mw": 2755.6306876976805,
+   "range_25mw": 1381.086921265619
+  },
+  {
+   "name": "250Hz",
+   "hz": 250,
+   "sens": -108,
+   "toa_us": 3300,
+   "margin_1km": 21.804420251342037,
+   "range_100mw": 3892.4318054875885,
+   "range_25mw": 1950.8371286751344
+  },
+  {
+   "name": "150Hz",
+   "hz": 150,
+   "sens": -112,
+   "toa_us": 5871,
+   "margin_1km": 25.804420251342037,
+   "range_100mw": 6169.088670636403,
+   "range_25mw": 3091.8684848376065
+  },
+  {
+   "name": "100 Full",
+   "hz": 100,
+   "sens": -112,
+   "toa_us": 7605,
+   "margin_1km": 25.804420251342037,
+   "range_100mw": 6169.088670636403,
+   "range_25mw": 3091.8684848376065
+  },
+  {
+   "name": "50Hz",
+   "hz": 50,
+   "sens": -115,
+   "toa_us": 10798,
+   "margin_1km": 28.804420251342037,
+   "range_100mw": 8714.069363380804,
+   "range_25mw": 4367.380317868992
+  }
+ ],
+ "elrs_floor": {
+  "bw": 812500.0,
+  "ktb": -114.87695349771897,
+  "sf6_snr": -5.0,
+  "implied_nf": 11.876953497718972
+ }
+}

@@ -1,0 +1,19 @@
+# EXAMPLE NUMBERS made from the beam model with small reading noise, to show the format.
+# They are NOT measurements. Replace them with your own readings from Lab 9.1.
+# reading_mm: tip deflection (dial) or laser-spot movement on the wall (laser); tap_hz: phone app
+specimen,method,L_mm,D_mm,section,a_mm,b_mm,t_mm,m_tip_g,m_beam_g,load_g,reading_mm,tap_hz
+"CF tube 20 x 18 mm, 400 mm",laser,400,3000,tube,20,20,1.0,68,37.0,0,0.0,60.9
+"CF tube 20 x 18 mm, 400 mm",laser,400,3000,tube,20,20,1.0,68,37.0,500,9.8,61.4
+"CF tube 20 x 18 mm, 400 mm",laser,400,3000,tube,20,20,1.0,68,37.0,1000,18.6,60.8
+"CF tube 20 x 18 mm, 400 mm",laser,400,3000,tube,20,20,1.0,68,37.0,1500,26.9,
+"CF tube 20 x 18 mm, 400 mm",laser,400,3000,tube,20,20,1.0,68,37.0,2000,35.4,
+"PETG printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,0,0.0,35.3
+"PETG printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,250,0.61,35.5
+"PETG printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,500,1.2,35.1
+"PETG printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,750,1.81,
+"PETG printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,1000,2.4,
+"PLA printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,0,0.0,43.8
+"PLA printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,250,0.38,43.6
+"PLA printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,500,0.78,43.3
+"PLA printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,750,1.18,
+"PLA printed box 20 x 20, 3 walls",dial,200,,box,20,20,1.35,68,25.6,1000,1.6,

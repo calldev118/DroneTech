@@ -1,0 +1,16 @@
+Where each vibration line appears when sampled at 1 kHz:
+    83.4 Hz ->   83.4 Hz
+   166.7 Hz ->  166.7 Hz
+   500.2 Hz ->  499.8 Hz
+   900.0 Hz ->  100.0 Hz
+  amplitude density at 100 Hz: no filter 1.731, with 250 Hz anti-alias filter 0.0104 (m/s^2)/sqrt(Hz)
+
+Clipping at +-16 g of a vertical accel = -1 g + A sin(2 pi 167 t):
+  A =  8 g: false mean acceleration -0.000 m/s^2 (-0.000 g), clipped  0.0 % of the time
+  A = 14 g: false mean acceleration -0.000 m/s^2 (-0.000 g), clipped  0.0 % of the time
+  A = 17 g: false mean acceleration +2.031 m/s^2 (+0.207 g), clipped 15.6 % of the time
+  A = 20 g: false mean acceleration +4.008 m/s^2 (+0.409 g), clipped 40.7 % of the time
+  A = 25 g: false mean acceleration +5.468 m/s^2 (+0.558 g), clipped 55.7 % of the time
+    A = 20 g, after 1 s the height estimate (accel only) is off 2.0 m
+    A = 20 g, after 3 s the height estimate (accel only) is off 18.0 m
+    A = 20 g, after 5 s the height estimate (accel only) is off 50.1 m

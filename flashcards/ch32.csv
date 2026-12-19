@@ -1,0 +1,69 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What ended Ingenuity's flying (Flight 72, 18 Jan 2024)?","Over 'steep, relatively featureless sand ripples' its navigation system 'couldn't find enough surface features to track' (about 20 s after take-off); the errors left high horizontal velocity at touchdown; it struck a ripple and broke all four blades (JPL, Dec 2024).",DroneTech::ch32
+Ingenuity's totals?,"72 flights, 128.8 minutes in the air, 17.0 km; more than 30 times farther than planned.",DroneTech::ch32
+How did Ingenuity navigate?,IMU at 500 Hz plus a downward black-and-white camera at 30 pictures a second tracking surface features; designed for 'well-textured (pebbly) but flat terrain'.,DroneTech::ch32
+The pinhole model?,"u = fx X/Z + cx, v = fy Y/Z + cy; OpenCV camera axes x right, y down, z out along the optical axis.",DroneTech::ch32
+What are intrinsics and extrinsics?,"Intrinsics: fx, fy (focal length in pixels), cx, cy (principal point), in the matrix K, plus distortion. Extrinsics: R and t, where the camera is and which way it looks.",DroneTech::ch32
+What can a single camera not measure?,"Distance (scale): a 1 m board at 10 m and a 2 m board at 20 m make the same picture. Height, a known size, a second camera or the IMU must supply it.",DroneTech::ch32
+RD-2's navigation camera?,"Raspberry Pi Global Shutter Camera (Sony IMX296, 1456 x 1088, 3.45 um), 3.2 mm M12 lens (ASSUMED), binned to 728 x 544: f 463.8 px, 76.3 x 60.8 deg.",DroneTech::ch32
+Ground sample distance?,GSD = h / f (f in pixels). RD-2 at 30 m: 6.47 cm per pixel; footprint 47.1 x 35.2 m.,DroneTech::ch32
+Brown's distortion model?,"Radial k1, k2, k3 (1 + k1 r^2 + k2 r^4 + k3 r^6) and tangential p1, p2; OpenCV order (k1, k2, p1, p2, k3). Negative k1: barrel.",DroneTech::ch32
+What does RD-2's lens distortion cost if ignored?,"At 300 px from the centre the factor is 0.8945: 31.6 px, 2.0 m on the ground from 30 m; 96 px (6.2 m) in the corners.",DroneTech::ch32
+Calibration in OpenCV?,"findChessboardCorners, cornerSubPix (to 0.1 px), calibrateCamera (Zhang's method, 2000): fits K, distortion and each view's pose; reports the RMS reprojection error.",DroneTech::ch32
+Why must calibration views be tilted?,"A board square to the camera gives a picture that depends only on f/Z; tilt adds perspective, which depends on f alone. Lab 32.1: square-on views gave f 9.7 % low with RMS 0.10 px.",DroneTech::ch32
+What does the RMS reprojection error not tell you?,"Whether the model is right where the board never went. Lab 32.1: centre-only views had RMS 0.10 px but 40 px of error at the edges, 252 px in a corner.",DroneTech::ch32
+How to take good calibration views?,"At least 20, tilted 15-45 deg in different directions, together covering every edge and corner; then test on views held out of the fit and with straight lines at the edges.",DroneTech::ch32
+Lab 32.1's real camera?,"OpenCV's 13 sample photos (9 x 6 corners, 640 x 480): RMS 0.195 px, fx 532.8, fy 532.9, (cx, cy) (342.5, 233.9), k1 -0.281.",DroneTech::ch32
+A NumPy image index trap?,"img[row, column] = img[v, u], the opposite order to (u, v).",DroneTech::ch32
+"What is an image filter, in ECE terms?","Two-dimensional convolution (a 2-D FIR filter): Gaussian = low-pass, Sobel = smoothed derivative (high-pass), Laplacian = second derivative. Separable kernels: two 1-D passes.",DroneTech::ch32
+Why an image pyramid?,Coarse-to-fine search (a 20 px motion is 5 px two levels up) and anti-aliasing when shrinking; it costs only a third more than the full image.,DroneTech::ch32
+What makes a good feature?,"A corner: the structure tensor M has two large eigenvalues. Edge: one large (ambiguous along the edge). Flat: none. Shi-Tomasi score = min(lambda1, lambda2).",DroneTech::ch32
+SIFT vs ORB?,"SIFT (Lowe 2004): 128 floats, scale and rotation invariant, precise, slow. ORB (Rublee 2011): FAST + oriented BRIEF, 256 bits, Hamming distance, fast. Lab 32.2: 122.5 vs 14.5 ms; 0.11 vs 0.39 px.",DroneTech::ch32
+Lowe's ratio test?,Keep a match only if the best descriptor distance is below 0.8 of the second best; ambiguous features are dropped.,DroneTech::ch32
+RANSAC tries for confidence p?,"N = log(1 - p) / log(1 - w^s). Homography s = 4: w 0.5 -> 72 tries; w 0.114 -> 27,264. Tries grow as 1/w^4.",DroneTech::ch32
+RANSAC's weakness?,"If wrong matches agree with each other (repeating texture), it follows the wrong crowd. Lab 32.2's sand from 20 m: 33 'inliers', 1 correct, 427 px out.",DroneTech::ch32
+When is a homography right for two views?,When the scene is a plane (level ground from a drone): any camera rotation and motion; H maps one view's pixels to the other's.,DroneTech::ch32
+Lab 32.2's verdict on the sand?,"Matched from 2 and 5 m, failed from 10 m, confidently wrong from 20 m, nothing at 40 m. FAST counts did not warn (4935 corners from 10 m): the texture repeated.",DroneTech::ch32
+Lucas-Kanade's equation?,I_u du + I_v dv + I_t = 0 per pixel (brightness constancy); solved over a window by least squares with the structure tensor M.,DroneTech::ch32
+The aperture problem?,Along an edge only the motion across it can be measured (barber's pole); a window needs a corner.,DroneTech::ch32
+Forward-backward check?,"Track a point forward, then back; keep it only if it returns within 0.5 px.",DroneTech::ch32
+"Flow per frame for RD-2 at 30 m, 5 m/s?",0.167 m / 6.47 cm = 2.6 px per frame; a 20 deg/s roll gives 5.4 px: rotation dominates.,DroneTech::ch32
+Visual odometry for a downward camera?,Pixel -> ray (K^-1) -> rotate with the attitude at exposure -> meet the ground at the height -> median shift of the ground points = the camera's motion.,DroneTech::ch32
+Lab 32.3 with the attitude used?,"318 m at 30 m and 5 m/s: speed 0.15 m/s RMS, position 0.54 m (0.17 %).",DroneTech::ch32
+Lab 32.3 without the attitude?,"Speed error 10 m/s RMS (every wobble read as motion), yet position only 2.4 m off: a tilt that comes also goes.",DroneTech::ch32
+Lab 32.3 with the attitude 40 ms late?,"Speed error 8 m/s RMS, position 0.48 m. The velocity is shaken, as on Ingenuity's Flight 6.",DroneTech::ch32
+Height 5 % high in visual odometry?,"Every motion 5 % too large; out-and-back cancels, so the error is 5 % of the net displacement: 2.38 m for 50 m.",DroneTech::ch32
+How to find a camera-IMU time offset from flight data?,Try delays; keep the one that makes the camera's speed least jittery. Lab 32.3 found the true 40 ms (jitter 0.145 vs 8.0 m/s).,DroneTech::ch32
+Tracking vs matching?,Tracking asks where a patch went in 33 ms (a pixel or two): it worked on the repeating sand from 10 to 40 m. Matching asks where it is in a new view: it failed from 10 m.,DroneTech::ch32
+What makes ground 'featureless'?,Texture weaker than the camera's noise. Lab 32.3: tracking worked at texture/noise 0.6 and failed at 0.3; at 10 % contrast RD-2 thought it had moved 15 m of 80.,DroneTech::ch32
+Noise through the 3x3 Laplacian?,sqrt(1+1+1+1+16) sigma = 4.47 sigma: 8.9 for 2 grey levels.,DroneTech::ch32
+A health check for visual odometry?,"Texture vs noise, share of tracks moving together, forward-backward error, agreement with the accelerometers; on failure quality 0 (VISO_QUAL_MIN) and the GNSS-loss failsafe.",DroneTech::ch32
+ArUco vs AprilTag?,"Both square fiducials with a black frame and a cell code. ArUco (Garrido-Jurado 2014, in OpenCV); AprilTag (Olson, ICRA 2011). DICT_4X4_50: 4 x 4 cells + frame = 6 cells across, 50 ids.",DroneTech::ch32
+How is a marker's pose found?,"Detect the four corners (adaptive threshold, contours, quads, read cells), refine to sub-pixel, solvePnP with SOLVEPNP_IPPE_SQUARE and the known size.",DroneTech::ch32
+Rule for marker detection height?,"About 20 px across (just over 3 px per cell): h_max = s f / 20. RD-2: 0.30 m -> 6 m, 0.50 m -> 10 m, 0.75 m -> 20 m (Lab 32.4).",DroneTech::ch32
+Angle or range from a marker?,"The angle (0.01 deg, 2 mm at 10 m) is far better than the PnP range (19 cm at 10 m for 0.50 m). Send angles; take distance from the better source.",DroneTech::ch32
+The last metre of a marker landing?,"The marker overflows the image: the 0.50 m marker over the pad was found 97.5 % at 1.0 m, 82.5 % at 0.75 m. RD-2 sets PLND_ALT_MIN 1.0 m.",DroneTech::ch32
+LANDING_TARGET in ArduPilot?,"Accepted only in MAV_FRAME_BODY_FRD or LOCAL_FRD; with position_valid 0 the direction is (-tan(angle_y), tan(angle_x), 1); distance used if > 0, else the rangefinder; stale after 1 s.",DroneTech::ch32
+What does PLND_LAG do?,"Tells AC_PrecLand how old each measurement is (0.02-0.25 s, default 0.02): it keeps that much attitude history and uses the attitude from that long ago.",DroneTech::ch32
+Main PLND_ parameters?,"ENABLED, TYPE (1 MAVLink), EST_TYPE (1 Kalman, default), LAG, ACC_P_NSE 2.5, XY_DIST_MAX 2.5 m, STRICT 1, RET_MAX 4, TIMEOUT 4 s, ALT_MIN 0.75 m, ALT_MAX 8 m, CAM_POS, ORIENT.",DroneTech::ch32
+Lab 32.5's landings?,"Pad 1.87 m from home: GNSS alone 186.5 cm; vision 6.5 cm calm, 1.8 cm in 6 m/s wind; 150 ms camera with PLND_LAG 0.02 wandered 29.6 cm on average from 10 to 6 m, up to 58 cm (8.6 cm, up to 32 cm, with 0.15).",DroneTech::ch32
+Why does a wrong PLND_LAG wander?,"The attitude used is from the wrong moment: 130 ms at 20 deg/s is 2.6 deg, 0.36 m sideways at 8 m, coming and going with every correction.",DroneTech::ch32
+PX4 and LANDING_TARGET?,"Position in MAV_FRAME_LOCAL_NED -> landing target pose; angles only -> an IR-LOCK report. Navigator precland: PLD_HACC_RAD 0.2 m, PLD_BTOUT 5 s, PLD_SRCH_ALT 10 m.",DroneTech::ch32
+Stereo formulas?,Z = f B / d; dZ = Z^2 dd / (f B). The error grows as the square of the distance.,DroneTech::ch32
+Semi-global matching?,"Hirschmuller 2008: disparity with penalties for jumps along several directions; fills weak texture, keeps edges. OpenCV StereoSGBM.",DroneTech::ch32
+Lab 32.6 with a 75 mm baseline?,"f B 34.78 px m; depth error 0.07 m at 3 m, 0.45 m at 12 m, 6.4 m at 25 m; 40 m background 5.2 m short (pixel locking); nearest 0.55 m with 64 disparities.",DroneTech::ch32
+Why can't averaging fix far stereo depth?,"The error is a bias (sub-pixel disparity pulled to whole pixels), the same in every frame.",DroneTech::ch32
+Stopping inside stereo range?,"v t_r + v^2/(2 g tan theta): 5 m/s, 0.5 s, 30 deg -> 4.7 m; top speed to stop in 11 m: 8.7 m/s.",DroneTech::ch32
+Why fuse camera and IMU?,"IMU: fast, gives scale, drifts (1/2 b t^2: 2.5 m in 10 s at 0.05 m/s^2). Camera: slow, no scale alone, fails on blur/texture, but does not drift while it sees.",DroneTech::ch32
+Filter vs optimiser VIO?,"Filters: MSCKF (Mourikis 2007), OpenVINS (ICRA 2020). Optimisers: sliding-window least squares with IMU preintegration: VINS-Mono (T-RO 2018), ORB-SLAM3 (T-RO 2021).",DroneTech::ch32
+What is observable in monocular VIO?,Roll and pitch (gravity); scale only while accelerating; position and yaw drift (unobservable).,DroneTech::ch32
+What does SLAM add to VIO?,A map of keyframes and 3-D points; place recognition (bag of words); loop closures that bend the track back via pose-graph optimisation. Wrong loop closures bend the whole map.,DroneTech::ch32
+Vision into ArduPilot?,"VISO_TYPE 1; VISION_POSITION_ESTIMATE, VISION_SPEED_ESTIMATE or ODOMETRY; EK3_SRC1_POSXY 6 and VELXY 6 (ExternalNav); flow is VELXY 5; VISO_POS, VISO_ORIENT, VISO_DELAY_MS (10 ms default), VISO_QUAL_MIN.",DroneTech::ch32
+Vision into PX4?,"ODOMETRY or VISION_POSITION_ESTIMATE; EKF2_EV_CTRL bits: 0 horizontal position, 1 vertical position, 2 velocity, 3 yaw.",DroneTech::ch32
+Three kinds of drone map?,"For flying (occupancy, SLAM), as the product (orthomosaic, surface model, point cloud by SfM and bundle adjustment), for finding yourself (match the view to a stored map).",DroneTech::ch32
+RD-2's survey photos at 30 m?,Full resolution f 927.5 px: GSD 3.23 cm; footprint 35.2 m along track; 75 % overlap -> a photo every 8.8 m (1.76 s at 5 m/s); 65 % side -> lines 16.5 m apart.,DroneTech::ch32
+Cost of a 1 deg camera mounting error?,"Roll/pitch: h tan 1 deg = 0.52 m at 30 m, fading as the drone descends. Yaw: 1.7 % of every velocity sideways: 5.2 m over 300 m.",DroneTech::ch32
+What does Kalibr estimate?,"Camera-IMU rotation, translation (lever arm) and time offset together (Furgale, Rehder, Siegwart, IROS 2013), from a minute of brisk motion in front of an AprilTag grid.",DroneTech::ch32
+Rules for camera time stamps?,"Stamp at exposure from the driver, convert to the flight controller's clock (R184), prefer a global shutter, measure what is left and set PLND_LAG / VISO_DELAY_MS.",DroneTech::ch32

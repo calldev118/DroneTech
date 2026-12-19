@@ -1,0 +1,76 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to Lion Air 610 (29 October 2018)?,"A 737 MAX 8 (PK-LQP) dived into the Java Sea minutes after take-off from Jakarta; MCAS acted on one miscalibrated angle-of-attack sensor, the disagree alert was not working, and the same fault on the previous flight was not fully reported. 189 died.",DroneTech::ch25
+Three lessons of Lion Air 610 for drone set-up?,Calibrate sensors and check the calibration; do not let one sensor command the aircraft when two are fitted; act on warnings in the log of the previous flight.,DroneTech::ch25
+What does a flight controller's FMU do?,"The main processor (STM32H743 on a Pixhawk 6C) runs the whole autopilot: drivers, estimator, controllers, modes, failsafes, logging and telemetry.",DroneTech::ch25
+What does the Pixhawk I/O processor do?,"An STM32F103 reads the RC receiver, drives eight more PWM outputs (PWM only, no DShot) and watches the safety switch.",DroneTech::ch25
+Pixhawk 6C processor facts?,"STM32H743, Arm Cortex-M7, 480 MHz, 2 MB flash, 1 MB RAM, double-precision FPU.",DroneTech::ch25
+Why does position need double precision?,A 32-bit float has about seven significant digits: a latitude in a float is good to about a metre; a double to a fraction of a millimetre.,DroneTech::ch25
+Why are the two IMUs on a Pixhawk 6C of different makes?,Two parts of the same make can share a defect or resonate at the same frequency and fail together; dissimilar sensors can catch each other's errors.,DroneTech::ch25
+What does the IMU heater do?,Holds the IMUs at 45 deg C (BRD_HEAT_TARG) so their bias does not drift with temperature; the autopilot waits for it before arming.,DroneTech::ch25
+Why FRAM for parameters?,"It keeps data without power like flash, but writes byte by byte, instantly, about 10^14 times, with no sector erase; flash wears out after ~10,000 erasures.",DroneTech::ch25
+Cycles per loop at 480 MHz and 400 Hz?,480e6 / 400 = 1.2 million cycles in 2.5 ms.,DroneTech::ch25
+"Why are IMUs on SPI, not I2C?","An IMU at 8 kHz sends 16-byte packets = 128 kB/s (1.02 Mbit/s): easy for SPI (up to 24 MHz), impossible for 400 kHz I2C.",DroneTech::ch25
+Pixhawk 6C power-module resolution?,"12-bit ADC over 3.3 V: 0.806 mV per step; x 18.18 V/V = 14.6 mV, x 36.36 A/V = 29 mA; full scale 60 V and 120 A.",DroneTech::ch25
+Why does a 3 % current-scale error matter?,"Every mAh counted is 3 % off: about 210 mAh over 28 minutes for RD-2, an eighth of the 20 % reserve.",DroneTech::ch25
+What do the Pixhawk standards do?,"Open documents (Dronecode) that fix connectors (DS-009), the autopilot bus (DS-010) and FMU reference designs (DS-011, DS-012 v6X, DS-018 v6C, DS-020 v6X-RT) so parts from different makers fit.",DroneTech::ch25
+What is on pin 1 of a Pixhawk connector?,"Power (+5 V); the last pin is ground. Connectors are JST-GH, 1.25 mm pitch.",DroneTech::ch25
+Why do Pixhawk TELEM ports have CTS and RTS?,Hardware flow control: the radio can tell the flight controller to stop sending when its buffer is full.,DroneTech::ch25
+RD-2's port plan?,"TELEM1 radio 57,600; TELEM2 companion 921,600; TELEM3 ExpressLRS CRSF 420,000; GPS1 GNSS + compass + safety switch; GPS2 TFmini-S LiDAR; POWER1 PM02/PM-19; FMU 1-4 bidirectional DShot600.",DroneTech::ch25
+"UART bytes per second at 57,600 baud?","10 bits per byte: 5,760 bytes per second.",DroneTech::ch25
+MAVLink 2 overhead per message?,12 bytes of header and checksum (13 more with a signature).,DroneTech::ch25
+What do FPV boards give up?,"Redundancy (often one IMU), logging (small flash chip instead of SD), locking connectors (solder pads), FRAM; F4 boards also miss some ArduPilot features.",DroneTech::ch25
+ArduPilot Mega 2.5 vs Pixhawk?,"APM: 8-bit ATmega2560, 16 MHz, 256 KB flash, 8 KB RAM. Pixhawk (2013, ETH Zurich + 3DR): 32-bit STM32F427, 168 MHz, FPU, NuttX: enough for an EKF.",DroneTech::ch25
+What is uORB?,"PX4's publish-subscribe bus: modules publish topics (vehicle_attitude...) and subscribe to the ones they need, never calling each other.",DroneTech::ch25
+What is AP_HAL?,"ArduPilot's hardware abstraction layer: one interface so the same code runs on F4, H7, Linux boards and SITL.",DroneTech::ch25
+PX4 in one line?,"BSD 3-clause, NuttX, uORB modules (ekf2, mc_*_control, control_allocator, navigator, commander), QGroundControl, MAVSDK, ROS 2 via DDS.",DroneTech::ch25
+ArduPilot in one line?,"GPLv3, ChibiOS, one code base for copters, planes, rovers, subs; EKF3, AC_AttitudeControl, AC_PosControl, AP_Motors; Mission Planner; Lua scripts.",DroneTech::ch25
+Betaflight in one line?,"GPLv3 FPV autopilot from Cleanflight: rate loops to 8 kHz, RPM filters, Blackbox logs, no missions (GPS Rescue only), no RTOS.",DroneTech::ch25
+INAV in one line?,"GPLv3, from Cleanflight: navigation (RTH, waypoints, planes, rovers, boats) on small F4/F7/H7 boards.",DroneTech::ch25
+BSD vs GPL for a company?,"BSD (PX4): ship modified firmware without publishing changes. GPL (ArduPilot, Betaflight, INAV): distributing modified firmware means offering its source.",DroneTech::ch25
+What do Indian agricultural sprayers mostly fly?,"Closed, purpose-made controllers (JIYI K++/K3A, VK V9 series) with spray features and apps; fewer on Cube/Pixhawk with ArduPilot.",DroneTech::ch25
+Why can a 4.6 ArduPilot parameter file be dangerous in 4.7?,"Many parameters were renamed into SI units (RTL_ALT cm -> RTL_ALT_M m, WPNAV_SPEED -> WP_SPD); loaded by hand, the old names are silently ignored.",DroneTech::ch25
+The set-up order?,"Firmware, frame and outputs, board orientation, accelerometer, compass, radio, flight modes, failsafes, motor test, battery monitor, save parameters, first hover and log review.",DroneTech::ch25
+Why set board orientation before calibrating the accelerometer?,The calibration must know which board axis is which drone axis; the level trim relates the board to the frame.,DroneTech::ch25
+Six-position calibration by axis?,"m = s a + b; b = (m_up + m_down)/2, s = (m_up - m_down)/(2 g). Needs each axis exactly vertical.",DroneTech::ch25
+What is the accelerometer sphere fit?,"Least squares (Gauss-Newton) for offsets and scales that make every corrected still reading exactly g long; attitudes need not be exact, only well spread.",DroneTech::ch25
+Lab 25.4 result held 5 deg off?,"Axis method: offset error up to 22 mm/s^2, false level tilt 0.11 deg; sphere fit: 0.5 mm/s^2 (noise only).",DroneTech::ch25
+What does the level step do?,Records the small angle between the board and the airframe (AHRS_TRIM_X/Y; PX4 SENS_BOARD_X/Y_OFF).,DroneTech::ch25
+When are gyro offsets measured?,At every power-up while the drone stands still; moving it during boot spoils them.,DroneTech::ch25
+Field of a wire?,B = mu0 I / (2 pi r) = 2e-7 I / r tesla: 34 A at 5 cm = 136 uT; Delhi's horizontal field is 48.7 cos 45.2 = 34.3 uT.,DroneTech::ch25
+How is motor-current interference on the compass handled?,"Compass on a mast >= 151 mm from the leads, twisted supply pairs, then compassmot (COMPASS_MOTCT 2) or PX4 CAL_MAG_COMP_TYP 2 subtracts the field against current.",DroneTech::ch25
+CRSF value to microseconds?,"t = (x - 992) * 5/8 + 1500: 172 -> 987.5, 992 -> 1500, 1811 -> 2011.9 us.",DroneTech::ch25
+ArduPilot motor test letters on a quad X?,"A, B, C, D go clockwise from the front right: motors 1, 4, 2, 3.",DroneTech::ch25
+How do you calibrate the battery monitor?,"New scale = old x measured / reported: volts against a multimeter, current against the charge put back by the charger (or a clamp meter).",DroneTech::ch25
+What does a flight mode decide?,What the sticks mean and what the autopilot does by itself: which level of the cascade the pilot drives.,DroneTech::ch25
+The mode ladder and its sensors?,"Stabilize/Acro: gyro and accel; AltHold: + baro; Loiter/PosHold: + GNSS; Auto, Guided, RTL: + GNSS and a plan or link; Land: baro (+ GNSS).",DroneTech::ch25
+ArduPilot six-position switch bands?,"Below 1231, 1231-1360, 1361-1490, 1491-1620, 1621-1749, 1750 us and above: slots 1 to 6. A three-position switch reaches 1, 4 and 6.",DroneTech::ch25
+RD-2's mode switch?,"AltHold (slot 1), Loiter (4), Auto (6) on channel 5; RTL and Land on their own switches; Stabilize only from the GCS (R133).",DroneTech::ch25
+Guided vs Offboard?,ArduPilot Guided accepts single targets from a GCS or companion; PX4 Offboard needs a continuous setpoint stream (> 2 Hz) or it leaves the mode.,DroneTech::ch25
+The three parts of a failsafe?,"Trigger (condition and time), delay, action (return, land, hold, continue, terminate).",DroneTech::ch25
+RD-2's radio failsafe?,"No valid frame for 0.3 s -> return home, also in missions (RC_FS_TIMEOUT 0.3, FS_THR_ENABLE 1; PX4 COM_RC_LOSS_T 0.3, NAV_RCL_ACT 2, COM_RCL_EXCEPT 0).",DroneTech::ch25
+RD-2's GCS-loss failsafe (R144)?,"Return only if the drone is waiting for the GCS (Guided, Hold); continue a mission or pilot modes (FS_OPTIONS 18; PX4 COM_DLL_EXCEPT 1).",DroneTech::ch25
+ArduPilot vs PX4 failsafe timing?,ArduPilot acts at once; PX4 first holds for COM_FAIL_ACT_T (5 s) so the pilot can take over.,DroneTech::ch25
+Battery levels in the two autopilots?,"ArduPilot low = return (20 %), critical = land (10 %). PX4 low = warning (30 %), critical = return (20 %), emergency = land (10 %).",DroneTech::ch25
+Is 20 % enough for RD-2 to come home?,"From the 470 m fence into 8 m/s of wind: about 97 s at 20 A = 0.54 Ah = 6.4 %, leaving about 13 % (WE 25.10).",DroneTech::ch25
+Lab 25.2: radio loss?,"ArduPilot RTL after 0.4 s; PX4 Hold after 1.0 s, Return after 6.0 s; both home.",DroneTech::ch25
+Lab 25.2: why did ArduPilot not return at 12 %?,"The battery-reset command sets the failsafe state without acting, so the jump past 20 % was not a crossing; it landed at 10 %. A test tool's side effect, not real behaviour.",DroneTech::ch25
+Lab 25.2: GNSS loss?,"ArduPilot dead-reckoned 8 s, then Land, landing 20 m from its frozen estimate; PX4 Descend, drifted about 150 m, estimate ended ~300 m from the real drone.",DroneTech::ch25
+Why must a geofence sit inside the limit?,"The drone crosses before it turns: v_r tau + v_r^2/(2a); measured 12-15 m, 25 m flying straight out at 10 m/s. RD-2: 470 m and 115 m (R146).",DroneTech::ch25
+What did PX4 do with a mission outside the fence?,Refused to arm ('Geofence violation for waypoint 3'); ArduPilot flew it and returned at the breach.,DroneTech::ch25
+Why is RTL not always safe?,"It needs a position (impossible without GNSS), enough charge and a clear straight path; SmartRTL retraces the path instead.",DroneTech::ch25
+The commonest failsafe mistake?,A receiver set to hold the last sticks on signal loss: the autopilot never sees the loss. Set 'no pulses' and test with the transmitter off.,DroneTech::ch25
+How many parameters?,"ArduCopter SITL 1,370, PX4 SIH 970 (the ULog holds 1,368 parameter messages for them); RD-2 changes 48 and 56 on the board.",DroneTech::ch25
+Why keep parameters in a decision table under version control?,"Each decision written once with its reason and requirement, translated to both autopilots by script, reviewed and with a history.",DroneTech::ch25
+What is the parameter read-back audit?,"After loading, request every parameter (PARAM_REQUEST_LIST) and compare with the table: count absent names and different values; both must be zero.",DroneTech::ch25
+Why do PX4 integer parameters look like tiny floats?,"MAVLink sends every value in a float field; PX4 packs the int32's bits unchanged, so 1 reads as 1.4e-45 unless decoded with struct.",DroneTech::ch25
+MOT_THST_EXPO vs THR_MDL_FAC?,The same model T/Tmax = e u^2 + (1-e) u; with 0.07 both command 51.7 % for half thrust.,DroneTech::ch25
+ArduPilot AutoTune vs PX4 auto-tuner?,"AutoTune twitches each axis and raises P and D until it bounces, then backs off; PX4 injects excitation, identifies a model and places poles (MC_AT_EN).",DroneTech::ch25
+What is in a DataFlash log?,"Records starting 0xA3 0x95 + type; FMT records describe each type's name, length, field types and names: self-describing. LOG_BITMASK chooses what is logged.",DroneTech::ch25
+What is in a ULog?,"Header 'ULog', topic formats, all parameters and firmware info, then data (D), texts (L), changed parameters (P); SDLOG_PROFILE chooses topics.",DroneTech::ch25
+Log rates in Lab 25.1?,ArduPilot 3.4 MB/min (72 message types); PX4 SITL 13.9 MB/min (91 topics).,DroneTech::ch25
+The first-review checklist?,"Modes and errors, height, attitude wanted vs flown, vibration (< 30 m/s^2, no clipping), battery sag and current, motor outputs (balance and headroom).",DroneTech::ch25
+What does a diagonal motor-output difference mean?,"One rotation direction works harder: a steady yaw torque from twisted mounts, a bent arm or weaker motors or props. Front/rear or left/right differences mean a CG offset.",DroneTech::ch25
+Why read logs of good flights?,"Trends (vibration creeping up, one motor working harder, compass drift) warn weeks before a failure, as a doctor learns normal ECGs first.",DroneTech::ch25
+Why think before uploading a log?,"It holds every position flown, usually starting at the pilot's home, and may show a sensitive site.",DroneTech::ch25

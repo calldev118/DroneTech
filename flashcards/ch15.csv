@@ -1,0 +1,68 @@
+#separator:Comma
+#html:false
+#tags column:3
+What does 'bare metal' firmware mean?,"Firmware that runs straight on the chip from power-on with no operating system underneath: it starts the clocks, sets up memory and drives every peripheral through its registers itself.",DroneTech::ch15
+"Why does embedded code use uint8_t, int16_t, uint32_t?",Registers and sensor values have exact widths. The stdint.h types carry their size in the name; plain int is 16 bits on some chips and 32 on others.,DroneTech::ch15
+"What happens when an int16_t passes 32,767?","In practice it wraps to −32,768 like an odometer; strictly, signed overflow is undefined in C. Unsigned types wrap from their maximum to 0.",DroneTech::ch15
+What does C do when a float out of range is converted to an integer?,"Nothing defined: the result is undefined. No exception, no flag, just a wrong number. Saturate (clamp) first.",DroneTech::ch15
+What failed on Ariane 501?,"A 64-bit float (horizontal bias BH) converted to a 16-bit integer overflowed about 37 s after lift-off; both inertial units, with identical software, shut down; the rocket broke up (4 June 1996).",DroneTech::ch15
+What is saturation?,"Clamping a value to the range the target type can hold before converting it, e.g. a DShot value to 48–2047.",DroneTech::ch15
+What does volatile tell the compiler?,"Every read and write of this variable must really happen, in order, because hardware or an interrupt can change it or must see it.",DroneTech::ch15
+What does volatile not do?,"It does not make an access atomic, and it does not protect a read-modify-write from an interrupt.",DroneTech::ch15
+"How do you set, clear, toggle and test bit n?",reg |= 1u << n; reg &= ~(1u << n); reg ^= 1u << n; if (reg & (1u << n)).,DroneTech::ch15
+Why write 1u << 31 and not 1 << 31?,1 is a signed int; shifting into bit 31 overflows it. 1u is unsigned.,DroneTech::ch15
+What is BSRR for?,"Atomic pin changes on STM32 GPIO: writing 1 to bit n sets pin n, to bit n+16 clears it, in a single write with no read-modify-write.",DroneTech::ch15
+What do flight stacks avoid in embedded C++?,"Exceptions, run-time type information, heap allocation after start-up, and hidden copies of large objects.",DroneTech::ch15
+What does a Cortex-M4F add to a Cortex-M3?,"DSP instructions (single-cycle MAC, SIMD on 16-bit data) and a single-precision FPU.",DroneTech::ch15
+What does a Cortex-M7 add?,"Dual-issue pipeline, instruction and data caches, tightly coupled memory, and an optional double-precision FPU.",DroneTech::ch15
+STM32F405 in numbers?,"Cortex-M4F, 168 MHz, 1 MB flash, 192 KB RAM (64 KB of it CCM), 82 interrupts, 210 DMIPS.",DroneTech::ch15
+Decode STM32F405RGT6.,"F4 series (M4F), line 05, R = 64 pins, G = 1 MB flash, T = LQFP, 6 = −40 to 85 °C.",DroneTech::ch15
+"Where are flash, SRAM, peripherals and the core in the STM32 memory map?","Flash 0x0800 0000, SRAM 0x2000 0000, peripherals 0x4000 0000, core (NVIC, SysTick, SCB, DWT) 0xE000 0000.",DroneTech::ch15
+What is special about CCM RAM?,"It is on the CPU's data bus only: fast, but no DMA can reach it. A DMA buffer there silently never fills.",DroneTech::ch15
+What does a Cortex-M read at reset?,"Word 0 of the vector table into the stack pointer, word 1 as the reset handler's address, then it jumps there.",DroneTech::ch15
+How big is the F405's vector table?,16 core entries + 82 interrupts = 98 words = 392 bytes.,DroneTech::ch15
+What does the reset handler do before main()?,"Copies .data initial values from flash to RAM, zeroes .bss, enables the FPU (CPACR), then calls main().",DroneTech::ch15
+What does the linker script decide?,"Where each section lives (vector table and code in flash, data and bss in SRAM), where .data's initial values are stored, and checks space, e.g. 4 KB left for the stack.",DroneTech::ch15
+What does the FPU buy on an M4F (Lab 15.1 bench)?,"One attitude step: 31 instructions with the FPU, 1,698 in software float, 2,426 for double: about 55 times faster.",DroneTech::ch15
+Why write 0.5f and not 0.5 on an M4F?,"0.5 is a double; one double makes the whole expression double precision, done in software about 78 times slower. -Wdouble-promotion warns.",DroneTech::ch15
+What happens if FPU code runs before the FPU is enabled?,"A UsageFault (NOCP). A compiler can place vpush at the start of the function that enables the FPU, so keep FP code out of it.",DroneTech::ch15
+Which chips ran the first open drones?,"MultiWii on an ATmega328P (2010), ArduPilot APM 2 on an ATmega2560 (2012), Naze32 on an STM32F103 (2013), Pixhawk 1 on an STM32F427 + F100 (2013).",DroneTech::ch15
+What are the four GPIO modes in MODER?,"Input, output, alternate function (a peripheral owns the pin), analogue.",DroneTech::ch15
+Push-pull or open-drain?,Push-pull drives high and low; open-drain only pulls low and needs a pull-up (I²C).,DroneTech::ch15
+Why switch from the HSI to the crystal and PLL?,"The 16 MHz HSI is only about 1 % accurate, too poor for USB and fast UARTs, and the PLL gives the full 168 MHz.",DroneTech::ch15
+RD-1's PLL settings?,"8 MHz HSE, M 8, N 336 (VCO 336 MHz), P 2 (168 MHz), Q 7 (48 MHz USB); APB1 ÷4 = 42 MHz, APB2 ÷2 = 84 MHz; 5 flash wait states.",DroneTech::ch15
+Why do TIM2–TIM5 count at 84 MHz when APB1 is 42 MHz?,A timer on a divided APB bus runs at twice that bus's clock.,DroneTech::ch15
+Timer update-rate formula?,f = f_tim / ((PSC + 1)(ARR + 1)); PWM duty = CCR / (ARR + 1).,DroneTech::ch15
+1 kHz loop tick on TIM2 at 84 MHz?,"PSC 0, ARR 83,999. On 16-bit TIM3: PSC 1, ARR 41,999.",DroneTech::ch15
+What is input capture?,"The timer copies its counter into CCR the instant an edge arrives, so the time between edges is measured to one count whatever the CPU is doing.",DroneTech::ch15
+DShot600 on TIM1 at 168 MHz?,"280 counts per bit: ARR 279; a 1 = CCR 210 (1.25 µs), a 0 = CCR 105 (0.625 µs).",DroneTech::ch15
+How do the timer and DMA send DShot to four motors?,"At each update TIM1 requests a DMA burst of four half-words, written through DMAR into CCR1–CCR4: one bit of all four frames per bit time, 18 slots per frame.",DroneTech::ch15
+UART baud formula on the F4?,"USARTDIV = f_PCLK / (16 × baud), stored as a whole part and sixteenths. 115,200 at 42 MHz: 22 + 13/16, BRR 365, −0.11 %.",DroneTech::ch15
+"One count of a 12-bit, 3.3 V ADC?","3.3 / 4096 = 0.806 mV; through a ÷11 divider, 8.86 mV of battery voltage.",DroneTech::ch15
+ADC sampling-time rule?,t_s ≥ (R_src + R_ADC) C_ADC ln(2^(N+2)): about 9.7 time constants for a 12-bit result.,DroneTech::ch15
+Why prefer a 100k/10k battery divider to 10k/1k?,"A tenth of the standing current (0.15 mA) with the same ratio; it needs a longer sampling time (586 ns, within 15 cycles), and a capacitor at the pin.",DroneTech::ch15
+"Where does a 24,013 Hz ripple appear when sampled at 1 kHz?","At |24,013 − 24 × 1,000| = 13 Hz: a false slow wave.",DroneTech::ch15
+How do you stop ADC aliasing?,Filter before sampling: e.g. 100 nF across the divider's lower resistor gives a 175 Hz corner with 9.09 kΩ; no digital filter can remove an alias afterwards.,DroneTech::ch15
+What does a DMA controller do?,"Moves data between a peripheral and memory by itself, one item per peripheral request, and gives one interrupt when the whole transfer is done.",DroneTech::ch15
+RD-1's DMA streams?,DMA2 stream 0 channel 3: SPI1 receive; stream 3 channel 3: SPI1 transmit; stream 5 channel 6: TIM1 update (DShot).,DroneTech::ch15
+Why enable SPI's receive DMA before transmit DMA?,Otherwise the first answering bytes arrive before the receive stream is ready and are lost; the read never completes.,DroneTech::ch15
+CPU cost of the IMU read at 8 kHz?,"Polling 9.9 %, an interrupt per byte 3.0 %, DMA 0.64 %.",DroneTech::ch15
+Why are DMA buffers tricky on F7 and H7?,"The data cache: the CPU may read a stale cached copy, or the DMA send memory the CPU's writes have not reached. Use non-cacheable memory or clean/invalidate.",DroneTech::ch15
+What does the core stack on interrupt entry?,"R0–R3, R12, LR, PC and xPSR (8 words) in 12 cycles, so a handler can be an ordinary C function.",DroneTech::ch15
+What is tail-chaining?,"When another interrupt is pending as a handler ends, the core goes straight to it without unstacking and restacking: 6 cycles.",DroneTech::ch15
+What happens if a handler does not clear its flag?,"The interrupt is still pending, so the handler runs again for ever and the main loop never runs (Lab 15.1 step 4a).",DroneTech::ch15
+"Which STM32 priority is more urgent, 0x20 or 0x80?",0x20: the lower number. A more urgent interrupt preempts a less urgent handler; equal priorities do not preempt.,DroneTech::ch15
+RD-1's priority plan?,"DMA done 0x10, loop tick 0x20, receiver UART 0x40, USB 0x80, SysTick and debug UART 0xF0.",DroneTech::ch15
+Why is count++ shared with an interrupt unsafe?,"It is read, add, write; an interrupt between the read and the write loses its change. Use one writer, a critical section, or atomics.",DroneTech::ch15
+Why cpsid i before wfi?,"If the event came between testing the flag and sleeping, the core would sleep a whole period late. A pending interrupt wakes wfi even while masked.",DroneTech::ch15
+Real-chip timing of RD-1's bench?,"Tick to DMA done about 12 µs (11.43 µs on the SPI wire), motors ready about 16.4 µs; CPU busy 0.5 % at 1 kHz, 4.1 % at 8 kHz.",DroneTech::ch15
+"Registers, LL, HAL: when to use which?",HAL or LL for set-up and portability; registers or LL in fast paths where every microsecond and the order of operations matter.,DroneTech::ch15
+What is an SVD file?,"ST's XML description of every register, field and address of a chip, used by debuggers and Renode; Lab 15.1 checks 50 hand-written addresses against it.",DroneTech::ch15
+What are SWDIO and SWCLK?,"The two Serial Wire Debug lines (data and clock), PA13 and PA14 on the STM32: halt, step, read memory and program flash through them.",DroneTech::ch15
+What does EXC_RETURN 0xFFFFFFE9 mean?,"Return to thread mode on the main stack, with floating-point state stacked (the interrupted code had used the FPU).",DroneTech::ch15
+How do you find the interrupt number from xPSR?,"The low 9 bits are the exception number; subtract 16. 0x48 = 72 → IRQ 56, DMA2 stream 0.",DroneTech::ch15
+Where is the faulting PC after a HardFault?,In the stacked frame at SP + 24; CFSR (0xE000 ED28) and HFSR (0xE000 ED2C) say why.,DroneTech::ch15
+Logic analyser or oscilloscope?,"Analyser: many digital lines, long records, protocol decoding, timing. Scope: the analogue shape: edges, ringing, levels, supply noise.",DroneTech::ch15
+Where is ST's ROM bootloader and how is it entered?,"System memory at 0x1FFF 0000 (30 KB on F405); BOOT0 high at reset, or a software jump; UART, CAN or USB DFU. It cannot be erased.",DroneTech::ch15
+What must an application behind a 16 KB bootloader do?,Link at 0x0800 4000 and set VTOR to it before enabling interrupts; the bootloader loads its SP and jumps to its reset vector.,DroneTech::ch15
+What is the RP2040's PIO for?,"Eight tiny state machines that drive pins with exact timing by themselves: DShot, WS2812 LEDs, extra UARTs, without the CPU.",DroneTech::ch15

@@ -1,0 +1,83 @@
+{
+ "rig": {
+  "ctrb_rank": 3,
+  "obsv_gyro": 2,
+  "obsv_angle": 3,
+  "ctrb_matrix": [
+   [
+    0.0,
+    0.0,
+    781.9469559881844
+   ],
+   [
+    0.0,
+    781.9469559881844,
+    -10292.26220539787
+   ],
+   [
+    11.65992807088268,
+    -135.9539226181579,
+    1585.2129586820708
+   ]
+  ]
+ },
+ "hover": {
+  "ctrb_4": 16,
+  "ctrb_collective": 3,
+  "ctrb_stuck": 15,
+  "ctrb_pairs": 9,
+  "observe": [
+   {
+    "sensors": "gyro",
+    "rank": 10,
+    "hidden": [
+     "-1 z + -0.56 vz",
+     "1 z + -0.26 vz",
+     "-0.26 z + -1 vz",
+     "1 y + -0.42 yaw",
+     "0.42 y + 1 yaw",
+     "1 x"
+    ]
+   },
+   {
+    "sensors": "gyro+accel",
+    "rank": 12,
+    "hidden": [
+     "0.26 z + 1 yaw",
+     "1 z + -0.26 yaw",
+     "1 y",
+     "1 x"
+    ]
+   },
+   {
+    "sensors": "gyro+accel+baro",
+    "rank": 13,
+    "hidden": [
+     "-0.32 y + -1 yaw",
+     "-1 y + 0.32 yaw",
+     "1 x"
+    ]
+   },
+   {
+    "sensors": "+gnss_pos",
+    "rank": 15,
+    "hidden": [
+     "-1 yaw"
+    ]
+   },
+   {
+    "sensors": "+compass",
+    "rank": 16,
+    "hidden": []
+   },
+   {
+    "sensors": "gyro+accel+baro+compass (no GNSS)",
+    "rank": 14,
+    "hidden": [
+     "-1 y",
+     "1 x"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+#separator:Comma
+#html:false
+#tags column:3
+What is a UAV?,"Unmanned aerial vehicle: the aircraft alone, with no pilot on board.",DroneTech::ch01
+What is a UAS?,Unmanned aircraft system: aircraft + ground control station + links + people + procedures. India's Drone Rules 2021 use this term.,DroneTech::ch01
+What is RPAS?,"Remotely piloted aircraft system: ICAO's term, stressing that a responsible pilot controls the flight from the ground.",DroneTech::ch01
+"Which link matters most, and why?","The C2 (command and control) link: losing it means losing direct control. Video or telemetry loss loses information, not control.",DroneTech::ch01
+What is telemetry?,"Data sent from the drone to the ground: position, height, battery, health.",DroneTech::ch01
+Name the nine subsystems of a drone.,"Airframe, propulsion, energy, flight controller, navigation, links, payload, companion computer (optional), ground segment.",DroneTech::ch01
+The three paths through a drone?,"Energy (battery → ESC → motor → propeller), information (sensors → flight controller → ESCs), communication (pilot/GCS ↔ aircraft).",DroneTech::ch01
+Why does a multirotor need a fast feedback loop?,It is unstable: any tilt grows until it flips. The flight controller corrects it hundreds to thousands of times a second.,DroneTech::ch01
+Human-body memory aid: IMU = ?,The inner ear (balance).,DroneTech::ch01
+Human-body memory aid: ESC = ?,The spinal nerves that turn the brain's command into muscle power.,DroneTech::ch01
+Typical battery share of a multirotor's mass?,"About 25–35 % (RD-2: 520 g of 1,762 g = 30 %).",DroneTech::ch01
+How does a multirotor move forward?,"It tilts: rear motors speed up, front motors slow down; the tilted thrust has a horizontal component.",DroneTech::ch01
+How does a quadcopter yaw?,"Speed up one spin-direction pair and slow the other; total thrust stays the same, reaction torques no longer cancel, so the body turns.",DroneTech::ch01
+Why do sprayers use 6 or 8 rotors?,"More thrust for heavy liquid, redundancy if one motor fails, compact frame. Not for efficiency.",DroneTech::ch01
+Coaxial rotor pair: advantage and cost?,More thrust from a small footprint and compact folding; costs roughly 15–30 % efficiency because the lower rotor works in the upper rotor's wash.,DroneTech::ch01
+Helicopter controls: collective and cyclic?,Collective changes all blade pitches together (climb/descend); cyclic changes pitch around the rotation to tilt thrust (move).,DroneTech::ch01
+Fixed-wing control surfaces?,"Ailerons (roll), elevator (pitch), rudder (yaw); flying wings combine them as elevons.",DroneTech::ch01
+Three VTOL hybrid types?,"Quadplane (extra lift motors), tilt-rotor (motors tilt), tail-sitter (whole aircraft tips over).",DroneTech::ch01
+India's weight categories (Drone Rules 2021)?,Nano ≤ 250 g; micro > 250 g–2 kg; small > 2–25 kg; medium > 25–150 kg; large > 150 kg.,DroneTech::ch01
+India's categories are based on which weight?,"Maximum all-up weight INCLUDING payload, not empty weight.",DroneTech::ch01
+"VLOS, EVLOS, BVLOS?",Visual line of sight; extended (observers help); beyond visual line of sight (drone relies on its own sensors and links).,DroneTech::ch01
+MALE and HALE?,"Medium altitude long endurance (~3–9 km, a day or more); high altitude long endurance (above ~9 km, days to weeks).",DroneTech::ch01
+Momentum theory: thrust formula?,T = 2 ρ A v_i²  (air leaves at 2 v_i far below the disk).,DroneTech::ch01
+Induced velocity formula?,v_i = √(T / (2 ρ A)),DroneTech::ch01
+Ideal hover power formula?,"P_ideal = T^1.5 / √(2 ρ A), per rotor.",DroneTech::ch01
+Three rules hidden in the hover power formula?,Heavier costs more than proportionally (m^1.5); bigger propellers save power (∝ 1/D); thin air costs power (∝ 1/√ρ).,DroneTech::ch01
+Double a multirotor's mass: hover power changes by?,2^1.5 = 2.83 times.,DroneTech::ch01
+What is figure of merit (FM)?,Ideal hover power ÷ actual shaft power. Small drone propellers: about 0.5–0.7.,DroneTech::ch01
+Cruise power of a fixed-wing?,P = D V = (m g / (L/D)) · V,DroneTech::ch01
+RD-2 hover at 2.0 kg: power and time?,About 237 W electrical; about 15 min on 4S 5000 mAh (59.2 Wh usable).,DroneTech::ch01
+"2 kg fixed-wing (L/D 10, 15 m/s): power and time?",About 57 W; about 63 min on the same battery: ~4.2× longer than the quad.,DroneTech::ch01
+Why does a wing need less power than a rotor?,"It deflects a large mass of air slowly; the rotor must accelerate a small mass of air fast, and energy grows with speed squared.",DroneTech::ch01
+Battery energy in Wh?,"cells × 3.7 V × capacity in Ah. Compare batteries by Wh, not mAh.",DroneTech::ch01
+What is a T-shaped engineer?,"Broad working knowledge of every discipline, deep expertise in one.",DroneTech::ch01
+What makes a good requirement?,"It uses 'shall', contains a number, and states how it will be verified.",DroneTech::ch01

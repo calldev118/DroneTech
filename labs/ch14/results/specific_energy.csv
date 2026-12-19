@@ -1,0 +1,9 @@
+name,wh_per_kg,kind
+RD-2's LiPo pack (4S 5 Ah),142.308,pack
+RD-2's Li-ion pair (2 x 4S1P P45B),202.184,pack
+Molicel P45B cell (datasheet),231.429,cell
+"DJI Mavic 3 battery (77 Wh, 335.5 g)",229.508,pack
+"DJI Agras T50 battery (1,567 Wh, 12.1 kg)",129.504,pack
+"Ingenuity's six 18650 cells (44.4 Wh, 273 g)",162.637,pack
+Hydrogen fuel-cell system (maker's claim),700,claim
+"Petrol, after engine and generator (fuel only)",1800,fuel only

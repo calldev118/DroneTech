@@ -1,0 +1,120 @@
+{
+ "conv_vs_opencv": {
+  "sobel_x": {
+   "max_diff_opencv": 0.0,
+   "max_diff_true_convolution": 1360.0
+  },
+  "laplace": {
+   "max_diff_opencv": 0.0,
+   "max_diff_true_convolution": 0.0
+  }
+ },
+ "tinydet": {
+  "macs_M": {
+   "s8": 81.4,
+   "s16": 124.0,
+   "neck": 401.1,
+   "head": 2.3
+  },
+  "total_GMAC": 0.609,
+  "params": {
+   "s8": 10200,
+   "s16": 180032,
+   "neck": 78592,
+   "head": 455
+  },
+  "total_params": 269279
+ },
+ "receptive_field": {
+  "full_px": 256,
+  "strong_px": 77
+ },
+ "cars": [
+  {
+   "scale": 1.0,
+   "width_px": 1920,
+   "n": 11,
+   "of_full_size": 11,
+   "median_long_side_px": 56.4
+  },
+  {
+   "scale": 0.5,
+   "width_px": 960,
+   "n": 2,
+   "of_full_size": 2,
+   "median_long_side_px": 47.8
+  },
+  {
+   "scale": 0.35,
+   "width_px": 672,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  },
+  {
+   "scale": 0.25,
+   "width_px": 480,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  },
+  {
+   "scale": 0.18,
+   "width_px": 346,
+   "n": 1,
+   "of_full_size": 0,
+   "median_long_side_px": 343.3
+  },
+  {
+   "scale": 0.125,
+   "width_px": 240,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  }
+ ],
+ "people": [
+  {
+   "scale": 1.0,
+   "width_px": 1920,
+   "n": 15,
+   "of_full_size": 15,
+   "median_long_side_px": 36.1
+  },
+  {
+   "scale": 0.5,
+   "width_px": 960,
+   "n": 1,
+   "of_full_size": 0,
+   "median_long_side_px": 21.4
+  },
+  {
+   "scale": 0.35,
+   "width_px": 672,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  },
+  {
+   "scale": 0.25,
+   "width_px": 480,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  },
+  {
+   "scale": 0.18,
+   "width_px": 346,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  },
+  {
+   "scale": 0.125,
+   "width_px": 240,
+   "n": 0,
+   "of_full_size": 0,
+   "median_long_side_px": 0.0
+  }
+ ]
+}

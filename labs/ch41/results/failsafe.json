@@ -1,0 +1,75 @@
+{
+ "model": {
+  "18": {
+   "sequences": 1904,
+   "P1": {
+    "LAND + RC_LOST -> RTL": 44,
+    "LAND + GCS_LOST -> RTL": 44,
+    "LAND + BATT_LOW -> SMART_RTL": 76
+   },
+   "P2": {},
+   "P3": {
+    "LAND + FENCE -> RTL": 80
+   },
+   "P4": {}
+  },
+  "26": {
+   "sequences": 1904,
+   "P1": {},
+   "P2": {},
+   "P3": {
+    "LAND + FENCE -> RTL": 80
+   },
+   "P4": {}
+  }
+ },
+ "sitl": {
+  "L18": {
+   "modes": [
+    "LAND",
+    "RTL"
+   ],
+   "h_at_loss": 12.0,
+   "max_h_after": 30.0,
+   "touchdown_from_home": 0.1,
+   "time_to_disarm": 66.8,
+   "texts": [
+    "0.3 s Radio Failsafe",
+    "63.85 s SIM Hit ground at 0.486409 m/s",
+    "66.1 s Disarming motors"
+   ]
+  },
+  "L26": {
+   "modes": [
+    "LAND"
+   ],
+   "h_at_loss": 12.0,
+   "max_h_after": 12.0,
+   "touchdown_from_home": 60.0,
+   "time_to_disarm": 24.7,
+   "texts": [
+    "0.35 s Radio Failsafe - Continuing Landing",
+    "22.05 s SIM Hit ground at 0.495507 m/s",
+    "24.3 s Disarming motors"
+   ]
+  },
+  "BF": {
+   "modes": [
+    "LAND",
+    "RTL"
+   ],
+   "h_at_breach": 13.8,
+   "max_h_after": 30.0,
+   "touchdown_from_home": 0.1,
+   "texts": [
+    "0.05 s Battery 1 is critical 16.34V used 114 mAh",
+    "0.05 s Battery Failsafe",
+    "9.25 s Circle fence breached",
+    "9.25 s Manual recovery started",
+    "26.3 s Fence breach cleared",
+    "75.65 s SIM Hit ground at 0.514238 m/s",
+    "77.85 s Disarming motors"
+   ]
+  }
+ }
+}

@@ -1,0 +1,895 @@
+{
+ "limits": {
+  "vibe": 30.0,
+  "vibe_bad": 60.0,
+  "rate_err": 5.0,
+  "motor_dev": 7.0,
+  "mag": 30.0,
+  "mag_bad": 60.0,
+  "hdop": 2.0,
+  "sats": 12,
+  "jump": 10.0,
+  "pack_r": 56.2,
+  "baro": 0.05,
+  "ekf": 0.8
+ },
+ "exams": [
+  {
+   "letter": "A",
+   "measured": {
+    "t_log": 72.9,
+    "alt_at_end": 10.0,
+    "disarmed": false,
+    "t_hover": 50.3,
+    "vibe_p95": 4.5,
+    "clips": 0,
+    "rate_err_rms": 0.09,
+    "roll_peak_hz": 1.1,
+    "motor_out_pct": [
+     51.9,
+     51.9,
+     51.9,
+     51.9
+    ],
+    "motor_dev_pct": [
+     -0.0,
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "hover_out_pct": 51.9,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 0.5,
+    "mag_per_amp": 0.2,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.2,
+    "pack_r_mohm": 27.9,
+    "pack_r_ap_mohm": 13.4,
+    "volt_min": 16.33,
+    "volt_hover": 16.39,
+    "amp_hover": 13.31,
+    "baro_gps_slope": -0.007,
+    "ekf_max": 0.01,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED"
+    ]
+   },
+   "findings": [
+    {
+     "code": "brown-out",
+     "symptom": "the log stops in mid-air",
+     "value": "last altitude 10.0 m, never disarmed",
+     "normal": "ends on the ground, disarmed",
+     "diagnosis": "the flight controller lost power (or reset) in the air",
+     "treatment": "check the power module, the BEC and its connector, the battery plug; look at POWR.Vcc just before the end",
+     "ground": true
+    }
+   ],
+   "diagnosis": "brown-out",
+   "all": [
+    "brown-out"
+   ],
+   "truth": "brown-out",
+   "correct": true
+  },
+  {
+   "letter": "B",
+   "measured": {
+    "t_log": 124.1,
+    "alt_at_end": -0.0,
+    "disarmed": true,
+    "t_hover": 50.2,
+    "vibe_p95": 4.0,
+    "clips": 0,
+    "rate_err_rms": 0.1,
+    "roll_peak_hz": 1.2,
+    "motor_out_pct": [
+     51.9,
+     51.9,
+     51.9,
+     51.9
+    ],
+    "motor_dev_pct": [
+     0.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "hover_out_pct": 51.9,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 0.3,
+    "mag_per_amp": 0.1,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 44.5,
+    "pack_r_mohm": 28.0,
+    "pack_r_ap_mohm": 19.0,
+    "volt_min": 16.23,
+    "volt_hover": 16.39,
+    "amp_hover": 13.31,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 11.91,
+    "errors": [
+     "ERR EKF primary: occurred",
+     "ERR EKF primary: resolved",
+     "ERR GPS: cleared",
+     "ERR GPS: glitch"
+    ],
+    "texts": [
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF3 lane switch 1",
+     "EKF primary changed:1",
+     "GPS Glitch or Compass error",
+     "EKF3 lane switch 0",
+     "EKF primary changed:0",
+     "Glitch cleared"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "GPS glitch",
+     "symptom": "the GPS position jumps",
+     "value": "jump 44.5 m, HDop up to 1.21, 16 sats",
+     "normal": "no jumps over 10 m, HDop below 2, 12+ sats",
+     "diagnosis": "a GPS glitch (multipath, interference or a bad fix)",
+     "treatment": "check the antenna's sky view and its distance from video and USB transmitters; read EKF's reaction (XKF4, ERR)",
+     "ground": false
+    },
+    {
+     "code": "EKF",
+     "symptom": "the EKF distrusts a sensor",
+     "value": "variance ratio 11.91",
+     "normal": "below 0.8",
+     "diagnosis": "see the sensor above",
+     "treatment": "",
+     "ground": false
+    }
+   ],
+   "diagnosis": "GPS glitch",
+   "all": [
+    "GPS glitch"
+   ],
+   "truth": "GPS glitch",
+   "correct": true
+  },
+  {
+   "letter": "C",
+   "measured": {
+    "t_log": 124.0,
+    "alt_at_end": -0.0,
+    "disarmed": true,
+    "t_hover": 50.3,
+    "vibe_p95": 4.2,
+    "clips": 0,
+    "rate_err_rms": 0.3,
+    "roll_peak_hz": 1.1,
+    "motor_out_pct": [
+     69.3,
+     51.9,
+     51.9,
+     51.9
+    ],
+    "motor_dev_pct": [
+     23.2,
+     -7.7,
+     -7.7,
+     -7.8
+    ],
+    "hover_out_pct": 56.2,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 3.9,
+    "mag_per_amp": 1.4,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.4,
+    "pack_r_mohm": 28.0,
+    "pack_r_ap_mohm": 18.8,
+    "volt_min": 16.23,
+    "volt_hover": 16.39,
+    "amp_hover": 13.32,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 0.04,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "weak motor",
+     "symptom": "one motor works harder than the others",
+     "value": "output 1 at +23.2 % of the average",
+     "normal": "within +/-7 %",
+     "diagnosis": "motor 1, its prop or its ESC gives too little thrust",
+     "treatment": "swap prop 1, motor-test it, feel the bearing, check the ESC; if two neighbours are high, check the centre of gravity instead",
+     "ground": true
+    }
+   ],
+   "diagnosis": "weak motor",
+   "all": [
+    "weak motor"
+   ],
+   "truth": "weak motor",
+   "correct": true
+  },
+  {
+   "letter": "D",
+   "measured": {
+    "t_log": 125.1,
+    "alt_at_end": -0.0,
+    "disarmed": true,
+    "t_hover": 50.3,
+    "vibe_p95": 4.0,
+    "clips": 0,
+    "rate_err_rms": 0.09,
+    "roll_peak_hz": 1.4,
+    "motor_out_pct": [
+     51.9,
+     51.9,
+     51.9,
+     51.9
+    ],
+    "motor_dev_pct": [
+     0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "hover_out_pct": 51.9,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 39.5,
+    "mag_per_amp": 14.4,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.5,
+    "pack_r_mohm": 28.1,
+    "pack_r_ap_mohm": 20.7,
+    "volt_min": 16.23,
+    "volt_hover": 16.39,
+    "amp_hover": 13.31,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 0.67,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "compass",
+     "symptom": "the compass field changes with the throttle",
+     "value": "39.5 % of the field (14.4 mGauss/A)",
+     "normal": "below 30 %",
+     "diagnosis": "magnetic interference from the power wiring",
+     "treatment": "move the compass away from the power wires (GPS mast), twist the wires, run compass-motor calibration",
+     "ground": false
+    }
+   ],
+   "diagnosis": "compass",
+   "all": [
+    "compass"
+   ],
+   "truth": "compass",
+   "correct": true
+  },
+  {
+   "letter": "E",
+   "measured": {
+    "t_log": 124.2,
+    "alt_at_end": -0.0,
+    "disarmed": true,
+    "t_hover": 50.3,
+    "vibe_p95": 3.7,
+    "clips": 0,
+    "rate_err_rms": 0.09,
+    "roll_peak_hz": 1.0,
+    "motor_out_pct": [
+     58.2,
+     58.2,
+     58.2,
+     58.2
+    ],
+    "motor_dev_pct": [
+     0.0,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "hover_out_pct": 58.2,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 0.1,
+    "mag_per_amp": 0.0,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.4,
+    "pack_r_mohm": 114.1,
+    "pack_r_ap_mohm": 66.2,
+    "volt_min": 14.77,
+    "volt_hover": 15.11,
+    "amp_hover": 14.44,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 0.03,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "worn pack",
+     "symptom": "the voltage sags under load",
+     "value": "resistance 114.1 mOhm, lowest 14.77 V",
+     "normal": "about 28 mOhm for RD-2's pair",
+     "diagnosis": "a worn or damaged battery (high internal resistance)",
+     "treatment": "measure each cell's resistance, retire the pack, check the plug for heat",
+     "ground": true
+    }
+   ],
+   "diagnosis": "worn pack",
+   "all": [
+    "worn pack"
+   ],
+   "truth": "worn pack",
+   "correct": true
+  },
+  {
+   "letter": "F",
+   "measured": {
+    "t_log": 125.0,
+    "alt_at_end": 0.1,
+    "disarmed": true,
+    "t_hover": 50.8,
+    "vibe_p95": 3.1,
+    "clips": 0,
+    "rate_err_rms": 35.04,
+    "roll_peak_hz": 26.5,
+    "motor_out_pct": [
+     51.4,
+     51.1,
+     52.2,
+     50.2
+    ],
+    "motor_dev_pct": [
+     0.3,
+     -0.2,
+     1.9,
+     -2.0
+    ],
+    "hover_out_pct": 51.2,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 3.0,
+    "mag_per_amp": 1.1,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.7,
+    "pack_r_mohm": 27.5,
+    "pack_r_ap_mohm": 23.5,
+    "volt_min": 16.19,
+    "volt_hover": 16.39,
+    "amp_hover": 13.31,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 0.37,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "oscillation",
+     "symptom": "the rates do not follow the commands",
+     "value": "rate error 35.04 deg/s rms, peak at 26.5 Hz",
+     "normal": "below 5.0 deg/s (RD-2's healthy flight)",
+     "diagnosis": "the attitude loops oscillate: gains too high (or a loose arm)",
+     "treatment": "lower ATC_RAT_RLL/PIT P and D by a third, check the arms, then AutoTune",
+     "ground": true
+    }
+   ],
+   "diagnosis": "oscillation",
+   "all": [
+    "oscillation"
+   ],
+   "truth": "oscillation",
+   "correct": true
+  },
+  {
+   "letter": "G",
+   "measured": {
+    "t_log": 121.1,
+    "alt_at_end": 1.9,
+    "disarmed": true,
+    "t_hover": 50.1,
+    "vibe_p95": 75.0,
+    "clips": 505,
+    "rate_err_rms": 3.63,
+    "roll_peak_hz": 1.2,
+    "motor_out_pct": [
+     51.9,
+     51.7,
+     51.7,
+     52.1
+    ],
+    "motor_dev_pct": [
+     0.1,
+     -0.3,
+     -0.2,
+     0.4
+    ],
+    "hover_out_pct": 51.8,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 11.7,
+    "mag_per_amp": 4.3,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.5,
+    "pack_r_mohm": 27.8,
+    "pack_r_ap_mohm": 24.6,
+    "volt_min": 16.16,
+    "volt_hover": 16.39,
+    "amp_hover": 13.3,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 0.92,
+    "errors": [
+     "ERR EKF primary: occurred",
+     "ERR EKF primary: resolved"
+    ],
+    "texts": [
+     "EKF3 lane switch 1",
+     "EKF primary changed:1",
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF primary changed:0"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "vibration",
+     "symptom": "the IMU is shaken",
+     "value": "VIBE 75.0 m/s/s, 505 clips",
+     "normal": "below 30, no clipping",
+     "diagnosis": "severe vibration",
+     "treatment": "check props for cracks and balance, motor bearings, the FC's mounting; re-fly and compare",
+     "ground": true
+    },
+    {
+     "code": "EKF",
+     "symptom": "the EKF distrusts a sensor",
+     "value": "variance ratio 0.92",
+     "normal": "below 0.8",
+     "diagnosis": "see the sensor above",
+     "treatment": "",
+     "ground": false
+    }
+   ],
+   "diagnosis": "vibration",
+   "all": [
+    "vibration"
+   ],
+   "truth": "vibration",
+   "correct": true
+  },
+  {
+   "letter": "H",
+   "measured": {
+    "t_log": 125.1,
+    "alt_at_end": -0.0,
+    "disarmed": true,
+    "t_hover": 50.3,
+    "vibe_p95": 4.2,
+    "clips": 0,
+    "rate_err_rms": 0.09,
+    "roll_peak_hz": 1.1,
+    "motor_out_pct": [
+     51.9,
+     51.9,
+     51.9,
+     51.9
+    ],
+    "motor_dev_pct": [
+     -0.0,
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "hover_out_pct": 51.9,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 0.5,
+    "mag_per_amp": 0.2,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 0.2,
+    "pack_r_mohm": 28.1,
+    "pack_r_ap_mohm": 18.8,
+    "volt_min": 16.23,
+    "volt_hover": 16.39,
+    "amp_hover": 13.32,
+    "baro_gps_slope": -0.002,
+    "ekf_max": 0.03,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [],
+   "diagnosis": "healthy",
+   "all": [],
+   "truth": "healthy",
+   "correct": true
+  },
+  {
+   "letter": "I",
+   "measured": {
+    "t_log": 145.3,
+    "alt_at_end": -11.1,
+    "disarmed": true,
+    "t_hover": 50.2,
+    "vibe_p95": 3.9,
+    "clips": 0,
+    "rate_err_rms": 0.09,
+    "roll_peak_hz": 1.4,
+    "motor_out_pct": [
+     52.0,
+     52.0,
+     52.0,
+     52.0
+    ],
+    "motor_dev_pct": [
+     0.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "hover_out_pct": 52.0,
+    "mag_field_mG": 487.0,
+    "mag_change_pct": 0.8,
+    "mag_per_amp": 0.3,
+    "hdop_max": 1.21,
+    "sats_min": 16,
+    "gps_jump_m": 1.1,
+    "pack_r_mohm": 28.3,
+    "pack_r_ap_mohm": 21.2,
+    "volt_min": 16.23,
+    "volt_hover": 16.39,
+    "amp_hover": 13.35,
+    "baro_gps_slope": -0.147,
+    "ekf_max": 0.06,
+    "errors": [],
+    "texts": [
+     "EKF3 IMU1 MAG0 in-flight yaw alignment complete",
+     "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+    ],
+    "modes": [
+     "GUIDED",
+     "GUIDED",
+     "LAND"
+    ]
+   },
+   "findings": [
+    {
+     "code": "baro drift",
+     "symptom": "the barometer and GPS altitudes walk apart",
+     "value": "-0.147 m/s",
+     "normal": "within +/-0.05 m/s",
+     "diagnosis": "barometer drift (prop wash, sunlight, temperature)",
+     "treatment": "cover the baro with open-cell foam, shade it, check its temperature",
+     "ground": true
+    }
+   ],
+   "diagnosis": "baro drift",
+   "all": [
+    "baro drift"
+   ],
+   "truth": "baro drift",
+   "correct": true
+  }
+ ],
+ "score": "9 of 9",
+ "marks": {
+  "healthy": [
+   [
+    41.52,
+    "armed"
+   ],
+   [
+    54.67,
+    "hover"
+   ],
+   [
+    69.67,
+    "leg out"
+   ],
+   [
+    78.97,
+    "hold north"
+   ],
+   [
+    87.12,
+    "leg back"
+   ],
+   [
+    101.37,
+    "land"
+   ],
+   [
+    125.12,
+    "disarmed"
+   ]
+  ],
+  "vibration": [
+   [
+    41.5,
+    "armed"
+   ],
+   [
+    54.35,
+    "hover"
+   ],
+   [
+    69.5,
+    "leg out"
+   ],
+   [
+    79.05,
+    "hold north"
+   ],
+   [
+    87.2,
+    "leg back"
+   ],
+   [
+    101.4,
+    "land"
+   ],
+   [
+    121.0,
+    "disarmed"
+   ]
+  ],
+  "oscillation": [
+   [
+    41.55,
+    "armed"
+   ],
+   [
+    55.27,
+    "hover"
+   ],
+   [
+    70.32,
+    "leg out"
+   ],
+   [
+    79.67,
+    "hold north"
+   ],
+   [
+    87.82,
+    "leg back"
+   ],
+   [
+    102.02,
+    "land"
+   ],
+   [
+    125.02,
+    "disarmed"
+   ]
+  ],
+  "weak motor": [
+   [
+    41.5,
+    "armed"
+   ],
+   [
+    54.6,
+    "hover"
+   ],
+   [
+    69.65,
+    "leg out"
+   ],
+   [
+    78.85,
+    "hold north"
+   ],
+   [
+    86.95,
+    "leg back"
+   ],
+   [
+    101.15,
+    "land"
+   ],
+   [
+    124.15,
+    "disarmed"
+   ]
+  ],
+  "compass": [
+   [
+    41.5,
+    "armed"
+   ],
+   [
+    54.6,
+    "hover"
+   ],
+   [
+    69.65,
+    "leg out"
+   ],
+   [
+    79.0,
+    "hold north"
+   ],
+   [
+    87.15,
+    "leg back"
+   ],
+   [
+    101.35,
+    "land"
+   ],
+   [
+    125.15,
+    "disarmed"
+   ]
+  ],
+  "GPS glitch": [
+   [
+    41.5,
+    "armed"
+   ],
+   [
+    54.55,
+    "hover"
+   ],
+   [
+    69.65,
+    "leg out"
+   ],
+   [
+    78.8,
+    "hold north"
+   ],
+   [
+    86.9,
+    "leg back"
+   ],
+   [
+    101.2,
+    "land"
+   ],
+   [
+    124.15,
+    "disarmed"
+   ]
+  ],
+  "worn pack": [
+   [
+    41.55,
+    "armed"
+   ],
+   [
+    54.6,
+    "hover"
+   ],
+   [
+    69.7,
+    "leg out"
+   ],
+   [
+    78.8,
+    "hold north"
+   ],
+   [
+    86.95,
+    "leg back"
+   ],
+   [
+    101.15,
+    "land"
+   ],
+   [
+    124.2,
+    "disarmed"
+   ]
+  ],
+  "baro drift": [
+   [
+    41.55,
+    "armed"
+   ],
+   [
+    54.6,
+    "hover"
+   ],
+   [
+    69.7,
+    "leg out"
+   ],
+   [
+    78.9,
+    "hold north"
+   ],
+   [
+    86.95,
+    "leg back"
+   ],
+   [
+    101.25,
+    "land"
+   ],
+   [
+    145.2,
+    "disarmed"
+   ]
+  ],
+  "brown-out": [
+   [
+    41.55,
+    "armed"
+   ],
+   [
+    54.65,
+    "hover"
+   ],
+   [
+    69.65,
+    "leg out"
+   ],
+   [
+    73.75,
+    "power cut"
+   ]
+  ]
+ }
+}

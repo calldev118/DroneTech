@@ -1,0 +1,87 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to the first X-43A (2 June 2001)?,"Released from the B-52 at about 24,000 ft, its Pegasus stack developed a roll oscillation within about 8 s; at 13.5 s the starboard elevon failed and at 48.6 s range safety destroyed it.",DroneTech::ch23
+Root cause of the X-43A mishap?,The control system was deficient for the trajectory because inaccurate analytical models overestimated the system margin; the mishap reproduced only with all modelling errors and their uncertainties together.,DroneTech::ch23
+What did the second and third X-43A flights reach?,"Mach 6.83 (27 March 2004) and nearly Mach 10 (November 2004), the fastest air-breathing flight.",DroneTech::ch23
+Write the multirotor control chain from thrusts to position.,Thrust differences -> torque -> angular rate -> attitude -> thrust direction (acceleration) -> velocity -> position; one loop around each integration.,DroneTech::ch23
+"Name the four loops of a multirotor cascade, inside out.","Rate (gyro), attitude (estimator attitude), velocity, position.",DroneTech::ch23
+Four reasons for a cascade instead of one controller?,"Fast disturbance rejection by the inner loop; each inner loop simplifies the plant; limits on tilt, rate and speed in the middle; tuning from the inside out.",DroneTech::ch23
+Why must each inner loop be faster than the outer one?,"The outer loop assumes the inner one delivers what it asks; near the inner loop's bandwidth it lags, which the outer loop sees as extra delay, costing phase margin. Rule: 3 to 5 times faster.",DroneTech::ch23
+RD-2's loop crossovers?,"Rate 15.5 rad/s, attitude 4.5, velocity 2, position 1 rad/s: ratios 3.4, 2.25, 2; feed-forward makes the tighter ratios work.",DroneTech::ch23
+Tilt needed for horizontal acceleration a?,theta = arctan(a/g); 4 m/s^2 needs 22.2 deg; at 30 deg the drone gets 5.66 m/s^2 and needs 1/cos 30 = 15.5 % more thrust.,DroneTech::ch23
+At what rate does ArduCopter run its loops?,"SCHED_LOOP_RATE 400 Hz, rate controller first, then the flight mode's attitude and position controllers; PX4 runs rate at gyro rate, attitude ~200 Hz, position ~100 Hz.",DroneTech::ch23
+What does a wedding caterer teach about cascades?,"The cook (rate loop) fixes the flame in seconds, the supervisor (attitude) sets the pace, the head caterer (position) plans; the fastest loop is innermost.",DroneTech::ch23
+Write ArduPilot's rate PID.,"e = FLTE(FLTT(target) - gyro); u = P e + I int(e) + D FLTD(de/dt) + FF FLTT(target); I frozen while the mixer saturates, clamped to IMAX.",DroneTech::ch23
+"What do FLTT, FLTE and FLTD filter?","The target, the error and the derivative: first-order low-pass filters in Hz (defaults 20, 0, 20 for roll and pitch).",DroneTech::ch23
+What is one unit of ArduPilot roll output on RD-2?,"About 3.572 N m at hover (with compensation), so rate P 0.09 means 0.32 N m per rad/s.",DroneTech::ch23
+Why does ArduPilot set rate I equal to P?,"The PI zero is then at 1 rad/s, far below the 15 rad/s crossover: steady errors vanish in a few seconds at little phase cost.",DroneTech::ch23
+What does P alone do with a steady disturbance?,"Leaves a steady error: RD-2 leans about 10 deg (9.2 in the simulator, 11.0 by hand) under a 0.279 N m payload shift.",DroneTech::ch23
+Which PID term removes a steady lean?,The integrator: it grows until its own output holds the disturbing moment.,DroneTech::ch23
+What is derivative kick?,"A spike in the D term when the target jumps, because the error's derivative is momentarily huge.",DroneTech::ch23
+Three cures for derivative kick?,"Differentiate the measurement (PX4, Betaflight); filter the target (ArduPilot FLTT); shape the target with a command model.",DroneTech::ch23
+Size of RD-2's derivative kick for a 90 deg/s step?,Kd (dw/dt) alpha = 0.0036 x 628 x 0.239 = 0.54 units raw; 0.23 with the 20 Hz target filter; 0.05 with D on measurement.,DroneTech::ch23
+What does feed-forward do?,"Sends the expected part of the command directly so feedback only corrects the leftover error; RD-2's 20 deg step: 184 ms with, 371 ms without.",DroneTech::ch23
+What is integrator windup?,"The integrator keeps growing while the output is saturated or the error cannot be removed; when freed, the stored integral throws the system past its target.",DroneTech::ch23
+The handcart analogy for windup?,A thela wallah pushing harder on a stuck cart: when the wheel comes free the cart lurches forward with all the stored push.,DroneTech::ch23
+How does ArduPilot prevent windup?,"The integrator may shrink but not grow while the mixer reports that axis limited, and it is clamped to +-IMAX (0.5); it is also held at zero on the ground.",DroneTech::ch23
+What extra anti-windup does PX4 use?,"It scales integration by max(0, 1 - (e/400 deg/s)^2), so large errors hardly integrate; INT_LIM 0.3.",DroneTech::ch23
+RD-2's branch-snag test results?,"Swing after release: 135 deg with no protection, 68 deg freeze only, 50 deg ArduPilot (freeze + IMAX 0.5), 19 deg with IMAX 0.2.",DroneTech::ch23
+What CG offset can IMAX hold?,IMAX x roll unit / weight: 0.5 x 3.572 / 18.61 = 96 mm on RD-2; 0.2 gives 38 mm.,DroneTech::ch23
+What do ATC_RAT_RLL_PDMX and SMAX do?,"PDMX clamps P + D; SMAX is a slew limiter that lowers P and D (not below 10 %) when the output swings faster than SMAX both ways, i.e. oscillates.",DroneTech::ch23
+Why not unlimited D?,"D multiplies the derivative of noise: doubling D doubles vibration in the motors, heating them, and a strong D filter costs the phase D was meant to add.",DroneTech::ch23
+How is the quaternion attitude error formed?,"q_e = conj(q_body) x q_target, written as a rotation vector theta n: roll, pitch, yaw errors in body axes, valid at any attitude.",DroneTech::ch23
+Why not subtract Euler angles?,"Gimbal lock at 90 deg pitch, and axis-by-axis differences do not give the shortest rotation.",DroneTech::ch23
+What is ArduPilot's thrust and heading split?,"First the shortest rotation tilting the thrust axis onto the target's (roll, pitch error), then the rotation about the thrust axis (heading error).",DroneTech::ch23
+What happens to yaw at large thrust errors?,Above a 30 deg thrust error the heading correction and yaw feed-forward fade out; above 60 deg they are off and the yaw rate is held.,DroneTech::ch23
+How is ArduPilot's heading error limited on RD-2?,Clamped to 45 deg (the smaller of 45 deg and the error at which the yaw loop would ask 1/ATC_RAT_YAW_P rad/s); the target moves with it.,DroneTech::ch23
+How does PX4 prioritise tilt over yaw?,It computes the reduced (tilt-only) attitude first and adds the heading with MC_YAW_WEIGHT 0.4.,DroneTech::ch23
+"RD-2 upset (70 deg roll, 120 deg yaw) results?","ArduPilot split: tilt under 10 deg after 0.44 s, heading 1.18 s, 0.31 m lost; textbook single error: 0.51 s, 0.52 s, 0.44 m.",DroneTech::ch23
+What does the square-root controller do?,Plain P near the target; beyond e = a/K^2 asks for the rate from which the drone can brake at a: w = sqrt(2a(|e| - a/(2K^2))).,DroneTech::ch23
+RD-2's square-root corner?,"a = ATC_ACC_R_MAX/2 = 550 deg/s^2, K 4.5: corner 27.2 deg; at 60 deg it asks 226 deg/s instead of 270.",DroneTech::ch23
+Auto-rickshaw analogy for the sqrt controller?,"Approaching a speed breaker, the driver keeps the speed from which he can just brake to a crawl: v = sqrt(2 a d).",DroneTech::ch23
+What is ArduPilot's command model?,"A jerk-limited reference model that turns the pilot's request into a smooth target attitude (ATC_ACC_x_MAX, jerk ACC_MAX/INPUT_TC, time constant ATC_INPUT_TC) whose rate is fed forward.",DroneTech::ch23
+What does ATC_INPUT_TC change?,"The feel: 0.05 very crisp, 0.1 crisp (default), 0.15 medium, 0.2 soft, 0.5 very soft. Not the feedback gains or margins.",DroneTech::ch23
+"RD-2's 20 deg step with INPUT_TC 0.05, 0.10, 0.25?",137 ms with 18.9 % overshoot; 184 ms with 5.4 %; 809 ms with 0 %.,DroneTech::ch23
+What is two-degree-of-freedom control?,"A reference model and feed-forward shape the command response, feedback gains shape disturbance rejection and margins; tuned independently.",DroneTech::ch23
+ArduPilot mixer priorities?,Roll and pitch first; yaw gets what is left but at least MOT_YAW_HEADROOM (0.2); throttle moves to make room; then roll and pitch scaled together and limit flags raised.,DroneTech::ch23
+"What are ATC_THR_MIX_MIN, MAN and MAX?","How far the mixer may raise throttle for attitude: MIN 0.1 landing, MAN 0.1 manual modes, MAX 0.5 automatic flight; throttle_avg_max = max(thr, thr(1-m) + hover m).",DroneTech::ch23
+Roll at throttle 0.02 with mix 0.1 (roll 0.3 asked)?,"Allowed throttle 0.062, so roll cut to 0.124 (41 %); with mix 0.5 the throttle rises to 0.15 and the full 0.3 is given.",DroneTech::ch23
+What is a punch-out in the mixer?,At full throttle the mixer lowers the average throttle (1.0 to 0.735 at half charge for RD-2) so the fastest motors fit under 1 and roll is kept.,DroneTech::ch23
+What happens at zero throttle in ArduCopter without airmode?,After 0.4 s (throttle_zero) the mode asks for ground idle: motors spool down over MOT_SPOOL_TIME 0.5 s to MOT_SPIN_MIN and attitude targets and integrators reset.,DroneTech::ch23
+What is airmode?,"Keeping full attitude authority at zero throttle: throttle_zero is never set and the mixer may raise throttle. ArduPilot RCx_OPTION 84 / 154 or ACRO_OPTIONS bit 0; PX4 MC_AIRMODE 1 (roll, pitch) or 2 (+yaw).",DroneTech::ch23
+RD-2's fast-drop test with and without airmode?,"Gust while throttle is at zero: 72 deg of roll without airmode (motors at idle), 5.9 deg with it.",DroneTech::ch23
+Airmode's dangers?,It can add thrust the pilot did not ask for (PX4 airmode 2: 19.9 N on a 2 N request) and fights the ground at landing; off by default in ArduPilot.,DroneTech::ch23
+What does MOT_THST_EXPO model?,Thrust vs ESC command above spin_min: T/Tmax = (1-e) a + e a^2; the mixer inverts it so thrust is linear in the demand.,DroneTech::ch23
+"RD-2's fitted thrust expo, and why so small?","0.067 at 16.8 V (0.112 at 14.98, 0.159 at 13.2); winding resistance makes speed rise less than the command at high power, cancelling most of the square law.",DroneTech::ch23
+What does the default expo 0.65 do on RD-2?,"Loop gain 1.28 times hover at demand 0.2 and 0.70 at 0.8, thrust up to 14.8 % wrong; 0.07 keeps the gain within 0.87-0.94.",DroneTech::ch23
+How does ArduPilot compensate battery voltage?,"With MOT_BAT_VOLT_MAX/MIN set (default 0, off): v = V/Vmax; commands divided by v, demands by L = v(1-e) + e v^2.",DroneTech::ch23
+"RD-2 full to empty, with and without compensation?",Loop gain -6.1 % and thrust -11.5 % with; -29.5 % and -32.9 % without; a 20 deg step overshoots 5.7 % vs 10.9 %.,DroneTech::ch23
+What is TPA?,"Throttle PID attenuation (Betaflight): lowering P and D above a throttle breakpoint; it corrects the gains, whereas linearisation corrects the plant.",DroneTech::ch23
+Where does a drone's gyro vibration come from?,"Rotor imbalance at the rotor frequency (RD-2 85.9 Hz) and blade passage at blades x rotor frequency (172 Hz), both moving with rpm and growing as speed squared.",DroneTech::ch23
+Why is vibration bad for the controller?,"D turns it into large motor commands (hot motors, wasted power) and it corrupts the estimator's accelerometers.",DroneTech::ch23
+Phase cost of a 2nd-order low-pass at the crossover?,"-arctan(sqrt(2) x/(1-x^2)), x = f/fc: RD-2 at 2.47 Hz costs 10.0 deg with 20 Hz, 5.0 deg with 40 Hz.",DroneTech::ch23
+Attenuation of a 2nd-order low-pass well above fc?,"About (fc/f)^2: 20 Hz at 172 Hz -37 dB, 40 Hz -25 dB; doubling fc passes four times the vibration.",DroneTech::ch23
+INS_HNTCH_MODE values?,"0 fixed, 1 throttle (f = fref sqrt(thr/thr_ref)), 2 RPM sensor, 3 ESC telemetry, 4 in-flight FFT, 5 second RPM sensor.",DroneTech::ch23
+Why per-motor RPM notches?,"In manoeuvres the four motors run at different speeds; one notch misses most peaks. RD-2: fixed notch 0.051 deg/s left while manoeuvring, RPM notches 0.001.",DroneTech::ch23
+RD-2's gyro filter result?,40 Hz + per-motor RPM notches: 100 times less vibration than the default 20 Hz low-pass with 3.6 deg more phase margin (58.7 vs 55.1).,DroneTech::ch23
+ArduPilot horizontal position control?,"Sqrt position P (PSC_NE_POS_P 1) -> velocity PID (2, 1, 0.25) -> acceleration -> thrust tilt limited by ATC_ANGLE_MAX; jerk-limited command model with feed-forward.",DroneTech::ch23
+ArduPilot vertical control?,"Sqrt position P 1 -> velocity P 5 -> acceleration PID (0.05, 0.1, IMAX 0.8) -> throttle = MOT_THST_HOVER - PID, then angle boost.",DroneTech::ch23
+How does ArduPilot learn the hover throttle?,MOT_HOVER_LEARN 2: low-pass of the throttle with a 10 s time constant while hovering steadily in altitude modes; saved.,DroneTech::ch23
+Why does a wrong MOT_THST_HOVER matter at take-off?,"The acceleration integrator is cleared on the ground, so throttle starts from MOT_THST_HOVER: 0.35 instead of 0.442 dipped RD-2 12 cm (0.6 cm when learned).",DroneTech::ch23
+RD-2's 30 m square in Auto?,"Track 0.49 m rms calm (1.16 m max at the corners), 20 deg tilt, 2.80 Wh; in 5 m/s gusty wind 0.51 m, 22.5 deg, 2.92 Wh.",DroneTech::ch23
+Margin and overshoot rule?,"zeta ~ PM/100, overshoot = exp(-pi zeta/sqrt(1-zeta^2)); RD-2's simulator gives slightly less (60 deg: 5.1 % vs 9.5 % predicted).",DroneTech::ch23
+ArduCopter's default rate gains on RD-2?,"P = I 0.135, D 0.0036: phase margin 40.4 deg, gain margin 12.5 dB, 20 % overshoot.",DroneTech::ch23
+RD-2's rate gains?,"Roll P = I 0.09, D 0.0036; pitch 0.12, 0.0050 (scaled by Iyy/Ixx = 1.374); with 40 Hz + notches: 60 deg PM, 18.4 dB GM, 5.1 % overshoot.",DroneTech::ch23
+Signature of rate P too high?,Fast ringing after every step near the loop's -180 deg frequency (8 Hz for RD-2 at P 0.70); motors buzz in bursts.,DroneTech::ch23
+Signature of angle P too high?,A slower wobble near the rate loop's bandwidth (3.2 Hz for RD-2 at angle P 15) and overshooting angle steps: the cascade breaking.,DroneTech::ch23
+Signature of D too high or poor filtering?,"Attitude looks fine but motor commands are full of high-frequency noise (about 1,000 times normal slew): hot motors, gritty sound.",DroneTech::ch23
+Signature of I too low?,"No oscillation, but a steady lean and drift in Stabilize (8.6 deg rms with a 15 mm CG offset).",DroneTech::ch23
+How do you tell which loop oscillates?,"By frequency: rate loop 5-15 Hz, attitude loop 2-5 Hz, position/velocity 0.2-1 Hz; above ~20 Hz it is vibration or D noise.",DroneTech::ch23
+How does ArduCopter's AUTOTUNE work?,"Twitches (45-180 deg/s rate steps); per axis D up, D down, P up, angle P down, angle P up in 5 % steps until bounce-back passes AUTOTUNE_AGGR (0.075); four successes each; I = P; sets ACC_MAX; saved on disarm in AUTOTUNE.",DroneTech::ch23
+How does PX4's autotune work?,"Injects excitation, fits a discrete model by recursive least squares in flight, then places poles for MC_AT_RISE_TIME (0.14 s).",DroneTech::ch23
+Lab 23.3: AUTOTUNE in SITL on RD-2?,"Success after 275 s: roll 0.150/0.00058/angle 25.4, pitch 0.199/0.00082/26.7; 59 deg margin on SITL's plant but 19.7 deg on RD-2's model (51 % rate, 93 % attitude overshoot).",DroneTech::ch23
+Why did the SITL tune fail on RD-2's model?,SITL motors have no lag; RD-2's 86 ms lag costs arctan(w tau) = 58 deg at 18.9 rad/s. AUTOTUNE kept D minimal and raised P on the lag-free plant.,DroneTech::ch23
+ArduPilot flight-mode switch?,"FLTMODE_CH (5) PWM in six bands for FLTMODE1-6; a three-position switch (1000/1500/2000 us) selects slots 1, 4, 6; RCx_OPTION 4 RTL, 18 Land, 17 AutoTune.",DroneTech::ch23
+RD-2's flight modes?,"AltHold (slot 1), Loiter (4), Auto (6) on channel 5; RTL and Land on their own switches; Stabilize only from the GCS; AutoTune only for tuning flights.",DroneTech::ch23
+What is different about ArduPilot's Acro?,When the sticks centre it holds the attitude reached; ACRO_OPTIONS bit 1 'rate loop only' gives a pure rate mode like Betaflight.,DroneTech::ch23

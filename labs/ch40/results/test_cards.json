@@ -1,0 +1,293 @@
+{
+ "cards": [
+  {
+   "id": "T1",
+   "title": "First hover",
+   "why": "Does RD-2 hover as the models say, before it goes higher?",
+   "before": [
+    "Ch 39 bench card signed (motor order, directions, failsafes)",
+    "wind below 5 m/s, battery at least 16.4 V, area clear 30 m around"
+   ],
+   "setup": "AltHold (Guided in SITL); 2 m; MOT_HOVER_LEARN 2",
+   "steps": [
+    "take off to 2 m",
+    "hold 20 s hands-off",
+    "land"
+   ],
+   "predict": {
+    "hover throttle": [
+     0.42,
+     0.06
+    ],
+    "hover power W": [
+     218.1,
+     21.810000000000002
+    ],
+    "attitude noise deg": [
+     0.0,
+     1.0
+    ]
+   },
+   "go": [
+    "VIBE below 30 m/s/s",
+    "no ERR message",
+    "every prediction met"
+   ],
+   "abort": [
+    "any oscillation you can see or hear",
+    "drift you cannot correct"
+   ],
+   "record": [
+    "CTUN.ThO, CTUN.ThH",
+    "BAT.Volt, BAT.Curr",
+    "VIBE",
+    "ATT"
+   ]
+  },
+  {
+   "id": "T2",
+   "title": "Mode tests",
+   "why": "Does every mode RD-2 relies on behave?",
+   "before": [
+    "T1 passed"
+   ],
+   "setup": "10 m; Loiter, AltHold, Brake, RTL, Land",
+   "steps": [
+    "Loiter 15 s, sticks centred",
+    "AltHold 10 s",
+    "Brake from 5 m/s",
+    "RTL from 100 m",
+    "Land"
+   ],
+   "predict": {
+    "Loiter drift m": [
+     0.0,
+     1.0
+    ],
+    "AltHold height error m": [
+     0.0,
+     0.5
+    ],
+    "Brake stop distance m": [
+     2.21,
+     1.5
+    ],
+    "RTL landing error m": [
+     0.0,
+     2.0
+    ]
+   },
+   "go": [
+    "each mode entered on the first request",
+    "each prediction met"
+   ],
+   "abort": [
+    "any mode that does not engage",
+    "a climb or a descent you did not ask for"
+   ],
+   "record": [
+    "MODE",
+    "NTUN or PSCN",
+    "CTUN"
+   ]
+  },
+  {
+   "id": "T3",
+   "title": "Speed envelope expansion",
+   "why": "How fast can RD-2 fly level, one small step at a time?",
+   "before": [
+    "T2 passed",
+    "wind below 3 m/s (the lean must be RD-2's, not the wind's)"
+   ],
+   "setup": "10 m; Guided velocity legs into a clear 150 m lane",
+   "steps": [
+    "4 m/s for 10 s",
+    "6 m/s for 10 s",
+    "8 m/s for 10 s",
+    "10 m/s for 10 s",
+    "12 m/s for 10 s"
+   ],
+   "predict": {
+    "lean at 4 m/s deg": [
+     2.51,
+     1.0
+    ],
+    "lean at 6 m/s deg": [
+     4.25,
+     1.2760974005337782
+    ],
+    "lean at 8 m/s deg": [
+     6.32,
+     1.89594549809373
+    ],
+    "lean at 10 m/s deg": [
+     8.69,
+     2.608230645013169
+    ],
+    "lean at 12 m/s deg": [
+     11.36,
+     3.4073902333141315
+    ]
+   },
+   "go": [
+    "lean within the prediction's band",
+    "lean below 25 deg (R34's 30 deg less a 5 deg margin)",
+    "no motor above 0.8 of its full thrust"
+   ],
+   "abort": [
+    "a step that misses its prediction: stop, find out why, re-predict"
+   ],
+   "record": [
+    "ATT.Pitch",
+    "RCOU",
+    "BAT",
+    "GPS.Spd"
+   ]
+  },
+  {
+   "id": "T4",
+   "title": "Navigation accuracy",
+   "why": "Does RD-2 fly the lines a survey needs?",
+   "before": [
+    "T3 passed at 10 m/s or more"
+   ],
+   "setup": "30 m; a 100 m square at 8 m/s",
+   "steps": [
+    "fly the square once"
+   ],
+   "predict": {
+    "cross-track rms m": [
+     0.0,
+     1.0
+    ],
+    "cross-track p95 m": [
+     0.0,
+     2.0
+    ]
+   },
+   "go": [
+    "every prediction met"
+   ],
+   "abort": [
+    "leaving the planned area by more than 10 m"
+   ],
+   "record": [
+    "POS",
+    "GPS",
+    "NTUN"
+   ]
+  },
+  {
+   "id": "T5",
+   "title": "Wind",
+   "why": "R5 and R35: hold position in 8 m/s wind",
+   "before": [
+    "T4 passed",
+    "a forecast of 7 to 9 m/s (SITL: SIM_WIND_SPD 8, turbulence 2)"
+   ],
+   "setup": "10 m; Loiter",
+   "steps": [
+    "Loiter 30 s",
+    "fly 100 m upwind and back at 5 m/s"
+   ],
+   "predict": {
+    "hold error p95 m": [
+     0.0,
+     2.0
+    ],
+    "mean lean deg": [
+     6.32,
+     2.0
+    ],
+    "highest motor thrust share": [
+     0.45,
+     0.1
+    ]
+   },
+   "go": [
+    "lean at most 10 deg (R35)",
+    "no motor above 0.6 of its full thrust (40 % in reserve, R35)"
+   ],
+   "abort": [
+    "lean over 20 deg",
+    "position error over 5 m"
+   ],
+   "record": [
+    "ATT",
+    "RCOU",
+    "XKF2 wind estimate"
+   ]
+  },
+  {
+   "id": "T6",
+   "title": "Payload",
+   "why": "Carry 200 g more and see what it costs",
+   "before": [
+    "T5 passed"
+   ],
+   "setup": "payload 200 g at the CG; 10 m hover",
+   "steps": [
+    "hover 20 s"
+   ],
+   "predict": {
+    "hover power W": [
+     253.5,
+     25.347356297267538
+    ],
+    "hover throttle": [
+     0.464,
+     0.06
+    ]
+   },
+   "go": [
+    "every prediction met",
+    "no motor above 0.6 of its full thrust"
+   ],
+   "abort": [
+    "as T1"
+   ],
+   "record": [
+    "CTUN",
+    "BAT",
+    "RCOU"
+   ]
+  },
+  {
+   "id": "T7",
+   "title": "Endurance (build-up)",
+   "why": "R3: hover endurance with payload at least 18 min",
+   "before": [
+    "T6 passed",
+    "a fully charged, healthy pack (R64)"
+   ],
+   "setup": "10 m hover; first 10 min only, then land and extrapolate; the full run only if the extrapolation says the reserve will hold",
+   "steps": [
+    "hover 10 min",
+    "land; read mAh used",
+    "predict; then fly to the 20 % warning"
+   ],
+   "predict": {
+    "minutes to 20 % reserve": [
+     26.6,
+     2.662118294360386
+    ]
+   },
+   "go": [
+    "at least 18 min (R3)",
+    "the extrapolation within 5 % of the full run"
+   ],
+   "abort": [
+    "any cell below 3.3 V under load",
+    "a pack warmer than 50 deg C"
+   ],
+   "record": [
+    "BAT.CurrTot, BAT.Volt, BAT.Temp"
+   ]
+  }
+ ],
+ "notes": {
+  "payload_power_real": 253.5,
+  "payload_power_sitl": 241.1,
+  "t_end": 26.62
+ }
+}

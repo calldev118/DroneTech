@@ -1,0 +1,81 @@
+#separator:Comma
+#html:false
+#tags column:3
+"What does an accelerometer read in free fall, and why?","Zero: gravity accelerates the proof mass and the case equally, so the springs do not deflect. It measures specific force f = a - g.",DroneTech::ch18
+What does a hovering drone's accelerometer read?,"About 9.81 m/s² upward: the specific force from the thrust, although the drone is not accelerating.",DroneTech::ch18
+Why can accelerometers show 'down' only when the drone is not accelerating much?,"They cannot tell gravity from acceleration; in a long steady turn they point along the tilted thrust, so the estimator leans on the gyros in between.",DroneTech::ch18
+How does a MEMS accelerometer sense the proof mass's movement?,"Comb fingers form differential capacitors: one gap shrinks, the other grows, and a circuit measures the difference.",DroneTech::ch18
+How far does a proof mass with a 5 kHz natural frequency move at 1 g?,"x = a / ω0² = 9.81 / 31,416² ≈ 9.9 nm.",DroneTech::ch18
+What sets a MEMS accelerometer's mechanical noise floor?,Brownian motion of air molecules: a_n = sqrt(4 k_B T ω0 / (m Q)); about 23 µg/√Hz for a 10 µg mass.,DroneTech::ch18
+How does a MEMS gyro sense rotation?,"A mass vibrates along the drive axis; rotation gives a Coriolis acceleration 2Ωv along the sense axis, measured capacitively.",DroneTech::ch18
+Why must a MEMS gyro's electronics be synchronised with the drive?,"The Coriolis force alternates at the drive frequency, so the rate is an amplitude modulation recovered by synchronous demodulation (a lock-in amplifier).",DroneTech::ch18
+How big is the Coriolis acceleration at 1 °/s for v = 1.57 m/s?,"2Ωv = 2 × 0.01745 × 1.57 = 0.055 m/s², about 5.6 mg; the sense motion is about 55 pm.",DroneTech::ch18
+ICM-42688-P gyro and accelerometer noise densities?,0.0028 °/s/√Hz and 70 µg/√Hz.,DroneTech::ch18
+"ICM-42688-P sensitivity at ±2,000 °/s?",16.4 LSB per °/s: one count is 0.061 °/s.,DroneTech::ch18
+Why might a designer prefer the BMI088 to the ICM-42688-P?,"Its accelerometer reaches ±24 g, so it resists clipping on a frame that shakes hard; it is noisier.",DroneTech::ch18
+What is the quantisation (rounding) noise of one count?,LSB / √12.,DroneTech::ch18
+Write the gyro error model.,"ω̃ = (I + S + M) ω + b + G f + n: scale, misalignment, bias, g-sensitivity and noise.",DroneTech::ch18
+Which error terms can calibration remove?,"The deterministic ones: bias, scale factor, misalignment, g-sensitivity. Noise can only be averaged or filtered.",DroneTech::ch18
+What is the turn-on bias?,The bias that differs every time the sensor is switched on; it must be measured at every start-up.,DroneTech::ch18
+How is ARW in °/√h obtained from a noise density in °/s/√Hz?,N = 60 × ND (√3600 = 60). ICM-42688-P: 0.168 °/√h.,DroneTech::ch18
+How does a gyro's angle error from white noise grow?,As N √t: a random walk. 0.0028 °/s/√Hz gives 0.022° after 60 s.,DroneTech::ch18
+How fast does an uncorrected gyro bias of 0.05 °/s turn the heading?,"3° per minute; 30° in 10 minutes, about 140 times the white-noise error after a minute.",DroneTech::ch18
+What is bias instability?,The slow 1/f (flicker) wander of the bias; the floor that averaging cannot get below. Symbol B.,DroneTech::ch18
+What is rate random walk?,"A random walk of the bias itself, which grows without limit over long times. Symbol K.",DroneTech::ch18
+What is the Allan variance?,"Half the mean square difference of neighbouring averages of length τ, computed for every τ.",DroneTech::ch18
+What slopes does an Allan deviation plot show?,"-1/2 for white noise (ARW), 0 for flicker (bias instability), +1/2 for rate random walk.",DroneTech::ch18
+"How are N, B and K read off an Allan deviation plot?",N is the -1/2 line at τ = 1 s; B is the minimum divided by 0.664; K is the +1/2 line at τ = 3 s.,DroneTech::ch18
+Why does 'minimum / 0.664' overestimate the bias instability?,At the minimum the white noise and the random walk still add to the flicker term.,DroneTech::ch18
+Why is rate random walk hard to measure?,"It shows only at long τ, where even a 3-hour record holds only a few independent clusters.",DroneTech::ch18
+What is the 'factor of √2' trap with noise densities?,One-sided and two-sided densities differ by √2; check the convention before comparing numbers from two sources.,DroneTech::ch18
+Why is gyro bias calibrated at every start-up?,The turn-on bias changes every power-up; ArduPilot averages it while still (INS_GYR_CAL = 1).,DroneTech::ch18
+Six-position accelerometer calibration formulas?,b = (f_up + f_down)/2 and 1 + s = (f_up - f_down)/2g.,DroneTech::ch18
+What tilt does an accelerometer bias of 0.08 m/s² cause?,arctan(0.08 / 9.81) ≈ 0.47°.,DroneTech::ch18
+How far does a 0.05 m/s² bias move a dead-reckoned position in 30 s?,b t² / 2 = 22.5 m.,DroneTech::ch18
+Which ArduPilot parameters hold the accelerometer calibration and the level trim?,"INS_ACCOFFS_X/Y/Z, INS_ACCSCAL_X/Y/Z, and AHRS_TRIM_X/Y.",DroneTech::ch18
+How does ArduPilot's temperature calibration work?,"A cubic in (T - 35 °C) per axis, INS_TCALn_ACC/GYR; learned with INS_TCALn_ENABLE = 2 from cold up to TMAX.",DroneTech::ch18
+What is the alternative to temperature calibration?,Hold the IMU at a fixed temperature with a heater (BRD_HEAT_TARG).,DroneTech::ch18
+Where are RD-2's main vibration lines in hover?,"Shaft 83 Hz, blade pass 167 Hz, electrical 500 Hz (5,002 rpm, 2 blades, 12 poles).",DroneTech::ch18
+Where does a tone at f appear after sampling at fs?,"At |f - k fs|, folded into 0 to fs/2. 900 Hz sampled at 1 kHz appears at 100 Hz.",DroneTech::ch18
+Why is an aliased vibration worse than a real vibration at the same frequency?,It is indistinguishable from real motion of the drone; no later filter can separate it.,DroneTech::ch18
+How is aliasing prevented in an IMU?,"Filter before sampling: the chip's internal anti-alias filter below half the read rate, and an output data rate at least the read rate.",DroneTech::ch18
+What do INS_GYRO_FILTER and the harmonic notch do?,"Low-pass the gyro (20 Hz default on copters) and notch the shaft/blade lines following the motor speed, after sampling.",DroneTech::ch18
+Why does clipping make a false steady acceleration?,"The negative peaks around -1 g hit the limit first and are cut; the clipped signal is lopsided, so its average moves.",DroneTech::ch18
+At what level does ArduPilot count clipping for the ICM-42688-P?,15.5 g (on the ±16 g range).,DroneTech::ch18
+"What false acceleration does 20 g of vibration give on ±16 g, and what height error?","About 4.0 m/s²: 2 m after 1 s, 18 m after 3 s if the accelerometer alone were used.",DroneTech::ch18
+VIBE level to aim for in hover?,"Below 30 m/s², and no clipping.",DroneTech::ch18
+In what order do you cure vibration?,"Source (balance, tighten, stiffen), mount (soft mount), range (±24 g or ±32 g). Software filters cannot undo clipping or aliasing.",DroneTech::ch18
+Earth's field at Delhi?,"About 487 mG, declination 1.27° east, inclination 45.2°; horizontal part 343 mG.",DroneTech::ch18
+Heading from a level compass?,"ψ = atan2(-m_y, m_x) + declination.",DroneTech::ch18
+What is hard iron?,"Material that makes its own field and moves with the drone (magnets, current): it shifts the centre of the sphere, an offset.",DroneTech::ch18
+What is soft iron?,"Material that bends the field passing through it (steel screws, battery case): it squashes the sphere into an ellipsoid.",DroneTech::ch18
+Compass reading model?,m = S B + o; the correction is B = W (m - o) with W = S⁻¹.,DroneTech::ch18
+Which ArduPilot parameters store a compass calibration?,"COMPASS_OFS_X/Y/Z, COMPASS_DIA_X/Y/Z, COMPASS_ODI_X/Y/Z and COMPASS_SCALE.",DroneTech::ch18
+How many unknowns in an algebraic ellipsoid fit?,"Nine, in the quadric ax² + by² + cz² + 2fyz + 2gxz + 2hxy + 2px + 2qy + 2rz = 1.",DroneTech::ch18
+What is a compass calibration's fitness?,"The rms of |W(m - o)| - |B| over the readings; ArduPilot accepts it below COMPASS_CAL_FIT, 16 mG by default.",DroneTech::ch18
+Why does a compass calibration need every orientation?,"With level turns only, readings lie on one ellipse; the z offset and z soft-iron terms cannot be found (the lab found 555 instead of 180).",DroneTech::ch18
+"Heading errors in the Lab 18.2 simulation: none, sphere, ellipsoid?","28.4°, 6.1° and 0.1°.",DroneTech::ch18
+Largest heading error from a horizontal offset o_h?,arcsin(|o_h| / H); 60 mG on 300 mG gives 11.5°.,DroneTech::ch18
+What does compassmot measure?,"The field change per ampere of battery current, stored in COMPASS_MOT_X/Y/Z, with COMPASS_MOTCT = 2 for current.",DroneTech::ch18
+Why does ArduPilot's calibration need the drone's position?,"It scales the fitted radius to the expected field strength from the IGRF tables (fix_radius), stored as COMPASS_SCALE.",DroneTech::ch18
+What does ArduPilot's 'Check mag field' arming check do?,Refuses to arm if the field is outside 185–875 mG or differs from the model by more than ARMING_MAGTHRESH (100 mG).,DroneTech::ch18
+How much height is 1 Pa near sea level?,"About 8 cm, since dp/dh = -ρg ≈ 12 Pa/m.",DroneTech::ch18
+How much height is 1 hPa?,About 8–9 m (9.3 m at Delhi on a 40 °C day).,DroneTech::ch18
+"MS5611 resolution at OSR 4,096?","About 1.2 Pa rms, 11 cm, in 8.2 ms per conversion.",DroneTech::ch18
+How much false height does a 5 m/s gust on the barometer's port give?,"q = ½ρV² ≈ 14 Pa, about 1.3 m.",DroneTech::ch18
+How do you protect a barometer on a drone?,"Closed compartment with open-cell foam and a small sheltered opening, out of the propeller wash; zero at arming; ground-effect compensation.",DroneTech::ch18
+What does GND_EFFECT_COMP do?,"Makes the estimator trust the barometer less near the ground, where downwash raises the pressure under the drone.",DroneTech::ch18
+Indicated airspeed formula?,V = sqrt(2q / ρ0) with ρ0 = 1.225 kg/m³; true airspeed divides by the real density.,DroneTech::ch18
+Why is a differential pressure sensor coarse at low airspeed?,"q grows as V², so dV = dq / (ρ0 V): a fixed pressure step is a large speed step at low speed.",DroneTech::ch18
+MS4525DO-001PD: pressure per count and speed step at 16 m/s?,1.05 Pa per count; 0.054 m/s per count at 16 m/s (0.29 at 3 m/s).,DroneTech::ch18
+Why must an airspeed sensor be zeroed at every boot?,"Its offset band (1 % of span, ±138 Pa) would turn 16 m/s into 5.6 or 21.9 m/s; ArduPilot zeros it at start-up with the pitot shielded.",DroneTech::ch18
+"Why is ArduPilot's ARSPD_RATIO default 2, not 1.633?",Real pitot installations do not see exactly q; the ratio absorbs that and is found in flight (ARSPD_AUTOCAL).,DroneTech::ch18
+Classic airspeed failures?,"Blocked pitot or static ports (ice, water, insects) and a wrong zero: AF447, Birgenair 301.",DroneTech::ch18
+Speed of sound formula?,c = 331.3 sqrt(1 + T/273.15) m/s; 346 m/s at 25 °C.,DroneTech::ch18
+Why does a sonar read short on a hot day?,Sound is faster in warm air; code assuming 340 m/s reads 4 % short at 40 °C.,DroneTech::ch18
+Why can a microcontroller time sound but not light?,1 mm is 5.8 µs of sound but 6.7 ps of light; light sensors count photons or measure phase.,DroneTech::ch18
+"Beam widths: HC-SR04, VL53L1X, TFmini-S?","About 15°, 27° and 2°; at 4 m their spots are 1.05 m, 1.92 m and 0.14 m wide.",DroneTech::ch18
+Optical flow formula?,flow = v / h - ω: the estimator subtracts the gyro rate and multiplies by height to get speed.,DroneTech::ch18
+Why does stereo depth error grow as Z²?,"Z = fB/d; far away the disparity d is small, so a fixed disparity error is a large fraction: ΔZ = Z² Δd / (fB).",DroneTech::ch18
+FMCW radar range resolution and Doppler shift?,"ΔR = c / (2 B_w), 15 cm for 1 GHz; f_d = 2v/λ.",DroneTech::ch18
+Why vote with the median?,The median ignores one sensor however wrong it is; the average moves by a third of its error.,DroneTech::ch18

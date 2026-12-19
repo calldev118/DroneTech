@@ -1,0 +1,145 @@
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 1, reset flags 0x0E000000: power-on
+Pathfinder replay: pipe lock = binary semaphore (no inheritance)
+cycle  1: bc_dist waited  4040.4 us for the pipe, finished  4541.8 us after release
+cycle  2: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  3: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  4: bc_dist waited  4041.9 us for the pipe, finished  4543.5 us after release
+bc_sched: bc_dist did not finish cycle 5 -> reset
+trace 33 events, t in counts of 1/84 us
+T 0x000006D9 2 1 0
+T 0x00000781 0 4 0
+T 0x000007B6 3 4 0
+T 0x000007EA 4 4 0
+T 0x00028FD7 0 2 0
+T 0x00029016 3 2 0
+T 0x00029131 0 4 0
+T 0x0003D7F7 0 3 0
+T 0x000668F4 2 3 0
+T 0x0006699C 0 4 0
+T 0x0007BD0E 5 4 0
+T 0x0007BDAB 0 2 0
+T 0x0007BDD5 4 2 0
+T 0x00086224 5 2 0
+T 0x0008628D 2 2 0
+T 0x0008632B 0 4 0
+T 0x0008635F 2 4 0
+T 0x00086407 0 5 0
+T 0x00086D2D 2 5 0
+T 0x00086DD5 0 0 0
+T 0x000CD0D7 0 5 0
+T 0x000CD12B 2 5 0
+T 0x000CD1D3 0 0 0
+T 0x0019A241 0 1 0
+T 0x0019A94F 2 1 0
+T 0x0019A9F7 0 4 0
+T 0x0019AA2B 3 4 0
+T 0x0019AA60 4 4 0
+T 0x001C324C 0 2 0
+T 0x001C328B 3 2 0
+T 0x001C33A7 0 4 0
+T 0x001D7A6C 0 3 0
+T 0x0033448C 0 1 0
+end of trace
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 2, reset flags 0x0E000000: power-on
+black box: deadline missed, task "bc_dist", value 5, at 120 ms
+black box: watchdog last fed at 100 ms, last alive at 100 ms
+Pathfinder replay: pipe lock = binary semaphore (no inheritance)
+cycle  1: bc_dist waited  4040.4 us for the pipe, finished  4541.8 us after release
+cycle  2: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  3: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  4: bc_dist waited  4041.9 us for the pipe, finished  4543.5 us after release
+bc_sched: bc_dist did not finish cycle 5 -> reset
+trace 33 events, t in counts of 1/84 us
+T 0x000006D9 2 1 0
+T 0x00000781 0 4 0
+T 0x000007B6 3 4 0
+T 0x000007EA 4 4 0
+T 0x00028FD7 0 2 0
+T 0x00029016 3 2 0
+T 0x00029131 0 4 0
+T 0x0003D7F7 0 3 0
+T 0x000668F4 2 3 0
+T 0x0006699C 0 4 0
+T 0x0007BD0E 5 4 0
+T 0x0007BDAB 0 2 0
+T 0x0007BDD5 4 2 0
+T 0x00086224 5 2 0
+T 0x0008628D 2 2 0
+T 0x0008632B 0 4 0
+T 0x0008635F 2 4 0
+T 0x00086407 0 5 0
+T 0x00086D2D 2 5 0
+T 0x00086DD5 0 0 0
+T 0x000CD0D7 0 5 0
+T 0x000CD12B 2 5 0
+T 0x000CD1D3 0 0 0
+T 0x0019A241 0 1 0
+T 0x0019A94F 2 1 0
+T 0x0019A9F7 0 4 0
+T 0x0019AA2B 3 4 0
+T 0x0019AA60 4 4 0
+T 0x001C324C 0 2 0
+T 0x001C328B 3 2 0
+T 0x001C33A7 0 4 0
+T 0x001D7A6C 0 3 0
+T 0x0033448C 0 1 0
+end of trace
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 3, reset flags 0x0E000000: power-on
+black box: deadline missed, task "bc_dist", value 5, at 120 ms
+black box: watchdog last fed at 100 ms, last alive at 100 ms
+Pathfinder replay: pipe lock = binary semaphore (no inheritance)
+cycle  1: bc_dist waited  4040.4 us for the pipe, finished  4541.8 us after release
+cycle  2: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  3: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  4: bc_dist waited  4041.9 us for the pipe, finished  4543.5 us after release
+bc_sched: bc_dist did not finish cycle 5 -> reset
+trace 33 events, t in counts of 1/84 us
+T 0x000006D9 2 1 0
+T 0x00000781 0 4 0
+T 0x000007B6 3 4 0
+T 0x000007EA 4 4 0
+T 0x00028FD7 0 2 0
+T 0x00029016 3 2 0
+T 0x00029131 0 4 0
+T 0x0003D7F7 0 3 0
+T 0x000668F4 2 3 0
+T 0x0006699C 0 4 0
+T 0x0007BD0E 5 4 0
+T 0x0007BDAB 0 2 0
+T 0x0007BDD5 4 2 0
+T 0x00086224 5 2 0
+T 0x0008628D 2 2 0
+T 0x0008632B 0 4 0
+T 0x0008635F 2 4 0
+T 0x00086407 0 5 0
+T 0x00086D2D 2 5 0
+T 0x00086DD5 0 0 0
+T 0x000CD0D7 0 5 0
+T 0x000CD12B 2 5 0
+T 0x000CD1D3 0 0 0
+T 0x0019A241 0 1 0
+T 0x0019A94F 2 1 0
+T 0x0019A9F7 0 4 0
+T 0x0019AA2B 3 4 0
+T 0x0019AA60 4 4 0
+T 0x001C324C 0 2 0
+T 0x001C328B 3 2 0
+T 0x001C33A7 0 4 0
+T 0x001D7A6C 0 3 0
+T 0x0033448C 0 1 0
+end of trace
+
+RD-1 RTOS bench, STM32F4DISCOVERY, FreeRTOS V11.3.3, PLL ok
+boot 4, reset flags 0x0E000000: power-on
+black box: deadline missed, task "bc_dist", value 5, at 120 ms
+black box: watchdog last fed at 100 ms, last alive at 100 ms
+Pathfinder replay: pipe lock = binary semaphore (no inheritance)
+cycle  1: bc_dist waited  4040.4 us for the pipe, finished  4541.8 us after release
+cycle  2: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release
+cycle  3: bc_dist waited  4040.5 us for the pipe, finished  4541.9 us after release

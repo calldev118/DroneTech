@@ -1,0 +1,22 @@
+# Section 30.3: start RD-2's companion software at boot and restart it if it crashes.
+# NOT INSTALLED on the build server. On the companion:
+#   sudo cp rd2-companion.service /etc/systemd/system/
+#   sudo systemctl enable --now rd2-companion
+#   journalctl -u rd2-companion -f          # its log
+[Unit]
+Description=RD-2 companion software (ROS 2 nodes)
+After=network-online.target chrony.service
+Wants=network-online.target
+
+[Service]
+User=rd2
+Environment=ROS_DOMAIN_ID=42
+ExecStart=/home/rd2/start-companion.sh
+Restart=on-failure
+RestartSec=2
+Nice=-5
+LimitRTPRIO=50
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target

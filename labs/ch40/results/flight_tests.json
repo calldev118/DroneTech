@@ -1,0 +1,341 @@
+{
+ "marks_A": [
+  [
+   50.92,
+   "T1 start"
+  ],
+  [
+   71.07,
+   "T1 end"
+  ],
+  [
+   78.37,
+   "Loiter"
+  ],
+  [
+   93.67,
+   "AltHold"
+  ],
+  [
+   112.22,
+   "Brake"
+  ],
+  [
+   126.07,
+   "T3 4"
+  ],
+  [
+   134.67,
+   "T3 4 end"
+  ],
+  [
+   140.82,
+   "T3 6"
+  ],
+  [
+   150.27,
+   "T3 6 end"
+  ],
+  [
+   156.37,
+   "T3 8"
+  ],
+  [
+   166.62,
+   "T3 8 end"
+  ],
+  [
+   172.72,
+   "T3 10"
+  ],
+  [
+   183.77,
+   "T3 10 end"
+  ],
+  [
+   189.87,
+   "T3 12"
+  ],
+  [
+   201.72,
+   "T3 12 end"
+  ],
+  [
+   207.87,
+   "T3 end"
+  ],
+  [
+   219.87,
+   "T4 start"
+  ],
+  [
+   274.17,
+   "T4 end"
+  ],
+  [
+   287.82,
+   "RTL"
+  ],
+  [
+   350.12,
+   "disarmed"
+  ]
+ ],
+ "T1": {
+  "hover throttle": {
+   "measured": 0.43,
+   "predicted": 0.42,
+   "band": 0.06,
+   "ok": true
+  },
+  "hover power W": {
+   "measured": 218.243,
+   "predicted": 218.1,
+   "band": 21.81,
+   "ok": true
+  },
+  "attitude noise deg": {
+   "measured": 0.01,
+   "predicted": 0.0,
+   "band": 1.0,
+   "ok": true
+  },
+  "_extra": {
+   "learned_hover": 0.425,
+   "vibe": 5.1,
+   "volts": 16.38,
+   "amps": 13.32
+  },
+  "_pass": true
+ },
+ "T2": {
+  "Loiter drift m": {
+   "measured": 0.059,
+   "predicted": 0.0,
+   "band": 1.0,
+   "ok": true
+  },
+  "AltHold height error m": {
+   "measured": 0.011,
+   "predicted": 0.0,
+   "band": 0.5,
+   "ok": true
+  },
+  "Brake stop distance m": {
+   "measured": 8.249,
+   "predicted": 2.21,
+   "band": 1.5,
+   "ok": false
+  },
+  "RTL landing error m": {
+   "measured": 0.037,
+   "predicted": 0.0,
+   "band": 2.0,
+   "ok": true
+  },
+  "_extra": {
+   "rtl_s": 62.3
+  },
+  "_pass": false
+ },
+ "T3": {
+  "lean at 4 m/s deg": {
+   "measured": 2.667,
+   "predicted": 2.51,
+   "band": 1.0,
+   "ok": true
+  },
+  "lean at 6 m/s deg": {
+   "measured": 4.166,
+   "predicted": 4.25,
+   "band": 1.276,
+   "ok": true
+  },
+  "lean at 8 m/s deg": {
+   "measured": 5.954,
+   "predicted": 6.32,
+   "band": 1.896,
+   "ok": true
+  },
+  "lean at 10 m/s deg": {
+   "measured": 8.314,
+   "predicted": 8.69,
+   "band": 2.608,
+   "ok": true
+  },
+  "lean at 12 m/s deg": {
+   "measured": 10.898,
+   "predicted": 11.36,
+   "band": 3.407,
+   "ok": true
+  },
+  "_extra": {
+   "speed": [
+    3.95,
+    6.05,
+    8.06,
+    10.05,
+    12.09
+   ],
+   "lean": [
+    2.67,
+    4.17,
+    5.95,
+    8.31,
+    10.9
+   ],
+   "power": [
+    218.4,
+    218.3,
+    218.3,
+    218.5,
+    218.7
+   ],
+   "top_share": [
+    0.567,
+    0.465,
+    0.46,
+    0.463,
+    0.469
+   ],
+   "fit_mu": 0.0821,
+   "fit_cda": 0.0187
+  },
+  "_pass": true
+ },
+ "T4": {
+  "cross-track rms m": {
+   "measured": 0.411,
+   "predicted": 0.0,
+   "band": 1.0,
+   "ok": true
+  },
+  "cross-track p95 m": {
+   "measured": 0.783,
+   "predicted": 0.0,
+   "band": 2.0,
+   "ok": true
+  },
+  "_extra": {
+   "energy_wh": 3.35,
+   "wh_per_km": 8.37,
+   "t_s": 54.3
+  },
+  "_pass": true
+ },
+ "marks_B": [
+  [
+   65.1,
+   "T5 hold"
+  ],
+  [
+   95.15,
+   "T5 legs"
+  ],
+  [
+   115.6,
+   "T5 downwind"
+  ],
+  [
+   135.75,
+   "T5 end"
+  ]
+ ],
+ "T5": {
+  "hold error p95 m": {
+   "measured": 0.091,
+   "predicted": 0.0,
+   "band": 2.0,
+   "ok": true
+  },
+  "mean lean deg": {
+   "measured": 6.379,
+   "predicted": 6.32,
+   "band": 2.0,
+   "ok": true
+  },
+  "highest motor thrust share": {
+   "measured": 0.465,
+   "predicted": 0.45,
+   "band": 0.1,
+   "ok": true
+  },
+  "_extra": {
+   "max_lean": 9.4,
+   "legs": {
+    "T5 legs": {
+     "power": 218.6,
+     "lean": 12.27
+    },
+    "T5 downwind": {
+     "power": 218.0,
+     "lean": 1.42
+    }
+   },
+   "max_err": 0.09
+  },
+  "_pass": true
+ },
+ "marks_C": [
+  [
+   54.6,
+   "T6 start"
+  ],
+  [
+   74.75,
+   "T6 end"
+  ]
+ ],
+ "T6": {
+  "hover power W": {
+   "measured": 241.252,
+   "predicted": 253.5,
+   "band": 25.347,
+   "ok": true
+  },
+  "hover throttle": {
+   "measured": 0.475,
+   "predicted": 0.464,
+   "band": 0.06,
+   "ok": true
+  },
+  "_extra": {
+   "top_share": 0.498
+  },
+  "_pass": true
+ },
+ "marks_D": [
+  [
+   54.65,
+   "T7 start"
+  ],
+  [
+   1698.05,
+   "failsafe"
+  ],
+  [
+   1728.05,
+   "disarmed"
+  ]
+ ],
+ "T7": {
+  "minutes to 20 % reserve": {
+   "measured": 27.39,
+   "predicted": 26.6,
+   "band": 2.662,
+   "ok": true
+  },
+  "_extra": {
+   "extrapolated_min": 29.14,
+   "energy_min": 26.6,
+   "power_10min": 218.3,
+   "mah_at_failsafe": 6720.0,
+   "volt_at_failsafe": 13.17,
+   "texts": [
+    "Battery 1 is low 13.17V used 6720 mAh",
+    "Battery Failsafe"
+   ]
+  },
+  "_pass": true
+ }
+}

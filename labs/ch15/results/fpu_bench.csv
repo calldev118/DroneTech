@@ -1,0 +1,6 @@
+variant,example,instr_per_step,ratio_to_m4f_float
+"M0+, float (software)","RP2040",4153.8,133.95
+"M4, float (software)","STM32F4 built without FPU",1697.7,54.75
+"M4F, float (FPU)","STM32F405",31.0,1.00
+"M4F, double (software)","STM32F405",2425.7,78.22
+"M7, double (FPU)","STM32H743",31.0,1.00

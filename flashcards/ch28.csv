@@ -1,0 +1,77 @@
+#separator:Comma
+#html:false
+#tags column:3
+What happened to CBP's Predator B on 25 April 2006?,"Switching control from a locked-up console (PPO-1) to PPO-2, the pilot left PPO-2's condition lever in the middle: on PPO-2 that meant fuel off. The engine stopped; it glided out of radio range and crashed near Nogales, Arizona. NTSB: failure to use the checklist; no instructor in the GCS; unresolved console lockups.",DroneTech::ch28
+The Predator B's lesson for ground stations?,"The ground station is part of the aircraft: a control whose meaning changes with the mode will be misused; lockups, link loss and console switches must be designed and trained for; checklists must be used.",DroneTech::ch28
+What is MAVLink?,"A small fixed set of messages (number + typed fields) in short frames for slow links, plus microservices (conversations) built from them. Created 2009 for PIXHAWK at ETH Zurich; used by PX4, ArduPilot, QGC, Mission Planner.",DroneTech::ch28
+What is mavgen?,"The code generator that turns MAVLink's XML message definitions into code (C, Python, ...). pymavlink is its Python output plus mavutil.",DroneTech::ch28
+What is a MAVLink dialect?,An XML file of messages: minimal.xml < common.xml < ardupilotmega.xml (each includes the previous). ardupilotmega has 301 messages (pymavlink 2.4.50).,DroneTech::ch28
+"MAVLink 2 header, byte by byte?","0xFD, payload length, incompat flags, compat flags, sequence, system ID, component ID, message ID (3 bytes, low first): 10 bytes.",DroneTech::ch28
+MAVLink 2 frame parts?,"10-byte header, payload up to 255 bytes, 2-byte CRC, optional 13-byte signature.",DroneTech::ch28
+Field order on the wire?,"Sorted by size, largest first (8, 4, 2, 1 bytes); same size keep XML order; extension fields last, unsorted. Keeps fields aligned.",DroneTech::ch28
+What is CRC_EXTRA?,"A hash of the message definition (name, field types and names in wire order, array lengths), fed into the CRC after the payload but never sent. Mismatched definitions make the CRC fail, so the frame is dropped.",DroneTech::ch28
+HEARTBEAT's CRC_EXTRA?,CRC-16/MCRF4XX of 'HEARTBEAT uint32_t custom_mode uint8_t type ...' = 0x2C1E; fold 0x2C xor 0x1E = 50. COMMAND_LONG: 152.,DroneTech::ch28
+What is MAVLink 2 truncation?,Trailing zero bytes of the payload are not sent (at least one byte kept); the receiver restores them. Only zeros at the end can go.,DroneTech::ch28
+Arm command sizes?,"COMMAND_LONG payload 33 bytes; confirmation 0 at the end is cut: 32 sent; frame 44 bytes, 57 signed.",DroneTech::ch28
+What are MAVLink 2 extensions?,"Fields added to an existing message, after all old fields and outside CRC_EXTRA: old receivers ignore them, new receivers fill missing ones with zeros.",DroneTech::ch28
+pymavlink and MAVLink 1?,pymavlink starts in MAVLink 1 unless MAVLINK20 is set before import; it switches when it sees 0xFD. Set MAVLINK20 or lose extensions and signing.,DroneTech::ch28
+MAVLink 1 vs 2?,"v1: 0xFE, 6-byte header, 256 message IDs, no truncation, no extensions, no signing. v2: 0xFD, 10-byte header, 24-bit IDs, truncation, extensions, signing.",DroneTech::ch28
+System ID vs component ID?,"System = whole vehicle or station (1-255); component = part of it: 1 autopilot, 100 camera, 190 ground station, 191 onboard computer. 0 = everyone.",DroneTech::ch28
+Where is a frame's destination?,"In the payload's target_system and target_component fields; messages without them (HEARTBEAT, ATTITUDE, PARAM_VALUE) are broadcasts.",DroneTech::ch28
+ArduPilot 4.7 ID parameters?,"MAV_SYSID (was SYSID_THISMAV, default 1), MAV_GCS_SYSID (default 255), MAV_GCS_SYSID_HI (range), MAV_OPTIONS bit 0: accept only from GCS IDs.",DroneTech::ch28
+Why put a second GCS in MAV_GCS_SYSID..HI?,ArduPilot's GCS failsafe counts only heartbeats from its GCS system IDs; a web GCS at 254 keeps nothing alive otherwise. RD-2: 254 to 255.,DroneTech::ch28
+What does the sequence number give a GCS?,"Lost-frame counting: a jump from 42 to 45 means two frames lost, with no extra traffic. Works only if each address has one sender.",DroneTech::ch28
+What does HEARTBEAT carry?,"type (quadrotor, GCS...), autopilot, base_mode, custom_mode, system_status, mavlink_version. Rate: typically 1 Hz on radio links.",DroneTech::ch28
+When is a MAVLink system considered disconnected?,After four or five missed heartbeats (mavlink.io): 4-5 s at 1 Hz.,DroneTech::ch28
+How do you recognise an autopilot?,From its HEARTBEAT: autopilot != MAV_AUTOPILOT_INVALID (8). Never assume a type from the ID.,DroneTech::ch28
+What does the heartbeat cost on RD-2's radio?,"21-byte frame at 1 Hz: 21 B/s of 5,760 B/s = 0.36 %.",DroneTech::ch28
+MAVLink 2 signature contents?,"Link ID (1 byte), timestamp in 10 us units since 1 Jan 2015 (6 bytes), first 6 bytes of SHA-256(key + frame + link ID + timestamp). Incompat flag bit 0 set.",DroneTech::ch28
+Does signing encrypt MAVLink?,No: it proves the sender holds the key and the frame was not changed or replayed; anyone can still read the contents.,DroneTech::ch28
+What is a MAVLink microservice?,"A conversation built from messages: heartbeat, mission, parameter, command, and about 30 more on mavlink.io.",DroneTech::ch28
+Mission upload sequence?,GCS: MISSION_COUNT; drone: MISSION_REQUEST_INT 0; GCS: MISSION_ITEM_INT 0; ... ; drone: MISSION_ACK. The drone asks for each item.,DroneTech::ch28
+mavlink.io mission timeouts?,"Default 1500 ms, plan items 250 ms, at most 5 retries.",DroneTech::ch28
+ArduPilot's mission timers?,"Re-requests an item after 1 s (+ stream slowdown); abandons an upload after 8 s; uses MISSION_REQUEST, not _INT.",DroneTech::ch28
+PX4's mission timers?,Retry 250 ms; protocol timeout 5 s; uploads to the other dataman slot and switches only on success.,DroneTech::ch28
+Stop-and-wait success chance per exchange?,q = (1 - p_up)(1 - p_down): 0.49 at 30 % loss each way. Expected attempts 1/q.,DroneTech::ch28
+Chance one exchange fails six times at 30 % loss?,(1 - 0.49)^6 = 0.51^6 = 1.76 %: why 5 retries are not always enough.,DroneTech::ch28
+What is INVALID_SEQUENCE in an ArduPilot upload?,A NACK for an item with an unexpected seq (often a resend of one it already has). Recoverable: ArduPilot keeps the upload open and asks again.,DroneTech::ch28
+What does a lost final MISSION_ACK do on ArduPilot?,"The GCS resends the last item; ArduPilot is no longer in an upload and answers MAV_MISSION_ERROR. The mission was stored, but the GCS reports failure. Read back to know.",DroneTech::ch28
+PX4 and a duplicate last item?,PX4 assumes the GCS missed the final ACK and sends ACCEPTED again (mavlink_mission.cpp).,DroneTech::ch28
+ArduPilot after a failed upload?,Items replace the old mission as they arrive: an error leaves a mixture (Lab: 11 items became 3). Never fly Auto after a failed upload.,DroneTech::ch28
+PX4 after a failed upload?,Keeps the old mission (double-buffered dataman).,DroneTech::ch28
+NO_SPACE right after boot?,"ArduPilot's mission library is not ready yet, so max items is 0: wait a few seconds after boot before uploading.",DroneTech::ch28
+What is ArduPilot's mission item 0?,Home. AP_MISSION_FIRST_REAL_COMMAND is 1; replace_cmd(0) writes nothing ('it must be home').,DroneTech::ch28
+Fence and rally points use which protocol?,The mission protocol with mission_type FENCE or RALLY (a MAVLink 2 extension).,DroneTech::ch28
+Parameter protocol?,"PARAM_REQUEST_LIST; drone streams PARAM_VALUE (index, count); GCS asks missing ones with PARAM_REQUEST_READ by index. PARAM_SET answered by PARAM_VALUE.",DroneTech::ch28
+RD-2 parameter download size and time?,"1,370 parameters x 37 bytes = 50,690 bytes; ArduPilot uses at most 30 % of the link: 29.3 s at 57,600 baud.",DroneTech::ch28
+Command protocol?,"COMMAND_LONG or COMMAND_INT; drone answers COMMAND_ACK (ACCEPTED, FAILED, UNSUPPORTED, IN_PROGRESS...). Resend if no ACK, increasing 'confirmation'.",DroneTech::ch28
+COMMAND_INT vs COMMAND_LONG?,COMMAND_INT carries positions as integers (lat/lon x 1e7) with a frame; COMMAND_LONG has seven floats.,DroneTech::ch28
+How to set a telemetry rate?,"MAV_CMD_SET_MESSAGE_INTERVAL (param1 message ID, param2 interval in us); MAV_CMD_REQUEST_MESSAGE for one copy.",DroneTech::ch28
+mavutil connection strings?,"udpin: listen (like a server); udpout: send to (like a client); also tcp:, serial device names.",DroneTech::ch28
+Router rules (mavlink.io)?,"Learn which systems are behind each link; broadcast to all other links; addressed frames only where the target was seen, never back; unknown target: drop; never change frames.",DroneTech::ch28
+What is a MAVLink hub?,"Sends every frame everywhere: nothing lost, but every program receives others' commands (Lab 28.3: 33 frames in 10 s).",DroneTech::ch28
+How does MAVProxy forward?,"Everything from the master (drone) goes to every --out; frames from outputs go only to the master, never between outputs.",DroneTech::ch28
+Lab 28.3: command for the companion via MAVProxy?,"It went to the autopilot, which handled it itself (own system, unknown component) and answered ACCEPTED: check who sent an ACK.",DroneTech::ch28
+How many routes does ArduPilot keep?,"MAVLINK_MAX_ROUTES 20; it routes between its own serial ports, so a companion on TELEM2 reaches the GCS on TELEM1.",DroneTech::ch28
+mavlink-router configuration?,"/etc/mavlink-router/main.conf: [UartEndpoint] Device, Baud; [UdpEndpoint] Mode Normal/Server, Address, Port; filters AllowSrcSysOut, BlockMsgIdOut etc.; TCP server on 5760.",DroneTech::ch28
+What is MAVSDK?,"A C++ library with bindings (Python...) that runs the MAVLink conversations for you: plugins telemetry, action, mission, mission_raw, param, offboard and more.",DroneTech::ch28
+MAVSDK-Python 4 vs 3?,"v4 calls the C++ library directly (no gRPC, no mavsdk_server); v3 and earlier used mavsdk_server over gRPC (now mavsdk-grpc).",DroneTech::ch28
+MAVSDK's default IDs as a GCS?,245/190 (measured in Lab 28.4).,DroneTech::ch28
+8 MissionItems with speeds become how many MAVLink items?,"17: each waypoint plus DO_CHANGE_SPEED, plus RTL at the end.",DroneTech::ch28
+MAVSDK mission on ArduPilot?,Item 0 (the first waypoint) is overwritten by home: the first survey point is lost though the upload is ACCEPTED. Use mission_raw with home in item 0.,DroneTech::ch28
+QGC .plan file?,"JSON: fileType Plan, mission (items, plannedHomePosition, cruise/hover speed, firmware and vehicle type), geoFence, rallyPoints.",DroneTech::ch28
+QGC WPL 110 line?,"INDEX CURRENT FRAME COMMAND P1 P2 P3 P4 LAT LON ALT AUTOCONTINUE, tab-separated; 'not officially part of MAVLink'.",DroneTech::ch28
+"Frames 0, 3 and 2 in a waypoint file?","0 = global (altitude above sea level), 3 = relative to home, 2 = MAV_FRAME_MISSION (no position).",DroneTech::ch28
+MAVProxy's int() error?,int(deg x 1e7) cuts instead of rounding: up to 1e-7 degrees = 1.1 cm.,DroneTech::ch28
+Professional ground-station habits?,Plans and parameters as files under version control; read back after upload; compare parameters after updates; keep tlogs; enforce checklists; one station in control with a hand-over procedure.,DroneTech::ch28
+What is a tlog?,The ground station's recording of the MAVLink it received (Mission Planner starts one on connect; QGC 'Save log after each flight').,DroneTech::ch28
+Web GCS architecture (Lab 28.6)?,"server.py: MAVLink over UDP, one state per drone, commands with retries; WebSocket JSON to the browser 5 times a second; page draws map and HUD on canvases.",DroneTech::ch28
+Web GCS safety features?,Refuse commands if heartbeat > 3 s old; confirm irreversible buttons; name the drone in every command and answer; localhost and a token; RC stays primary.,DroneTech::ch28
+Web GCS streams and their load?,"ATTITUDE 10 Hz, GLOBAL_POSITION_INT and VFR_HUD 4 Hz, SYS_STATUS, GPS_RAW_INT, MISSION_CURRENT 1 Hz: at most 846 B/s, measured 844 B/s = 15 % of 57,600 baud.",DroneTech::ch28
+Why did the first web GCS send 9 kB a message?,"It sent the whole state, including a 300-point track (46 B a point), five times a second: 45 kB/s. Sending slow parts only on change (and every 2 s) gave 0.86 kB.",DroneTech::ch28
+What is a WebSocket?,"A connection opened by an HTTP Upgrade that stays open, carrying frames both ways over TCP, so the server can push data at any time.",DroneTech::ch28
+How many drones can one MAVLink network address?,"250: IDs 1-250; 0 is broadcast, 251-254 ground stations (Skybrush convention), 255 the pilot's GCS. More need separate networks with ID offsets.",DroneTech::ch28
+Symptoms of a duplicate system ID?,Position and mode jump between two drones; frame loss looks huge (two sequence counters interleave: 92.3 % on a perfect link); commands reach both drones.,DroneTech::ch28
+Lab 28.7 clash numbers?,"760 positions for system 2 in 50 s, 360 from the newcomer 600 m away; map jumped 720 times; one Guided click sent to and answered by both drones.",DroneTech::ch28
+Fleet telemetry on each drone's uplink?,"Broadcast telemetry goes to every link, including other drones: (N - 1) x one drone's telemetry. Lab 28.7: 36 % of each radio for three drones. Filter each drone's link.",DroneTech::ch28
+How do drone-show systems handle big fleets (Skybrush)?,"Networks with their own GCS ID (254) and ID offsets; one network up to 250 drones; broadcast rate limiting for RTK; own transport above ~800-1,000 drones.",DroneTech::ch28

@@ -1,0 +1,617 @@
+{
+ "precheck": {
+  "survey": {
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "1 fence circle",
+     "result": "PASS",
+     "detail": "farthest point 178 m from the centre of a 470 m fence; needs 22 m inside (braking 20 m + GNSS)"
+    },
+    {
+     "rule": "2 ceiling",
+     "result": "PASS",
+     "detail": "highest 30 m, ceiling 115 m less 5 m"
+    },
+    {
+     "rule": "3 legs",
+     "result": "PASS",
+     "detail": "9 legs, all at least 10 m clear"
+    },
+    {
+     "rule": "4 return home",
+     "result": "PASS",
+     "detail": "a straight return home from anywhere on the route is clear"
+    },
+    {
+     "rule": "5 energy",
+     "result": "PASS",
+     "detail": "route 710 m, about 2.5 min, 621 mAh; 6099 mAh spare above BATT_LOW_MAH"
+    },
+    {
+     "rule": "6 ending",
+     "result": "PASS",
+     "detail": "ends with RTL"
+    },
+    {
+     "rule": "7 splines",
+     "result": "PASS",
+     "detail": "no spline legs"
+    }
+   ],
+   "limits": {}
+  },
+  "ch25_square": {
+   "verdict": "FAIL",
+   "rules": [
+    {
+     "rule": "1 fence circle",
+     "result": "FAIL",
+     "detail": "farthest point 283 m from the centre of a 250 m fence; needs 22 m inside (braking 20 m + GNSS)"
+    },
+    {
+     "rule": "2 ceiling",
+     "result": "PASS",
+     "detail": "highest 30 m, ceiling 115 m less 5 m"
+    },
+    {
+     "rule": "3 legs",
+     "result": "PASS",
+     "detail": "4 legs, all at least 10 m clear"
+    },
+    {
+     "rule": "4 return home",
+     "result": "PASS",
+     "detail": "a straight return home from anywhere on the route is clear"
+    },
+    {
+     "rule": "5 energy",
+     "result": "PASS",
+     "detail": "route 800 m, about 2.3 min, 575 mAh; 6145 mAh spare above BATT_LOW_MAH"
+    },
+    {
+     "rule": "6 ending",
+     "result": "PASS",
+     "detail": "ends with RTL"
+    },
+    {
+     "rule": "7 splines",
+     "result": "PASS",
+     "detail": "no spline legs"
+    }
+   ],
+   "limits": {
+    "fence_radius": 250.0
+   }
+  },
+  "school_leg": {
+   "verdict": "FAIL",
+   "rules": [
+    {
+     "rule": "1 fence circle",
+     "result": "PASS",
+     "detail": "farthest point 362 m from the centre of a 470 m fence; needs 22 m inside (braking 20 m + GNSS)"
+    },
+    {
+     "rule": "2 ceiling",
+     "result": "PASS",
+     "detail": "highest 30 m, ceiling 115 m less 5 m"
+    },
+    {
+     "rule": "3 legs",
+     "result": "FAIL",
+     "detail": "leg 1 crosses an exclusion zone; leg 3 crosses an exclusion zone"
+    },
+    {
+     "rule": "4 return home",
+     "result": "WARN",
+     "detail": "a straight return home from legs [1, 2, 3] crosses an exclusion zone: make the failsafes SmartRTL (BATT_FS_LOW_ACT 3, FS_THR_ENABLE 4, FS_GCS_ENABLE 3) or plan around fences (OA_TYPE 2)"
+    },
+    {
+     "rule": "5 energy",
+     "result": "PASS",
+     "detail": "route 766 m, about 2.2 min, 544 mAh; 6176 mAh spare above BATT_LOW_MAH"
+    },
+    {
+     "rule": "6 ending",
+     "result": "PASS",
+     "detail": "ends with RTL"
+    },
+    {
+     "rule": "7 splines",
+     "result": "PASS",
+     "detail": "no spline legs"
+    }
+   ],
+   "limits": {}
+  },
+  "detour": {
+   "verdict": "PASS",
+   "rules": [
+    {
+     "rule": "1 fence circle",
+     "result": "PASS",
+     "detail": "farthest point 362 m from the centre of a 470 m fence; needs 22 m inside (braking 20 m + GNSS)"
+    },
+    {
+     "rule": "2 ceiling",
+     "result": "PASS",
+     "detail": "highest 30 m, ceiling 115 m less 5 m"
+    },
+    {
+     "rule": "3 legs",
+     "result": "PASS",
+     "detail": "6 legs, all at least 10 m clear"
+    },
+    {
+     "rule": "4 return home",
+     "result": "WARN",
+     "detail": "a straight return home from legs [2, 3, 4, 5] crosses an exclusion zone: make the failsafes SmartRTL (BATT_FS_LOW_ACT 3, FS_THR_ENABLE 4, FS_GCS_ENABLE 3) or plan around fences (OA_TYPE 2)"
+    },
+    {
+     "rule": "5 energy",
+     "result": "PASS",
+     "detail": "route 785 m, about 2.4 min, 602 mAh; 6118 mAh spare above BATT_LOW_MAH"
+    },
+    {
+     "rule": "6 ending",
+     "result": "PASS",
+     "detail": "ends with LAND"
+    },
+    {
+     "rule": "7 splines",
+     "result": "PASS",
+     "detail": "no spline legs"
+    }
+   ],
+   "limits": {}
+  },
+  "too_high": {
+   "verdict": "FAIL",
+   "rules": [
+    {
+     "rule": "1 fence circle",
+     "result": "PASS",
+     "detail": "farthest point 180 m from the centre of a 470 m fence; needs 22 m inside (braking 20 m + GNSS)"
+    },
+    {
+     "rule": "2 ceiling",
+     "result": "FAIL",
+     "detail": "highest 118 m, ceiling 115 m less 5 m"
+    },
+    {
+     "rule": "3 legs",
+     "result": "PASS",
+     "detail": "3 legs, all at least 10 m clear"
+    },
+    {
+     "rule": "4 return home",
+     "result": "PASS",
+     "detail": "a straight return home from anywhere on the route is clear"
+    },
+    {
+     "rule": "5 energy",
+     "result": "PASS",
+     "detail": "route 430 m, about 3.7 min, 918 mAh; 5802 mAh spare above BATT_LOW_MAH"
+    },
+    {
+     "rule": "6 ending",
+     "result": "PASS",
+     "detail": "ends with RTL"
+    },
+    {
+     "rule": "7 splines",
+     "result": "PASS",
+     "detail": "no spline legs"
+    }
+   ],
+   "limits": {}
+  },
+  "big_survey": {
+   "verdict": "FAIL",
+   "rules": [
+    {
+     "rule": "1 fence circle",
+     "result": "PASS",
+     "detail": "farthest point 283 m from the centre of a 470 m fence; needs 22 m inside (braking 20 m + GNSS)"
+    },
+    {
+     "rule": "2 ceiling",
+     "result": "PASS",
+     "detail": "highest 30 m, ceiling 115 m less 5 m"
+    },
+    {
+     "rule": "3 legs",
+     "result": "PASS",
+     "detail": "81 legs, all at least 10 m clear"
+    },
+    {
+     "rule": "4 return home",
+     "result": "PASS",
+     "detail": "a straight return home from anywhere on the route is clear"
+    },
+    {
+     "rule": "5 energy",
+     "result": "FAIL",
+     "detail": "route 16949 m, about 34.3 min, 8587 mAh; -1867 mAh spare above BATT_LOW_MAH"
+    },
+    {
+     "rule": "6 ending",
+     "result": "PASS",
+     "detail": "ends with RTL"
+    },
+    {
+     "rule": "7 splines",
+     "result": "PASS",
+     "detail": "no spline legs"
+    }
+   ],
+   "limits": {}
+  }
+ },
+ "world": {
+  "school": [
+   [
+    20,
+    120
+   ],
+   [
+    100,
+    120
+   ],
+   [
+    100,
+    200
+   ],
+   [
+    20,
+    200
+   ]
+  ],
+  "poles": [
+   [
+    100.0,
+    -8.0
+   ],
+   [
+    100.0,
+    0.0
+   ],
+   [
+    100.0,
+    8.0
+   ]
+  ],
+  "pole_r": 1.5,
+  "fov_deg": 70.0,
+  "range_m": 12.0
+ },
+ "fence_plain": {
+  "case": "fence_plain",
+  "settings": null,
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO",
+   "RTL"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate",
+   "Polygon fence breached",
+   "Fence breach cleared"
+  ],
+  "metres_in_school": 39.6,
+  "closest_to_school_m": 0.0,
+  "flight_s": 99.2,
+  "path_m": 285.3
+ },
+ "fence_oa": {
+  "case": "fence_oa",
+  "settings": null,
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "metres_in_school": 0.0,
+  "closest_to_school_m": 7.5,
+  "flight_s": 176.4,
+  "path_m": 784.6
+ },
+ "poles_plain": {
+  "case": "poles_plain",
+  "settings": {
+   "spd": 5.0,
+   "la": 15.0,
+   "m": 5.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": -1.42,
+  "widest_east_m": 0.0,
+  "leg_s": 40.6,
+  "max_speed": 5.0,
+  "speed_at_closest": 4.98
+ },
+ "poles_br5": {
+  "case": "poles_br5",
+  "settings": {
+   "spd": 5.0,
+   "la": 15.0,
+   "m": 5.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": -0.09,
+  "widest_east_m": 12.5,
+  "leg_s": 47.6,
+  "max_speed": 5.0,
+  "speed_at_closest": 3.65
+ },
+ "poles_br10": {
+  "case": "poles_br10",
+  "settings": {
+   "spd": 10.0,
+   "la": 15.0,
+   "m": 5.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": -1.46,
+  "widest_east_m": 0.1,
+  "leg_s": 26.7,
+  "max_speed": 10.0,
+  "speed_at_closest": 9.35
+ },
+ "poles_br5_la10_m3": {
+  "case": "poles_br5_la10_m3",
+  "settings": {
+   "spd": 5.0,
+   "la": 10.0,
+   "m": 3.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": 0.44,
+  "widest_east_m": 7.0,
+  "leg_s": 44.6,
+  "max_speed": 5.0,
+  "speed_at_closest": 3.64
+ },
+ "poles_br5_la10_m5_fov120": {
+  "case": "poles_br5_la10_m5_fov120",
+  "settings": {
+   "spd": 5.0,
+   "la": 10.0,
+   "m": 5.0,
+   "fov": 120.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": 3.43,
+  "widest_east_m": 18.5,
+  "leg_s": 54.1,
+  "max_speed": 5.0,
+  "speed_at_closest": 3.26
+ },
+ "poles_br3": {
+  "case": "poles_br3",
+  "settings": {
+   "spd": 3.0,
+   "la": 15.0,
+   "m": 5.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": 5.82,
+  "widest_east_m": 15.5,
+  "leg_s": 72.9,
+  "max_speed": 3.1,
+  "speed_at_closest": 2.24
+ },
+ "poles_br5_la10": {
+  "case": "poles_br5_la10",
+  "settings": {
+   "spd": 5.0,
+   "la": 10.0,
+   "m": 5.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": -1.12,
+  "widest_east_m": 7.6,
+  "leg_s": 56.2,
+  "max_speed": 5.0,
+  "speed_at_closest": 2.82
+ },
+ "poles_br10_la10": {
+  "case": "poles_br10_la10",
+  "settings": {
+   "spd": 10.0,
+   "la": 10.0,
+   "m": 5.0,
+   "fov": 70.0
+  },
+  "armed": "ARMED",
+  "upload": true,
+  "fence_upload": true,
+  "finished": true,
+  "modes": [
+   "GUIDED",
+   "AUTO"
+  ],
+  "texts": [
+   "PreArm: Fence enabled, need position estimate"
+  ],
+  "closest_to_pole_m": -1.44,
+  "widest_east_m": 0.1,
+  "leg_s": 26.7,
+  "max_speed": 10.0,
+  "speed_at_closest": 9.24
+ },
+ "repeats": {
+  "poles_br5": [
+   {
+    "closest_to_pole_m": -0.09,
+    "widest_east_m": 12.5,
+    "speed_at_closest": 3.65
+   },
+   {
+    "closest_to_pole_m": -0.78,
+    "widest_east_m": 0.9,
+    "speed_at_closest": 1.89
+   },
+   {
+    "closest_to_pole_m": 1.97,
+    "widest_east_m": 17.6,
+    "speed_at_closest": 3.67
+   }
+  ],
+  "poles_br5_la10": [
+   {
+    "closest_to_pole_m": -1.12,
+    "widest_east_m": 7.6,
+    "speed_at_closest": 2.82
+   },
+   {
+    "closest_to_pole_m": 3.48,
+    "widest_east_m": 16.5,
+    "speed_at_closest": 1.1
+   },
+   {
+    "closest_to_pole_m": 3.14,
+    "widest_east_m": 21.0,
+    "speed_at_closest": 3.68
+   }
+  ],
+  "poles_br5_la10_m3": [
+   {
+    "closest_to_pole_m": 0.44,
+    "widest_east_m": 7.0,
+    "speed_at_closest": 3.64
+   },
+   {
+    "closest_to_pole_m": 3.36,
+    "widest_east_m": 13.8,
+    "speed_at_closest": 1.17
+   },
+   {
+    "closest_to_pole_m": 0.45,
+    "widest_east_m": 2.7,
+    "speed_at_closest": 3.29
+   }
+  ],
+  "poles_br5_la10_m5_fov120": [
+   {
+    "closest_to_pole_m": 3.43,
+    "widest_east_m": 18.5,
+    "speed_at_closest": 3.26
+   },
+   {
+    "closest_to_pole_m": 0.06,
+    "widest_east_m": 14.4,
+    "speed_at_closest": 0.2
+   },
+   {
+    "closest_to_pole_m": 3.29,
+    "widest_east_m": 17.7,
+    "speed_at_closest": 3.25
+   }
+  ],
+  "poles_br3": [
+   {
+    "closest_to_pole_m": 5.82,
+    "widest_east_m": 15.5,
+    "speed_at_closest": 2.24
+   },
+   {
+    "closest_to_pole_m": 5.13,
+    "widest_east_m": 20.4,
+    "speed_at_closest": 2.72
+   },
+   {
+    "closest_to_pole_m": 6.24,
+    "widest_east_m": 15.9,
+    "speed_at_closest": 2.4
+   }
+  ]
+ }
+}

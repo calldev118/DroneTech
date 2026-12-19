@@ -1,0 +1,194 @@
+Excerpts from ROS 2 Jazzy sources (Apache-2.0), downloaded from the ros2 GitHub
+repositories, jazzy branches: rmw, common_interfaces, rcl_interfaces, rclpy, geometry2.
+
+--- rmw/include/rmw/qos_profiles.h, lines 25-62
+   25  static const rmw_qos_profile_t rmw_qos_profile_sensor_data =
+   26  {
+   27    RMW_QOS_POLICY_HISTORY_KEEP_LAST,
+   28    5,
+   29    RMW_QOS_POLICY_RELIABILITY_BEST_EFFORT,
+   30    RMW_QOS_POLICY_DURABILITY_VOLATILE,
+   31    RMW_QOS_DEADLINE_DEFAULT,
+   32    RMW_QOS_LIFESPAN_DEFAULT,
+   33    RMW_QOS_POLICY_LIVELINESS_SYSTEM_DEFAULT,
+   34    RMW_QOS_LIVELINESS_LEASE_DURATION_DEFAULT,
+   35    false
+   36  };
+   37  
+   38  static const rmw_qos_profile_t rmw_qos_profile_parameters =
+   39  {
+   40    RMW_QOS_POLICY_HISTORY_KEEP_LAST,
+   41    1000,
+   42    RMW_QOS_POLICY_RELIABILITY_RELIABLE,
+   43    RMW_QOS_POLICY_DURABILITY_VOLATILE,
+   44    RMW_QOS_DEADLINE_DEFAULT,
+   45    RMW_QOS_LIFESPAN_DEFAULT,
+   46    RMW_QOS_POLICY_LIVELINESS_SYSTEM_DEFAULT,
+   47    RMW_QOS_LIVELINESS_LEASE_DURATION_DEFAULT,
+   48    false
+   49  };
+   50  
+   51  static const rmw_qos_profile_t rmw_qos_profile_default =
+   52  {
+   53    RMW_QOS_POLICY_HISTORY_KEEP_LAST,
+   54    10,
+   55    RMW_QOS_POLICY_RELIABILITY_RELIABLE,
+   56    RMW_QOS_POLICY_DURABILITY_VOLATILE,
+   57    RMW_QOS_DEADLINE_DEFAULT,
+   58    RMW_QOS_LIFESPAN_DEFAULT,
+   59    RMW_QOS_POLICY_LIVELINESS_SYSTEM_DEFAULT,
+   60    RMW_QOS_LIVELINESS_LEASE_DURATION_DEFAULT,
+   61    false
+   62  };
+
+--- builtin_interfaces/msg/Time.msg, lines 1-11
+    1  # This message communicates ROS Time defined here:
+    2  # https://design.ros2.org/articles/clock_and_time.html
+    3  
+    4  # The seconds component, valid over all int32 values.
+    5  int32 sec
+    6  
+    7  # The nanoseconds component, valid in the range [0, 1e9), to be added to the seconds component. 
+    8  # e.g.
+    9  # The time -1.7 seconds is represented as {sec: -2, nanosec: 3e8}
+   10  # The time 1.7 seconds is represented as {sec: 1, nanosec: 7e8}
+   11  uint32 nanosec
+
+--- std_msgs/msg/Header.msg, lines 1-9
+    1  # Standard metadata for higher-level stamped data types.
+    2  # This is generally used to communicate timestamped data
+    3  # in a particular coordinate frame.
+    4  
+    5  # Two-integer timestamp that is expressed as seconds and nanoseconds.
+    6  builtin_interfaces/Time stamp
+    7  
+    8  # Transform frame with which this data is associated.
+    9  string frame_id
+
+--- rosbag2 README.md, lines 520-521
+  520  This repository provides two storage plugins, `mcap` and `sqlite3`.
+  521  The default is `mcap`, which is provided to code by [`rosbag2_storage::get_default_storage_id()`](rosbag2_storage/include/rosbag2_storage/default_storage_id.hpp) and defined in [`default_storage_id.cpp`](rosbag2_storage/src/rosbag2_storage/default_storage_id.cpp#L21)
+
+--- rosbag2 README.md, lines 61-70
+   61  $ ros2 bag record -a
+   62  ```
+   63  
+   64  The command above will record all available topics and discovers new topics as they appear while recording.
+   65  This auto-discovery of new topics can be disabled by given the command line argument `--no-discovery`.
+   66  
+   67  To record a set of predefined topics, one can specify them on the command line explicitly.
+   68  
+   69  ```
+   70  $ ros2 bag record --topics <topic1> <topic2> … <topicN>
+
+--- rclpy/rclpy/node.py, lines 1509-1515
+ 1509      def create_publisher(
+ 1510          self,
+ 1511          msg_type,
+ 1512          topic: str,
+ 1513          qos_profile: Union[QoSProfile, int],
+ 1514          *,
+ 1515          callback_group: Optional[CallbackGroup] = None,
+
+--- rclpy/rclpy/node.py, lines 1583-1589
+ 1583      def create_subscription(
+ 1584          self,
+ 1585          msg_type,
+ 1586          topic: str,
+ 1587          callback: Callable[[MsgType], None],
+ 1588          qos_profile: Union[QoSProfile, int],
+ 1589          *,
+
+--- rclpy/rclpy/node.py, lines 1706-1712
+ 1706      def create_service(
+ 1707          self,
+ 1708          srv_type,
+ 1709          srv_name: str,
+ 1710          callback: Callable[[SrvTypeRequest, SrvTypeResponse], SrvTypeResponse],
+ 1711          *,
+ 1712          qos_profile: QoSProfile = qos_profile_services_default,
+
+--- rclpy/rclpy/qos.py, lines 449-455
+  449  qos_profile_system_default = QoSProfile(**_rclpy.rmw_qos_profile_t.predefined(
+  450      'qos_profile_system_default').to_dict())
+  451  #: For sensor data, using best effort reliability and small
+  452  #: queue depth
+  453  qos_profile_sensor_data = QoSProfile(**_rclpy.rmw_qos_profile_t.predefined(
+  454      'qos_profile_sensor_data').to_dict())
+  455  #: For services, using reliable reliability and volatile durability
+
+--- rclpy/rclpy/action/server.py, lines 141-175
+  141      def publish_feedback(self, feedback):
+  142          if not isinstance(feedback, self._action_server.action_type.Feedback):
+  143              raise TypeError()
+  144  
+  145          with self._lock:
+  146              # Ignore for already destructed goal handles
+  147              if self._goal_handle is None:
+  148                  return
+  149  
+  150              # Populate the feedback message with metadata about this goal
+  151              # and the user defined message
+  152              feedback_message = self._action_server.action_type.Impl.FeedbackMessage()
+  153              feedback_message.goal_id = self.goal_id
+  154              feedback_message.feedback = feedback
+  155  
+  156              # Publish
+  157              self._action_server._handle.publish_feedback(feedback_message)
+  158  
+  159      def executing(self):
+  160          self._update_state(_rclpy.GoalEvent.EXECUTE)
+  161  
+  162      def succeed(self, response=None):
+  163          self._update_state(_rclpy.GoalEvent.SUCCEED)
+  164          if response is not None:
+  165              self._set_result(response)
+  166  
+  167      def abort(self, response=None):
+  168          self._update_state(_rclpy.GoalEvent.ABORT)
+  169          if response is not None:
+  170              self._set_result(response)
+  171  
+  172      def canceled(self, response=None):
+  173          self._update_state(_rclpy.GoalEvent.CANCELED)
+  174          if response is not None:
+  175              self._set_result(response)
+
+--- tf2_ros_py/tf2_ros/buffer.py, lines 133-141
+  133      def lookup_transform(
+  134          self,
+  135          target_frame: str,
+  136          source_frame: str,
+  137          time: Time,
+  138          timeout: Duration = Duration()
+  139      ) -> TransformStamped:
+  140          """
+  141          Get the transform from the source frame to the target frame.
+
+--- sensor_msgs/msg/Image.msg, lines 1-26
+    1  # This message contains an uncompressed image
+    2  # (0, 0) is at top-left corner of image
+    3  
+    4  std_msgs/Header header # Header timestamp should be acquisition time of image
+    5                               # Header frame_id should be optical frame of camera
+    6                               # origin of frame should be optical center of cameara
+    7                               # +x should point to the right in the image
+    8                               # +y should point down in the image
+    9                               # +z should point into to plane of the image
+   10                               # If the frame_id here and the frame_id of the CameraInfo
+   11                               # message associated with the image conflict
+   12                               # the behavior is undefined
+   13  
+   14  uint32 height                # image height, that is, number of rows
+   15  uint32 width                 # image width, that is, number of columns
+   16  
+   17  # The legal values for encoding are in file include/sensor_msgs/image_encodings.hpp
+   18  # If you want to standardize a new string format, join
+   19  # ros-users@lists.ros.org and send an email proposing a new encoding.
+   20  
+   21  string encoding       # Encoding of pixels -- channel meaning, ordering, size
+   22                        # taken from the list of strings in include/sensor_msgs/image_encodings.hpp
+   23  
+   24  uint8 is_bigendian    # is this data bigendian?
+   25  uint32 step           # Full row length in bytes
+   26  uint8[] data          # actual matrix data, size is (step * rows)

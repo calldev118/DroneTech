@@ -1,0 +1,199 @@
+{
+ "loss_model": "Cyclone DDS Internal/Test/XmitLossiness on the publisher",
+ "pose": {
+  "best_effort_loss0pct": {
+   "sent": 500,
+   "received": 500,
+   "delivered_pct": 100.0,
+   "latency_ms": {
+    "median": 0.62,
+    "p99": 0.81,
+    "max": 1.05
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  },
+  "reliable_loss0pct": {
+   "sent": 500,
+   "received": 500,
+   "delivered_pct": 100.0,
+   "latency_ms": {
+    "median": 0.64,
+    "p99": 0.85,
+    "max": 2.08
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  },
+  "best_effort_loss10pct": {
+   "sent": 500,
+   "received": 454,
+   "delivered_pct": 90.8,
+   "latency_ms": {
+    "median": 0.61,
+    "p99": 0.78,
+    "max": 0.89
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  },
+  "reliable_loss10pct": {
+   "sent": 500,
+   "received": 500,
+   "delivered_pct": 100.0,
+   "latency_ms": {
+    "median": 0.65,
+    "p99": 121.06,
+    "max": 121.25
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 1
+  },
+  "best_effort_loss30pct": {
+   "sent": 500,
+   "received": 351,
+   "delivered_pct": 70.2,
+   "latency_ms": {
+    "median": 0.61,
+    "p99": 3.04,
+    "max": 6.35
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 1
+  },
+  "reliable_loss30pct": {
+   "sent": 500,
+   "received": 488,
+   "delivered_pct": 97.6,
+   "latency_ms": {
+    "median": 1.36,
+    "p99": 180.69,
+    "max": 200.61
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  }
+ },
+ "image": {
+  "best_effort_defaultB": {
+   "sent": 100,
+   "received": 75,
+   "delivered_pct": 75.0,
+   "latency_ms": {
+    "median": 22.73,
+    "p99": 28.85,
+    "max": 29.13
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  },
+  "reliable_defaultB": {
+   "sent": 100,
+   "received": 100,
+   "delivered_pct": 100.0,
+   "latency_ms": {
+    "median": 23.07,
+    "p99": 27.67,
+    "max": 33.5
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  },
+  "best_effort_1400B": {
+   "sent": 100,
+   "received": 11,
+   "delivered_pct": 11.0,
+   "latency_ms": {
+    "median": 23.96,
+    "p99": 27.68,
+    "max": 27.87
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  },
+  "reliable_1400B": {
+   "sent": 100,
+   "received": 100,
+   "delivered_pct": 100.0,
+   "latency_ms": {
+    "median": 25.04,
+    "p99": 125.0,
+    "max": 126.88
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  }
+ },
+ "late_joiner": {
+  "volatile": {
+   "published": 1,
+   "late_subscriber_received": 0
+  },
+  "transient_local": {
+   "published": 1,
+   "late_subscriber_received": 1
+  }
+ },
+ "incompatible": {
+  "pub_best_effort_sub_reliable": {
+   "sent": 150,
+   "received": 0,
+   "delivered_pct": 0.0,
+   "latency_ms": {
+    "median": NaN,
+    "p99": NaN,
+    "max": NaN
+   },
+   "in_order": true,
+   "matched": 0,
+   "incompatible_qos": 1,
+   "incompatible_policy_id": 11,
+   "discovery_retries": 0
+  },
+  "pub_reliable_sub_best_effort": {
+   "sent": 150,
+   "received": 150,
+   "delivered_pct": 100.0,
+   "latency_ms": {
+    "median": 0.61,
+    "p99": 0.88,
+    "max": 0.95
+   },
+   "in_order": true,
+   "matched": 1,
+   "incompatible_qos": 0,
+   "incompatible_policy_id": 0,
+   "discovery_retries": 0
+  }
+ }
+}

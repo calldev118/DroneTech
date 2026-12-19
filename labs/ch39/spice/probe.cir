@@ -1,0 +1,34 @@
+* A 10x passive scope probe on BEC 2's switch node (Chapter 39, Lab 39.5)
+* The TPS54202's switch node jumps from 0 to the battery voltage in a few nanoseconds.
+* The probe's tip capacitance (tip to the probe's own ground) and the inductance of its
+* ground lead form a series LC circuit that the edge sets ringing. The scope shows the
+* voltage across the tip capacitance, not the board's switch node.
+* LG: about 1 nH per mm of lead: 150 nH for a 15 cm clip lead, 5 nH for a ground spring.
+* The scope's 100 MHz bandwidth is a first-order filter after an ideal buffer.
+*
+.param LG=150n
+.param CTIP=12p
+.param RTIP=5
+.param TR=4n
+*
+* the switch node: 500 kHz, 16.8 V, 4 ns edges, from 0.2 ohm (MOSFET and copper)
+Vsw  sw0 0 PULSE(0 16.8 20n {TR} {TR} 980n 2u)
+Rsw  sw0 sw 0.2
+* the board's own switch node load (inductor side, about 30 pF of parasitics)
+Cpar sw 0 30p
+*
+* the probe: tip contact resistance, tip capacitance with 10 Mohm across it,
+* and the ground lead back to the board's ground
+Rt   sw tip {RTIP}
+Ct   tip pg {CTIP}
+Rin  tip pg 10Meg
+Lg   pg gl {LG}
+Rg   gl 0 0.05
+*
+* what the scope displays: tip minus probe ground, through 100 MHz of bandwidth
+Em   m 0 tip pg 1
+Rbw  m scope 1k
+Cbw  scope 0 1.5915p
+*
+.tran 0.05n 300n
+.end

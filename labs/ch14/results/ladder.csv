@@ -1,0 +1,11 @@
+chapter,step,minutes
+Ch 1,"Rule: FM 0.65, motor+ESC 80 %, 80 % of 74 Wh, 1,762 g",18.1199
+Ch 7,"Measured propeller (UIUC), 1,762 g",19.2945
+Ch 10,"CAD mass 1,776.6 g",19.0638
+Ch 12,"Pack model, mAh counted to 20 % left",19.8833
+Ch 13,"Motor, ESC, wiring, avionics modelled",19.2833
+Ch 14,Camera and gimbal switched on (6 W),18.625
+Ch 14,... with an end-of-life pack,14.7917
+Ch 14,"... new pack, 1,000 m and 40 C (R4)",17.275
+Ch 14,"Two 4S1P P45B Li-ion packs, new",27.825
+Ch 14,... at end of life,22.0333

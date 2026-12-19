@@ -1,0 +1,9 @@
+case,event,start_us,end_us
+renode,TIM2 handler + DMA set-up,0,0.5
+renode,SPI transfer (instant),0.5,0.5
+renode,DMA-done handler,0.5,0.6190000000000282
+renode,scale + filter + DShot,0.6190000000000282,5.0
+real,TIM2 handler + DMA set-up,0,0.5
+real,SPI transfer (CPU free),0.5,11.928571428571429
+real,DMA-done handler,11.928571428571429,12.047571428571457
+real,scale + filter + DShot,12.047571428571457,16.42857142857143

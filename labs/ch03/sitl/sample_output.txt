@@ -1,0 +1,25 @@
+connected: system 1, ArduPilot
+home: -35.363262, 149.165237
+mission uploaded
+  waiting (   0 s): Arm: Accels inconsistent
+  waiting (   0 s): Arm: AHRS: waiting for home
+  waiting (   6 s): Arm: Gyros inconsistent
+  waiting (  12 s): Arm: Need Position Estimate
+  waiting (  20 s): PreArm: Need Position Estimate
+  waiting (  33 s): Arming motors
+armed, mission started
+  [  0.0 s] Mission: 1 Takeoff
+  [  0.0 s] Mission: 1 Takeoff
+  [  5.3 s] EKF3 IMU0 MAG0 in-flight yaw alignment complete
+  [  5.3 s] EKF3 IMU1 MAG0 in-flight yaw alignment complete
+  [ 13.3 s] Mission: 2 WP
+  [ 28.7 s] Reached command #2
+  [ 28.7 s] Mission: 3 WP
+  [ 36.6 s] Reached command #3
+  [ 36.6 s] Mission: 4 WP
+  [ 51.4 s] Reached command #4
+  [ 51.4 s] Mission: 5 RTL
+  [ 97.8 s] SIM Hit ground at 0.501175 m/s
+  [ 99.9 s] Disarming motors
+landed and disarmed after 100.0 s
+log written: flight_log.csv

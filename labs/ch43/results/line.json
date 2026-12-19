@@ -1,0 +1,371 @@
+{
+ "dfa_v3": {
+  "parts": 19,
+  "nmin": 2,
+  "time": 160.5,
+  "index": 0.0374
+ },
+ "dfa_v4": {
+  "parts": 8,
+  "nmin": 2,
+  "time": 51.0,
+  "index": 0.1176
+ },
+ "balance": {
+  "takt": 1350.0,
+  "stations": [
+   [
+    "A2",
+    "A3",
+    "A4",
+    "A1"
+   ],
+   [
+    "A5",
+    "A6",
+    "A9"
+   ],
+   [
+    "A7",
+    "A8",
+    "A10"
+   ],
+   [
+    "A14",
+    "A15",
+    "A12",
+    "A11",
+    "A13"
+   ],
+   [
+    "A16",
+    "T1",
+    "T2"
+   ],
+   [
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   [
+    "P1"
+   ]
+  ],
+  "loads": [
+   1200,
+   1200,
+   1320,
+   1320,
+   1320,
+   1320,
+   240
+  ],
+  "n": 7,
+  "nmin": 6,
+  "work": 7920,
+  "eff": 0.8381,
+  "delay": 0.1619,
+  "smooth": 1093.3,
+  "rpw": {
+   "A2": 7620,
+   "A3": 7380,
+   "A4": 6900,
+   "A5": 6540,
+   "A1": 6120
+  }
+ },
+ "balance_10": {
+  "takt": 2700.0,
+  "stations": [
+   [
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A1",
+    "A6",
+    "A9"
+   ],
+   [
+    "A7",
+    "A8",
+    "A10",
+    "A14",
+    "A15",
+    "A12",
+    "A11",
+    "A13"
+   ],
+   [
+    "A16",
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   [
+    "P1"
+   ]
+  ],
+  "loads": [
+   2400,
+   2640,
+   2640,
+   240
+  ],
+  "n": 4,
+  "nmin": 3,
+  "work": 7920,
+  "eff": 0.7333,
+  "delay": 0.2667,
+  "smooth": 2412.0,
+  "rpw": {
+   "A2": 7620,
+   "A3": 7380,
+   "A4": 6900,
+   "A5": 6540,
+   "A1": 6120
+  }
+ },
+ "test_time_s": 2220,
+ "assembly_time_s": 5700,
+ "fpy": {
+  "A16": 0.97,
+  "T2": 0.97,
+  "T3": 0.98,
+  "T4": 0.99,
+  "T5": 0.95
+ },
+ "rty": 0.8672,
+ "fail_per_day": 2.66,
+ "sim": {
+  "units_started": 400,
+  "units_done": 392,
+  "first_pass": 337,
+  "per_day": 19.6,
+  "flow_min": 176.9,
+  "wip": 7.84,
+  "little": 7.71,
+  "util": [
+   0.877,
+   0.871,
+   0.951,
+   0.965,
+   0.973,
+   0.949,
+   0.174
+  ],
+  "max_wait_bench_h": 1.9
+ },
+ "sim_cv30": {
+  "units_started": 400,
+  "units_done": 386,
+  "first_pass": 333,
+  "per_day": 19.3,
+  "flow_min": 277.1,
+  "wip": 12.2,
+  "little": 11.88,
+  "util": [
+   0.869,
+   0.857,
+   0.926,
+   0.956,
+   0.971,
+   0.925,
+   0.17
+  ],
+  "max_wait_bench_h": 1.92
+ },
+ "tasks": [
+  [
+   "A1",
+   "Kit check, serial label on the bottom plate",
+   120,
+   []
+  ],
+  [
+   "A2",
+   "Heat-set inserts into 4 motor mounts",
+   240,
+   []
+  ],
+  [
+   "A3",
+   "Motors on mounts, 16 screws, thread-locker",
+   480,
+   [
+    "A2"
+   ]
+  ],
+  [
+   "A4",
+   "Mounts bonded and pinned to arms (cure in a jig)",
+   360,
+   [
+    "A3"
+   ]
+  ],
+  [
+   "A5",
+   "ESC to motor leads, solder and heat-shrink, x4",
+   720,
+   [
+    "A4"
+   ]
+  ],
+  [
+   "A6",
+   "Arms into clamps, torque stripes",
+   300,
+   [
+    "A1",
+    "A5"
+   ]
+  ],
+  [
+   "A7",
+   "PDB fitted, ESC and battery leads soldered",
+   600,
+   [
+    "A6"
+   ]
+  ],
+  [
+   "A8",
+   "PM02 and BEC 2 fitted and wired",
+   300,
+   [
+    "A7"
+   ]
+  ],
+  [
+   "A9",
+   "Landing legs fitted",
+   180,
+   [
+    "A1"
+   ]
+  ],
+  [
+   "A10",
+   "FC on its isolator, harness plugged",
+   420,
+   [
+    "A8"
+   ]
+  ],
+  [
+   "A11",
+   "GNSS mast, GNSS and compass cable",
+   240,
+   [
+    "A10"
+   ]
+  ],
+  [
+   "A12",
+   "Receiver and telemetry radio, antennas at 90 deg",
+   300,
+   [
+    "A10"
+   ]
+  ],
+  [
+   "A13",
+   "Rangefinder fitted",
+   120,
+   [
+    "A9",
+    "A10"
+   ]
+  ],
+  [
+   "A14",
+   "Pi 5, cooler and converter, TELEM2 cable",
+   300,
+   [
+    "A10"
+   ]
+  ],
+  [
+   "A15",
+   "Pod mount, ZT6 and its cables",
+   360,
+   [
+    "A9",
+    "A14"
+   ]
+  ],
+  [
+   "A16",
+   "Top plate, ties, workmanship inspection (R60)",
+   420,
+   [
+    "A11",
+    "A12",
+    "A13",
+    "A15"
+   ]
+  ],
+  [
+   "T1",
+   "Signed firmware and parameter file loaded (R284)",
+   300,
+   [
+    "A16"
+   ]
+  ],
+  [
+   "T2",
+   "Sensor checks and compass calibration on a jig",
+   600,
+   [
+    "T1"
+   ]
+  ],
+  [
+   "T3",
+   "Motor test: order, direction, current (props off)",
+   300,
+   [
+    "T2"
+   ]
+  ],
+  [
+   "T4",
+   "RC bind, failsafe and telemetry checks",
+   240,
+   [
+    "T2"
+   ]
+  ],
+  [
+   "T5",
+   "Tethered hover in a cage: VIBE, current, logs",
+   600,
+   [
+    "T3",
+    "T4"
+   ]
+  ],
+  [
+   "T6",
+   "Serials, firmware hash and results to the database",
+   180,
+   [
+    "T5"
+   ]
+  ],
+  [
+   "P1",
+   "Propellers, spare arm, manuals; packed",
+   240,
+   [
+    "T6"
+   ]
+  ]
+ ]
+}

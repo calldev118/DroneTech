@@ -1,0 +1,183 @@
+Excerpts from the PX4-Autopilot v1.18.0 documentation (git 935addf), CC BY 4.0, in
+tools/sitl/PX4-Autopilot/docs/en. Line numbers are those of that tree.
+
+--- docs/en/simulation/index.md (supported simulators), lines 19-31
+   19  
+   20  :::info
+   21  Gazebo Classic is being downgraded to [community supported](../simulation/community_supported_simulators.md) and is no longer recommended as the default simulation solution.
+   22  Use [Gazebo](../sim_gazebo_gz/index.md) (formerly Gazebo Ignition) for new projects.
+   23  If you have an older workflow that does not yet work in newer Gazebo, Gazebo Classic remains available but will not receive core team maintenance going forward.
+   24  See [PX4-Autopilot#23602](https://github.com/PX4/PX4-Autopilot/issues/23602) for the deprecation timeline and migration status.
+   25  :::
+   26  
+   27  | Simulator                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+   28  | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   29  | [Gazebo](../sim_gazebo_gz/index.md)              | Gazebo supersedes [Gazebo Classic](../sim_gazebo_classic/index.md), featuring more advanced rendering, physics and sensor models. It is the only version of Gazebo available from Ubuntu Linux 22.04<br><br>A powerful 3D simulation environment that is particularly suitable for testing object-avoidance and computer vision. It can also be used for [multi-vehicle simulation](../simulation/multi-vehicle-simulation.md) and is commonly used with [ROS](../simulation/ros_interface.md), a collection of tools for automating vehicle control. <br><br><strong>Supported Vehicles:</strong> Quad, VTOL (Standard, Tailsitter, Tiltroter), Plane, Rovers |
+   30  | [SIH](../sim_sih/index.md)                       | A lightweight, headless simulator that runs physics directly inside PX4 as a C++ module (no external dependencies). Headless by default for fastest iteration. Supports ROS 2 via uXRCE-DDS. Can also run on flight controller hardware (`SYS_HITL=2`).<br><br>**Supported Vehicles:** Quad, Hex, Plane, Tailsitter, Standard VTOL, Rover                                                                                                                                                                                                                                                                                                                      |
+   31  | [Gazebo Classic](../sim_gazebo_classic/index.md) | A powerful 3D simulation environment that is particularly suitable for testing object-avoidance and computer vision. It can also be used for [multi-vehicle simulation](../simulation/multi-vehicle-simulation.md) and is commonly used with [ROS](../simulation/ros_interface.md), a collection of tools for automating vehicle control.<br><br>**Supported Vehicles:** Quad ([Iris](../airframes/airframe_reference.md#copter_quadrotor_x_generic_quadcopter)), Hex (Typhoon H480), [Generic Standard VTOL (QuadPlane)](../airframes/airframe_reference.md#vtol_standard_vtol_generic_standard_vtol), Tailsitter, Plane, Rover, Submarine                    |
+
+--- docs/en/simulation/index.md (Gazebo and SIH compared), lines 39-56
+   39  ### Simulator Comparison
+   40  
+   41  | Feature                   | Gazebo                                    | SIH                                                                 |
+   42  | ------------------------- | ----------------------------------------- | ------------------------------------------------------------------- |
+   43  | **Default Mode**          | GUI with 3D rendering                     | Headless (fastest iteration)                                        |
+   44  | **3D Visualization**      | Built-in (photorealistic)                 | Optional: QGC map or jMAVSim display-only                           |
+   45  | **Physics Engine**        | External (gz-physics)                     | Internal (C++ module, uORB)                                         |
+   46  | **External Dependencies** | Gazebo packages, rendering libs           | None                                                                |
+   47  | **Vehicle Types**         | Quad, VTOL, Plane, Rovers                 | Quad, Hex, Plane, Tailsitter, Std VTOL, Rover                       |
+   48  | **Multi-vehicle**         | Yes (documented)                          | Yes ([multi-vehicle](../sim_sih/index.md#multi-vehicle-simulation)) |
+   49  | **Sensor Simulation**     | Camera, LiDAR, depth, IMU, GPS, baro, mag | IMU, GPS, baro, mag, airspeed                                       |
+   50  | **Custom Worlds/Models**  | Yes (SDF, large model library)            | No                                                                  |
+   51  | **ROS 2 Integration**     | Yes (uXRCE-DDS)                           | Yes (uXRCE-DDS)                                                     |
+   52  | **Extensibility**         | Plugins, custom sensors, environments     | Modify C++ source, tune SIH\_\* parameters                          |
+   53  | **Community/Ecosystem**   | Large Gazebo community, model repos       | PX4-internal                                                        |
+   54  | **Faster-than-Realtime**  | Yes                                       | Yes                                                                 |
+   55  | **Runs on FC Hardware**   | No                                        | Yes (SYS_HITL=2)                                                    |
+   56  | **macOS Apple Silicon**   | Unstable (known issues)                   | Works natively                                                      |
+
+--- docs/en/simulation/index.md (speed and lockstep), lines 217-225
+  217  SITL can be run faster or slower than real-time when using Gazebo, Gazebo Classic, jMAVSim, or SIH.
+  218  
+  219  The speed factor is set using the environment variable `PX4_SIM_SPEED_FACTOR`.
+  220  
+  221  ::: info
+  222  PX4 SITL and the simulators are run in _lockstep_, which means that they are locked to run at the same speed, and therefore can react appropriately to sensor and actuator messages.
+  223  This is what makes it possible to run the simulation at different speeds, and also pause the simulation in order to step through code.
+  224  :::
+  225  
+
+--- docs/en/simulation/hitl.md, lines 1-8
+    1  # Hardware in the Loop Simulation (HITL)
+    2  
+    3  :::warning
+    4  HITL is [community supported and maintained](../simulation/community_supported_simulators.md).
+    5  It may or may not work with current versions of PX4.
+    6  
+    7  See [Toolchain Installation](../dev_setup/dev_env.md) for information about the environments and tools supported by the core development team.
+    8  :::
+
+--- docs/en/simulation/hitl.md (HITL airframes), lines 18-26
+   18  
+   19  The set of compatible airframes vs simulators is:
+   20  
+   21  | Airframe                                                                                                         | `SYS_AUTOSTART` | Gazebo Classic | jMAVSim |
+   22  | ---------------------------------------------------------------------------------------------------------------- | --------------- | -------------- | ------- |
+   23  | [HIL Quadcopter X](../airframes/airframe_reference.md#copter_simulation_hil_quadcopter_x)                        | 1001            | Y              | Y       |
+   24  | [HIL Standard VTOL QuadPlane](../airframes/airframe_reference.md#vtol_standard_vtol_hil_standard_vtol_quadplane) | 1002            | Y              |         |
+   25  
+   26  ## HITL Simulation Environment {#simulation_environment}
+
+--- docs/en/simulation/hitl.md (pwm_out_sim), lines 60-86
+   60  ## Check if HITL is in Firmware
+   61  
+   62  The module required for HITL ([`pwm_out_sim`](../modules/modules_driver.md#pwm-out-sim)) is not built into all PX4 firmware by default.
+   63  
+   64  To check if the module is present on your Flight Controller:
+   65  
+   66  1. Open QGroundControl
+   67  2. Open **Analyze Tools > Mavlink Console**.
+   68  3. Type the following command in the console:
+   69  
+   70     ```sh
+   71     pwm_out_sim status
+   72     ```
+   73  
+   74  4. If the returned value is `nsh: pwm_out_sim: command not found`, then you don't have the module installed.
+   75  
+   76  If `pwm_out_sim` is not present you will need to add it to the firmware in order to use HITL simulation.
+   77  
+   78  ### Adding HITL modules to the Firmware
+   79  
+   80  Add the following key to the configuration file for your flight controller to include the required module (for an example see [boards/px4/fmu-v6x/default.px4board](https://github.com/PX4/PX4-Autopilot/blob/main/boards/px4/fmu-v6x/default.px4board)).
+   81  Then re-build the firmware and flash it to the board.
+   82  
+   83  ```text
+   84  CONFIG_MODULES_SIMULATION_PWM_OUT_SIM=y
+   85  ```
+   86  
+
+--- docs/en/simulation/hardware.md (SYS_HITL 1 and 2), lines 8-26
+    8  :::
+    9  
+   10  Two simulation approaches are available, controlled by the [SYS_HITL](../advanced_config/parameter_reference.md#SYS_HITL) parameter:
+   11  
+   12  - **[HITL Simulation](../simulation/hitl.md) (`SYS_HITL=1`):** An external simulator (Gazebo Classic or jMAVSim) runs physics on a companion computer and sends sensor data to the flight controller via MAVLink HIL messages. Requires a USB/UART connection and simulator setup.
+   13  - **[SIH on Hardware](../sim_sih/hardware.md) (`SYS_HITL=2`):** A C++ physics model runs directly on the flight controller itself. No external simulator, no companion computer, no MAVLink sensor data. Just set the parameter and reboot.
+   14  
+   15  ## HITL vs SIH {#comparision}
+   16  
+   17  |                   | HITL (`SYS_HITL=1`)                          | SIH (`SYS_HITL=2`)                                   |
+   18  | ----------------- | -------------------------------------------- | ---------------------------------------------------- |
+   19  | Physics model     | External simulator (Gazebo Classic, jMAVSim) | Internal C++ module                                  |
+   20  | Communication     | MAVLink HIL messages                         | uORB (internal)                                      |
+   21  | External process  | Required                                     | Not required                                         |
+   22  | Setup complexity  | Higher                                       | Lower                                                |
+   23  | Sensor simulation | Camera, lidar, etc. (via simulator)          | IMU, GPS, baro, mag, airspeed only                   |
+   24  | Vehicle types     | Quadcopter, Standard VTOL                    | Quad, Hex, FW, VTOL Tailsitter, Standard VTOL, Rover |
+   25  
+   26  ## When to Use Which
+
+--- docs/en/debug/failure_injection.md, lines 1-62
+    1  # System Failure Injection
+    2  
+    3  System failure injection allows you to induce different types of sensor and system failures, either programmatically using the [MAVSDK failure plugin](https://mavsdk.mavlink.io/main/en/cpp/api_reference/classmavsdk_1_1_failure.html), or "manually" via a PX4 console like the [MAVLink shell](../debug/mavlink_shell.md#mavlink-shell).
+    4  This enables easier testing of [safety failsafe](../config/safety.md) behaviour, and more generally, of how PX4 behaves when systems and sensors stop working correctly.
+    5  
+    6  Failure injection is disabled by default, and can be enabled using the [SYS_FAILURE_EN](../advanced_config/parameter_reference.md#SYS_FAILURE_EN) parameter.
+    7  
+    8  Failure injection must also be be supported by the current simulator, and the set of supported failures is simulator-dependent.
+    9  
+   10  ::: info
+   11  PX4 may accept a command to set a particular failure mode even it that mode is not supported by your simulator.
+   12  
+   13  All [MAV_CMD_INJECT_FAILURE](https://mavlink.io/en/messages/common.html#MAV_CMD_INJECT_FAILURE) commands are handled internally by the failure-injection module, which acknowledges each command and republishes the active failures for the sensor/actuator simulators to apply.
+   14  The failure-injection module will NACK the command with [MAV_RESULT_UNSUPPORTED](https://mavlink.io/en/messages/common.html#MAV_RESULT_UNSUPPORTED) for failure combinations that are not implemented by PX4 or any simulator.
+   15  However it the module will accept (respond with [MAV_MISSION_ACCEPTED](https://mavlink.io/en/messages/common.html#MAV_MISSION_ACCEPTED)) for any other failure-type, even if it is not supported by your _particular_ simulator.
+   16  :::
+   17  
+   18  ## Failure System Command
+   19  
+   20  Failures can be injected using the [failure system command](../modules/modules_command.md#failure) from any PX4 [console/shell](../debug/consoles.md) (such as the [QGC MAVLink Console](../debug/mavlink_shell.md#qgroundcontrol-mavlink-console) or SITL _pxh shell_), specifying both the target and type of the failure.
+   21  
+   22  ### Syntax
+   23  
+   24  The full syntax of the [failure](../modules/modules_command.md#failure) command is:
+   25  
+   26  ```sh
+   27  failure <component> <failure_type> [-i <instance_number>]
+   28  ```
+   29  
+   30  where:
+   31  
+   32  - _component_:
+   33    - Sensors:
+   34      - `gyro`: Gyroscope
+   35      - `accel`: Accelerometer
+   36      - `mag`: Magnetometer
+   37      - `baro`: Barometer
+   38      - `gps`: Global navigation satellite system
+   39      - `optical_flow`: Optical flow.
+   40      - `vio`: Visual inertial odometry
+   41      - `distance_sensor`: Distance sensor (rangefinder).
+   42      - `airspeed`: Airspeed sensor
+   43    - Systems:
+   44      - `battery`: Battery
+   45      - `motor`: Motor
+   46      - `servo`: Servo
+   47      - `avoidance`: Avoidance
+   48      - `rc_signal`: RC Signal
+   49      - `mavlink_signal`: MAVLink data telemetry connection
+   50  - _failure_type_:
+   51    - `ok`: Publish as normal (Disable failure injection)
+   52    - `off`: Stop publishing
+   53    - `stuck`: Constantly report the same value which _can_ happen on a malfunctioning sensor
+   54    - `garbage`: Publish random noise. This looks like reading uninitialized memory
+   55    - `wrong`: Publish invalid values that still look reasonable/aren't "garbage"
+   56    - `slow`: Publish at a reduced rate
+   57    - `delayed`: Publish valid data with a significant delay
+   58    - `intermittent`: Publish intermittently
+   59  - _instance number_ (optional): Instance number of affected sensor.
+   60    0 (default) indicates all sensors of specified type.
+   61  
+   62  ::: info

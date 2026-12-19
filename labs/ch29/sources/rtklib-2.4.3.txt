@@ -1,0 +1,65 @@
+Excerpt from RTKLIB src/rtklib.h, tag rtklib_2.4.3 (github.com/tomojitakasu/RTKLIB),
+BSD 2-clause. The binaries in tools/rtklib are Debian's rtklib 2.4.3.b34+dfsg-1.
+
+--- src/rtklib.h, lines 60-100
+   60  #define VER_RTKLIB  "2.4.3"             /* library version */
+   61  
+   62  #define PATCH_LEVEL "b34"               /* patch level */
+   63  
+   64  #define COPYRIGHT_RTKLIB \
+   65              "Copyright (C) 2007-2020 T.Takasu\nAll rights reserved."
+   66  
+   67  #define PI          3.1415926535897932  /* pi */
+   68  #define D2R         (PI/180.0)          /* deg to rad */
+   69  #define R2D         (180.0/PI)          /* rad to deg */
+   70  #define CLIGHT      299792458.0         /* speed of light (m/s) */
+   71  #define SC2RAD      3.1415926535898     /* semi-circle to radian (IS-GPS) */
+   72  #define AU          149597870691.0      /* 1 AU (m) */
+   73  #define AS2R        (D2R/3600.0)        /* arc sec to radian */
+   74  
+   75  #define OMGE        7.2921151467E-5     /* earth angular velocity (IS-GPS) (rad/s) */
+   76  
+   77  #define RE_WGS84    6378137.0           /* earth semimajor axis (WGS84) (m) */
+   78  #define FE_WGS84    (1.0/298.257223563) /* earth flattening (WGS84) */
+   79  
+   80  #define HION        350000.0            /* ionosphere height (m) */
+   81  
+   82  #define MAXFREQ     7                   /* max NFREQ */
+   83  
+   84  #define FREQ1       1.57542E9           /* L1/E1/B1C  frequency (Hz) */
+   85  #define FREQ2       1.22760E9           /* L2         frequency (Hz) */
+   86  #define FREQ5       1.17645E9           /* L5/E5a/B2a frequency (Hz) */
+   87  #define FREQ6       1.27875E9           /* E6/L6  frequency (Hz) */
+   88  #define FREQ7       1.20714E9           /* E5b    frequency (Hz) */
+   89  #define FREQ8       1.191795E9          /* E5a+b  frequency (Hz) */
+   90  #define FREQ9       2.492028E9          /* S      frequency (Hz) */
+   91  #define FREQ1_GLO   1.60200E9           /* GLONASS G1 base frequency (Hz) */
+   92  #define DFRQ1_GLO   0.56250E6           /* GLONASS G1 bias frequency (Hz/n) */
+   93  #define FREQ2_GLO   1.24600E9           /* GLONASS G2 base frequency (Hz) */
+   94  #define DFRQ2_GLO   0.43750E6           /* GLONASS G2 bias frequency (Hz/n) */
+   95  #define FREQ3_GLO   1.202025E9          /* GLONASS G3 frequency (Hz) */
+   96  #define FREQ1a_GLO  1.600995E9          /* GLONASS G1a frequency (Hz) */
+   97  #define FREQ2a_GLO  1.248060E9          /* GLONASS G2a frequency (Hz) */
+   98  #define FREQ1_CMP   1.561098E9          /* BDS B1I     frequency (Hz) */
+   99  #define FREQ2_CMP   1.20714E9           /* BDS B2I/B2b frequency (Hz) */
+  100  #define FREQ3_CMP   1.26852E9           /* BDS B3      frequency (Hz) */
+
+--- src/pntpos.c, lines 39-56 (code weights used by RTKLIB's single-point fix)
+   39  #define ERR_ION     5.0         /* ionospheric delay Std (m) */
+   40  #define ERR_TROP    3.0         /* tropspheric delay Std (m) */
+   41  #define ERR_SAAS    0.3         /* Saastamoinen model error Std (m) */
+   42  #define ERR_BRDCI   0.5         /* broadcast ionosphere model error factor */
+   43  #define ERR_CBIAS   0.3         /* code bias error Std (m) */
+   44  #define REL_HUMI    0.7         /* relative humidity for Saastamoinen model */
+   45  #define MIN_EL      (5.0*D2R)   /* min elevation for measurement error (rad) */
+   46  
+   47  /* pseudorange measurement error variance ------------------------------------*/
+   48  static double varerr(const prcopt_t *opt, double el, int sys)
+   49  {
+   50      double fact,varr;
+   51      fact=sys==SYS_GLO?EFACT_GLO:(sys==SYS_SBS?EFACT_SBS:EFACT_GPS);
+   52      if (el<MIN_EL) el=MIN_EL;
+   53      varr=SQR(opt->err[0])*(SQR(opt->err[1])+SQR(opt->err[2])/sin(el));
+   54      if (opt->ionoopt==IONOOPT_IFLC) varr*=SQR(3.0); /* iono-free */
+   55      return SQR(fact)*varr;
+   56  }

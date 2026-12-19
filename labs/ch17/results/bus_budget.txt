@@ -1,0 +1,43 @@
+UART frame times (bits per character: 8N1 = 10, 8E2 = 12)
+  CRSF channels (ELRS)    26 B at 420,000 baud:    619.0 us ( 15.5 % of a 4 ms period)
+  CRSF channels (TBS)     26 B at 416,666 baud:    624.0 us ( 15.6 % of a 4 ms period)
+  SBUS                    25 B at 100,000 baud:   3000.0 us ( 42.9 % of a 7 ms period)
+  iBUS                    32 B at 115,200 baud:   2777.8 us ( 39.7 % of a 7 ms period)
+  MAVLink 2 ATTITUDE      40 B at  57,600 baud:   6944.4 us (  6.9 % of a 100 ms period)
+  UBX NAV-PVT            100 B at 115,200 baud:   8680.6 us (  8.7 % of a 100 ms period)
+  NMEA GGA (75 chars)     75 B at   9,600 baud:  78125.0 us (  7.8 % of a 1000 ms period)
+  one 8N1 character at 420,000 baud: 23.81 us (time the receive interrupt has before an overrun on an F4 without FIFO)
+
+I2C register read (START, address+W, register, repeated START, address+R, N bytes, STOP)
+  compass, 3 axes x 16 bit      : 84 bit times =    840 us at 100 kHz,   210 us at 400 kHz,   84 us at 1 MHz
+  barometer pressure (24 bit)   : 57 bit times =    570 us at 100 kHz,   142 us at 400 kHz,   57 us at 1 MHz
+  compass at 100 Hz on a 400 kHz bus: 2.1 % of the bus; at 1 kHz it would be 21 %
+
+I2C pull-ups (NXP UM10204): rise time 30-70 % t_r = 0.8473 R C;
+  Fast mode: t_r <= 300 ns, bus capacitance <= 400 pF, VOL 0.4 V at 3 mA
+  R_min = (3.3 - 0.4) V / 3 mA = 967 ohm
+  C_bus  50 pF: R_max =   7081 ohm;  1.5 k -> t_r   64 ns  4.7 k -> t_r  199 ns  10 k -> t_r  424 ns (too slow)
+  C_bus 100 pF: R_max =   3541 ohm;  1.5 k -> t_r  127 ns  4.7 k -> t_r  398 ns (too slow)  10 k -> t_r  847 ns (too slow)
+  C_bus 200 pF: R_max =   1770 ohm;  1.5 k -> t_r  254 ns  4.7 k -> t_r  796 ns (too slow)  10 k -> t_r 1695 ns (too slow)
+  C_bus 400 pF: R_max =    885 ohm;  1.5 k -> t_r  508 ns (too slow)  4.7 k -> t_r 1593 ns (too slow)  10 k -> t_r 3389 ns (too slow)
+
+SPI IMU read: 1 address byte + 14 data bytes (ICM-42688-P, Chapter 15)
+  SCK   1.0 MHz: 120.00 us of clocking
+  SCK  10.5 MHz:  11.43 us of clocking  (the 11.43 us of Chapter 15)
+  SCK  24.0 MHz:   5.00 us of clocking
+  the same 15 bytes over I2C at 400 kHz: 390 us
+
+CAN frame lengths (bits on the wire, stuffing counted on random data, 10,000 frames)
+  extended, 8 data bytes: average 135.1 bits; worst case 160; no stuffing 131
+  standard, 8 data bytes: average 114.3 bits; worst case 135
+  1 Mbit/s: an 8-byte extended frame takes 135 us; payload efficiency 41 % (DroneCAN uses 7 of the 8 bytes for data)
+
+DroneCAN bus load at 1 Mbit/s (frame counts from the dronecan library)
+  esc.RawCommand, 4 ESCs, 400 Hz         1 frame(s)    135 bits x 400/s =   54.0 kbit/s
+  esc.Status, 4 ESCs x 50 Hz             3 frame(s)    364 bits x 200/s =   72.9 kbit/s
+  gnss.Fix2, 10 Hz                       8 frame(s)   1040 bits x  10/s =   10.4 kbit/s
+  ahrs.MagneticFieldStrength2, 50 Hz     1 frame(s)    135 bits x  50/s =    6.8 kbit/s
+  air_data.StaticPressure, 50 Hz         1 frame(s)    127 bits x  50/s =    6.4 kbit/s
+  protocol.NodeStatus, 6 nodes x 1 Hz    1 frame(s)    135 bits x   6/s =    0.8 kbit/s
+  total 151.3 kbit/s = 15.1 % of 1 Mbit/s (keep below about 50 % so that low-priority frames still get through)
+  the same ESC commands for 8 ESCs need 3 frames: 149 kbit/s at 400 Hz

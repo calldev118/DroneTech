@@ -1,0 +1,41 @@
+* Buck converter, LM2596-class module, open loop (Chapter 11, Lab 11.1)
+* Runs in ngspice (labs/ch11/spice/spice.py) and in LTspice (open this file, press Run).
+* The real LM2596 adjusts its duty cycle to hold the output; here the duty is fixed, set
+* by labs/ch11/regulators/buck_model.py so that the output is 5.0 V at the chosen load.
+* The switch is ideal apart from its on-resistance and saturation voltage, so switching
+* loss (about 0.3 W here) is left out and added by formula in the Python programs.
+*
+.param VIN=12
+.param DUTY=0.4945
+.param FSW=150k
+.param LVAL=33u
+.param RDCR=0.05
+.param COUT=220u
+.param ESR=0.15
+.param RLOAD=2.5
+*
+* source: a bench supply with its leads
+Vsrc  src 0 {VIN}
+Rsrc  src in 0.05
+Cin   in cin_esr 220u IC={VIN}
+Rcin  cin_esr 0 0.15
+*
+* the switch: a Darlington in the LM2596, modelled as 0.75 V plus 0.14 ohm when on
+Vgate gate 0 PULSE(0 5 0 5n 5n {DUTY/FSW-10n} {1/FSW})
+S1    in s1 gate 0 SWMOD
+Vsat  s1 sw 0.75
+.model SWMOD SW(Vt=2.5 Vh=0.1 Ron=0.14 Roff=1Meg)
+*
+* the catch diode: a 3 A Schottky (SS34 class), about 0.45 V at 3 A
+D1    0 sw SCHOTTKY
+.model SCHOTTKY D(Is=3e-5 N=1.05 Rs=0.03 Cjo=200p)
+*
+* inductor with its winding resistance, output capacitor with its ESR, load
+L1    sw lx {LVAL} IC=0
+RL1   lx out {RDCR}
+Cout  out cesr {COUT} IC=0
+Resr  cesr 0 {ESR}
+Rload out 0 {RLOAD}
+*
+.tran 20n 20m 0 20n UIC
+.end

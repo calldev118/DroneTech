@@ -1,0 +1,101 @@
+{
+ "events": [
+  [
+   29.57,
+   "noise bytes in 5 % of frames"
+  ],
+  [
+   37.26,
+   "noise off"
+  ],
+  [
+   40.17,
+   "weak return (strength 40)"
+  ],
+  [
+   43.06,
+   "weak return over"
+  ],
+  [
+   46.06,
+   "stuck at 2.0 m"
+  ],
+  [
+   51.86,
+   "stuck over"
+  ]
+ ],
+ "texts": [
+  [
+   0.0,
+   "[logger] ./log/2026-12-17/11_36_00.ulg"
+  ],
+  [
+   0.0,
+   "Preflight Fail: no heading reference"
+  ],
+  [
+   10.86,
+   "Armed by external command"
+  ],
+  [
+   10.86,
+   "Using default takeoff altitude: 8.0 m"
+  ],
+  [
+   11.86,
+   "Using default takeoff altitude: 8.0 m"
+  ],
+  [
+   12.57,
+   "Takeoff detected"
+  ],
+  [
+   29.57,
+   "*** lab: noise bytes in 5 % of frames ***"
+  ],
+  [
+   37.26,
+   "*** lab: noise off ***"
+  ],
+  [
+   40.17,
+   "*** lab: weak return (strength 40) ***"
+  ],
+  [
+   43.06,
+   "*** lab: weak return over ***"
+  ],
+  [
+   46.06,
+   "*** lab: stuck at 2.0 m ***"
+  ],
+  [
+   47.06,
+   "RD2: LiDAR 2.0 m, height 8.1 m"
+  ],
+  [
+   51.86,
+   "*** lab: stuck over ***"
+  ],
+  [
+   57.66,
+   "Landing at current position"
+  ],
+  [
+   75.86,
+   "Landing detected"
+  ],
+  [
+   77.86,
+   "Disarmed by landing"
+  ]
+ ],
+ "status": {
+  "rd2_tfmini": "\u001b[2K\rpxh> r\u001b[2K\rpxh> rd\u001b[2K\rpxh> rd2\u001b[2K\rpxh> rd2_\u001b[2K\rpxh> rd2_t\u001b[2K\rpxh> rd2_tf\u001b[2K\rpxh> rd2_tfm\u001b[2K\rpxh> rd2_tfmi\u001b[2K\rpxh> rd2_tfmin\u001b[2K\rpxh> rd2_tfmini\u001b[2K\rpxh> rd2_tfmini \u001b[2K\rpxh> rd2_tfmini s\u001b[2K\rpxh> rd2_tfmini st\u001b[2K\rpxh> rd2_tfmini sta\u001b[2K\rpxh> rd2_tfmini stat\u001b[2K\rpxh> rd2_tfmini statu\u001b[2K\rpxh> rd2_tfmini status\nINFO  [rd2_tfmini] port /dev/pts/0, distance_sensor instance 1\nINFO  [rd2_tfmini] frames good 5394, checksum failures 28, bytes skipped 312\nINFO  [rd2_tfmini] bytes 48858, weak or out of range 300, published 5394\nINFO  [rd2_tfmini] CPU per run: 17.12 us average, 309.46 us max, 10523 runs\nrd2_tfmini: cycle: 10523 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms\npxh> ",
+  "rd2_watch": "\u001b[2K\rpxh> r\u001b[2K\rpxh> rd\u001b[2K\rpxh> rd2\u001b[2K\rpxh> rd2_\u001b[2K\rpxh> rd2_w\u001b[2K\rpxh> rd2_wa\u001b[2K\rpxh> rd2_wat\u001b[2K\rpxh> rd2_watc\u001b[2K\rpxh> rd2_watch\u001b[2K\rpxh> rd2_watch \u001b[2K\rpxh> rd2_watch s\u001b[2K\rpxh> rd2_watch st\u001b[2K\rpxh> rd2_watch sta\u001b[2K\rpxh> rd2_watch stat\u001b[2K\rpxh> rd2_watch statu\u001b[2K\rpxh> rd2_watch status\nINFO  [rd2_watch] home 0.1 m, v_out 0.0 m/s, stop 0.1 m, margin 499.9 m\nINFO  [rd2_watch] LiDAR 7.89 m, height 8.01 m, flags 0x0\nINFO  [rd2_watch] CPU per run: 6.73 us average, 123.69 us max, 1072 runs\nrd2_watch: cycle: 1072 events, 0us elapsed, 0.00us avg, min 0us max 0us 0.000us rms\npxh> "
+ },
+ "pty_sent": 7953,
+ "pty_inserted": 42,
+ "log": "tools/sitl/run-ch26/logs/px4_lidar.ulg"
+}

@@ -1,0 +1,68 @@
+Short quotations from L. Werfelman, "Reining in the UAs", AeroSafety World,
+Flight Safety Foundation, December 2007, which reports the NTSB's findings on the
+CBP Predator B accident near Nogales, Arizona, 25 April 2006. Quoted for checking
+the chapter's story only; the article is the source, not this file.
+
+--- article text, lines 76-84
+caused substantial damage to the aircraft.
+In the final report on the accident, the NTSB
+said the probable cause was “the pilot’s failure
+to use checklist procedures” when switching operational control from a console at the
+GCS that had become inoperable because of a
+“lockup” condition. This resulted in the inadvertent shutoff of the Predator B’s fuel valve and the
+subsequent loss of engine power. The report also
+cited the “lack of a flight instructor in the GCS,
+as required by the CBP’s approval to allow the
+
+--- article text, lines 95-99
+that those on the ground and other users of the
+airspace are not put in jeopardy.”
+11.8 The report identified factors in the accident
+as “repeated and unresolved console lockups, inadequate maintenance procedures performed by
+the manufacturer and the operator’s inadequate
+
+--- article text, lines 115-130
+“When PPO-1 controls the UA, movement
+[of] the condition lever to the forward position
+
+www.flightsafety.org | AeroSafetyWorld | December 2007
+
+opens the fuel valve to the engine; movement
+to the middle position closes the fuel valve to
+the engine, which shuts down the engine; and
+movement to the aft position causes the propeller to feather,” the report said. “When the UA is
+controlled by PPO-1, the condition lever at the
+PPO-2 console controls the camera’s iris setting.
+Moving the lever forward increases the iris opening, moving the lever to the middle position locks
+the camera’s iris setting, and moving the lever aft
+decreases the opening. Typically, the lever is set in
+the middle position” (Figure 1, p. 44).
+Usually, a pilot controls the UA from PPO-1
+
+--- article text, lines 175-186
+the ground data
+lever
+lever
+terminal — an action
+Flaps lever
+that should have
+begun the “lost-link”
+procedure, in which
+the UA autonomously
+climbs and flies a
+predetermined course
+until the data link is
+
+--- article text, lines 286-296
+he switch the main processor cards on PPO-1
+and PPO-2. After doing so, he was able to
+establish uplinks on both consoles, the report
+said. The technician said that he switched the
+cards rather than replacing the card in PPO-1
+because very few spare parts had been purchased with the UAS.
+Investigators found that numerous console
+lockups had occurred since the UAS began
+operations; during the three months preceding
+the accident, there were nine lockups, including
+two before takeoff on the accident flight. The
+
