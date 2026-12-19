@@ -1,0 +1,22 @@
+DroneTech companion code: upload these 14 folders to GitHub in this order, one upload each.
+Open a folder, select everything inside it (Ctrl+A), drag it onto GitHub's
+'Add file > Upload files' page (always from the repository's main page), then 'Commit changes'.
+A chapter that is split over two folders (for example ch04 in 01 and 02) is completed by the next one.
+
+DroneTech-01-setup-ch01-ch04       100 files   4.6 MiB
+DroneTech-02-ch04-ch07             100 files  14.8 MiB
+DroneTech-03-ch07-ch12             100 files   3.0 MiB
+DroneTech-04-ch12-ch15             100 files   2.8 MiB
+DroneTech-05-ch15-ch17             100 files   0.7 MiB
+DroneTech-06-ch17-ch20             100 files   1.4 MiB
+DroneTech-07-ch20-ch22              69 files  43.9 MiB
+DroneTech-08-ch22-ch25             100 files  13.4 MiB
+DroneTech-09-ch25-ch27             100 files  11.8 MiB
+DroneTech-10-ch27-ch30             100 files   5.7 MiB
+DroneTech-11-ch30-ch33             100 files  12.8 MiB
+DroneTech-12-ch33-ch36             100 files  13.0 MiB
+DroneTech-13-ch36-ch40             100 files  12.7 MiB
+DroneTech-14-ch40-ch45-tools        88 files   1.3 MiB
+
+Total: 1357 files. After the last upload the repository shows README.md, setup_envs.sh,
+.gitignore and the folders design, flashcards, images, labs, requirements and tools.
